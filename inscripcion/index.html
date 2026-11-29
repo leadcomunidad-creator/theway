@@ -178,9 +178,9 @@ function avisoWa(tipo,enPareja){
   return'<a class="btn oro" id="avisar" href="https://wa.me/'+WA+'?text='+encodeURIComponent(t)+'" target="_blank" rel="noopener">'+(tipo==='activado'?'Avisar por WhatsApp que ya entré':'Avisar por WhatsApp que ya me inscribí')+'</a>'
 }
 function yaTiene(recien){escena('abierto');var entrar=esc(RUTAS[CURSO]||'../');pintar(cabecera('Ya tienes','acceso.','Entra con esta misma cuenta de Google.')+ficha(true)+(recien===true?avisoWa('activado')+'<a class="btn" id="empezar" href="'+entrar+'">Empezar</a>':'<a class="btn oro" href="'+entrar+'">Empezar</a>'))}
-function enRevision(s){escena('espera');pintar(cabecera('Recibimos tu','inscripción.','Ya diste el primer paso. Esto es lo que sigue.')+
+function enRevision(s){escena('espera');pintar(cabecera('Recibimos tu','inscripción.','Un último paso: avísanos para revisar tu pago.')+avisoWa('inscripcion',!!(s&&s.parejaCorreo))+
   camino([['hecho','Recibimos tu registro y tu comprobante','Quedó guardado con tu cuenta de Google.'],['ahora','Confirmamos tu pago','Lo revisamos y lo dejamos registrado.'],['','Activamos tu acceso','Se abre en esta misma cuenta.'],['','Te escribimos por WhatsApp','Con la bienvenida y cómo entrar.']])+
-  '<p class="nota">Un último paso: avísanos para revisar tu pago.</p>'+avisoWa('inscripcion',!!(s&&s.parejaCorreo))+'<button class="btn" type="button" onclick="location.reload()">Ver si ya está aprobado</button>')}
+  '<button class="btn" type="button" onclick="location.reload()">Ver si ya está aprobado</button>')}
 function aprobadaSinAcceso(){escena('espera');pintar(cabecera('Casi','listo.')+ficha(true)+'<div class="caja aviso">Tu pago aparece aprobado, pero no vemos el acceso. Escríbenos por WhatsApp y lo revisamos.</div>')}
 function reclamar(origen){
   if(ocupado)return;ocupado=true;$('activar').disabled=true;
