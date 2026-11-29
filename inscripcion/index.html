@@ -170,10 +170,17 @@ function pantallaEntrar(){
     (ofertas(catalogo).some(function(o){return o.precio>0})?paso(2,'Transferencia',true)+paso(3,'Comprobante',true):''));
   $('entrar').addEventListener('click',function(){TW_SESION.entrar().then(iniciar,function(e){if(e&&e.code!=='cancelado')$('err').textContent='No pudimos completar el ingreso. Inténtalo de nuevo.'})})
 }
-function yaTiene(){escena('abierto');pintar(cabecera('Ya tienes','acceso.','Entra con esta misma cuenta de Google.')+ficha(true)+'<a class="btn oro" href="'+esc(RUTAS[CURSO]||'../')+'">Empezar</a>')}
+/* Aviso a THE WAY por WhatsApp con el mensaje ya escrito (28-nov, Juan). Sirve para cualquier curso: toma su nombre del catálogo.
+   Sin emojis: por esta vía WhatsApp los puede dañar. */
+function avisoWa(tipo,enPareja){
+  var n=perfil&&perfil.nombre?perfil.nombre:'',c='*'+catalogo.nombre+'*';
+  var t='Hola, '+(tipo==='activado'?'ya activé mi acceso a '+c+'.':'ya me inscribí en '+c+'.')+(n?'\nMi nombre es '+n+'.':'')+(enPareja?'\nNos inscribimos en pareja.':'')+(tipo==='activado'?'':'\nQuedo pendiente de la activación.');
+  return'<a class="btn oro" id="avisar" href="https://wa.me/'+WA+'?text='+encodeURIComponent(t)+'" target="_blank" rel="noopener">'+(tipo==='activado'?'Avisar por WhatsApp que ya entré':'Avisar por WhatsApp que ya me inscribí')+'</a>'
+}
+function yaTiene(recien){escena('abierto');var entrar=esc(RUTAS[CURSO]||'../');pintar(cabecera('Ya tienes','acceso.','Entra con esta misma cuenta de Google.')+ficha(true)+(recien===true?avisoWa('activado')+'<a class="btn" id="empezar" href="'+entrar+'">Empezar</a>':'<a class="btn oro" href="'+entrar+'">Empezar</a>'))}
 function enRevision(s){escena('espera');pintar(cabecera('Recibimos tu','inscripción.','Ya diste el primer paso. Esto es lo que sigue.')+
   camino([['hecho','Recibimos tu registro y tu comprobante','Quedó guardado con tu cuenta de Google.'],['ahora','Confirmamos tu pago','Lo revisamos y lo dejamos registrado.'],['','Activamos tu acceso','Se abre en esta misma cuenta.'],['','Te escribimos por WhatsApp','Con la bienvenida y cómo entrar.']])+
-  '<button class="btn oro" type="button" onclick="location.reload()">Ver si ya está aprobado</button>')}
+  '<p class="nota">Un último paso: avísanos para revisar tu pago.</p>'+avisoWa('inscripcion',!!(s&&s.parejaCorreo))+'<button class="btn" type="button" onclick="location.reload()">Ver si ya está aprobado</button>')}
 function aprobadaSinAcceso(){escena('espera');pintar(cabecera('Casi','listo.')+ficha(true)+'<div class="caja aviso">Tu pago aparece aprobado, pero no vemos el acceso. Escríbenos por WhatsApp y lo revisamos.</div>')}
 function reclamar(origen){
   if(ocupado)return;ocupado=true;$('activar').disabled=true;
@@ -182,7 +189,7 @@ function reclamar(origen){
   ref.get().then(function(s){
     if(!s.exists)return ref.set({apps:a,reclamo:CURSO});
     var c={reclamo:CURSO};c['apps.'+CURSO]=a[CURSO];return ref.update(c)
-  }).then(yaTiene,function(e){console.error(e);ocupado=false;$('activar').disabled=false;$('err').textContent='No pudimos activar tu acceso. Inténtalo de nuevo o escríbenos.'})
+  }).then(function(){yaTiene(true)},function(e){console.error(e);ocupado=false;$('activar').disabled=false;$('err').textContent='No pudimos activar tu acceso. Inténtalo de nuevo o escríbenos.'})
 }
 function pantallaReclamar(texto,origen){
   escena('inicio');pintar(cabecera('Un paso','más.')+ficha(true)+'<div class="caja">'+esc(texto)+'</div><button class="btn oro" type="button" id="activar">Activar mi acceso</button><p class="error" id="err" role="alert"></p>');
@@ -252,7 +259,7 @@ function enviar(anterior){
       lote.set(db.collection('comprobantes').doc(id),{uid:yo.uid,dato:c.dato,tipo:c.tipo,actualizado:ts()});
       lote.set(db.collection('solicitudes').doc(id),{uid:yo.uid,curso:CURSO,precio:oferta.precio,parejaCorreo:pareja,estado:'revision',motivo:'',creada:ts(),actualizada:ts()});
       return lote.commit()})
-  }).then(function(){ocupado=false;if(conPago)enRevision();else pantallaReclamar('Tus datos quedaron guardados. Este curso es gratis.','gratis')},
+  }).then(function(){ocupado=false;if(conPago)enRevision({parejaCorreo:pareja});else pantallaReclamar('Tus datos quedaron guardados. Este curso es gratis.','gratis')},
   function(e){console.error(e);ocupado=false;b.disabled=false;b.textContent=antes;err.textContent=e&&!e.code&&e.message?e.message:'No pudimos enviar tu inscripción. Revisa tu conexión e inténtalo de nuevo.'})
 }
 
