@@ -163,7 +163,7 @@
       '<section class="lc-sec"><h2 class="lc-h">Una semana típica</h2><p class="lc-s">Unos 20 minutos al día, de lunes a jueves; la cita del viernes, entre 45 y 60.</p><ol class="lc-semana">' + semanaTipo + '</ol>' +
       '<div class="lc-dots" aria-hidden="true">' + puntos + '</div><p class="lc-s lc-c">Cada punto es un día. El último de cada semana es la cita de los dos.</p></section>' +
       '<section class="lc-sec"><h2 class="lc-h">Lo que se llevarán</h2><div class="lc-pacto"><div class="doc" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><em></em><em></em></div>' +
-      '<div><b>Su Pacto de pareja</b><p>Una página escrita entre los dos: por qué se casan, sus familias, el afecto, el conflicto, el dinero, los hijos, la casa, el trabajo y su fe. Lo firman, lo imprimen y lo revisan durante el primer año.</p></div></div></section>' +
+      '<div><b>Su Pacto de pareja</b><p>Una página escrita entre los dos: por qué se casan, sus familias, el afecto, el conflicto, el dinero, los hijos, la casa, el trabajo y su fe. Lo firman y lo revisan durante el primer año.</p></div></div></section>' +
       '<section class="lc-sec lc-duo"><div class="lc-card"><span class="lc-i">' + IC.mentor + '</span><b>Acompañados</b><p>Un matrimonio mentor, su líder de grupo si está casado, los acompaña en tres encuentros: al inicio, a mitad del camino y al cierre.</p></div>' +
       '<div class="lc-card"><span class="lc-i">' + IC.candado + '</span><b>Solo para ustedes</b><p>Lo que escriben se cifra en su celular con su PIN. Ni su mentor ni LHS pueden leerlo: solo cada uno y, en los acuerdos, los dos.</p></div></section>' +
       '<section class="lc-sec lc-rq">' + bloqueRequisitos() + '</section>' +
@@ -312,7 +312,7 @@
       '<div class="ub-t"><b>Uniendo Caminos</b><small>' + esc(sub) + '</small></div>' +
       (op.sinMenu ? '' : '<nav class="ub-tabs" aria-label="Secciones del curso">' + tabs.map(function (t) { return '<button data-ir="' + t[0] + '"' + (t[0] === act ? ' aria-current="page"' : '') + '>' + I2[t[2]] + t[1] + '</button>'; }).join('') + '</nav>') +
       (op.sinMenu || !st.persona ? '' : '<div class="duo only-dd" title="' + (o ? 'Unidos' : 'Aún sin unir') + '"><span class="av yo">' + inicial(primerNombre(st.u)) + '</span><span class="lk"></span><span class="av el"' + (o ? '' : ' style="opacity:.35"') + '>' + (o ? inicial(o.nombre) : '?') + '</span><span class="nm only-d"><b>' + esc(primerNombre(st.u)) + (o ? ' y ' + esc(o.nombre) : '') + '</b>' + (o ? 'Unidos' : 'Falta tu pareja') + '</span></div>') +
-      (op.sinMenu ? '' : '<button class="ib" data-ir="mas" aria-label="Más: pareja, inventario, imprimir y PIN">' + I2.aj + '</button>') + '</header>';
+      (op.sinMenu ? '' : '<button class="ib" data-ir="mas" aria-label="Más: pareja, inventario y PIN">' + I2.aj + '</button>') + '</header>';
   }
   function navInf(act) {
     var t = [['inicio', 'Hoy', 'sol'], ['camino', 'Caminos', 'camino'], ['cita', 'Cita', 'cita'], ['pacto', 'Pacto', 'pacto']];
@@ -443,7 +443,7 @@
     var sigAct = ult ? (hecha(n) ? 'data-ir="inicio"' : 'data-act="terminar-dia" data-n="' + n + '"') : 'data-act="paso-sig" data-n="' + n + '" data-i="' + i + '"';
     var antAct = i > 0 ? 'data-jornada="' + n + '" data-paso="' + (i - 1) + '"' : 'data-ir="inicio"';
     var escena = '<section class="card esc"><div class="k"><i>' + I2[iconoPaso(p.t)] + '</i><div><small>Paso ' + (i + 1) + ' de ' + L.length + (p.min ? ' · ' + p.min + ' min' : '') + '</small><b>' + esc(p.t) + '</b>' + (p.sub ? '<em class="sub">' + esc(p.sub.charAt(0).toUpperCase() + p.sub.slice(1)) + '</em>' : '') + '</div></div>' + puente + htmlItems(p.items) +
-      (ult ? '<div class="fin-dia"><button class="btn-txt" data-act="imprimir" data-que="jornada" data-n="' + n + '">Imprimir este día</button>' + (hecha(n) ? '<button class="btn-txt" data-act="hecha" data-n="' + n + '">Desmarcar este día</button>' : '') + '</div>' : '') +
+      (ult ? '<div class="fin-dia">' + (hecha(n) ? '<button class="btn-txt" data-act="hecha" data-n="' + n + '">Desmarcar este día</button>' : '') + '</div>' : '') +
       '<div class="jfoot"><button class="btn sec sm" ' + antAct + '>' + (i > 0 ? '‹ Paso anterior' : '‹ Volver a Hoy') + '</button><button class="btn" ' + sigAct + '>' + sigTxt + '</button></div></section>';
     var rail = '<div class="card rpasos"><h4>Los pasos de hoy <small>' + Math.min(visto, L.length) + ' de ' + L.length + '</small></h4>' + L.map(function (x, k) { return '<button class="rp ' + (k < visto ? 'ok' : '') + (k === i ? ' cur' : '') + '" data-jornada="' + n + '" data-paso="' + k + '"><i>' + (k < visto ? '✓' : k + 1) + '</i>' + esc(x.t) + (x.min ? '<small>' + x.min + ' min</small>' : '') + '</button>'; }).join('') + '</div>' + semanaCard(w) + privCard();
     var jbar = '<div class="jbar"><button class="btn sec" ' + antAct + '>‹ ' + (i > 0 ? 'Anterior' : 'Hoy') + '</button><button class="btn" ' + sigAct + '>' + sigTxt + '</button></div>';
@@ -580,18 +580,18 @@
     }).join('');
     var aviso = !o ? '<p class="aviso">Los acuerdos se escriben entre los dos. Primero unan sus cuentas desde <button class="btn-txt" data-ir="mas">Más</button>; mientras tanto, pueden escribirlos en papel.</p>' : '';
     var main = aviso + '<article class="pacto"><span class="eye">Uniendo Caminos · Nuestro</span><h1>Pacto</h1><p class="nos">Nosotros, <b>' + esc(yo) + '</b> y <b>' + esc(el) + '</b>, delante de Dios y como preparación para nuestro matrimonio, acordamos:</p><p class="vers">«…y serán una sola carne» · Génesis 2:24</p><hr>' + secs +
-      '<div class="firmas"><div>' + esc(yo) + '</div><div>' + esc(el) + '</div></div><div class="pacto-acc"><button class="btn sec sm" data-act="imprimir" data-que="acuerdos">Imprimir o guardar PDF</button></div></article>';
+      '<div class="firmas"><div>' + esc(yo) + '</div><div>' + esc(el) + '</div></div><div class="pacto-acc"></div></article>';
     st.vista = 'pacto';
     pintar(shell('pacto', main));
   }
 
-  /* ---------- MÁS: pareja, inventario, imprimir y PIN ---------- */
+  /* ---------- MÁS: pareja, inventario y PIN ---------- */
   function pantallaMas() {
     var invI = st.persona.inv['inicial:hecho'], invF = st.persona.inv['final:hecho'];
     var inv = '<section class="tarjeta"><h3>Inventario</h3><p>Una herramienta personal de 15 minutos. Se responde al inicio y otra vez al final, para ver qué cambió. Nadie más ve tus respuestas.</p><div class="fila">' +
       '<button class="btn ' + (invI ? 'sec' : '') + '" data-act="inv" data-cual="inicial">' + (invI ? 'Ver mi inventario inicial' : 'Llenar el inventario inicial') + '</button>' +
       (abierta(20) ? '<button class="btn ' + (invF ? 'sec' : '') + '" data-act="inv" data-cual="final">' + (invF ? 'Ver mi inventario final' : 'Llenar el inventario final') + '</button>' : '<span class="nota">El final se abre el día 20.</span>') + '</div></section>';
-    var imp = '<section class="tarjeta"><h3>Imprimir</h3><p class="nota">Todo se puede imprimir o guardar como PDF.</p><div class="fila"><button class="btn sec" data-act="imprimir" data-que="mis">Mis respuestas</button><button class="btn sec" data-act="imprimir" data-que="acuerdos">Nuestros acuerdos y Pacto</button><button class="btn sec" data-act="imprimir" data-que="inv-blanco">Inventario en blanco</button></div></section>';
+    var imp = '';
     var priv = '<section class="tarjeta"><h3>Privacidad</h3><p>Lo que escribes se cifra en tu aparato con tu PIN. Los acuerdos, con el PIN de pareja. Ni su mentor ni LHS pueden leerlo.</p><div class="fila"><button class="btn sec" data-act="bloquear">Bloquear con mi PIN</button><button class="btn-txt" data-act="salir">Cerrar sesión</button></div></section>';
     var libro = '<section class="tarjeta"><h3>El libro</h3><p><i>Asegure el éxito en su matrimonio antes de casarse</i>, de Les y Leslie Parrott. Léanlo en su resumen del BookClub, o completo si lo prefieren.</p><div class="fila"><a class="btn sec" href="' + BOOK + '" target="_blank" rel="noopener">Abrir el resumen</a></div></section>';
     st.vista = 'mas';
@@ -682,7 +682,7 @@
 
   /* ---------- imprimir ---------- */
   async function todasLasJornadas() { for (var n = 1; n <= 20; n++) if (!st.jor[n]) st.jor[n] = await P.jornada(n); }
-  async function imprimir(que, n) {
+  async function imprimir(que, n) { return; /* 29-nov: no se permite imprimir */
     pantallaCargando('Preparando para imprimir…');
     var partes = [], titulo = '';
     if (que === 'jornada') {
@@ -715,8 +715,8 @@
       partes.push('<h3>Una pregunta solo para ti (no la compartas)</h3><p>' + inline(inv.privada.etiqueta) + '</p><p>No ☐ · Sí ☐</p>');
     }
     document.title = titulo + ' · Uniendo Caminos';
-    pintar('<div class="imprimible">' + partes.join('') + '</div><div class="no-imp centro-t"><button class="btn" data-act="imprimir-ya">Imprimir o guardar PDF</button> <button class="btn sec" data-ir="' + (que === 'jornada' ? 'jornada' : 'inicio') + '" data-n="' + (n || '') + '">Volver</button></div>');
-    setTimeout(function () { window.print(); }, 400);
+    pintar('<div class="imprimible">' + partes.join('') + '</div><div class="no-imp centro-t"> <button class="btn sec" data-ir="' + (que === 'jornada' ? 'jornada' : 'inicio') + '" data-n="' + (n || '') + '">Volver</button></div>');
+    setTimeout(function () { void 0; }, 400);
   }
 
   /* ---------- guardado ---------- */
@@ -860,7 +860,7 @@
       if (act === 'inv') { st.vista = 'inv-' + b.dataset.cual; return pantallaInventario(b.dataset.cual); }
       if (act === 'inv-listo') { st.persona = await P.guardarPersona(function (p) { p.inv[b.dataset.cual + ':hecho'] = { v: true, t: Date.now() }; }); await ir('inicio'); return toast('Inventario guardado'); }
       if (act === 'imprimir') return imprimir(b.dataset.que, Number(b.dataset.n || 0));
-      if (act === 'imprimir-ya') return window.print();
+      if (act === 'imprimir-ya') return;
       if (act === 'pareja-crear' || act === 'pareja-unir') { st.formPareja = act === 'pareja-crear' ? 'crear' : 'unir'; render(); var t = document.getElementById('tpareja'); if (t) { t.scrollIntoView({ block: 'center' }); var i0b = t.querySelector('input'); if (i0b) i0b.focus(); } return; }
       if (act === 'pareja-cancelar') { st.formPareja = null; return render(); }
       var errp = document.getElementById('errp');

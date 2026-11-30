@@ -316,7 +316,7 @@ header.ui .dias .dg button{box-sizing:border-box!important;height:36px!important
  header.ui .vista>*{flex:1 1 0!important;width:auto!important;height:34px!important;font-size:14px!important}
 }
 </style>
-</head>
+<style data-sin-imprimir>@media print{html body{display:none!important}}</style></head>
 <body>
 <header class="ui">
   <a class="back3" href="/mi-mapa/" target="_top">‹ Mi Mapa</a>
@@ -605,7 +605,7 @@ TOP.forEach((e,i)=>{if(!dLabels[i])return;const b=document.createElement('button
  const GRUPO_INICIO='2026-11-09',GRUPO_HASTA='2026-11-23';
  const SEC=[{id:'introduccion',k:'Empieza aquí',t:'Introducción',c:'#C8A84B',w:0,hay:true},
   {id:'semana-1',k:'Semana 1',t:'Reemplazar',c:'#5A43A8',w:1,hay:true},{id:'semana-2',k:'Semana 2',t:'Reentrenar',c:'#22633B',w:2,hay:true},
-  {id:'semana-3',k:'Semana 3',t:'Replantear',c:'#8A5A06',w:3,hay:true},{id:'semana-4',k:'Semana 4',t:'Recuperar',c:'#255E80',w:4,hay:false}];
+  {id:'semana-3',k:'Semana 3',t:'Replantear',c:'#8A5A06',w:3,hay:true},{id:'semana-4',k:'Semana 4',t:'Recuperar',c:'#255E80',w:4,hay:true}];
  const d0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()),hoy=d0(new Date());
  const fi=t=>{const p=t.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
  let ini=GRUPO_INICIO;try{const o=JSON.parse(localStorage.getItem('tw_metanoia_prog')||'null');if(o&&o.v===1&&/^\d{4}-\d{2}-\d{2}$/.test(o.inicio||''))ini=o.inicio}catch(e){}
