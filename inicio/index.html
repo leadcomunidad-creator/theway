@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <title>THE WAY · Inicio</title>
 <link rel="manifest" href="../manifest.webmanifest">
+<link rel="prefetch" href="../mi-mapa/">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital@1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -57,6 +58,8 @@ h1{font:400 clamp(38px,11vw,48px)/.96 'Bebas Neue',sans-serif}h1 em{display:bloc
 .curso:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,18,0) 20%,rgba(8,12,18,.95) 85%)}
 .curso div{position:relative;z-index:1;padding:16px}.curso b{display:block;font:400 28px/1 'Bebas Neue'}.curso small{font-size:13px;color:var(--soft)}
 .pronto{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;border-radius:16px;border:1px dashed rgba(255,255,255,.2);color:var(--muted)}
+.pronto{flex:none;gap:12px;min-height:60px}.pronto small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.pronto span:first-child{color:var(--text)}.pronto span:last-child{flex:none;font-size:12px}
+.curso{flex:none;height:190px}
 .fila{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:0 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);font-weight:500}
 .fila:after{content:'›';color:var(--gold-l);font-size:22px}
 .paso{display:flex;gap:14px;align-items:center;padding:14px 6px;border-bottom:1px solid var(--line)}
@@ -79,23 +82,39 @@ h1{font:400 clamp(38px,11vw,48px)/.96 'Bebas Neue',sans-serif}h1 em{display:bloc
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media(max-height:760px) and (max-width:899px){.abajo{padding:6px 14px 8px;gap:8px}.pad span{height:48px;border-radius:15px}.tarjeta{padding:10px 14px}.saludo{padding-top:6px}.saludo p{font-size:19px}.saludo h1{font-size:34px}.pin{bottom:6px}}
 @media(max-height:620px) and (max-width:899px){.pin{display:none}.pos{min-height:150px}.pad span{height:40px}.fila-curso h2{font-size:24px}}
-/* computador: la montaña a la izquierda y lo demás a la derecha; la barra sube */
-@media(min-width:900px){
+/* tableta vertical: la misma pantalla del celular, a todo el ancho, con el contenido centrado */
+@media(min-width:600px) and (orientation:portrait){
   .app{max-width:none}
-  .barra{order:-1;height:76px;display:flex;justify-content:center;align-items:center;gap:8px;padding:0;border-top:0;border-bottom:1px solid var(--line)}
+  .saludo,.pos .arriba,.abajo{width:100%;max-width:680px;margin-left:auto;margin-right:auto}
+  .saludo h1{font-size:60px}.saludo p{font-size:28px}.abajo{gap:16px;padding-bottom:22px}.pad span{height:78px}.pad a{font-size:14px}.fila-curso h2{font-size:34px}
+  .barra{padding-left:calc((100% - 680px)/2);padding-right:calc((100% - 680px)/2)}
+  .sec>*{width:100%;max-width:680px;margin-left:auto;margin-right:auto}
+}
+/* horizontal (tableta, celular acostado y computador): solo crece el mapa; la franja de la derecha mantiene su ancho; la barra va arriba */
+@media (orientation:landscape) and (min-width:700px){
+  .app{max-width:none;--franja:clamp(340px,38vw,420px)}
+  .barra{order:-1;height:64px;display:flex;justify-content:center;align-items:center;gap:8px;padding:0;border-top:0;border-bottom:1px solid var(--line)}
   .barra a{flex-direction:row;justify-content:center;min-height:44px;padding:0 22px;border-radius:99px;font-size:15px;gap:8px}
   .barra a[aria-current]{background:var(--gold);color:#100A00}
   .barra .centro span{width:auto;height:auto;margin:0;border:0;background:none;color:inherit}.barra svg,.barra .centro svg{width:20px;height:20px}
-  #v-inicio{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(400px,1fr);grid-template-rows:1fr auto auto 1fr;overflow:hidden}
+  #v-inicio{display:grid;grid-template-columns:minmax(0,1fr) var(--franja);grid-template-rows:auto 1fr auto auto 1fr;overflow:hidden}
   .pos{display:contents}.pos>img{position:static;grid-column:1;grid-row:1/-1;width:100%;height:100%;min-height:0;object-position:50% 80%}.pos:after{display:none}
-  .pos .arriba{grid-column:2;grid-row:1;align-self:start;padding:20px 48px 0}
-  .saludo{grid-column:2;grid-row:2;padding:0 48px 22px}.saludo h1{font-size:68px}.saludo p{font-size:27px}
-  .abajo{grid-column:2;grid-row:3;padding:0 48px}
-  .pin{position:static;grid-column:1;grid-row:4;align-self:end;padding-bottom:28px;pointer-events:none}
+  .pos .arriba{grid-column:2;grid-row:1;align-self:start;padding:16px 22px 0}
+  .saludo{grid-column:2;grid-row:3;padding:0 22px 14px}.saludo h1{font-size:50px}.saludo p{font-size:23px}
+  .abajo{grid-column:2;grid-row:4;padding:0 22px}
+  .pin{position:static;grid-column:1;grid-row:5;align-self:end;padding-bottom:22px;pointer-events:none}
   .sec>*{width:100%;max-width:640px;margin-left:auto;margin-right:auto}
+}
+@media (orientation:landscape) and (min-width:700px) and (max-height:460px){
+  .barra{height:46px!important}.barra a{min-height:36px!important}.saludo p{display:none}.saludo h1{font-size:26px!important}.piedras,.fila-curso+p{display:none}.ojo{font-size:9.5px}.tarjeta{padding:7px 10px!important;gap:3px}.fila-curso{margin-top:2px}.fila-curso h2{font-size:20px!important}.fila-curso .oro{min-height:32px!important;font-size:14px}.pad span{height:32px!important}.pad a{font-size:10.5px;gap:3px}.pad svg{width:20px;height:20px}.yo{width:32px!important;height:32px!important}.abajo{gap:6px!important}
+}
+@media (orientation:landscape) and (min-width:700px) and (max-height:640px){
+  .barra{height:52px}.barra a{min-height:40px}.pos .arriba{padding-top:8px}.saludo{padding-bottom:6px}.saludo h1{font-size:32px}.saludo h1 em{display:inline}.saludo p{font-size:18px}
+  .abajo{gap:8px}.tarjeta{padding:9px 12px}.fila-curso h2{font-size:23px}.fila-curso .oro{min-height:38px}.pad span{height:40px}.pad{gap:8px}.yo{width:38px;height:38px}.pin{padding-bottom:8px}
 }
 </style>
 <style data-sin-imprimir>@media print{html body{display:none!important}}</style>
+<style>@view-transition{navigation:auto}</style>
 </head>
 <body>
 <div class="app">
@@ -169,7 +188,7 @@ function quizas(ref){return leer(ref).catch(function(){return null})}
 function cargar(){
   var S=window.TW_SESION,yo,db;
   return S.listo().then(function(){
-    yo=S.usuario();if(!yo){try{localStorage.removeItem('tw_nick')}catch(e){}location.replace('../index.html?inicio');return new Promise(function(){})}
+    yo=S.usuario();if(!yo){try{localStorage.removeItem('tw_nick');localStorage.removeItem('tw_inicio_ultimo')}catch(e){}location.replace('../index.html?inicio');return new Promise(function(){})}
     return S.firestore();
   }).then(function(d){db=d;return leer(db.collection('derechos').doc(yo.uid))}).then(function(der){
     var apps=(der&&der.apps)||{},ids=Object.keys(CURSOS),mios=ids.filter(function(c){return apps[c]&&apps[c].activo===true}),correo=String(yo.correo||'').toLowerCase();
@@ -226,7 +245,7 @@ function estado(m){
 function destino(id){return M.mios.some(function(c){return c.id===id})?CURSOS[id].ruta:'../inscripcion/?curso='+id}
 function wa(t){var n=M.nombre?' Soy '+M.nombre+'.':'';return'https://wa.me/'+WA+'?text='+encodeURIComponent(t+n+(M.correo?' Entré con '+M.correo+'.':''))}
 var VISTAS={
-  rutas:function(){return{t:['¿Qué quieres','trabajar?'],h:Object.keys(CURSOS).map(function(id){var C=CURSOS[id];return'<div class="eje">'+C.eje+'</div><a class="curso" href="'+destino(id)+'"><img src="'+C.img+'" alt=""><div><b>'+C.quiere+'</b><small>'+C.sub+'</small></div></a>'}).join('')+'<div class="pronto"><span>Capacidad</span><span>Pronto</span></div>'}},
+  rutas:function(){return{t:['¿Qué quieres','trabajar?'],h:Object.keys(CURSOS).map(function(id){var C=CURSOS[id];return'<div class="eje">'+C.eje+'</div><a class="curso" href="'+destino(id)+'"><img src="'+C.img+'" alt=""><div><b>'+C.quiere+'</b><small>'+C.sub+'</small></div></a>'}).join('')+'<div class="eje">MÁS ADELANTE EN EL CAMINO</div>'+[['Campamento Base','Jesús Es','Pronto'],['Mentalidad · Identidad','De Regreso a Casa','Aún cerrada'],['Mentalidad · Identidad','Sit Walk Stand','Aún cerrada'],['Mentalidad · Identidad','Como en el Cielo','Aún cerrada'],['Mentalidad','Sanidad','Pronto'],['Expedición 2','Capacidad','Pronto'],['Habilidad · Parejas','Fortalecer el matrimonio','Pronto'],['Habilidad · Parejas','Matrimonios en crisis','Pronto'],['Habilidad','Personales','Pronto'],['Habilidad','Vocacionales','Pronto']].map(function(r){return'<div class="pronto"><span><small>'+r[0]+'</small>'+r[1]+'</span><span>'+r[2]+'</span></div>'}).join('')}},
   cursos:function(){
     if(!M.mios.length)return{t:['Aún no tienes','un curso.'],h:'<img class="foto" src="../assets/ligero/montana.webp" alt=""><p class="nota">Cuando te inscribas, tu curso aparecerá aquí.</p><a class="oro" href="#rutas">Encontrar mi curso</a>'};
     return{t:['Tus','cursos.'],h:M.mios.map(function(c){var C=CURSOS[c.id],a=c.a;return'<section class="tarjeta">'+tarjeta(a.terminado?'Terminado':'En camino',C.n,(a.terminado?'':'Día '+a.sigue+' · ')+a.n+' de 20 jornadas',piedras(a)+boton(a.terminado?C.ruta:rutaHoy(c),a.terminado?'Repasar':'Día '+a.sigue))+'</section>'}).join('')+'<a class="fila" href="#rutas">Ver otras rutas</a>'}},
@@ -251,12 +270,15 @@ function pintar(){
   try{localStorage.setItem('tw_barra',JSON.stringify({u:M.yo.uid,t:$('nCursoT').textContent,h:uno?rutaHoy(uno).replace('../',''):'inicio/#cursos'}))}catch(e){}
   [['nInicio',!V],['nCurso',v==='cursos']].forEach(function(x){if(x[1])$(x[0]).setAttribute('aria-current','page');else $(x[0]).removeAttribute('aria-current')});
 }
+var GUARDADO='tw_inicio_ultimo';
+function guardado(){try{if(!localStorage.getItem('tw_nick'))return null;var g=JSON.parse(localStorage.getItem(GUARDADO)||'null');return g&&g.yo&&g.yo.uid&&Array.isArray(g.mios)&&g.mios.every(function(c){return CURSOS[c.id]&&c.a&&c.a.hechos})?g:null}catch(e){return null}}
 function abrir(){
-  $('carga').hidden=false;$('reintentar').hidden=true;$('cargaT').textContent='Abriendo THE WAY…';
-  cargar().then(function(m){M=m;pintar()},function(e){console.error(e);$('cargaT').textContent='No pudimos cargar tu camino. Revisa tu conexión.';$('reintentar').hidden=false});
+  if(!M){M=guardado();if(M)pintar()}
+  if(!M){$('carga').hidden=false;$('reintentar').hidden=true;$('cargaT').textContent='Abriendo THE WAY…'}
+  cargar().then(function(m){var igual=M&&JSON.stringify(M)===JSON.stringify(m);M=m;try{localStorage.setItem(GUARDADO,JSON.stringify(m))}catch(e){}if(!igual)pintar()},function(e){console.error(e);if(M)return;$('cargaT').textContent='No pudimos cargar tu camino. Revisa tu conexión.';$('reintentar').hidden=false});
 }
 $('reintentar').addEventListener('click',function(){location.reload()});
-document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#salir')){try{localStorage.removeItem('tw_nick')}catch(x){}Promise.resolve(window.TW_SESION.salir()).catch(function(){}).then(function(){location.href='../index.html'})}});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#salir')){try{localStorage.removeItem('tw_nick');localStorage.removeItem('tw_inicio_ultimo');localStorage.removeItem('tw_barra')}catch(x){}Promise.resolve(window.TW_SESION.salir()).catch(function(){}).then(function(){location.href='../index.html'})}});
 window.addEventListener('hashchange',pintar);
 /* al volver del curso (botón atrás), se lee de nuevo el avance */
 window.addEventListener('pageshow',function(e){if(e.persisted)abrir()});

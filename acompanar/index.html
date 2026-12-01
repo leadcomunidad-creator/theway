@@ -937,10 +937,10 @@ function quienAcompana(p){var g=p.grupo||SIN_GRUPO;if(g===SIN_GRUPO)return[];
   if(esAdmin())return lideresDe(g).map(function(l){return l.nombre});
   var yo=(S.miFicha&&S.miFicha.nombre)||S.yo.nombre;return misDirectos().indexOf(g)>=0&&yo?[bonito(yo)]:[]}
 function textoBienvenida(curso,nombre,correo,lideres){
-  var m=curso==='metanoia',L=(lideres||[]).filter(Boolean),entrar=URL_SITIO+(m?'metanoia/':curso==='preparados'?'uniendo-caminos/':'');
+  var m=curso==='metanoia',L=(lideres||[]).filter(Boolean);
   return'*¡Bienvenido a '+cursoNom(curso)+'!*\n\nHola, '+(nombre||'')+'.\n\nTu inscripción quedó aprobada y tu acceso ya está activo.'+(m?' Durante cuatro semanas recorrerás 20 jornadas, de lunes a viernes, para renovar tu manera de pensar a la luz de la Verdad de Jesús.':'')+
     (L.length?'\n\n*Quién te acompaña*\n'+juntar(L):'')+
-    '\n\n*Cómo entrar*\n1. Abre '+entrar+'\n2. Entra con tu cuenta de Google.'+(correo?'\n3. Usa este correo: '+correo:'')+
+    '\n\n*Cómo entrar*\n1. Abre '+URL_SITIO+'\n2. Toca «Ingresar» y entra con tu cuenta de Google.'+(correo?'\n3. Usa este correo: '+correo:'')+'\nAllí te aparece tu curso.'+
     '\n\n*Déjalo en tu celular*\nAndroid: Chrome > menú de tres puntos > Instalar o Añadir a pantalla de inicio.\niPhone: Safari > Compartir > Añadir a pantalla de inicio.'+
     (m?'\n\n*Cuándo empiezas*\nTu Día 1 cuenta desde el lunes de la semana en que entres por primera vez. Si entras sábado o domingo, desde el lunes siguiente.':'')+
     '\n\n*Ten presente*\nNo necesitas contraseña. Entra siempre con el mismo correo para conservar tu avance.'+(m?' Nadie ve lo que escribes en tu Bitácora.':'')+'\n\nTHE WAY · El College'}
