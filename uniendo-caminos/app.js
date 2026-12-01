@@ -931,6 +931,7 @@
     try { st.u = await P.sesion().listo(); } catch (x) { console.error(x); st.u = null; }
     st.acceso = null;
     if (st.u) { try { st.acceso = await P.tieneDerecho(); } catch (x) { st.acceso = null; } }
+    if (st.u && st.acceso === true && /[?&]ir=hoy(&|$)/.test(location.search)) return seguir();
     pantallaLanding();
   }
   async function seguir() {

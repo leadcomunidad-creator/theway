@@ -1374,5 +1374,6 @@ if(/[?&]diagnostico\b/.test(location.search))crear();
 var toques=[];document.addEventListener('pointerdown',function(e){var t=document.querySelector('.hud h1');if(!t)return;var r=t.getBoundingClientRect();if(e.clientX<r.left-10||e.clientX>r.right+10||e.clientY<r.top-10||e.clientY>r.bottom+10)return;var ahora=Date.now();toques=toques.filter(function(x){return ahora-x<3000});toques.push(ahora);if(toques.length>=5){toques=[];crear()}},true);
 })();
 </script>
+<script src="../assets/nav/barra.js" data-donde="mapa"></script>
 </body>
 </html>
