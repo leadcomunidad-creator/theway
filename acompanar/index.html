@@ -862,7 +862,7 @@ async function cargarInscripciones(){
     I.pago=r[3].exists?r[3].data():{cuentas:[],nota:''};
     var inv=[];r[4].forEach(function(d){inv.push(d.data())});
     I.error=false;I.listo=true;
-    if(await fichasDeParejas(inv))await refrescarPersonas();
+    var nuevas=await fichasGratis();if(await fichasDeParejas(inv)||nuevas)await refrescarPersonas();
   }catch(e){console.error(e);I.error=true;I.listo=true}
   pintarInscritos();pintarPrecios();
 }
@@ -971,7 +971,7 @@ function pasosHtml(s){
   var entraron=gente.every(function(x){var f=x.uid&&porUid(x.uid,s.curso);return f&&f.r&&f.r.entro});
   var revisar=sumarHabiles(tsMs(s.actualizada)||Date.now(),2),fecha=DIAS[revisar.getDay()]+' '+revisar.getDate()+' de '+MESES[revisar.getMonth()];
   var p5=entraron?'<div class="caja">Ya entró al curso ✓</div>':'<div class="caja"><b>Revisar el '+esc(fecha.toLowerCase())+'.</b><br>Si para entonces no ha entrado, su líder verá «Queremos saber de ti».</div>';
-  return'<ol class="pasos">'+li(1,'Aprobar','Acceso activo','')+
+  return'<ol class="pasos">'+li(1,s.precio===0?'Inscripción gratis':'Aprobar','Acceso activo','')+
     li(2,'Asignar al grupo',paso>2?(g===SIN_GRUPO?'Pendiente de asignar':nombreGrupo(g)):(s.grupo&&S.grupos[s.grupo]?'Sugerido por lo que escogió':'No escogió grupo'),p2)+
     li(3,'Avisar al líder',paso>3?'Hecho':'Se abre WhatsApp con el mensaje listo',p3)+
     li(4,'Avisar a la persona',paso>4?'Hecho':'Bienvenida con quién acompaña',p4)+
@@ -1000,6 +1000,15 @@ async function seguir(id,campo){
   catch(e){console.error(e);toast('No se pudo guardar. Inténtalo de nuevo.')}
   I.ocupado=false;
 }
+/* Cursos gratis: no hay aprobación. Cuando la persona ya activó su acceso, se le crea la ficha para asignarle grupo. */
+async function fichasGratis(){
+  var hubo=false;
+  for(var i=0;i<I.sol.length;i++){var s=I.sol[i];if(s.precio!==0||s.estado!=='aprobada')continue;var p=I.perfiles[s.uid];if(!p)continue;
+    var x=fichaDeUid(s.uid);if(x&&(x.cursos||['metanoia']).indexOf(s.curso)>=0)continue;
+    try{var d=await db.collection('derechos').doc(s.uid).get();if(!d.exists||!((d.data().apps||{})[s.curso]||{}).activo){s.sinAcceso=true;continue}
+      var f=await fichaDe(s.uid,s.curso,p,null);if(f.crear)await f.ref.set(f.crear);else await f.ref.update(f.cambiar);hubo=true}catch(e){console.error(e)}}
+  return hubo;
+}
 function pintarAlcance(){
   var c=$('palcance'),mios=misDirectos(),red=conDescendientes(mios,S.grupos),ver=mios.length&&(esAdmin()||red.length>mios.length);
   c.hidden=!ver;if(!ver)return null;
@@ -1015,9 +1024,9 @@ function pintarInscritos(){
   if(I.error){v.innerHTML='<p class="vacio">No pudimos cargar las inscripciones. Revisa tu conexión y recarga la página.</p>';return}
   var ms=function(s){return tsMs(s.actualizada)},nuevo=function(a,b){return ms(b)-ms(a)};
   var pend=I.sol.filter(function(s){return s.estado==='revision'}).sort(function(a,b){return ms(a)-ms(b)});
-  var rec=I.sol.filter(function(s){return s.estado!=='revision'&&Date.now()-ms(s)<14*864e5}).sort(nuevo);
+  var rec=I.sol.filter(function(s){return s.estado!=='revision'&&!s.sinAcceso&&Date.now()-ms(s)<14*864e5}).sort(nuevo);
   var curso=rec.filter(function(s){return s.estado==='aprobada'&&pasoDe(s)<5}),listas=rec.filter(function(s){return curso.indexOf(s)<0});
-  $('t-inscritos').textContent='Inscripciones'+(pend.length?' ('+pend.length+')':'');$('pendiente').hidden=!pend.length;
+  $('t-inscritos').textContent='Inscripciones'+(pend.length?' ('+pend.length+')':'');$('pendiente').hidden=!(pend.length||curso.some(function(s){return pasoDe(s)===2}));
   $('insFrase').innerHTML=pend.length?pend.length+(pend.length===1?' persona':' personas')+'<br><span class="oro">a la puerta.</span>':'Nadie en<br><span class="oro">la puerta.</span>';
   var fila=function(s){var p=I.perfiles[s.uid]||{},gente=personasDe(s),n=esc(juntar(gente.map(function(x){return x.nombre}))),pendiente=s.estado==='revision';
     var h='<li class="solicitud" data-sol="'+esc(s.id)+'"><div class="persona"><span class="av" aria-hidden="true">'+n.charAt(0)+'</span><div><b>'+n+'</b><span class="ins">'+esc(p.correo||'')+(p.ciudad?' · '+esc(p.ciudad):'')+'</span></div></div>'+
