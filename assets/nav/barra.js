@@ -5,7 +5,7 @@
   var B = '#twBarra{position:fixed;left:0;right:0;bottom:0;z-index:200;height:calc(78px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;padding:0 10px calc(12px + env(safe-area-inset-bottom,0px));box-sizing:border-box;background:#080C12;border-top:1px solid rgba(200,168,75,.22);font-family:"DM Sans",system-ui,sans-serif}'
     + '#twBarra a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:44px;font-size:12px;font-weight:500;line-height:1.2;color:#98A8B2!important;text-decoration:none;text-align:center}'
     + '#twBarra svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}'
-    + '#twBarra a[aria-current]{color:#DEC06A!important;font-weight:700}'
+    + '#twBarra a[aria-current]{color:#DEC06A!important;font-weight:700}#twBarra a,.scales button{-webkit-tap-highlight-color:transparent}'
     + '#twBarra .centro span{width:60px;height:60px;margin-top:-30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#24364C,#0F1A27);border:2px solid #C8A84B;color:#DEC06A}#twBarra .centro svg{width:30px;height:30px}'
     + '@media (orientation:landscape) and (min-width:700px){#twBarra{left:50%;right:auto;transform:translateX(-50%);top:9px;bottom:auto;height:auto;display:flex;gap:4px;align-items:center;padding:3px;background:rgba(8,12,18,.94);border:1px solid rgba(200,168,75,.3);border-radius:99px;white-space:nowrap}#twBarra a{flex-direction:row;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;font-size:14px}#twBarra a[aria-current]{background:#C8A84B;color:#100A00!important}#twBarra .centro span{width:auto;height:auto;margin:0;border:0;background:none;color:inherit}#twBarra svg,#twBarra .centro svg{width:19px;height:19px}}';
   var P = {
@@ -31,12 +31,20 @@
     uniendo: '#twBarra{display:none}html:has(.lc) #twBarra{display:grid}html body .lc .lc-mm{display:none!important}html body .lc{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}'
       + 'html body .lc .lc-bot{bottom:calc(78px + env(safe-area-inset-bottom,0px))}'
   };
+  var dentro = donde === 'mapa' && window.top !== window.self;
+  if (dentro) {
+    var base = document.createElement('base'); base.target = '_top'; document.head.appendChild(base);
+    P.mapa += '#twBarra{display:none!important}'
+      + '@media(max-width:899px){html body .dock{bottom:0!important}html body #pop#pop#pop{bottom:96px!important}html[data-sin] body #twRuta#twRuta{bottom:96px}html body.fm .fi{padding-bottom:110px!important}}'
+      + '@media(min-width:900px){html[data-piel=v3] body nav .scales.scales{bottom:16px!important}}';
+  }
   var estilo = document.createElement('style'); estilo.textContent = B + (P[donde] || ''); document.head.appendChild(estilo);
   var barra = document.createElement('div'); barra.id = 'twBarra'; barra.setAttribute('role', 'navigation'); barra.setAttribute('aria-label', 'Navegación principal');
   barra.innerHTML = '<a href="../inicio/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20l6-12 6 12M10 20l2-4 2 4M12 8V4l3 1.5-3 1.5"/></svg>Inicio</a>'
-    + '<a class="centro" href="../mi-mapa/"' + (donde === 'mapa' ? ' aria-current="page"' : '') + '><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 7 3-4 6 10z"/></svg></span>Mapa</a>'
+    + '<a class="centro" href="../inicio/#mapa"' + (donde === 'mapa' ? ' aria-current="page"' : '') + '><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 7 3-4 6 10z"/></svg></span>Mapa</a>'
     + '<a id="twBarraC" href="../inicio/#cursos"' + (donde !== 'mapa' ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a1 1 0 0 1 1-1h5l2 2h7a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM8 12h8M8 16h5"/></svg><em style="font-style:normal">Mis cursos</em></a>';
   function poner() {
+    if (dentro) return;
     document.body.appendChild(barra);
     var S = window.TW_SESION; if (!S || typeof S.listo !== 'function') return;
     S.listo().then(function () {
