@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<script>/* 19-nov-2026: con la sesión ya iniciada en este aparato, THE WAY abre directo en Mi Mapa (como S.T.A.R.S.). Va antes que todo para que el landing no alcance a dibujarse. «?inicio» deja ver el landing. */try{if(localStorage.getItem('tw_nick')&&!/[?&]inicio(=|&|$)/.test(location.search))location.replace('mi-mapa/index.html'+location.hash)}catch(e){}</script>
+<script>/* 19-nov-2026: con la sesión ya iniciada en este aparato, THE WAY abre directo en Mi Mapa (como S.T.A.R.S.). Va antes que todo para que el landing no alcance a dibujarse. «?inicio» deja ver el landing. */try{if(localStorage.getItem('tw_nick')&&!/[?&]inicio(=|&|$)/.test(location.search))location.replace('inicio/index.html')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>El College · THE WAY</title>
 <link rel="preload" as="image" href="/assets/ligero/portada-montana.webp">
@@ -2235,8 +2235,8 @@ function mmCloseRoutes(id) {
     [['Linktree','https://linktr.ee/lhscol'],['Instagram','https://www.instagram.com/lhscol/'],['YouTube','https://www.youtube.com/@lhscol?sub_confirmation=1'],['Comunidad · WhatsApp','https://chat.whatsapp.com/Cns0HVMBa3C1PztdvhEn55']]];
   /* botones que cambian según el estado (data-v3b: cab = barra, hero = portada, cierre = «Empieza desde adentro») */
   function boton(k,ses){
-    if(k==='cab') return ses?'<button type="button" class="v3-cta" data-v3b="cab" data-v3-ir="1">Mi Mapa</button>':'<button type="button" class="v3-cta" data-v3b="cab" data-v3-ir="1">Ingresar</button>';
-    return ses?'<button type="button" class="v3-btn v3-btn-gold" data-v3b="'+k+'" data-v3-ir="1">Ir a Mi Mapa</button>'
+    if(k==='cab') return ses?'<button type="button" class="v3-cta" data-v3b="cab" data-v3-ir="1">Mi camino</button>':'<button type="button" class="v3-cta" data-v3b="cab" data-v3-ir="1">Ingresar</button>';
+    return ses?'<button type="button" class="v3-btn v3-btn-gold" data-v3b="'+k+'" data-v3-ir="1">Ir a mi camino</button>'
               :'<a class="v3-btn v3-btn-gold" data-v3b="'+k+'" href="inscripcion/">Empezar hoy</a>';
   }
   var h=[];
@@ -2294,7 +2294,7 @@ function mmCloseRoutes(id) {
   document.body.insertAdjacentHTML('afterbegin',h.join(''));
 
   function conSesion(){var S=window.TW_SESION;try{return !!(S&&S.usuario&&S.usuario())}catch(e){return false}}
-  function pintar(){var s=conSesion();if(s&&!/[?&]inicio(=|&|$)/.test(location.search)){/* 19-nov-2026: sesión activa sin la marca del aparato (ingresó antes de que existiera): se guarda la marca y se abre Mi Mapa; desde la próxima vez abre directo */try{if(!localStorage.getItem('tw_nick'))localStorage.setItem('tw_nick','caminante')}catch(e){}location.replace('mi-mapa/index.html');return}H.setAttribute('data-v3-estado',s?'sesion':'visitante');
+  function pintar(){var s=conSesion();if(s&&!/[?&]inicio(=|&|$)/.test(location.search)){/* 19-nov-2026: sesión activa sin la marca del aparato (ingresó antes de que existiera): se guarda la marca y se abre Mi Mapa; desde la próxima vez abre directo */try{if(!localStorage.getItem('tw_nick'))localStorage.setItem('tw_nick','caminante')}catch(e){}location.replace('inicio/index.html');return}H.setAttribute('data-v3-estado',s?'sesion':'visitante');
     ['cab','hero','cierre'].forEach(function(k){var el=document.querySelector('[data-v3b="'+k+'"]');if(el)el.outerHTML=boton(k,s)})}
   /* «Ingresar», «Mi Mapa» e «Ir a Mi Mapa» usan el mismo doLogin() de siempre (con sesión va directo a mi-mapa/index.html) */
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-v3-ir]');if(!b)return;e.preventDefault();if(typeof doLogin==='function')doLogin()});
@@ -2348,7 +2348,7 @@ async function doLogin(){
     var u=S.usuario&&S.usuario()||await S.entrar();   /* entrar() se llama de inmediato desde el clic: así el navegador no bloquea la ventana */
     var n=String((u&&(u.nombre||u.correo))||'').split(/[ @]/)[0];
     isLoggedIn=true;try{localStorage.setItem('tw_nick',n||'caminante')}catch(e){}
-    location.href='mi-mapa/index.html';
+    location.href='inicio/index.html';
   }catch(e){
     _ingresando=false;
     if(!(e&&e.code==='cancelado'))avisoIngreso('No pudimos completar el ingreso. Inténtalo de nuevo.');
