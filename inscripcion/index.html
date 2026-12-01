@@ -120,7 +120,7 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--text);box-shadow:0 0 0 100p
     <main id="main" aria-live="polite"><p style="text-align:center;margin-top:12vh"><span class="cargando" aria-hidden="true"></span></p></main>
   </div>
 </div>
-<style>[hidden]{display:none!important}.modos{border:0;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.modos legend{font:700 11px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-bottom:8px}.modos label{display:flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;cursor:pointer;margin:0}.modos label:has(:checked){border-color:#C8A84B;background:rgba(200,168,75,.12)}.modos input{width:20px;height:20px;flex:none;accent-color:#C8A84B}.modos b{display:block;font-size:15px;color:#EAE8E0}.modos small{display:block;font-size:13px;color:#DEC06A}.perks.ancho{display:none}@media(min-width:900px){.perks.ancho{display:grid}.perks.angosto{display:none}}</style>
+<style>#campoPareja label{margin-top:14px}#campoPareja label:first-child{margin-top:0}.escoger{max-height:250px;overflow:auto;margin-top:8px;border:1px solid var(--line);border-radius:14px}.escoger button{display:block;width:100%;text-align:left;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);font:inherit;cursor:pointer}.escoger button[aria-pressed=true]{background:rgba(200,168,75,.16);color:var(--gold-l);font-weight:700}[hidden]{display:none!important}.modos{border:0;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.modos legend{font:700 11px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-bottom:8px}.modos label{display:flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;cursor:pointer;margin:0}.modos label:has(:checked){border-color:#C8A84B;background:rgba(200,168,75,.12)}.modos input{width:20px;height:20px;flex:none;accent-color:#C8A84B}.modos b{display:block;font-size:15px;color:#EAE8E0}.modos small{display:block;font-size:13px;color:#DEC06A}.perks.ancho{display:none}@media(min-width:900px){.perks.ancho{display:grid}.perks.angosto{display:none}}</style>
 <script src="../compartido/sesion.js"></script>
 <script>
 (function(){'use strict';
@@ -164,10 +164,10 @@ function listaDeCursos(){
 }
 function pantallaEntrar(){
   escena('inicio');
-  pintar(cabecera('Tu','registro.','Tres pasos: tus datos, la transferencia y el comprobante.')+ficha()+
+  pintar(cabecera('Tu','registro.','Cuatro pasos: tus datos, tu grupo, la transferencia y el comprobante.')+ficha()+
     (catalogo.abierto?'':'<div class="caja aviso">Las inscripciones de este curso están cerradas. Si ya tienes acceso o te invitaron, entra con tu cuenta.</div>')+
     paso(1,'Tus datos')+'<p class="nota" style="margin:0">Entra con tu cuenta de Google: con esa misma cuenta usarás el curso.</p><button class="btn oro" type="button" id="entrar">Entrar con Google</button><p class="error" id="err" role="alert"></p>'+
-    (ofertas(catalogo).some(function(o){return o.precio>0})?paso(2,'Transferencia',true)+paso(3,'Comprobante',true):''));
+    (ofertas(catalogo).some(function(o){return o.precio>0})?paso(2,'Tu grupo',true)+paso(3,'Transferencia',true)+paso(4,'Comprobante',true):''));
   $('entrar').addEventListener('click',function(){TW_SESION.entrar().then(iniciar,function(e){if(e&&e.code!=='cancelado')$('err').textContent='No pudimos completar el ingreso. Inténtalo de nuevo.'})})
 }
 /* Aviso a THE WAY por WhatsApp con el mensaje ya escrito (28-nov, Juan). Sirve para cualquier curso: toma su nombre del catálogo.
@@ -200,19 +200,21 @@ function formulario(solicitudAnterior){
   var p=perfil||{},rechazo=solicitudAnterior&&solicitudAnterior.estado==='rechazada',L_=ofertas(catalogo),varias=L_.length>1,algunPago=L_.some(function(o){return o.precio>0});
   MODO=solicitudAnterior&&solicitudAnterior.parejaCorreo&&L_.some(function(o){return o.k==='pareja'})?'pareja':L_[0].k;
   escena('inicio');
-  var h=cabecera('Tu','registro.',algunPago?'Tres pasos: tus datos, la transferencia y el comprobante. Tu acceso queda activo cuando validemos el pago.':'Déjanos tus datos y activa tu acceso.')+ficha(!algunPago)+
+  var h=cabecera('Tu','registro.',algunPago?'Cuatro pasos: tus datos, tu grupo, la transferencia y el comprobante. Tu acceso queda activo cuando validemos el pago.':'Déjanos tus datos y activa tu acceso.')+ficha(!algunPago)+
     (rechazo?'<div class="caja aviso"><b>No pudimos aprobar tu comprobante.</b><br>'+esc(solicitudAnterior.motivo||'Revísalo y vuelve a enviarlo.')+'</div>':'');
   var wa=String(p.whatsapp||'');if(wa.length===12&&wa.slice(0,2)==='57')wa=wa.slice(2);
   h+='<form id="f" novalidate>'+(varias?'<fieldset class="modos"><legend>¿Cómo se inscriben?</legend>'+L_.map(function(o){return'<label><input type="radio" name="modo" value="'+o.k+'"'+(o.k===MODO?' checked':'')+'><span><b>'+(o.k==='solo'?'Solo yo':'En pareja')+'</b><small>'+esc(pesos(o.precio))+(o.k==='pareja'?' por los dos':'')+'</small></span></label>'}).join('')+'</fieldset>':'')+paso(1,'Tus datos')+'<div class="campos"><div><label for="nombre">Nombre y apellido</label><input id="nombre" type="text" autocomplete="name" maxlength="80" value="'+esc(p.nombre||yo.nombre||'')+'"></div>'+
     '<div><label for="wa">WhatsApp (10 dígitos)</label><input id="wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="'+esc(wa)+'"></div>'+
     '<div><label for="ciudad">Ciudad</label><input id="ciudad" type="text" autocomplete="address-level2" maxlength="60" value="'+esc(p.ciudad||'')+'"></div>'+
     '<div><label for="como">¿Cómo te enteraste?</label><select id="como">'+['','La HS (iglesia)','Página web','Instagram','WhatsApp','Recomendación de alguien','Otro'].map(function(o){return'<option value="'+esc(o)+'"'+(o===(p.comoSeEntero||'')?' selected':'')+'>'+esc(o||'Opcional')+'</option>'}).join('')+'</select></div>'+
-    (L_.some(function(o){return o.k==='pareja'})?'<div class="ancha" id="campoPareja"><label for="pareja">Correo de Google de tu pareja</label><input id="pareja" type="email" inputmode="email" autocomplete="off" maxlength="120" value="'+esc(solicitudAnterior&&solicitudAnterior.parejaCorreo||'')+'"><p class="nota">Una sola inscripción paga por los dos. A tu pareja se le abre su acceso cuando entre con ese correo.</p></div>':'')+'</div>';
-  if(algunPago)h+='<div id="bloquePago">'+paso(2,'Transferencia')+'<div class="valor"><div><span>Valor a transferir</span><b id="valorPago">'+esc(pesos(elegida().precio))+'</b></div><button type="button" class="btn chico" id="copiarValor">Copiar</button></div><div id="cuentas"><p class="nota">Cargando las cuentas…</p></div>'+
-    paso(3,'Comprobante')+'<label class="soltar" id="soltar" for="archivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><strong id="nombreArchivo">Toca para subir tu comprobante</strong><small>Captura de pantalla, foto o PDF</small><input id="archivo" type="file" accept="image/*,application/pdf"></label></div>';
+    (L_.some(function(o){return o.k==='pareja'})?'<div class="ancha" id="campoPareja"><label for="parejaNombre">Nombre y apellido de tu pareja</label><input id="parejaNombre" type="text" maxlength="80" value="'+esc(solicitudAnterior&&solicitudAnterior.parejaNombre||'')+'"><label for="parejaWa">WhatsApp de tu pareja (10 dígitos)</label><input id="parejaWa" type="tel" inputmode="tel" maxlength="20" value="'+esc(sinPais(solicitudAnterior&&solicitudAnterior.parejaWhatsapp))+'"><label for="pareja">Correo de Google de tu pareja</label><input id="pareja" type="email" inputmode="email" autocomplete="off" maxlength="120" value="'+esc(solicitudAnterior&&solicitudAnterior.parejaCorreo||'')+'"><p class="nota">Una sola inscripción paga por los dos. A tu pareja se le abre su acceso cuando entre con ese correo.</p></div>':'')+'</div>';
+  if(algunPago)h+='<div id="bloquePago">'+paso(2,'Tu grupo')+'<p class="nota" style="margin:0 0 10px">¿Quién te va a acompañar? Si no sabes, toca «Ninguno».</p><input id="buscaGrupo" type="text" placeholder="Buscar por grupo o líder" aria-label="Buscar por grupo o líder" autocomplete="off"><div class="escoger" id="grupos"><p class="nota" style="padding:12px 14px">Cargando los grupos…</p></div>'+paso(3,'Transferencia')+'<div class="valor"><div><span>Valor a transferir</span><b id="valorPago">'+esc(pesos(elegida().precio))+'</b></div><button type="button" class="btn chico" id="copiarValor">Copiar</button></div><div id="cuentas"><p class="nota">Cargando las cuentas…</p></div>'+
+    paso(4,'Comprobante')+'<label class="soltar" id="soltar" for="archivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><strong id="nombreArchivo">Toca para subir tu comprobante</strong><small>Captura de pantalla, foto o PDF</small><input id="archivo" type="file" accept="image/*,application/pdf"></label></div>';
   h+='<label class="casilla"><input type="checkbox" id="autoriza"'+(p.autoriza?' checked':'')+'><span>Autorizo a THE WAY a guardar mis datos para mi inscripción y acompañamiento, y que quien me acompaña vea mi avance. Nunca verá lo que escribo en mi Bitácora.</span></label>'+
     '<p class="error" id="err" role="alert"></p><button class="btn oro" type="submit" id="enviar"></button></form>';
   pintar(h);
+  GRUPO=solicitudAnterior&&typeof solicitudAnterior.grupo==='string'?solicitudAnterior.grupo:null;GRUPOS=null;
+  if(algunPago)cargarGrupos();
   /* el botón se enciende cuando todo está completo (si falta algo, al tocarlo dice qué) */
   function listo(){var ok=$('nombre').value.trim().length>2&&$('wa').value.replace(/\D/g,'').length>=10&&$('autoriza').checked&&(elegida().precio<=0||$('archivo').files.length>0)&&(elegida().k!=='pareja'||/@/.test($('pareja').value));$('enviar').classList.toggle('falta',!ok)}
   /* al cambiar entre «Solo yo» y «En pareja» cambian el valor, el correo de la pareja y si hay que pagar */
@@ -226,6 +228,19 @@ function formulario(solicitudAnterior){
     $('cuentas').addEventListener('click',function(e){var b=e.target.closest('[data-copiar]');if(b)copiar(L[+b.getAttribute('data-copiar')].numero,b)})
   },function(){$('cuentas').textContent='No pudimos cargar las cuentas. Escríbenos por WhatsApp.'});
   $('f').addEventListener('submit',function(e){e.preventDefault();enviar(solicitudAnterior)})
+}
+/* Grupo que lo va a acompañar. null = todavía no escoge; '' = «Ninguno». */
+var GRUPO=null,GRUPOS=null;
+function sinPais(w){w=String(w||'');return w.length===12&&w.slice(0,2)==='57'?w.slice(2):w}
+function plano(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function pintarGrupos(){var c=$('grupos');if(!c)return;var q=plano($('buscaGrupo').value.trim());
+  var uno=function(id,n,sub){return'<button type="button" data-g="'+esc(id)+'" aria-pressed="'+(GRUPO===id)+'">'+esc(n)+(sub?'<br><small class="nota">'+esc(sub)+'</small>':'')+'</button>'};
+  c.innerHTML=uno('','Ninguno','No sé o no tengo líder todavía')+(GRUPOS||[]).filter(function(g){return plano(g.nombre).indexOf(q)>=0}).map(function(g){return uno(g.id,g.nombre)}).join('')}
+function cargarGrupos(){
+  $('buscaGrupo').addEventListener('input',pintarGrupos);
+  $('grupos').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;GRUPO=b.getAttribute('data-g');pintarGrupos();$('err').textContent=''});
+  leer(db.collection('directorio').doc('grupos')).then(function(d){GRUPOS=(d&&d.lista)||[];listo2()},function(){GRUPOS=[];listo2()});
+  function listo2(){if(!GRUPOS.length){GRUPO='';$('buscaGrupo').hidden=true}else if(GRUPO&&!GRUPOS.some(function(g){return g.id===GRUPO}))GRUPO=null;pintarGrupos()}
 }
 function copiar(t,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copiado'},function(){b.textContent='Cópialo a mano'})}
 function leerArchivo(f){return new Promise(function(ok,ko){var r=new FileReader();r.onload=function(){ok(String(r.result))};r.onerror=ko;r.readAsDataURL(f)})}
@@ -248,6 +263,10 @@ function enviar(anterior){
   if(nombre.length<3)return mal('Escribe tu nombre y apellido.','nombre');
   if(!/^\d{11,15}$/.test(wa))return mal('Escribe tu WhatsApp con sus 10 dígitos.','wa');
   if(enPareja&&(!/^[^@\s|]+@[^@\s|]+\.[^@\s|]+$/.test(pareja)||pareja===yo.correo.toLowerCase()))return mal('Escribe el correo de Google de tu pareja (distinto al tuyo).','pareja');
+  var pn=enPareja?$('parejaNombre').value.trim().replace(/\s+/g,' '):'',pw=enPareja?$('parejaWa').value.replace(/\D/g,''):'';if(pw.length===10&&pw[0]==='3')pw='57'+pw;
+  if(enPareja&&pn.length<3)return mal('Escribe el nombre y apellido de tu pareja.','parejaNombre');
+  if(enPareja&&!/^\d{11,15}$/.test(pw))return mal('Escribe el WhatsApp de tu pareja con sus 10 dígitos.','parejaWa');
+  if(conPago&&GRUPO===null)return mal('Escoge tu grupo o toca «Ninguno».','buscaGrupo');
   if(conPago&&!f)return mal('Falta la foto o el PDF de tu comprobante.','archivo');
   if(!$('autoriza').checked)return mal('Necesitamos tu autorización para inscribirte.','autoriza');
   ocupado=true;var b=$('enviar'),antes=b.textContent;b.disabled=true;b.textContent='Enviando…';
@@ -257,7 +276,7 @@ function enviar(anterior){
       if(!conPago)return null;
       var id=yo.uid+'_'+CURSO,lote=db.batch();
       lote.set(db.collection('comprobantes').doc(id),{uid:yo.uid,dato:c.dato,tipo:c.tipo,actualizado:ts()});
-      lote.set(db.collection('solicitudes').doc(id),{uid:yo.uid,curso:CURSO,precio:oferta.precio,parejaCorreo:pareja,estado:'revision',motivo:'',creada:ts(),actualizada:ts()});
+      lote.set(db.collection('solicitudes').doc(id),{uid:yo.uid,curso:CURSO,precio:oferta.precio,parejaCorreo:pareja,grupo:GRUPO||'',parejaNombre:pn,parejaWhatsapp:pw,estado:'revision',motivo:'',creada:ts(),actualizada:ts()});
       return lote.commit()})
   }).then(function(){ocupado=false;if(conPago)enRevision({parejaCorreo:pareja});else pantallaReclamar('Tus datos quedaron guardados. Este curso es gratis.','gratis')},
   function(e){console.error(e);ocupado=false;b.disabled=false;b.textContent=antes;err.textContent=e&&!e.code&&e.message?e.message:'No pudimos enviar tu inscripción. Revisa tu conexión e inténtalo de nuevo.'})
@@ -292,6 +311,7 @@ function iniciar(){
 }
 function formularioInvitado(){
   formulario(null);var f=$('f');
+  var bp=$('bloquePago');if(bp)bp.remove();
   var copia=f.cloneNode(true);f.parentNode.replaceChild(copia,f);var bi=copia.querySelector('#enviar');if(bi)bi.classList.remove('falta');
   var aviso=document.createElement('div');aviso.className='caja';aviso.textContent='Tu pareja ya hizo la inscripción de los dos. Deja tus datos y activa tu acceso.';copia.parentNode.insertBefore(aviso,copia);
   copia.addEventListener('submit',function(e){e.preventDefault();enviarInvitado()})
