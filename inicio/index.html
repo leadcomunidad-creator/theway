@@ -61,6 +61,7 @@ h1{font:400 clamp(38px,11vw,48px)/.96 'Bebas Neue',sans-serif}h1 em{display:bloc
 .paso i{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-l);display:grid;place-items:center;font:normal 20px 'Bebas Neue'}
 .paso b{display:block}.paso small{font-size:13px;color:var(--muted)}
 .final{margin-top:auto}
+.intro{padding:0 6px;line-height:1.55;color:var(--soft)}
 .nota{font-size:13px;color:var(--muted);text-align:center}
 .salir{min-height:50px;color:#E99A9A;font-weight:500}
 .foto{flex:1 0 180px;border-radius:20px;object-fit:cover;width:100%;min-height:180px}
@@ -219,8 +220,9 @@ var VISTAS={
   cursos:function(){
     if(!M.mios.length)return{t:['Aún no tienes','un curso.'],h:'<img class="foto" src="../assets/ligero/montana.webp" alt=""><p class="nota">Cuando te inscribas, tu curso aparecerá aquí.</p><a class="oro" href="#rutas">Encontrar mi curso</a>'};
     return{t:['Tus','cursos.'],h:M.mios.map(function(c){var C=CURSOS[c.id],a=c.a;return'<section class="tarjeta">'+tarjeta(a.terminado?'Terminado':'En camino',C.n,(a.terminado?'':'Día '+a.sigue+' · ')+a.n+' de 20 jornadas',piedras(a)+boton(C.ruta,a.terminado?'Repasar':'Continuar'))+'</section>'}).join('')+'<a class="fila" href="#rutas">Ver otras rutas</a>'}},
-  como:function(){var P=[['Elige tu ruta','La que responde a lo que quieres trabajar.'],['Camina una jornada al día','De lunes a viernes.'],['Mira cuánto has avanzado','Tu lugar queda marcado en tu camino.']];
-    return{t:['Cómo','funciona.'],h:P.map(function(p,i){return'<div class="paso"><i>'+(i+1)+'</i><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div></div>'}).join('')+'<a class="oro final" href="#rutas">Encontrar mi curso</a>'}},
+  como:function(){/* textos de la portada («Cómo funciona») */
+    var P=[['Expediciones','Son los grandes procesos de transformación que propone THE WAY. Las tres son Mentalidad, Capacidad y Habilidad.'],['Montañas','Son los temas centrales que se recorren dentro de cada expedición. Cada tema es una montaña por conquistar.'],['Rutas','Son los recorridos concretos dentro de cada montaña, mediante pequeños pasos diarios y guiados.']];
+    return{t:['No es un curso,','es una expedición.'],h:'<p class="intro">THE WAY es un proceso continuo de transformación con Jesús, diseñado para que la verdad transforme progresivamente tu realidad: tu manera de pensar, vivir y relacionarte.</p>'+P.map(function(p,i){return'<div class="paso"><i>'+(i+1)+'</i><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div></div>'}).join('')+'<a class="oro final" href="#rutas">Encontrar mi curso</a>'}},
   ayuda:function(){var L=[['No puedo entrar','Hola, no puedo entrar a THE WAY.'],['Ya pagué y no veo mi acceso','Hola, ya pagué y todavía no veo mi acceso.'],['Quiero inscribirme con mi pareja','Hola, quiero inscribirme con mi pareja.'],['Tengo otra pregunta','Hola, tengo una pregunta sobre THE WAY.']];
     return{t:['¿En qué te','ayudamos?'],h:L.map(function(x){return'<a class="fila" target="_blank" rel="noopener" href="'+esc(wa(x[1]))+'">'+x[0]+'</a>'}).join('')+'<p class="nota">Se abre WhatsApp con el mensaje ya escrito.</p>'}},
   cuenta:function(){return{t:['Tu','cuenta.'],h:'<section class="tarjeta"><h2>'+esc(M.nombre||'Tu cuenta')+'</h2><p>'+esc(M.correo)+'</p></section>'+(M.equipo?'<a class="fila" href="../acompanar/">Acompañar</a>':'')+'<button class="salir" type="button" id="salir">Salir</button>'}}};
