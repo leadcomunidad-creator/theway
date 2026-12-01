@@ -70,17 +70,37 @@ h1{font:400 clamp(38px,11vw,48px)/.96 'Bebas Neue',sans-serif}h1 em{display:bloc
 .salir{min-height:50px;color:#E99A9A;font-weight:500}
 .foto{flex:1 0 180px;border-radius:20px;object-fit:cover;width:100%;min-height:180px}
 /* Mi Mapa vive aquí mismo: se carga una vez y queda listo; la barra no se vuelve a dibujar */
-#v-mapa{position:absolute;left:0;right:0;top:0;bottom:calc(78px + env(safe-area-inset-bottom,0px));display:flex;visibility:hidden;pointer-events:none;background:var(--night)}
-#v-mapa.on{position:relative;top:auto;bottom:auto;flex:1;min-height:0;visibility:visible;pointer-events:auto}
-#v-mapa iframe{flex:1;width:100%;height:100%;border:0}
-@media (orientation:landscape) and (min-width:700px){#v-mapa{top:64px;bottom:0}}
-@media (orientation:landscape) and (min-width:700px) and (max-height:640px){#v-mapa{top:52px}}
-@media (orientation:landscape) and (min-width:700px) and (max-height:460px){#v-mapa{top:46px}}
-/* sin el cuadro gris que Android pinta al tocar */
-.app a,.app button{-webkit-tap-highlight-color:transparent}
-.barra{position:relative;z-index:3}#v-mapa{overflow:hidden}
-/* horizontal: el encabezado propio del mapa queda tapado para que haya una sola barra arriba */
-@media (orientation:landscape) and (min-width:700px){#v-mapa iframe{flex:none;height:calc(100% + 62px);margin-top:-62px}}
+#v-mapa{flex:1;min-height:0;display:none;flex-direction:column;background:var(--night)}
+#v-mapa.on{display:flex}
+.escena{position:relative;flex:1;min-height:0;overflow:hidden}
+.capa{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .8s ease,transform .8s ease;transform-origin:30% 52%}
+.capa.on{opacity:1;pointer-events:auto}
+#capaDonde{transform:scale(1)}#capaDonde:not(.on){transform:scale(1.35)}
+#capaTodo{transform:scale(1)}#capaTodo:not(.on){transform:scale(.75)}
+.capa .lienzo{position:absolute;left:0;top:0;transition:transform .9s ease}
+.capa img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.velo-a,.velo-b{position:absolute;left:0;right:0;pointer-events:none}
+.velo-a{top:0;height:90px;background:linear-gradient(180deg,rgba(8,12,18,.7),rgba(8,12,18,0))}
+.velo-b{bottom:0;height:260px;background:linear-gradient(180deg,rgba(8,12,18,0),#080C12 72%)}
+.mpin{position:absolute;width:200px;margin-left:-100px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;transition:left .9s ease,top .9s ease;z-index:2}
+.mpin b{font-size:10.5px;letter-spacing:1.4px;background:var(--gold);color:#100A00;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.mpin i{width:18px;height:18px;border-radius:50%;background:#FFF3C9;box-shadow:0 0 0 8px rgba(222,192,106,.35),0 0 30px 12px rgba(222,192,106,.6)}
+.mverde{position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;transform:translate(-50%,-100%);pointer-events:none}
+.mverde b{font-size:10px;letter-spacing:1.4px;background:var(--green);color:#100A00;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.mverde i{width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(109,196,138,.3)}
+.minfo{position:absolute;left:22px;right:22px;bottom:18px;z-index:2;display:flex;flex-direction:column;gap:10px;max-width:520px}
+.minfo .ojo{color:var(--green)}.minfo h2{font:400 34px/1 'Bebas Neue';letter-spacing:.4px}
+.mbarras{display:flex;gap:6px}.mbarras button,.mbarras span{flex:1;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:0;text-align:left;font-size:11px;color:var(--muted);font-weight:500}
+.mbarras i{display:block;height:6px;border-radius:4px;background:#3A4A56}.mbarras .h i{background:var(--green)}.mbarras .a i{background:var(--gold)}.mbarras .a{color:var(--gold-l);font-weight:700}
+.mbarras button.v i{background:#3F6B52}.mbarras button.a i{background:var(--gold)}.mbarras button.n i{background:#3A4A56}
+.mvistas{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;gap:12px;padding:6px 16px 12px;width:100%;max-width:680px;margin:0 auto}
+.minfo{bottom:94px!important}
+.mvistas button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text);font-size:12px;font-weight:700}
+.mvistas span{width:100%;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--surface);border:1px solid rgba(255,255,255,.1);color:var(--gold-l)}
+.mvistas svg{width:24px;height:24px}.mvistas [aria-pressed=true]{color:var(--gold-l)}.mvistas [aria-pressed=true] span{background:var(--gold);border-color:var(--gold);color:#100A00}
+@media (orientation:landscape) and (min-width:700px){.mvistas{left:auto;right:24px;bottom:20px;width:270px;padding:0}.minfo{bottom:18px!important;right:auto;width:min(420px,50%)}}
+@media (orientation:landscape) and (min-width:700px) and (max-height:460px){.mvistas span{height:38px}.minfo h2{font-size:26px}.minfo{bottom:10px!important}.mvistas{bottom:10px}}
+.barra{position:relative;z-index:3}
 .barra a{outline-offset:-2px}.barra a:focus:not(:focus-visible){outline:0}
 /* barra */
 .barra{flex:none;height:calc(78px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;padding:0 10px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(200,168,75,.22)}
@@ -155,7 +175,19 @@ h1{font:400 clamp(38px,11vw,48px)/.96 'Bebas Neue',sans-serif}h1 em{display:bloc
     <div class="cuerpo" id="cuerpo"></div>
   </main>
 
-  <div id="v-mapa" aria-hidden="true"></div>
+  <main id="v-mapa" aria-label="Mi Mapa">
+    <div class="escena" id="escena">
+      <div class="capa" id="capaDonde"><div class="lienzo" id="lDonde"><img id="iDonde" alt="" decoding="async"></div></div>
+      <div class="capa" id="capaTodo"><div class="lienzo" id="lTodo"><img id="iTodo" src="../assets/v3/mimapa/general-1600.webp" alt="Todo el camino: tres expediciones desde el Campamento Base" decoding="async"><div class="mverde" id="mVerde" hidden><b>UNIENDO CAMINOS</b><i></i></div></div></div>
+      <div class="velo-a"></div><div class="velo-b"></div>
+      <div class="mpin" id="mPin"><b>ESTÁS AQUÍ</b><i></i></div>
+      <div class="minfo"><div class="ojo" id="mOjo"></div><h2 id="mTitulo"></h2><div class="mbarras" id="mBarras"></div></div>
+      <div class="mvistas" role="group" aria-label="Vista del mapa">
+        <button type="button" id="bDonde" aria-pressed="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>Dónde voy</button>
+        <button type="button" id="bTodo" aria-pressed="false"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M1 20 6 11l3 5 4-9 4 7 2-3 4 9z"/></svg></span>Todo el camino</button>
+      </div>
+    </div>
+  </main>
 
   <nav class="barra" id="barra" aria-label="Navegación principal" hidden>
     <a href="#inicio" id="nInicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 20l6-12 6 12M10 20l2-4 2 4M12 8V4l3 1.5-3 1.5"/></svg>Inicio</a>
@@ -281,25 +313,54 @@ function pintar(){
   var uno=M.mios.length===1?M.mios[0]:null;
   $('nCursoT').textContent=uno?CURSOS[uno.id].corto:'Mis cursos';$('nCurso').setAttribute('href',uno?rutaHoy(uno):'#cursos');
   try{localStorage.setItem('tw_barra',JSON.stringify({u:M.yo.uid,t:$('nCursoT').textContent,h:uno?rutaHoy(uno).replace('../',''):'inicio/#cursos'}))}catch(e){}
+  if(mapa&&M)pintarMapa();
   [['nInicio',!V&&!mapa],['nMapa',mapa],['nCurso',v==='cursos']].forEach(function(x){if(x[1])$(x[0]).setAttribute('aria-current','page');else $(x[0]).removeAttribute('aria-current')});
 }
 var GUARDADO='tw_inicio_ultimo';
 function guardado(){try{if(!localStorage.getItem('tw_nick'))return null;var g=JSON.parse(localStorage.getItem(GUARDADO)||'null');return g&&g.yo&&g.yo.uid&&Array.isArray(g.mios)&&g.mios.every(function(c){return CURSOS[c.id]&&c.a&&c.a.hechos})?g:null}catch(e){return null}}
-var marco=null;
-function cargarMapa(){
-  if(marco)return;marco=document.createElement('iframe');marco.title='Mi Mapa';marco.src='../mi-mapa/';
-  /* si desde el mapa se abre otra pantalla (un curso, inscripción, salir), se abre en la app completa */
-  marco.addEventListener('load',function(){var l;try{l=marco.contentWindow.location}catch(e){return}if(!l||l.href==='about:blank'||/\/mi-mapa\//.test(l.pathname))return;
-    if(/\/inicio\//.test(l.pathname)){var h=l.hash;marco.remove();marco=null;location.hash=h;return}
-    location.href=l.href});
-  $('v-mapa').appendChild(marco);
+/* Mi Mapa: dos vistas del mismo dibujo. «Dónde voy» de cerca y «Todo el camino» de lejos; la marca «ESTÁS AQUÍ» no cambia de estilo. */
+var VM={vista:'donde',exp:null},ASP=1600/893;
+var SEM=['Reemplazar','Reentrenar','Replantear','Recuperar'];
+var CAMPAS=[[48.5,76],[36.3,62.7],[25.3,41.7],[22.8,30.8]];/* campamentos de la montaña Renovación: semanas 1 a 4 (% de la imagen) */
+function datosMapa(){
+  var c=M&&M.mios.filter(function(x){return!x.a.terminado})[0]||(M&&M.mios[0]),D;
+  if(c&&c.id==='metanoia'){var s=c.a.terminado?4:Math.max(1,Math.min(4,Math.ceil(c.a.sigue/5)));
+    D={img:'../assets/v3/mimapa/renovacion-1600.webp',zoom:1.12,pin:CAMPAS[s-1],todo:[13.9,23.5],exp:'Mentalidad',ojo:'MENTALIDAD · RENOVACIÓN',t:'Protocolo Metanoia',barras:SEM.map(function(n,i){return{n:n,k:i+1<s?'h':i+1===s?'a':''}})}}
+  else if(c){var s2=c.a.terminado?4:Math.max(1,Math.min(4,Math.ceil(c.a.sigue/5)));
+    D={img:'../assets/v3/mimapa/general-1600.webp',zoom:2.6,pin:[80.5,42.9],todo:[80.5,42.9],exp:'Habilidad',ojo:'HABILIDAD · RELACIONALES',t:'Uniendo Caminos',barras:[1,2,3,4].map(function(i){return{n:'Semana '+i,k:i<s2?'h':i===s2?'a':''}})}}
+  else D={img:'../assets/v3/mimapa/general-1600.webp',zoom:2.2,pin:[50,88],todo:[50,88],exp:'Base',ojo:'CAMPAMENTO BASE',t:'Tu camino empieza aquí',barras:[]};
+  return D;
+}
+function cubre(el,zoom,p,ancla){/* acomoda la imagen para cubrir la escena y dejar el punto p (%) en el ancla (% de la escena) */
+  var w=$('escena').clientWidth,h=$('escena').clientHeight,s=Math.max(w/1600,h/893)*zoom,iw=1600*s,ih=893*s;
+  var tx=Math.min(0,Math.max(w-iw,w*ancla[0]-p[0]/100*iw)),ty=Math.min(0,Math.max(h-ih,h*ancla[1]-p[1]/100*ih));
+  el.style.width=iw+'px';el.style.height=ih+'px';el.style.transform='translate('+tx+'px,'+ty+'px)';
+  return{x:tx+p[0]/100*iw,y:ty+p[1]/100*ih,tx:tx,ty:ty,iw:iw,ih:ih};
+}
+var EXPX={Base:50,Mentalidad:14,Capacidad:51.5,Habilidad:88};
+function pintarMapa(){
+  var D=datosMapa(),donde=VM.vista==='donde';if(!VM.exp)VM.exp=D.exp;
+  var iD=$('iDonde');if(iD.getAttribute('src')!==D.img)iD.setAttribute('src',D.img);
+  var landscape=matchMedia('(orientation:landscape) and (min-width:700px)').matches,ancla=landscape?[.5,.46]:[.5,.46];
+  var a=cubre($('lDonde'),D.zoom,D.pin,ancla);
+  /* de lejos se desplaza hacia la expedición elegida; la marca sigue sobre tu montaña */
+  var e=cubre($('lTodo'),1,[EXPX[VM.exp],50],[.5,.5]),posT={x:e.tx+D.todo[0]/100*e.iw,y:e.ty+D.todo[1]/100*e.ih},elegida=e;
+  $('mPin').style.left=(donde?a.x:posT.x)+'px';$('mPin').style.top=((donde?a.y:posT.y)-36)+'px';
+  var vd=$('mVerde'),esU=D.exp==='Habilidad';vd.hidden=esU;vd.style.left=(80.5/100*elegida.iw)+'px';vd.style.top=(42.9/100*elegida.ih-6)+'px';
+  $('capaDonde').classList.toggle('on',donde);$('capaTodo').classList.toggle('on',!donde);
+  $('bDonde').setAttribute('aria-pressed',String(donde));$('bTodo').setAttribute('aria-pressed',String(!donde));
+  $('mOjo').textContent=donde?D.ojo:'TODO THE WAY';$('mTitulo').textContent=donde?D.t:'Tu camino';
+  var B=$('mBarras');B.innerHTML='';
+  if(donde)D.barras.forEach(function(x){var e=document.createElement('span');e.className=x.k;e.innerHTML='<i></i>'+esc(x.n);B.appendChild(e)});
+  else['Mentalidad','Capacidad','Habilidad'].forEach(function(n){var e=document.createElement('button');e.type='button';e.className=n===VM.exp?'a':n==='Capacidad'?'n':'v';e.innerHTML='<i></i>'+n;e.addEventListener('click',function(){VM.exp=n;pintarMapa()});B.appendChild(e)});
 }
 function verMapa(si){
-  var c=$('v-mapa');if(si)cargarMapa();
-  var antes=c.classList.contains('on');c.classList.toggle('on',si);c.setAttribute('aria-hidden',String(!si));
-  if(si&&!antes)try{marco.contentWindow.dispatchEvent(new Event('resize'))}catch(e){}
-  if(!si&&!marco&&!verMapa.pedido){verMapa.pedido=true;setTimeout(cargarMapa,1200)}
+  var c=$('v-mapa');c.classList.toggle('on',si);c.setAttribute('aria-hidden',String(!si));
+  if(si){var D=datosMapa();$('iDonde').setAttribute('src',D.img);requestAnimationFrame(pintarMapa)}
 }
+$('bDonde').addEventListener('click',function(){VM.vista='donde';pintarMapa()});
+$('bTodo').addEventListener('click',function(){VM.vista='todo';VM.exp=datosMapa().exp;pintarMapa()});
+addEventListener('resize',function(){if($('v-mapa').classList.contains('on'))pintarMapa()});
 function abrir(){
   if(!M){M=guardado();if(M)pintar()}
   if(!M){$('carga').hidden=false;$('reintentar').hidden=true;$('cargaT').textContent='Abriendo THE WAY…'}
