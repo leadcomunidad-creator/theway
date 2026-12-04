@@ -500,6 +500,7 @@ function analizar(p){
   }
   var envA=r.accion&&cs.find(function(c){return c.tipo==='enviado'&&c.mensaje===r.accion.id});
   var cierre=r.terminado?mandado(['cierre-curso']):null;r.cierreMs=cierre?cierre.ms:null;
+  if(cierre&&!r.enviado[NDIAS]){r.enviado[NDIAS]=cierre.ms;r.cierreEnDia=true} /* 4-dic (Juan): el mensaje de cierre marca el Día 20 */
   r.accionHoy=!!(envA&&haceDias(envA.ms)===0);
   /* Desconectados y felicitación: una sola vez. Quien no ha entrado: una vez por semana. */
   r.accionPendiente=!!r.accion&&(!envA||(!r.recien&&r.situacion==='sin_entrar'&&haceDias(envA.ms)>=7));
@@ -598,7 +599,7 @@ function mini(r){
 function estadoDia(r,d){if(r.cierre[d])return'cerro';if(!r.entro)return'falta';if(!r.terminado&&d===r.va)return'va';if(d<r.va||d<=r.calDia)return'debe';return'falta'}
 function detalleDia(r,d){var e=estadoDia(r,d),t=['Día '+d];
   t.push(e==='cerro'?'cerró'+(typeof r.cierre[d]==='number'?' el '+fechaCorta(r.cierre[d]):''):e==='va'?'aquí va':e==='debe'?'lo debe':'aún no le toca');
-  t.push(r.enviado[d]?'mensaje enviado el '+fechaCorta(r.enviado[d]):'sin mensaje enviado');return t.join(' · ')}
+  t.push(r.enviado[d]?(d===NDIAS&&r.cierreEnDia?'mensaje de cierre enviado el ':'mensaje enviado el ')+fechaCorta(r.enviado[d]):'sin mensaje enviado');return t.join(' · ')}
 function fila(p){var r=p.r,h='<div class="fila" role="group" aria-label="Días de '+esc(nombreDe(p))+'">';
   for(var w=0;w<4;w++){h+='<span class="sem" style="--c:'+SEMC[w]+'">';
     for(var d=w*5+1;d<=w*5+5;d++){var x=detalleDia(r,d);h+='<button type="button" class="d '+estadoDia(r,d)+'" data-celda="'+d+'" title="'+esc(x)+'" aria-label="'+esc(x)+'">'+d+(r.enviado[d]?'<i aria-hidden="true"></i>':'')+'</button>'}
