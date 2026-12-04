@@ -447,6 +447,12 @@ function clase(m){return m.clase||(/^(dia|sabado)-/.test(m.id)||m.id==='primer-i
 function tituloMsg(m){return String(m&&m.titulo||'').replace(/\s*\(nuevo\)\s*$/,'')}
 function listo(m){return!!(m&&m.estado==='aprobado'&&String(m.texto||'').trim())}
 
+var ULTIMO='alerta-ultimo';
+function conUltimo(g){
+  if(g&&g.mensajes&&!g.mensajes.some(function(m){return m.id===ULTIMO}))g.mensajes.push({id:ULTIMO,clase:'acompanamiento',titulo:'Último mensaje (cumplió las cuatro semanas)',estado:'aprobado',cuando:{alerta:'ultimo'},
+    texto:'Queremos que sepas algo: *Protocolo Metanoia* seguirá disponible para ti durante *un año* 🤍\n\nPuedes retomarlo cuando quieras, justo donde quedaste.\n\nNo lo dejes pasar: vale la pena terminar lo que empezaste 💪\n\nEstaremos al tanto de ti. Si necesitas algo, escríbenos.'});
+  return g}
+
 /* ---------- Estado de cada persona (solo hitos, nunca Bitácora) ---------- */
 function analizar(p){
   GC=p.curso||CURSO;
@@ -480,13 +486,32 @@ function analizar(p){
   r.recien=!r.entro&&!!p.ingreso&&habiles(new Date(fromIso(p.ingreso).getTime()+864e5),Date.now())<2;
   if(r.recien)r.accion={id:'bienvenida',titulo:'Bienvenida',estado:'aprobado',texto:'-',personal:true};
   if(r.accion&&!listo(r.accion))r.accion=null;
+  /* 4-dic (Juan): a quien se desconectó, «Queremos saber de ti» una sola vez. Si al cumplirse sus cuatro semanas sigue sin volver
+     ni responder, desde el lunes siguiente le toca un último mensaje, también una sola vez. Después no se le insiste. */
+  var mandado=function(ids){return cs.find(function(c){return c.tipo==='enviado'&&ids.indexOf(c.mensaje)>=0})};
+  var aviso=mandado(['alerta-retomar','alerta-retomar-dia1']),fin=mandado([ULTIMO]);
+  r.avisoMs=aviso?aviso.ms:null;r.ultimoMs=fin?fin.ms:null;r.ultimoDesde=null;
+  if(GC===CURSO&&a&&a.inicio){var ini=fromIso(a.inicio);r.ultimoDesde=new Date(ini.getFullYear(),ini.getMonth(),ini.getDate()+28).getTime()}
+  r.respondio=!!ultR&&(!aviso||ultR.ms>aviso.ms);
+  if(r.situacion==='retomar'){
+    var toca=r.ultimoDesde&&d0(Date.now()).getTime()>=r.ultimoDesde&&!r.respondio&&(!aviso||haceDias(aviso.ms)>0)&&listo(msg(ULTIMO));
+    if(fin||toca)r.accion=msg(ULTIMO);
+    else if(aviso)r.accion=msg(aviso.mensaje);
+  }
   var envA=r.accion&&cs.find(function(c){return c.tipo==='enviado'&&c.mensaje===r.accion.id});
+  var cierre=r.terminado?mandado(['cierre-curso']):null;r.cierreMs=cierre?cierre.ms:null;
   r.accionHoy=!!(envA&&haceDias(envA.ms)===0);
-  /* «Queremos saber de ti»: una vez por semana. Felicitación: una sola vez. */
-  r.accionPendiente=!!r.accion&&(!envA||(!r.recien&&r.situacion!=='termino'&&haceDias(envA.ms)>=7));
+  /* Desconectados y felicitación: una sola vez. Quien no ha entrado: una vez por semana. */
+  r.accionPendiente=!!r.accion&&(!envA||(!r.recien&&r.situacion==='sin_entrar'&&haceDias(envA.ms)>=7));
   r.tocaHoy=(r.hoy&&!r.hoyEnviado&&!r.hoyYa)?r.hoy:(r.accionPendiente?r.accion:null);
   return r;
 }
+function porQueNo(r){
+  if(r.ultimoMs)return'El último mensaje ya se le envió el '+fechaCorta(r.ultimoMs)+'. El panel no le insiste más.';
+  var t='«Queremos saber de ti» ya se le envió el '+fechaCorta(r.avisoMs)+'; no se repite.';
+  if(r.respondio)return t+' Te respondió después.';
+  if(r.ultimoDesde&&r.ultimoDesde>Date.now())t+=' Si no vuelve ni responde, el '+DIAS[new Date(r.ultimoDesde).getDay()].toLowerCase()+' '+fechaCorta(r.ultimoDesde)+' le toca el último mensaje.';
+  return t}
 function mensajeDeHoy(r){
   if(!r.cal)return null;
   if(r.cal.tipo==='dia')return msg(idDia(Math.min(r.va,r.cal.dia)));
@@ -510,7 +535,7 @@ async function cargarTodo(){
   var personas=[];
   if(esAdmin()){(await db.collection('personas').get()).forEach(function(d){personas.push(Object.assign({uid:d.id},d.data()))})}
   else for(var i=0;i<(S.equipo.grupos||[]).length;i++){(await db.collection('personas').where('grupo','==',S.equipo.grupos[i]).get()).forEach(function(d){personas.push(Object.assign({uid:d.id},d.data()))})}
-  var desde=Date.now()-60*864e5,cs=[];
+  var desde=Date.now()-400*864e5,cs=[];
   if(esAdmin()){(await db.collection('contactos').where('t','>=',new Date(desde)).get()).forEach(function(d){cs.push(Object.assign({id:d.id},d.data()))})}
   else for(var j=0;j<(S.equipo.grupos||[]).length;j++){(await db.collection('contactos').where('grupo','==',S.equipo.grupos[j]).get()).forEach(function(d){cs.push(Object.assign({id:d.id},d.data()))})}
   S.contactos=cs.map(function(c){c.ms=tsMs(c.t)||Date.now();return c}).filter(function(c){return c.ms>=desde});
@@ -614,8 +639,10 @@ function filtrar(){var q=($('buscar').value||'').trim().toLowerCase(),f=$('filtr
     if(q&&nombreDe(p).toLowerCase().indexOf(q)<0)return false;
     return coincide(p,f)})}
 function hoyTxt(r){
+  if(r.cierreMs)return'<span class="chip ok">Mensaje de cierre enviado el '+fechaCorta(r.cierreMs)+'</span>';
   if(r.hoyEnviado||r.accionHoy)return'<span class="chip ok">Enviado hoy</span>';
   if(r.tocaHoy)return'<span class="chip oro">Le toca: '+esc(tituloMsg(r.tocaHoy).replace(/ \(.*\)$/,''))+'</span>';
+  if(r.situacion==='retomar'&&(r.ultimoMs||r.avisoMs))return'<span class="chip">'+(r.ultimoMs?'Último mensaje enviado el '+fechaCorta(r.ultimoMs):'«Queremos saber de ti» enviado el '+fechaCorta(r.avisoMs))+'</span>';
   if(r.hoyYa)return'<span class="chip">Su mensaje ya se le envió el '+fechaCorta(r.hoyYa)+'</span>';
   return''}
 function listaQuitadas(det,ul){var q=$(det);q.hidden=!esAdmin()||!S.quitadas.length;
@@ -664,14 +691,16 @@ function abrirFicha(uid,curso){
   var h='<div class="pant">'+paisajeFicha('ligero/linterna.webp','80% 60%',pend.length?(pend.length===1?'1 más te espera hoy':pend.length+' más te esperan hoy'):'Acompañar',esc(nombreDe(p)),esc(nombreCurso(cursoDe(p)))+(r.entro?(r.terminado?' · Terminó':' · Día '+r.va+' de 20'):''))+'<div class="panel">';
   h+='<p><span class="chip '+s[1]+'">'+esc(s[0])+'</span>'+(r.esperaRespuesta?' · <span class="chip oro">Te respondió</span>':'')+(r.actividad?' <span class="ins">· última actividad '+hace(r.sinActividad)+'</span>':'')+'</p>';
   if(enviado)h+='<div class="hecho"><div class="eye">Enviado hoy</div><h2>Una luz más en el <span class="oro">camino.</span></h2>'+(sig?'<div class="acc"><button type="button" class="cta" data-acompanar="'+esc(sig.uid)+'" data-c="'+esc(sig.curso)+'">Seguir con '+esc(primeroDe(sig))+' →</button></div>':'<p class="porque cri">Ya no queda nadie más por hoy.</p>')+'</div>';
+  var yaA=!m&&r.situacion==='retomar'&&(r.ultimoMs||r.avisoMs)?r.accion:null;
   var env=m&&tieneWa(p);
   if(m){h+='<p class="porque cri">'+esc(tituloMsg(m))+(r.situacion==='retomar'?' · Se desconectó: hoy no recibe la lección.':'')+'</p><div class="burbuja">'+waHtml(textoWa(m,p))+'</div>';
     if(env&&!enviado)h+='<div class="acc">'+botonEnviar(p,m,'Enviar por WhatsApp',null,null,'cta')+'</div>';
     else if(!env)h+='<div class="acc"><p class="chip alerta">Falta su WhatsApp para enviarlo.</p><button class="cta" type="button" data-hoja="'+esc(p.uid)+'" data-editar="1">Agregar su número</button></div>'}
   else if(r.hoyYa)h+='<p class="porque cri">Hoy no le toca un mensaje nuevo: «'+esc(tituloMsg(r.hoy))+'» ya se le envió el '+fechaCorta(r.hoyYa)+'. Cuando cierre ese día, le llega el siguiente.</p>';
+  else if(yaA)h+='<p class="porque cri">'+esc(porQueNo(r))+'</p>';
   else h+='<p class="porque cri">Hoy no le toca ningún mensaje.</p>';
   var pm=msg('pedir-numero-pareja');
-  h+='<div class="opciones">'+(env&&enviado?botonEnviar(p,m,'Enviar de nuevo',null,null,'opc i-env'):'')+(!m&&r.hoyYa&&tieneWa(p)?botonEnviar(p,r.hoy,'Enviar de nuevo «'+tituloMsg(r.hoy)+'»',null,null,'opc i-env'):'')+
+  h+='<div class="opciones">'+(env&&enviado?botonEnviar(p,m,'Enviar de nuevo',null,null,'opc i-env'):'')+(yaA&&tieneWa(p)?botonEnviar(p,yaA,'Enviar de nuevo «'+tituloMsg(yaA)+'»',null,null,'opc i-env'):'')+(!m&&r.hoyYa&&tieneWa(p)?botonEnviar(p,r.hoy,'Enviar de nuevo «'+tituloMsg(r.hoy)+'»',null,null,'opc i-env'):'')+
     (!tieneWa(p)&&q&&tieneWa(q)&&listo(pm)?botonEnviar(p,pm,'Pedirle el número a '+primerNombre(q),{pareja:primerNombre(p)},q,'opc i-env'):'')+
     '<button class="opc i-camino" type="button" data-camino="'+esc(p.uid)+'" data-c="'+esc(p.curso)+'">Ver su camino</button><button class="opc i-hoja" type="button" data-hoja="'+esc(p.uid)+'">Ver hoja de vida</button>';
   var otros=r.contactos; /* 4-dic (Juan): todo lo que se le ha mandado, también los mensajes de cada día */
@@ -807,6 +836,7 @@ function cuandoTxt(m){var c=m.cuando||{};
   if(c.alerta==='sin_entrar')return'A quien tiene acceso y no ha entrado';
   if(c.alerta==='retomar')return'A quien se desconectó y ya había cerrado días';
   if(c.alerta==='retomar_sin_avance')return'A quien entró pero no cerró ningún día';
+  if(c.alerta==='ultimo')return'Una sola vez: el lunes después de sus cuatro semanas, si sigue sin volver ni responder';
   if(c.evento==='curso_cerrado')return'Al terminar los 20 días';
   if(c.evento==='pareja_sin_whatsapp')return'Al cónyuge, para pedir el número';
   return''}
@@ -1323,6 +1353,7 @@ async function iniciar(){
     await Promise.all(Object.keys(CURSOS).map(async function(cid){
       try{var g=await db.collection('guiones').doc(cid).get();S.guiones[cid]=g.exists?g.data():null}catch(e){S.guiones[cid]=null}}));
     if(!S.guiones[CURSO])S.guiones[CURSO]={saludo:'Hola, [nombre] 👋',mensajes:[]};
+    conUltimo(S.guiones[CURSO]);
     await cargarTodo();
     $('cabecera').hidden=false;$('yoNombre').textContent=u.nombre||'';$('yoRol').textContent=esAdmin()?'Todos':((S.equipo.grupos||[]).map(function(g){return(S.grupos[g]&&S.grupos[g].nombre)||g}).join(', '));
     $('t-mensajes').hidden=!esAdmin();$('t-inscritos').hidden=$('t-precios').hidden=$('t-equipo').hidden=!esAdmin();
