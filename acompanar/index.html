@@ -149,6 +149,24 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .mini{display:block;width:100%;max-width:420px;height:18px;margin-top:5px}
 .leyenda{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;color:var(--muted);margin:6px 0}
 .leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+/* fila grande de días (4-dic) */
+.leyenda i.l-cerro,.leyenda i.l-va,.leyenda i.l-debe,.leyenda i.l-falta{width:14px;height:12px;border-radius:3px;vertical-align:-1px}
+.l-cerro{background:linear-gradient(90deg,#B9A4F5 25%,#6DC48A 25% 50%,#E8A96B 50% 75%,#8CC3E0 75%)}.l-va{background:#DEC06A;box-shadow:inset 0 0 0 1.5px #fff}
+.l-debe{border:1.5px dashed var(--warn)}.l-falta{background:#1A2A3A}.leyenda i.l-env{width:8px;height:8px;background:#FFD56B}
+.atajos{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding-bottom:16px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.atajos:empty{display:none}.atajos .eye{width:100%}
+li.avance{border-bottom:1px solid var(--line);padding-bottom:12px}
+li.avance .ren{border-bottom:0;padding-bottom:6px}
+.fila{display:flex;gap:8px;margin:0 0 0 60px}
+.fila .sem{flex:1;display:flex;gap:3px;min-width:0}
+.fila .d{flex:1;min-width:0;height:28px;border-radius:6px;position:relative;display:grid;place-items:center;padding:0;font:600 10px/1 'DM Sans';color:rgba(255,255,255,.45);background:#1A2A3A}
+.fila .d.cerro{background:var(--c);color:#08101A}
+.fila .d.va{background:#DEC06A;color:#08101A;box-shadow:inset 0 0 0 2px #fff}
+.fila .d.debe{background:rgba(232,185,107,.08);border:1.5px dashed var(--warn);color:var(--warn)}
+.fila .d i{position:absolute;top:-4px;right:-3px;width:9px;height:9px;border-radius:50%;background:#FFD56B;border:1.5px solid #050A14}
+.fila .d[aria-pressed=true]{outline:2px solid #fff;outline-offset:2px}
+.det,.hoy-f{margin:8px 0 0 60px;font-size:13px;color:#C3D0D8}
+@media(max-width:560px){.fila,.det,.hoy-f{margin-left:0}.fila{gap:5px}.fila .sem{gap:2px}.fila .d{height:24px;font-size:9px;border-radius:4px}}
 /* inicio: expediciones */
 .exps{display:grid;gap:14px;margin-top:12px}
 @media(min-width:1200px){.exps{grid-template-columns:1fr 1fr}}
@@ -312,7 +330,7 @@ details.quitadas{margin-top:14px}details.quitadas>summary{color:var(--gold-l);mi
   <section id="v-cursos" class="pant inicio">
     <div class="arte"><img src="../assets/acompanar/campamento-noche.webp" alt="Un caminante llega a un campamento donde varias personas se reúnen alrededor del fuego">
       <div class="frase"><div class="eye" id="fechaHoy"></div><h1 id="fraseHoy"></h1><p class="sub" id="porEmpezar"></p><button class="cta" type="button" id="acompanarYa" hidden>Acompañar ahora →</button></div></div>
-    <div class="panel"><h2 class="sec">Junto al fuego <small id="enOrden"></small></h2><div id="cola"></div><button class="enlace" type="button" id="colaMas" hidden></button>
+    <div class="panel"><div class="atajos" id="atajos"></div><h2 class="sec">Junto al fuego <small id="enOrden"></small></h2><div id="cola"></div><button class="enlace" type="button" id="colaMas" hidden></button>
       <h2 class="sec">Tus expediciones</h2><div class="exps" id="listaCursos"></div></div>
   </section>
   <section id="v-curso" class="pant" hidden>
@@ -336,7 +354,7 @@ details.quitadas{margin-top:14px}details.quitadas>summary{color:var(--gold-l);mi
         </select>
       </div>
       <p class="cuenta" id="cuenta"></p>
-      <div class="leyenda"><span><i style="background:#6DC48A"></i>Piedra de color: cerró el día</span><span><i style="background:#FFD56B"></i>Punto dorado: se le mandó el mensaje</span></div>
+      <div class="leyenda"><span><i class="l-cerro"></i>Cerró el día</span><span><i class="l-va"></i>Aquí va</span><span><i class="l-debe"></i>Lo debe</span><span><i class="l-falta"></i>Aún no le toca</span><span><i class="l-env"></i>Se le mandó el mensaje</span><span>Toca un día para ver las fechas</span></div>
       <ul id="tabla"></ul>
       <details class="quitadas" id="quitadas" hidden><summary></summary><ul id="listaQuitadas"></ul></details>
     </div>
@@ -455,6 +473,9 @@ function analizar(p){
   r.hoy=r.situacion==='al_dia'?mensajeDeHoy(r):null;
   if(r.hoy&&!listo(r.hoy))r.hoy=null;
   r.hoyEnviado=!!(r.hoy&&cs.some(function(c){return c.tipo==='enviado'&&c.mensaje===r.hoy.id&&haceDias(c.ms)===0}));
+  /* 4-dic (Juan): quien va atrasado sigue en la misma jornada; si el mensaje de esa jornada ya se le mandó otro día, no se le vuelve a proponer */
+  var yaE=(r.hoy&&!r.hoyEnviado)?cs.find(function(c){return c.tipo==='enviado'&&c.mensaje===r.hoy.id}):null;
+  r.hoyYa=yaE?yaE.ms:null;
   r.accion=r.situacion==='sin_entrar'?msg('alerta-sin-entrar'):r.situacion==='retomar'?msg(r.cerrados?'alerta-retomar':'alerta-retomar-dia1'):r.situacion==='termino'?msg('cierre-curso'):null;
   r.recien=!r.entro&&!!p.ingreso&&habiles(new Date(fromIso(p.ingreso).getTime()+864e5),Date.now())<2;
   if(r.recien)r.accion={id:'bienvenida',titulo:'Bienvenida',estado:'aprobado',texto:'-',personal:true};
@@ -463,7 +484,7 @@ function analizar(p){
   r.accionHoy=!!(envA&&haceDias(envA.ms)===0);
   /* «Queremos saber de ti»: una vez por semana. Felicitación: una sola vez. */
   r.accionPendiente=!!r.accion&&(!envA||(!r.recien&&r.situacion!=='termino'&&haceDias(envA.ms)>=7));
-  r.tocaHoy=(r.hoy&&!r.hoyEnviado)?r.hoy:(r.accionPendiente?r.accion:null);
+  r.tocaHoy=(r.hoy&&!r.hoyEnviado&&!r.hoyYa)?r.hoy:(r.accionPendiente?r.accion:null);
   return r;
 }
 function mensajeDeHoy(r){
@@ -546,6 +567,18 @@ function mini(r){
     if(r.enviado[d])h+='<circle cx="'+(X(d)+4)+'" cy="'+(Y(d)-6).toFixed(1)+'" r="2.4" fill="#FFD56B"/>'}
   return h+'</svg>';
 }
+/* 4-dic (Juan): la fila grande de la expedición. Un cuadro por día, en 4 semanas:
+   color de la semana = cerró · dorado = aquí va · naranja punteado = lo debe (su calendario ya pasó) · apagado = aún no le toca · punto dorado = se le mandó el mensaje.
+   Tocar un día muestra las fechas debajo. */
+function estadoDia(r,d){if(r.cierre[d])return'cerro';if(!r.entro)return'falta';if(!r.terminado&&d===r.va)return'va';if(d<r.va||d<=r.calDia)return'debe';return'falta'}
+function detalleDia(r,d){var e=estadoDia(r,d),t=['Día '+d];
+  t.push(e==='cerro'?'cerró'+(typeof r.cierre[d]==='number'?' el '+fechaCorta(r.cierre[d]):''):e==='va'?'aquí va':e==='debe'?'lo debe':'aún no le toca');
+  t.push(r.enviado[d]?'mensaje enviado el '+fechaCorta(r.enviado[d]):'sin mensaje enviado');return t.join(' · ')}
+function fila(p){var r=p.r,h='<div class="fila" role="group" aria-label="Días de '+esc(nombreDe(p))+'">';
+  for(var w=0;w<4;w++){h+='<span class="sem" style="--c:'+SEMC[w]+'">';
+    for(var d=w*5+1;d<=w*5+5;d++){var x=detalleDia(r,d);h+='<button type="button" class="d '+estadoDia(r,d)+'" data-celda="'+d+'" title="'+esc(x)+'" aria-label="'+esc(x)+'">'+d+(r.enviado[d]?'<i aria-hidden="true"></i>':'')+'</button>'}
+    h+='</span>'}
+  return h+'</div><p class="det" hidden></p>'}
 var TIENDA=function(c){return'<svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><polygon points="1,21 12,2 23,21" fill="'+c+'"/><polygon points="12,2 23,21 14,21" fill="#000" opacity=".35"/><polygon points="8,21 12,12 16,21" fill="#0C1520"/></svg>'};
 
 /* ---------- El campamento (inicio): quién te espera hoy ---------- */
@@ -567,6 +600,9 @@ function pintarCursos(){
   $('colaMas').hidden=L.length<=vis.length;$('colaMas').textContent='Ver más ('+(L.length-vis.length)+' faltan)';
   var C={};Object.keys(CURSOS).forEach(function(id){C[id]=[]});S.personas.forEach(function(p){(C[cursoDe(p)]=C[cursoDe(p)]||[]).push(p)});
   if(!esAdmin())Object.keys(C).forEach(function(id){if(!C[id].length)delete C[id]});
+  /* 4-dic (Juan): desde la entrada, un toque al avance de todos (la fila de días de cada persona) */
+  var conGente=Object.keys(C).filter(function(id){return C[id].length});
+  $('atajos').innerHTML=conGente.length?'<span class="eye">El avance de todos</span>'+conGente.map(function(id){return'<button class="btn" type="button" data-curso="'+esc(id)+'">'+esc(nombreCurso(id))+' · '+C[id].length+' ›</button>'}).join(''):'';
   $('listaCursos').innerHTML=Object.keys(C).map(function(id){var G_=C[id],e=G_.filter(espera).length,a=arteDe(id);
     return'<button class="exp" type="button" data-curso="'+esc(id)+'"><img src="../assets/acompanar/'+a.ancho+'" alt="" style="object-position:'+a.pos+'"><span class="txt"><h2>'+esc(nombreCurso(id))+'</h2><span class="total">'+G_.length+' personas</span>'+(e?' · <em>'+e+(e===1?' te espera':' te esperan')+'</em>':'')+'</span></button>'}).join('');
 }
@@ -580,6 +616,7 @@ function filtrar(){var q=($('buscar').value||'').trim().toLowerCase(),f=$('filtr
 function hoyTxt(r){
   if(r.hoyEnviado||r.accionHoy)return'<span class="chip ok">Enviado hoy</span>';
   if(r.tocaHoy)return'<span class="chip oro">Le toca: '+esc(tituloMsg(r.tocaHoy).replace(/ \(.*\)$/,''))+'</span>';
+  if(r.hoyYa)return'<span class="chip">Su mensaje ya se le envió el '+fechaCorta(r.hoyYa)+'</span>';
   return''}
 function listaQuitadas(det,ul){var q=$(det);q.hidden=!esAdmin()||!S.quitadas.length;
   if(!q.hidden){q.querySelector('summary').textContent='Quitadas del panel ('+S.quitadas.length+')';
@@ -593,8 +630,8 @@ function pintarCurso(){
   var n=function(f){return todos.filter(function(p){return coincide(p,f)}).length};
   $('resumen').innerHTML=[['Al día','al_dia'],['Atrasados','atrasado'],['Desconectados','retomar'],['No han entrado','sin_entrar'],['Terminaron','termino'],['Mensaje hoy','hoy']].map(function(c){return'<span class="cifra"><b>'+n(c[1])+'</b>'+c[0]+'</span>'}).join('');
   $('cuenta').textContent=L.length===todos.length?todos.length+' personas':'Mostrando '+L.length+' de '+todos.length;
-  $('tabla').innerHTML=L.map(function(p){var r=p.r,s=situacionTxt(r);
-    return'<li data-fila="'+esc(p.uid)+'"><button type="button" class="ren" data-uid="'+esc(p.uid)+'">'+avatar(p)+'<span class="t"><span class="cab-f"><b>'+esc(nombreDe(p))+'</b><span class="chip '+s[1]+'">'+esc(s[0])+'</span></span><span class="cri">'+(r.entro?(r.terminado?'Cerró los 20':'Va en el Día '+r.va+' · '+r.cerrados+'/20'):'Sin empezar')+'</span>'+mini(r)+hoyTxt(r)+'</span></button></li>'}).join('')||'<li class="vacio">Nadie con ese nombre o situación.</li>';
+  $('tabla').innerHTML=L.map(function(p){var r=p.r,s=situacionTxt(r),ht=hoyTxt(r);
+    return'<li class="avance" data-fila="'+esc(p.uid)+'"><button type="button" class="ren" data-uid="'+esc(p.uid)+'" data-c="'+esc(p.curso)+'">'+avatar(p)+'<span class="t"><span class="cab-f"><b>'+esc(nombreDe(p))+'</b><span class="chip '+s[1]+'">'+esc(s[0])+'</span></span><span class="cri">'+(r.entro?(r.terminado?'Cerró los 20':'Va en el Día '+r.va+' · '+r.cerrados+'/20'):'Sin empezar')+'</span></span><span class="go" aria-hidden="true">›</span></button>'+fila(p)+(ht?'<p class="hoy-f">'+ht+'</p>':'')+'</li>'}).join('')||'<li class="vacio">Nadie con ese nombre o situación.</li>';
   listaQuitadas('quitadas','listaQuitadas');
 }
 
@@ -610,7 +647,12 @@ function otrosCursos(p){var todas=inscDe(p.uid).filter(function(x){return x.curs
   return todas.length?'<div class="fila-b"><span class="ins">También está en:</span>'+todas.map(function(x){return'<button type="button" class="btn" data-ir="'+esc(x.uid)+'" data-c="'+esc(x.curso)+'">'+esc(nombreCurso(x.curso))+'</button>'}).join('')+'</div>':''}
 var TIPO={enviado:'Se le mandó',respondio:'Respondió',atendido:'Le respondiste',nota:'Nota'};
 var TONO={respondio:'#6DC48A',atendido:'#6DC48A',nota:'#A8C4D4'};
-function historia(cs,conCurso){return'<ul class="historia">'+cs.map(function(c){var mm=msg(c.mensaje);return'<li style="--c:'+(TONO[c.tipo]||'#C8A84B')+'"><b>'+esc(TIPO[c.tipo]||c.tipo)+'</b>'+(conCurso?' · '+esc(nombreCurso(c.curso||CURSO)):mm?' · '+esc(tituloMsg(mm)):'')+(c.nota?'<p>'+esc(c.nota)+'</p>':'')+'<span class="q">'+fechaCorta(c.ms)+(c.de===S.yo.uid?' · tú':'')+'</span></li>'}).join('')+'</ul>'}
+/* «Escribirle con tus palabras» queda como un envío con esta etiqueta (las reglas de la base solo aceptan enviado, respondio, nota y atendido) */
+var PALABRAS='con-tus-palabras';
+function msgDe(id,curso){return((S.guiones[curso||CURSO]||{}).mensajes||[]).find(function(m){return m.id===id})||null}
+function queSeMando(c){if(c.mensaje===PALABRAS)return'con tus palabras';if(c.mensaje==='bienvenida')return'Bienvenida';var mm=msgDe(c.mensaje,c.curso);return mm?tituloMsg(mm):''}
+function historia(cs,conCurso){return'<ul class="historia">'+cs.map(function(c){var t=c.tipo==='enviado'?queSeMando(c):'',et=c.tipo==='enviado'&&c.mensaje===PALABRAS?'Le escribiste':(TIPO[c.tipo]||c.tipo);
+  return'<li style="--c:'+(TONO[c.tipo]||'#C8A84B')+'"><b>'+esc(et)+'</b>'+(t?' · '+esc(t):'')+(conCurso?' · <span class="ins">'+esc(nombreCurso(c.curso||CURSO))+'</span>':'')+(c.nota?'<p>'+esc(c.nota)+'</p>':'')+'<span class="q">'+fechaCorta(c.ms)+(c.de===S.yo.uid?' · tú':'')+'</span></li>'}).join('')+'</ul>'}
 
 /* Acompañar: UNA persona en UN curso. Al frente, solo el mensaje de hoy; lo demás en «Algo más». */
 function abrirFicha(uid,curso){
@@ -626,17 +668,18 @@ function abrirFicha(uid,curso){
   if(m){h+='<p class="porque cri">'+esc(tituloMsg(m))+(r.situacion==='retomar'?' · Se desconectó: hoy no recibe la lección.':'')+'</p><div class="burbuja">'+waHtml(textoWa(m,p))+'</div>';
     if(env&&!enviado)h+='<div class="acc">'+botonEnviar(p,m,'Enviar por WhatsApp',null,null,'cta')+'</div>';
     else if(!env)h+='<div class="acc"><p class="chip alerta">Falta su WhatsApp para enviarlo.</p><button class="cta" type="button" data-hoja="'+esc(p.uid)+'" data-editar="1">Agregar su número</button></div>'}
+  else if(r.hoyYa)h+='<p class="porque cri">Hoy no le toca un mensaje nuevo: «'+esc(tituloMsg(r.hoy))+'» ya se le envió el '+fechaCorta(r.hoyYa)+'. Cuando cierre ese día, le llega el siguiente.</p>';
   else h+='<p class="porque cri">Hoy no le toca ningún mensaje.</p>';
   var pm=msg('pedir-numero-pareja');
-  h+='<div class="opciones">'+(env&&enviado?botonEnviar(p,m,'Enviar de nuevo',null,null,'opc i-env'):'')+
+  h+='<div class="opciones">'+(env&&enviado?botonEnviar(p,m,'Enviar de nuevo',null,null,'opc i-env'):'')+(!m&&r.hoyYa&&tieneWa(p)?botonEnviar(p,r.hoy,'Enviar de nuevo «'+tituloMsg(r.hoy)+'»',null,null,'opc i-env'):'')+
     (!tieneWa(p)&&q&&tieneWa(q)&&listo(pm)?botonEnviar(p,pm,'Pedirle el número a '+primerNombre(q),{pareja:primerNombre(p)},q,'opc i-env'):'')+
     '<button class="opc i-camino" type="button" data-camino="'+esc(p.uid)+'" data-c="'+esc(p.curso)+'">Ver su camino</button><button class="opc i-hoja" type="button" data-hoja="'+esc(p.uid)+'">Ver hoja de vida</button>';
-  var otros=r.contactos.filter(function(c){return!(c.tipo==='enviado'&&/^dia-\d\d$/.test(c.mensaje))});
-  h+='<details class="plegable menu-mas" id="mas"'+(r.esperaRespuesta?' open':'')+'><summary>Algo más</summary><div>'+(tieneWa(p)?'<a class="opc i-wa"'+DESTINO+' href="'+esc(enlaceWa(p.whatsapp,saludo(p)))+'">Escribirle con tus palabras</a>':'')+
+  var otros=r.contactos; /* 4-dic (Juan): todo lo que se le ha mandado, también los mensajes de cada día */
+  h+='<details class="plegable menu-mas" id="mas"'+(r.esperaRespuesta?' open':'')+'><summary>Algo más</summary><div>'+(tieneWa(p)?'<a class="opc i-wa"'+DESTINO+' href="'+esc(enlaceWa(p.whatsapp,saludo(p)))+'" data-enviar="'+PALABRAS+'" data-persona="'+esc(p.uid)+'">Escribirle con tus palabras</a>':'')+
      '<button class="opc i-resp" type="button" data-registrar="respondio" data-persona="'+esc(p.uid)+'">Me respondió</button><button class="opc i-ok" type="button" data-registrar="atendido" data-persona="'+esc(p.uid)+'">Ya le respondí</button>'+
      '<label for="nota" class="eti">Nota corta (qué te contó: la app, el tiempo…)</label><textarea id="nota" class="nota" maxlength="500" placeholder="Ej.: Problemas con la app; retoma el lunes."></textarea>'+
      '<div class="acc"><button class="btn" type="button" data-registrar="nota" data-persona="'+esc(p.uid)+'">Guardar nota</button></div>'+
-     '<h3 class="sec">Lo caminado juntos</h3>'+(otros.length?historia(otros):'<p class="ins">Sin mensajes de acompañamiento, respuestas ni notas.</p>')+'</div></details></div>';
+     '<h3 class="sec">Lo caminado juntos</h3>'+(otros.length?historia(otros):'<p class="ins">Todavía no hay mensajes, respuestas ni notas.</p>')+'</div></details></div>';
   if(q)h+='<div class="fila-b"><span class="ins">Se inscribió con</span><button class="btn" type="button" data-ir="'+esc(q.uid)+'" data-c="'+esc(q.curso)+'">'+esc(nombreDe(q))+'</button></div>';
   h+=otrosCursos(p)+'</div></div>';
   mostrarFicha(h,nueva);
@@ -722,8 +765,8 @@ function abrirHoja(uid,editando){
      '<label class="eti" for="e-grupo">Grupo (quién la acompaña)</label><select id="e-grupo">'+Object.keys(S.grupos).sort().map(function(g){return'<option value="'+esc(g)+'"'+(g===(p.grupo||SIN_GRUPO)?' selected':'')+'>'+esc((S.grupos[g]&&S.grupos[g].nombre)||g)+'</option>'}).join('')+'</select><p class="ins">Al cambiarla de grupo, la acompaña el líder de ese grupo y deja de verla el anterior.</p>':'')+
      '<div class="acc"><button class="cta" type="button" data-guardar-datos="'+esc(p.uid)+'">Guardar cambios</button></div></div></details>';
   var cs=S.contactos.filter(function(c){return c.persona===p.uid}).sort(function(a,b){return b.ms-a.ms});
-  var env=cs.filter(function(c){return c.tipo==='enviado'}).length,res=cs.filter(function(c){return c.tipo==='respondio'}).length,otros=cs.filter(function(c){return c.tipo!=='enviado'});
-  h+='<h2 class="sec">Lo caminado juntos</h2><p class="ins">Últimos 60 días, en todos los cursos: '+env+' mensajes enviados · '+res+' respuestas.</p>'+(otros.length?historia(otros,true):'<p class="ins">Sin respuestas ni notas.</p>');
+  var env=cs.filter(function(c){return c.tipo==='enviado'}).length,res=cs.filter(function(c){return c.tipo==='respondio'}).length;
+  h+='<h2 class="sec">Lo caminado juntos</h2><p class="ins">Últimos 60 días, en todos los cursos: '+env+' mensajes enviados · '+res+' respuestas.</p>'+(cs.length?historia(cs,true):'<p class="ins">Todavía no hay mensajes, respuestas ni notas.</p>');
   if(admin)h+='<details class="plegable" id="quitarBox"><summary>Quitar del panel</summary><div><p class="ins">Por ejemplo, una cuenta de prueba. No le quita el acceso al curso ni borra nada; se puede volver a mostrar.</p><div class="acc"><button class="enlace peligro" type="button" data-quitar="'+esc(p.uid)+'">Quitar del panel</button></div></div></details>';
   h+='<p class="aviso">Aquí no está la Bitácora de nadie. Anota solo lo necesario para acompañar.</p></div></div>';
   mostrarFicha(h,nueva);
@@ -804,7 +847,7 @@ async function registrar(uid,tipo,mensaje){
   var c={de:S.yo.uid,persona:p.uid,grupo:p.grupo||SIN_GRUPO,curso:p.curso,tipo:tipo,mensaje:String(mensaje||'manual').slice(0,60),nota:nota,t:firebase.firestore.FieldValue.serverTimestamp()};
   try{var ref=await db.collection('contactos').add(c);
     S.contactos.push(Object.assign({},c,{id:ref.id,ms:Date.now()}));p.r=analizar(p);repintar();
-    toast({enviado:'Listo: quedó como enviado.',respondio:'Quedó anotado que respondió.',atendido:'Quedó anotado.',nota:'Nota guardada.'}[tipo]);
+    toast({enviado:mensaje===PALABRAS?'Quedó anotado que le escribiste.':'Listo: quedó como enviado.',respondio:'Quedó anotado que respondió.',atendido:'Quedó anotado.',nota:'Nota guardada.'}[tipo]);
   }catch(e){console.error(e);toast('No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.')}
 }
 /* Hoja de vida · Corregir datos. Quien acompaña corrige el WhatsApp; el superadministrador también nombre, correo de contacto y grupo.
@@ -1239,6 +1282,9 @@ document.addEventListener('click',function(e){
   if(e.target.closest('#colaMas')){S.colaMas+=PAGINA;pintarCursos();return}
   if((el=e.target.closest('[data-acompanar]'))){abrirFicha(el.getAttribute('data-acompanar'),el.getAttribute('data-c'));return}
   if((el=e.target.closest('[data-camino]'))){abrirCamino(el.getAttribute('data-camino'),el.getAttribute('data-c'));return}
+  if((el=e.target.closest('[data-celda]'))){var li=el.closest('li'),pr=porUid(li.getAttribute('data-fila'),S.curso),dt=li.querySelector('.det'),on=el.getAttribute('aria-pressed')==='true';
+    [].forEach.call(li.querySelectorAll('[data-celda]'),function(b){b.removeAttribute('aria-pressed')});
+    if(on||!pr){dt.hidden=true;return}el.setAttribute('aria-pressed','true');dt.textContent=detalleDia(pr.r,+el.getAttribute('data-celda'));dt.hidden=false;return}
   if((el=e.target.closest('[data-piedra]'))){S.dia=+el.getAttribute('data-piedra');var pm=porUid(S.abierta,S.abiertaC);if(pm){dibujarMonte(pm);pintarDia(pm)}return}
   if((el=e.target.closest('[data-enviar]'))){registrar(el.getAttribute('data-persona'),'enviado',el.getAttribute('data-enviar'));return}  /* abre WhatsApp y queda como enviado */
   if((el=e.target.closest('[data-curso]'))){abrirCurso(el.getAttribute('data-curso'));return}
