@@ -348,8 +348,15 @@ details.quitadas{margin-top:14px}details.quitadas>summary{color:var(--gold-l);mi
           <option value="atrasado">Atrasados</option>
           <option value="retomar">Se desconectaron</option>
           <option value="sin_entrar">No han entrado</option>
+          <option value="ritmo">A su ritmo</option>
+          <option value="pausa">En pausa</option>
           <option value="termino">Terminaron</option>
           <option value="hoy">Les toca mensaje hoy</option>
+          <option value="hoy_leccion">Hoy: lección del día</option>
+          <option value="hoy_sin_entrar">Hoy: no han entrado</option>
+          <option value="hoy_atrasado">Hoy: ánimo (atrasados y más)</option>
+          <option value="hoy_desconectado">Hoy: desconectados y en pausa</option>
+          <option value="hoy_final">Hoy: mensajes finales</option>
           <option value="respondio">Te respondieron</option>
         </select>
       </div>
@@ -373,8 +380,15 @@ details.quitadas{margin-top:14px}details.quitadas>summary{color:var(--gold-l);mi
           <option value="atrasado">Atrasados</option>
           <option value="retomar">Se desconectaron</option>
           <option value="sin_entrar">No han entrado</option>
+          <option value="ritmo">A su ritmo</option>
+          <option value="pausa">En pausa</option>
           <option value="termino">Terminaron</option>
           <option value="hoy">Les toca mensaje hoy</option>
+          <option value="hoy_leccion">Hoy: lección del día</option>
+          <option value="hoy_sin_entrar">Hoy: no han entrado</option>
+          <option value="hoy_atrasado">Hoy: ánimo (atrasados y más)</option>
+          <option value="hoy_desconectado">Hoy: desconectados y en pausa</option>
+          <option value="hoy_final">Hoy: mensajes finales</option>
           <option value="respondio">Te respondieron</option>
         </select>
         <label class="eti" for="pgrupo">Grupo</label><select id="pgrupo"><option value="">Todos los grupos</option></select>
@@ -448,10 +462,153 @@ function tituloMsg(m){return String(m&&m.titulo||'').replace(/\s*\(nuevo\)\s*$/,
 function listo(m){return!!(m&&m.estado==='aprobado'&&String(m.texto||'').trim())}
 
 var ULTIMO='alerta-ultimo';
-function conUltimo(g){
-  if(g&&g.mensajes&&!g.mensajes.some(function(m){return m.id===ULTIMO}))g.mensajes.push({id:ULTIMO,clase:'acompanamiento',titulo:'Último mensaje (cumplió las cuatro semanas)',estado:'aprobado',cuando:{alerta:'ultimo'},
-    texto:'Queremos que sepas algo: *Protocolo Metanoia* seguirá disponible para ti durante *un año* 🤍\n\nPuedes retomarlo cuando quieras, justo donde quedaste.\n\nNo lo dejes pasar: vale la pena terminar lo que empezaste 💪\n\nEstaremos al tanto de ti. Si necesitas algo, escríbenos.'});
+/* 8-dic (Juan): mensajes del diagrama de acompañamiento de Metanoia. VERSION marca la carga única de estos textos en la nube:
+   se guardan una sola vez, dejando el texto que había en «textoAnterior»; de ahí en adelante manda lo que se edite en el panel. */
+var VERSION='2026-12-08';
+var NUEVOS=[
+ {
+  "id": "alerta-sin-entrar",
+  "clase": "acompanamiento",
+  "titulo": "No ha entrado · el lunes siguiente",
+  "estado": "aprobado",
+  "texto": "Hoy puede ser tu Día 1 🙌\n\nTu acceso a *Protocolo Metanoia* ya está listo. Empieza esta semana y camina con nosotros.\n\nSi tienes algún problema para entrar, cuéntanos y te ayudamos 🤍",
+  "cuando": {
+   "alerta": "sin_entrar"
+  }
+ },
+ {
+  "id": "alerta-sin-entrar-mitad",
+  "clase": "acompanamiento",
+  "titulo": "No ha entrado · a la mitad",
+  "estado": "aprobado",
+  "texto": "Te esperamos en *Protocolo Metanoia* 👀\n\nTodavía no has entrado y no queremos que te lo pierdas. Estás a tiempo: empiezas desde el *Día 1*. ¿Arrancas esta semana?\n\n¿Algo te ha frenado? Cuéntanos 🤍",
+  "cuando": {
+   "alerta": "sin_entrar_mitad"
+  }
+ },
+ {
+  "id": "alerta-nunca-final",
+  "clase": "acompanamiento",
+  "titulo": "No ha entrado · a las cuatro semanas",
+  "estado": "aprobado",
+  "texto": "Las cuatro semanas pasaron y no queremos que te quedes sin vivirlo 🤍\n\nTienes acceso durante *un año*, pero no lo dejes para después: tu *Día 1* te está esperando. ¿Empiezas esta semana?\n\nSi algo te ha frenado, cuéntanos y te ayudamos 💪",
+  "cuando": {
+   "alerta": "nunca_final"
+  }
+ },
+ {
+  "id": "alerta-atrasado-dia1",
+  "clase": "acompanamiento",
+  "titulo": "Atrasado sin ninguna lección",
+  "estado": "aprobado",
+  "texto": "Vimos que ya entraste a *Protocolo Metanoia*, pero todavía no has hecho tu primera lección.\n\n¿Algo no se entendió o te faltó tiempo? Cuéntanos, queremos ayudarte 🤍",
+  "cuando": {
+   "alerta": "atrasado_sin_avance"
+  }
+ },
+ {
+  "id": "alerta-atrasado",
+  "clase": "acompanamiento",
+  "titulo": "Atrasado con lecciones",
+  "estado": "aprobado",
+  "texto": "¡Ya llevas *[N_DIAS]* de camino! 👏\n\nTe espera el *Día [D]*. Sigue adelante, no pierdas el ritmo 💪",
+  "cuando": {
+   "alerta": "atrasado"
+  }
+ },
+ {
+  "id": "alerta-retomar-dia1",
+  "clase": "acompanamiento",
+  "titulo": "Desconectado sin ninguna lección",
+  "estado": "aprobado",
+  "texto": "Queremos saber de ti 🤍\n\nPasó una semana desde que entraste y tu *Día 1* te sigue esperando.\n\n¿Pasó algo? Cuéntanos y te ayudamos a arrancar.",
+  "cuando": {
+   "alerta": "retomar_sin_avance"
+  }
+ },
+ {
+  "id": "alerta-retomar",
+  "clase": "acompanamiento",
+  "titulo": "Desconectado con lecciones",
+  "estado": "aprobado",
+  "texto": "Queremos saber de ti 🤍\n\nYa cerraste *[N_DIAS]* y hace una semana que no avanzas. ¿Pasó algo? Cuéntanos y te ayudamos.\n\nRetomas justo donde quedaste, en el *Día [D]*.",
+  "cuando": {
+   "alerta": "retomar"
+  }
+ },
+ {
+  "id": "alerta-volvio",
+  "clase": "acompanamiento",
+  "titulo": "Volvió después de desconectarse",
+  "estado": "aprobado",
+  "texto": "¡Qué bueno verte de vuelta! 🙌\n\nVas en el *Día [D]*. Un paso a la vez.",
+  "cuando": {
+   "alerta": "volvio"
+  }
+ },
+ {
+  "id": "alerta-ultimo",
+  "clase": "acompanamiento",
+  "titulo": "Desconectado · a las cuatro semanas",
+  "estado": "aprobado",
+  "texto": "Ya recorriste una parte y vale la pena terminar lo que empezaste 💪\n\nTu acceso dura *un año* y retomas justo donde quedaste, pero no lo dejes para después. ¿Haces tu siguiente día esta semana?\n\nEstamos pendientes de ti. Si necesitas algo, escríbenos 🤍",
+  "cuando": {
+   "alerta": "ultimo"
+  }
+ },
+ {
+  "id": "alerta-mes",
+  "clase": "acompanamiento",
+  "titulo": "Pasó el mes y sigue caminando",
+  "estado": "aprobado",
+  "texto": "Ya pasaron las cuatro semanas y sigues caminando 👏\n\nLlevas *[N_DIAS]* y te faltan *[FALTAN]*. Estás más cerca de lo que crees.\n\nTu acceso dura *un año*, pero no esperes tanto: no aflojes ahora 💪",
+  "cuando": {
+   "alerta": "mes"
+  }
+ },
+ {
+  "id": "alerta-pausa",
+  "clase": "acompanamiento",
+  "titulo": "En pausa (dos semanas quieto)",
+  "estado": "aprobado",
+  "texto": "Hace un tiempo no te vemos por aquí 🤍\n\nYa llevas *[N_DIAS]* y te faltan *[FALTAN]*. No dejes que se enfríe: ¿retomas esta semana?\n\nSi algo te está frenando, cuéntanos.",
+  "cuando": {
+   "alerta": "pausa"
+  }
+ },
+ {
+  "id": "alerta-ano",
+  "clase": "acompanamiento",
+  "titulo": "Un mes antes de cumplir el año",
+  "estado": "aprobado",
+  "texto": "Te queda *un mes* de acceso a *Protocolo Metanoia* ⏳\n\nTe faltan *[FALTAN]*. Todavía estás a tiempo, y nos encantaría verte llegar 💪",
+  "cuando": {
+   "alerta": "ano"
+  }
+ },
+ {
+  "id": "cierre-curso",
+  "clase": "acompanamiento",
+  "titulo": "Terminó el curso",
+  "estado": "aprobado",
+  "texto": "Hola, [nombre] 🎉\n\n🏔️ *¡Terminaste Protocolo Metanoia!*\n\nFueron 20 días: reemplazar, reentrenar, replantear y recuperar. No es poca cosa 👏\n\nMetanoia es un cambio de mente, y eso no termina hoy: se sigue practicando.\n\nAntes de pasar la página, vuelve a tu Bitácora y pregúntate: *¿qué cambió en mi manera de pensar?* Si quieres contármelo, me encantará leerte 🤍\n\nPronto te contamos el siguiente paso.",
+  "cuando": {
+   "evento": "curso_cerrado"
+  },
+  "personal": true
+ }
+];
+/* Cada mensaje cargado queda marcado con «rev»: las reglas de la base solo dejan cambiar «mensajes», «saludo» y «editadoEnPanel». */
+function conNuevos(g){
+  if(!g||!g.mensajes)return g;
+  NUEVOS.forEach(function(n){var m=g.mensajes.find(function(x){return x.id===n.id});
+    if(!m){g.mensajes.push(Object.assign({rev:VERSION},n));g.porGuardar=true}
+    else if(m.rev!==VERSION){if(m.texto&&m.texto!==n.texto)m.textoAnterior=m.texto;Object.assign(m,n,{rev:VERSION});g.porGuardar=true}});
   return g}
+async function guardarTextosNuevos(g){
+  if(!g||!g.porGuardar||!esAdmin())return;
+  try{await db.collection('guiones').doc(CURSO).update({mensajes:g.mensajes,saludo:g.saludo||'Hola, [nombre] 👋',editadoEnPanel:new Date().toISOString()});g.porGuardar=false}
+  catch(e){console.error(e)}}
 
 /* ---------- Estado de cada persona (solo hitos, nunca Bitácora) ---------- */
 function analizar(p){
@@ -475,6 +632,7 @@ function analizar(p){
   r.sinActividadH=r.actividad?habilesEntre(r.actividad,Date.now()):null;
   r.calDia=(a&&a.inicio)?Math.min(20,habiles(fromIso(a.inicio),Date.now())):0;
   r.atraso=(r.entro&&!r.terminado)?Math.max(0,r.calDia-r.va):0;
+  if(GC===CURSO){r.plan=true;return planMetanoia(p,r,cs,ultR)}
   r.situacion=!r.entro?'sin_entrar':r.terminado?'termino':(r.sinActividadH!=null?r.sinActividadH>=5:r.atraso>=3)?'retomar':'al_dia'; /* «Se desconectó» = 5+ días hábiles sin entrar; quien entra pero va atrasado queda «Atrasado» */
   r.hoy=r.situacion==='al_dia'?mensajeDeHoy(r):null;
   if(r.hoy&&!listo(r.hoy))r.hoy=null;
@@ -507,7 +665,79 @@ function analizar(p){
   r.tocaHoy=(r.hoy&&!r.hoyEnviado&&!r.hoyYa)?r.hoy:(r.accionPendiente?r.accion:null);
   return r;
 }
+/* ---------- Protocolo Metanoia: el recorrido aprobado (8-dic) ---------- */
+function sumar(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function lunesSiguiente(d){return sumar(d,((8-d.getDay())%7)||7)}
+function diaFecha(d){return DIAS[d.getDay()].toLowerCase()+' '+fechaCorta(d.getTime())}
+function planMetanoia(p,r,cs,ultR){
+  var a=p.avance,hoy=d0(Date.now()),t=hoy.getTime();
+  var env=function(ids){ids=[].concat(ids);return cs.find(function(c){return c.tipo==='enviado'&&ids.indexOf(c.mensaje)>=0})};
+  var cierres=Object.keys(r.cierre).map(function(k){return r.cierre[k]}).filter(function(x){return typeof x==='number'});
+  var ultLec=cierres.length?Math.max.apply(null,cierres):0;
+  var ini=a&&a.inicio?fromIso(a.inicio):null,mes=ini?sumar(ini,28):null;
+  var base=p.ingreso?fromIso(p.ingreso):ini,anio=base?new Date(base.getFullYear()+1,base.getMonth(),base.getDate()):null;
+  var id=null,despues='';
+  r.recien=!r.entro&&!!p.ingreso&&habiles(sumar(fromIso(p.ingreso),1),Date.now())<2;
+  var aviso=env(['alerta-retomar','alerta-retomar-dia1']);
+  r.avisoMs=aviso?aviso.ms:null;
+  var fin=env(ULTIMO);r.ultimoMs=fin?fin.ms:null;r.ultimoDesde=mes?mes.getTime():null;
+  if(!a){
+    r.situacion='sin_entrar';
+    var lun=p.ingreso?lunesSiguiente(fromIso(p.ingreso)):null;
+    if(r.recien&&!env('bienvenida'))id='bienvenida';
+    else if(!lun)id='alerta-sin-entrar';
+    else if(t>=sumar(lun,28).getTime()){id='alerta-nunca-final';despues='Si sigue sin entrar, solo queda el recordatorio de un mes antes del año.'}
+    else if(t>=sumar(lun,14).getTime()){id='alerta-sin-entrar-mitad';despues='Si sigue sin entrar, el '+diaFecha(sumar(lun,28))+' le toca el siguiente.'}
+    else if(t>=lun.getTime()){id='alerta-sin-entrar';despues='Si sigue sin entrar, el '+diaFecha(sumar(lun,14))+' le toca el siguiente.'}
+    else despues='Si no entra, el '+diaFecha(lun)+' le toca el primer aviso.';
+  }else if(r.terminado){r.situacion='termino';id='cierre-curso'}
+  else{
+    var sinLec=habilesEntre(ultLec||(ini?ini.getTime():Date.now()),Date.now());
+    var volvio=aviso&&ultLec>aviso.ms&&!env('alerta-volvio');
+    if(mes&&t>=mes.getTime()){
+      var antes=cierres.filter(function(x){return x<mes.getTime()}),ref=antes.length?Math.max.apply(null,antes):ini.getTime();
+      var caido=habilesEntre(ref,mes.getTime())>=5;
+      if(caido&&ultLec<mes.getTime()){r.situacion='retomar';id=ULTIMO;despues='Ya no se le insiste; queda el recordatorio de un mes antes del año.'}
+      else if(sinLec>=10){r.situacion='pausa';id='alerta-pausa';despues='Está en pausa; queda el recordatorio de un mes antes del año.'}
+      else{r.situacion='ritmo';if(!caido)id='alerta-mes';despues='Va a su ritmo.'}
+    }else if(r.atraso>=3&&sinLec>=5){
+      r.situacion='retomar';id=aviso?aviso.mensaje:(r.cerrados?'alerta-retomar':'alerta-retomar-dia1');
+      despues=mes?'Si no vuelve, el '+diaFecha(mes)+' le toca el último mensaje.':'';
+    }else{
+      r.situacion=r.atraso>=3?'atrasado':'al_dia';
+      if(volvio)id='alerta-volvio';
+      else if(r.situacion==='atrasado'&&!aviso){var ya=env(['alerta-atrasado','alerta-atrasado-dia1']);id=ya?ya.mensaje:(r.cerrados?'alerta-atrasado':'alerta-atrasado-dia1')}
+    }
+  }
+  if(!r.terminado&&anio){
+    if(t>=anio.getTime()){id=null;despues='Ya se cumplió su año de acceso.'}
+    else if(t>=sumar(anio,-30).getTime()&&!env('alerta-ano'))id='alerta-ano';
+  }
+  /* si respondió a un aviso, el panel calla hasta que vuelva a cerrar una lección */
+  var auto=cs.find(function(c){return c.tipo==='enviado'&&/^alerta-/.test(c.mensaje)});
+  r.respondio=!!(auto&&ultR&&ultR.ms>auto.ms&&!(ultLec>ultR.ms));
+  if(r.respondio&&id!=='cierre-curso'){id=null;despues='Te respondió: el panel no le manda más avisos. Escríbele tú.'}
+  var bienvenida={id:'bienvenida',titulo:'Bienvenida',estado:'aprobado',texto:'-',personal:true};
+  var hecho=function(x){return x==='bienvenida'?bienvenida:msg(x)};
+  r.accion=id?hecho(id):null;if(r.accion&&!listo(r.accion))r.accion=null;
+  r.accionPendiente=!!r.accion&&!env(r.accion.id);
+  r.hoy=(r.situacion==='al_dia'||r.situacion==='atrasado')?mensajeDeHoy(r):null;if(r.hoy&&!listo(r.hoy))r.hoy=null;
+  r.hoyEnviado=!!(r.hoy&&cs.some(function(c){return c.tipo==='enviado'&&c.mensaje===r.hoy.id&&haceDias(c.ms)===0}));
+  var yaE=(r.hoy&&!r.hoyEnviado)?env(r.hoy.id):null;r.hoyYa=yaE?yaE.ms:null;
+  r.tocaHoy=r.accionPendiente?r.accion:(r.hoy&&!r.hoyEnviado&&!r.hoyYa?r.hoy:null);
+  /* nunca dos mensajes el mismo día */
+  var deHoy=cs.find(function(c){return c.tipo==='enviado'&&c.mensaje!==PALABRAS&&haceDias(c.ms)===0});
+  r.accionHoy=false;
+  if(deHoy){r.tocaHoy=null;if(!r.hoyEnviado){var m=hecho(deHoy.mensaje);if(m){r.accion=m;r.accionHoy=true}}}
+  var cierre=r.terminado?env('cierre-curso'):null;r.cierreMs=cierre?cierre.ms:null;
+  if(cierre&&!r.enviado[NDIAS]){r.enviado[NDIAS]=cierre.ms;r.cierreEnDia=true}
+  var ultimoEnv=r.accion&&env(r.accion.id);
+  r.porque=(ultimoEnv?'«'+tituloMsg(r.accion)+'» ya se le envió el '+fechaCorta(ultimoEnv.ms)+'. ':'')+despues;
+  r.reenviar=ultimoEnv?r.accion:null;
+  return r;
+}
 function porQueNo(r){
+  if(r.porque)return r.porque;
   if(r.ultimoMs)return'El último mensaje ya se le envió el '+fechaCorta(r.ultimoMs)+'. El panel no le insiste más.';
   var t='«Queremos saber de ti» ya se le envió el '+fechaCorta(r.avisoMs)+'; no se repite.';
   if(r.respondio)return t+' Te respondió después.';
@@ -524,6 +754,9 @@ function situacionTxt(r){
   if(r.situacion==='sin_entrar')return['No ha entrado','mal'];
   if(r.situacion==='termino')return['Terminó','ok'];
   if(r.situacion==='retomar')return['Se desconectó','alerta'];
+  if(r.situacion==='ritmo')return['A su ritmo','oro'];
+  if(r.situacion==='pausa')return['En pausa','alerta'];
+  if(r.situacion==='al_dia'&&r.plan)return['Al día','ok'];
   if(r.atraso>0)return['Atrasado '+dias(r.atraso),'alerta'];
   return['Al día','ok'];
 }
@@ -563,7 +796,7 @@ function inscDe(uid){return S.personas.filter(function(x){return x.uid===uid})}
 function pareja(p){return p.pareja?porUid(p.pareja,p.curso):null}
 function tieneWa(p){return!!String(p&&p.whatsapp||'').replace(/\D/g,'')}
 function rellenar(t,p,extra){var r=p.r||{cerrados:0,va:1};
-  t=String(t||'').split('[nombre]').join(primerNombre(p)).split('[N_DIAS]').join(dias(r.cerrados)).split('[N]').join(String(r.cerrados)).split('[D]').join(String(r.va));
+  t=String(t||'').split('[nombre]').join(primerNombre(p)).split('[N_DIAS]').join(dias(r.cerrados)).split('[FALTAN]').join(dias(Math.max(0,NDIAS-r.cerrados))).split('[N]').join(String(r.cerrados)).split('[D]').join(String(r.va));
   if(extra)Object.keys(extra).forEach(function(k){t=t.split('['+k+']').join(extra[k])});return t}
 function saludo(p){return rellenar(G().saludo||'Hola, [nombre] 👋',p)}
 function textoWa(m,p,extra){if(m&&m.id==='bienvenida')return textoBienvenida(p.curso||CURSO,primerNombre(p),p.correo,quienAcompana(p));if(!listo(m))return saludo(p);if(m.personal)return rellenar(m.texto,p,extra);return saludo(p)+'\n\n'+rellenar(m.texto,p,extra)}
@@ -611,8 +844,8 @@ var TIENDA=function(c){return'<svg width="24" height="22" viewBox="0 0 24 22" ar
 function cursoDe(p){return p.curso||CURSO}
 function nombreCurso(id){return CURSOS[id]?((S.guiones[id]&&S.guiones[id].nombre)||CURSOS[id].nombre):id}
 function espera(p){return!!(p.r.tocaHoy||p.r.esperaRespuesta)}
-function orden(p){var r=p.r;if(r.esperaRespuesta)return 0;if(r.situacion==='retomar')return 1;if(r.situacion==='sin_entrar')return 2;if(r.situacion==='termino')return 3;return 4}
-function motivo(p){var r=p.r;if(r.esperaRespuesta)return'Te respondió';if(r.recien)return'Recién aprobado';if(r.situacion==='retomar')return r.sinActividad!=null?'Hace '+dias(r.sinActividad)+' no camina':'Se desconectó';if(r.situacion==='sin_entrar')return'Aún no ha entrado';if(r.situacion==='termino')return'¡Llegó a la cima!';return'Su mensaje de hoy'}
+function orden(p){var r=p.r;if(r.esperaRespuesta)return 0;if(r.situacion==='retomar')return 1;if(r.situacion==='sin_entrar')return 2;if(r.situacion==='atrasado'||r.situacion==='pausa')return 2;if(r.situacion==='termino')return 3;return 4}
+function motivo(p){var r=p.r;if(r.esperaRespuesta)return'Te respondió';if(r.recien)return'Recién aprobado';if(r.situacion==='retomar')return r.sinActividad!=null?'Hace '+dias(r.sinActividad)+' no camina':'Se desconectó';if(r.situacion==='sin_entrar')return'Aún no ha entrado';if(r.situacion==='atrasado')return'Va atrasado '+dias(r.atraso);if(r.situacion==='pausa')return'Está en pausa';if(r.situacion==='ritmo')return'Va a su ritmo';if(r.situacion==='termino')return r.plan?'¡Llegó al campamento!':'¡Llegó a la cima!';return'Su mensaje de hoy'}
 function cola(){return S.personas.filter(espera).sort(function(a,b){return orden(a)-orden(b)})}
 function cuantasPersonas(L){var u={};L.forEach(function(p){u[p.uid]=1});return Object.keys(u).length}
 function pintarCursos(){
@@ -656,7 +889,7 @@ function pintarCurso(){
   $('campamentos').innerHTML=semanas(S.curso).map(function(n,i){var c=todos.filter(function(p){return p.r.entro&&!p.r.terminado&&Math.ceil(p.r.va/5)===i+1}).length;
     return'<div style="--c:'+SEMC[i]+'"><span class="tienda">'+TIENDA(SEMC[i])+'</span><b>'+esc(n)+'</b><small>'+c+' aquí</small></div>'}).join('');
   var n=function(f){return todos.filter(function(p){return coincide(p,f)}).length};
-  $('resumen').innerHTML=[['Al día','al_dia'],['Atrasados','atrasado'],['Desconectados','retomar'],['No han entrado','sin_entrar'],['Terminaron','termino'],['Mensaje hoy','hoy']].map(function(c){return'<span class="cifra"><b>'+n(c[1])+'</b>'+c[0]+'</span>'}).join('');
+  $('resumen').innerHTML=[['Al día','al_dia'],['Atrasados','atrasado'],['Desconectados','retomar'],['No han entrado','sin_entrar'],['A su ritmo','ritmo'],['En pausa','pausa'],['Terminaron','termino'],['Mensaje hoy','hoy']].map(function(c){return'<span class="cifra"><b>'+n(c[1])+'</b>'+c[0]+'</span>'}).join('');
   $('cuenta').textContent=L.length===todos.length?todos.length+' personas':'Mostrando '+L.length+' de '+todos.length;
   $('tabla').innerHTML=L.map(function(p){var r=p.r,s=situacionTxt(r),ht=hoyTxt(r);
     return'<li class="avance" data-fila="'+esc(p.uid)+'"><button type="button" class="ren" data-uid="'+esc(p.uid)+'" data-c="'+esc(p.curso)+'">'+avatar(p)+'<span class="t"><span class="cab-f"><b>'+esc(nombreDe(p))+'</b><span class="chip '+s[1]+'">'+esc(s[0])+'</span></span><span class="cri">'+(r.entro?(r.terminado?'Cerró los 20':'Va en el Día '+r.va+' · '+r.cerrados+'/20'):'Sin empezar')+'</span></span><span class="go" aria-hidden="true">›</span></button>'+fila(p)+(ht?'<p class="hoy-f">'+ht+'</p>':'')+'</li>'}).join('')||'<li class="vacio">Nadie con ese nombre o situación.</li>';
@@ -692,14 +925,15 @@ function abrirFicha(uid,curso){
   var h='<div class="pant">'+paisajeFicha('ligero/linterna.webp','80% 60%',pend.length?(pend.length===1?'1 más te espera hoy':pend.length+' más te esperan hoy'):'Acompañar',esc(nombreDe(p)),esc(nombreCurso(cursoDe(p)))+(r.entro?(r.terminado?' · Terminó':' · Día '+r.va+' de 20'):''))+'<div class="panel">';
   h+='<p><span class="chip '+s[1]+'">'+esc(s[0])+'</span>'+(r.esperaRespuesta?' · <span class="chip oro">Te respondió</span>':'')+(r.actividad?' <span class="ins">· última actividad '+hace(r.sinActividad)+'</span>':'')+'</p>';
   if(enviado)h+='<div class="hecho"><div class="eye">Enviado hoy</div><h2>Una luz más en el <span class="oro">camino.</span></h2>'+(sig?'<div class="acc"><button type="button" class="cta" data-acompanar="'+esc(sig.uid)+'" data-c="'+esc(sig.curso)+'">Seguir con '+esc(primeroDe(sig))+' →</button></div>':'<p class="porque cri">Ya no queda nadie más por hoy.</p>')+'</div>';
-  var yaA=!m&&r.situacion==='retomar'&&(r.ultimoMs||r.avisoMs)?r.accion:null;
+  var yaA=!m&&(r.plan?r.reenviar:(r.situacion==='retomar'&&(r.ultimoMs||r.avisoMs)?r.accion:null));
   var env=m&&tieneWa(p);
   if(m){h+='<p class="porque cri">'+esc(tituloMsg(m))+(r.situacion==='retomar'?' · Se desconectó: hoy no recibe la lección.':'')+'</p><div class="burbuja">'+waHtml(textoWa(m,p))+'</div>';
     if(env&&!enviado)h+='<div class="acc">'+botonEnviar(p,m,'Enviar por WhatsApp',null,null,'cta')+'</div>';
     else if(!env)h+='<div class="acc"><p class="chip alerta">Falta su WhatsApp para enviarlo.</p><button class="cta" type="button" data-hoja="'+esc(p.uid)+'" data-editar="1">Agregar su número</button></div>'}
   else if(r.hoyYa)h+='<p class="porque cri">Hoy no le toca un mensaje nuevo: «'+esc(tituloMsg(r.hoy))+'» ya se le envió el '+fechaCorta(r.hoyYa)+'. Cuando cierre ese día, le llega el siguiente.</p>';
-  else if(yaA)h+='<p class="porque cri">'+esc(porQueNo(r))+'</p>';
+  else if(yaA||(r.plan&&r.porque))h+='<p class="porque cri">'+esc(porQueNo(r))+'</p>';
   else h+='<p class="porque cri">Hoy no le toca ningún mensaje.</p>';
+  if(r.plan&&r.terminado)h+='<div class="acc"><a class="btn" href="../assets/acompanar/logro-metanoia.jpg" download="Llegaste-Protocolo-Metanoia.jpg">Descargar la imagen para adjuntar</a></div>';
   var pm=msg('pedir-numero-pareja');
   h+='<div class="opciones">'+(env&&enviado?botonEnviar(p,m,'Enviar de nuevo',null,null,'opc i-env'):'')+(yaA&&tieneWa(p)?botonEnviar(p,yaA,'Enviar de nuevo «'+tituloMsg(yaA)+'»',null,null,'opc i-env'):'')+(!m&&r.hoyYa&&tieneWa(p)?botonEnviar(p,r.hoy,'Enviar de nuevo «'+tituloMsg(r.hoy)+'»',null,null,'opc i-env'):'')+
     (!tieneWa(p)&&q&&tieneWa(q)&&listo(pm)?botonEnviar(p,pm,'Pedirle el número a '+primerNombre(q),{pareja:primerNombre(p)},q,'opc i-env'):'')+
@@ -806,10 +1040,18 @@ function repintar(){pintarCursos();if(S.curso)pintarCurso();pintarPersonas();if(
 
 /* ---------- Vista «Personas»: cada persona una vez, con el curso (o los cursos) en que está ---------- */
 function personasUnicas(){var m={},L=[];S.personas.forEach(function(p){if(!m[p.uid]){m[p.uid]={p:p,ins:[]};L.push(m[p.uid])}m[p.uid].ins.push(p)});return L}
+/* «Les toca mensaje hoy», separado (8-dic) */
+function grupoHoy(r){var id=r.tocaHoy.id;
+  if(/^(dia|sabado)-/.test(id))return'leccion';
+  if(id==='bienvenida'||/^alerta-sin-entrar/.test(id))return'sin_entrar';
+  if(/^alerta-(atrasado|volvio|mes)/.test(id))return'atrasado';
+  if(/^alerta-(retomar|pausa)/.test(id))return'desconectado';
+  return'final'}
 function coincide(p,f){var r=p.r;
-  if(f==='al_dia')return r.situacion==='al_dia'&&!r.atraso;
-  if(f==='atrasado')return r.situacion==='al_dia'&&r.atraso>0;
+  if(f==='al_dia')return r.situacion==='al_dia'&&(r.plan||!r.atraso);
+  if(f==='atrasado')return r.situacion==='atrasado'||(!r.plan&&r.situacion==='al_dia'&&r.atraso>0);
   if(f==='hoy')return!!r.tocaHoy;
+  if(f.indexOf('hoy_')===0)return!!r.tocaHoy&&grupoHoy(r)===f.slice(4);
   if(f==='respondio')return r.esperaRespuesta;
   if(f)return r.situacion===f;return true}
 function pintarPersonas(){
@@ -834,8 +1076,8 @@ function pintarPersonas(){
 function cuandoTxt(m){var c=m.cuando||{};
   if(c.tipo==='dia')return'Día '+c.dia+(c.hora?' · '+c.hora:'');
   if(c.tipo==='sabado')return'Sábado de la semana '+c.semana+' · solo a quien va atrasado';
-  if(c.alerta==='sin_entrar')return'A quien tiene acceso y no ha entrado';
-  if(c.alerta==='retomar')return'A quien se desconectó y ya había cerrado días';
+  var A={"sin_entrar":"El lunes siguiente a la aprobación, si no ha entrado","sin_entrar_mitad":"A la mitad de las cuatro semanas, si sigue sin entrar","nunca_final":"A las cuatro semanas, si nunca entró","atrasado_sin_avance":"Con 3 días de atraso y ninguna lección","atrasado":"Con 3 días de atraso","volvio":"Cuando vuelve después del aviso de desconexión","mes":"Pasaron las cuatro semanas y sigue haciendo lecciones","pausa":"Después del mes, con dos semanas quieto","ano":"Un mes antes de cumplir el año, si no ha terminado"};if(A[c.alerta])return A[c.alerta];
+  if(c.alerta==='retomar')return'A quien lleva una semana sin lecciones y ya había hecho alguna';
   if(c.alerta==='retomar_sin_avance')return'A quien entró pero no cerró ningún día';
   if(c.alerta==='ultimo')return'Una sola vez: el lunes después de sus cuatro semanas, si sigue sin volver ni responder';
   if(c.evento==='curso_cerrado')return'Al terminar los 20 días';
@@ -849,7 +1091,7 @@ function editor(m){var id='ed-'+m.id,k=marca(m);
 function pintarMensajes(){if(!esAdmin())return;GC=S.msgCurso;var M=(G().mensajes||[]),v=$('p-mensajes');
   var sel='<label class="sr" for="mcurso">Curso</label><select id="mcurso">'+Object.keys(CURSOS).map(function(id){return'<option value="'+esc(id)+'"'+(id===S.msgCurso?' selected':'')+'>'+esc(nombreCurso(id))+'</option>'}).join('')+'</select>';
   if(!S.guiones[S.msgCurso]){v.innerHTML=sel+'<p class="vacio">Este curso todavía no tiene mensajes de acompañamiento. Cuando Juan los escriba y se carguen, aparecen aquí para editarlos.</p>';return}
-  var ayuda='<p class="ayuda">En WhatsApp: <code>*negrita*</code> y <code>_cursiva_</code>. Se reemplazan solos: <code>[nombre]</code> (su primer nombre), <code>[D]</code> (el día en que va), <code>[N_DIAS]</code> (días cerrados, p. ej. «1 día» o «6 días») y <code>[pareja]</code>. Lo que guardes aquí se usa de inmediato.</p>';
+  var ayuda='<p class="ayuda">En WhatsApp: <code>*negrita*</code> y <code>_cursiva_</code>. Se reemplazan solos: <code>[nombre]</code> (su primer nombre), <code>[D]</code> (el día en que va), <code>[N_DIAS]</code> (días cerrados, p. ej. «1 día» o «6 días») <code>[FALTAN]</code> (los días que le faltan) y <code>[pareja]</code>. Lo que guardes aquí se usa de inmediato.</p>';
   var antes=0,lec=M.filter(function(m){return clase(m)==='leccion'}).map(function(m){var s=marca(m).s,t='';if(s&&s!==antes){antes=s;t='<p class="semana" style="--c:'+SEMC[s-1]+'">Semana '+s+' · '+esc(semanas(S.msgCurso)[s-1])+'</p>'}return t+editor(m)}).join('');
   v.innerHTML=sel+'<h2 class="sec">En cada lección <small>los recibe quien va al día</small></h2>'+ayuda+
     '<details class="editor" id="m-saludo"><summary><span class="num">S</span><h3>Saludo<span class="cuando">Va antes de cada mensaje de lección</span></h3><span class="go" aria-hidden="true">›</span></summary><div class="cuerpo"><label class="sr" for="ed-saludo">Saludo</label><textarea id="ed-saludo" style="min-height:70px">'+esc(G().saludo||'')+'</textarea><div class="acc"><button class="cta" type="button" data-guardar-msg="__saludo">Guardar</button></div></div></details>'+lec+
@@ -1354,7 +1596,7 @@ async function iniciar(){
     await Promise.all(Object.keys(CURSOS).map(async function(cid){
       try{var g=await db.collection('guiones').doc(cid).get();S.guiones[cid]=g.exists?g.data():null}catch(e){S.guiones[cid]=null}}));
     if(!S.guiones[CURSO])S.guiones[CURSO]={saludo:'Hola, [nombre] 👋',mensajes:[]};
-    conUltimo(S.guiones[CURSO]);
+    conNuevos(S.guiones[CURSO]);await guardarTextosNuevos(S.guiones[CURSO]);
     await cargarTodo();
     $('cabecera').hidden=false;$('yoNombre').textContent=u.nombre||'';$('yoRol').textContent=esAdmin()?'Todos':((S.equipo.grupos||[]).map(function(g){return(S.grupos[g]&&S.grupos[g].nombre)||g}).join(', '));
     $('t-mensajes').hidden=!esAdmin();$('t-inscritos').hidden=$('t-precios').hidden=$('t-equipo').hidden=!esAdmin();
