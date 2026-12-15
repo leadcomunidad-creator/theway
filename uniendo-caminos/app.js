@@ -311,6 +311,7 @@
     return '<header class="ub">' + (op.volver ? '<button class="ub-mm" data-ir="inicio">‹ Salir de la cita</button>' : '<a class="ub-mm" href="../mi-mapa/">‹ Mi Mapa</a>') +
       '<div class="ub-t"><b>Uniendo Caminos</b><small>' + esc(sub) + '</small></div>' +
       (op.sinMenu ? '' : '<nav class="ub-tabs" aria-label="Secciones del curso">' + tabs.map(function (t) { return '<button data-ir="' + t[0] + '"' + (t[0] === act ? ' aria-current="page"' : '') + '>' + I2[t[2]] + t[1] + '</button>'; }).join('') + '</nav>') +
+      (op.sinMenu || op.volver || !st.persona ? '' : '<nav class="forma" aria-label="Forma de ver el curso"><button data-ir="ebook">' + I2.libro + 'eBook</button><span aria-current="page">App</span></nav>') +
       (op.sinMenu || !st.persona ? '' : '<div class="duo only-dd" title="' + (o ? 'Unidos' : 'Aún sin unir') + '"><span class="av yo">' + inicial(primerNombre(st.u)) + '</span><span class="lk"></span><span class="av el"' + (o ? '' : ' style="opacity:.35"') + '>' + (o ? inicial(o.nombre) : '?') + '</span><span class="nm only-d"><b>' + esc(primerNombre(st.u)) + (o ? ' y ' + esc(o.nombre) : '') + '</b>' + (o ? 'Unidos' : 'Falta tu pareja') + '</span></div>') +
       (op.sinMenu ? '' : '<button class="ib" data-ir="mas" aria-label="Más: pareja, inventario y PIN">' + I2.aj + '</button>') + '</header>';
   }
@@ -405,6 +406,7 @@
       '<h1>' + inline(titDia(n)) + '</h1><div class="eye" style="position:relative">' + esc(fl) + '</div>' +
       '<div class="meta"><span class="modo' + (jj.modo === 'pareja' ? ' par' : '') + '">' + I2[MODO2[jj.modo][1]] + MODO2[jj.modo][0] + '</span>' + (mins ? '<span class="modo">' + I2.reloj + mins[1] + ' minutos</span>' : '') + '</div>' +
       '<div class="hoy-pr" style="--p:' + (L.length ? Math.round(100 * hechos / L.length) : 0) + '%"><span class="bar"><i></i></span><small>' + hechos + ' de ' + L.length + ' pasos</small></div>' + cta +
+      '<button class="btn sec w abre-eb" data-ir="ebook" data-n="' + n + '">' + I2.libro + 'Leer y escuchar en el eBook</button>' +
       (tiles ? '<div class="pasos">' + tiles + '</div>' : '') + '</section>';
   }
   function pantallaInicio() {
@@ -763,7 +765,22 @@
   function conservando(fn) { var y = window.scrollY; fn(); window.scrollTo(0, y); }
   async function cargar(n) { if (!st.jor[n]) { pantallaCargando(); st.jor[n] = await P.jornada(n); } }
   function marcarHash(h) { try { history.replaceState(null, '', location.pathname + (h ? '#' + h : '')); } catch (e) { } }
+  /* ---------- eBook: el mismo curso en forma de libro, encima de la app (la sesión y el PIN siguen abiertos) ---------- */
+  var ebook = null;
+  function abrirEbook(n) {
+    if (ebook) return;
+    ebook = document.createElement('iframe');
+    ebook.className = 'ebook'; ebook.title = 'eBook de Uniendo Caminos'; ebook.allow = 'autoplay; fullscreen; screen-wake-lock';
+    ebook.src = 'libro/index.html' + (n ? '?dia=' + Number(n) : '');
+    document.body.appendChild(ebook); document.documentElement.classList.add('con-ebook'); ebook.focus();
+    try { history.pushState({ ebook: 1 }, '', location.href); } catch (e) { }
+  }
+  function quitarEbook() { if (!ebook) return; ebook.remove(); ebook = null; document.documentElement.classList.remove('con-ebook'); }
+  window.addEventListener('popstate', quitarEbook);   /* el botón «atrás» del celular vuelve a la app */
+  window.UC_EBOOK = { cerrar: function () { var puesto = history.state && history.state.ebook; quitarEbook(); if (puesto) history.back(); } };
+
   async function ir(vista, n, paso) {
+    if (vista === 'ebook') return abrirEbook(n);
     try {
       var tt = { inicio: 'Hoy', camino: 'Sus caminos', pacto: 'El Pacto', mas: 'Más', cita: 'La cita', jornada: 'Día ' + n };
       if (vista === 'inicio' || vista === 'camino' || vista === 'pacto' || vista === 'mas') {
