@@ -69,7 +69,7 @@
   }
   function pinValido(p) { return typeof p === 'string' && p.length >= 6 && p.length <= 40; }
   function codigoBonito(c) { return c.slice(0, 5) + '-' + c.slice(5); }
-  function pintar(html) { $app.innerHTML = html; window.scrollTo(0, 0); }
+  function pintar(html) { if (window.UC_VOZ) UC_VOZ.para(); $app.innerHTML = html; window.scrollTo(0, 0); }
   function estadoGuardado(txt) { var e = document.getElementById('guardado'); if (e) e.textContent = txt; }
   /* ---------- pantallas de entrada ---------- */
   function pantallaCargando(t) { pintar('<div class="centro"><div class="giro" aria-hidden="true"></div><p>' + esc(t || 'Abriendo el curso…') + '</p></div>'); }
@@ -82,22 +82,12 @@
     return '<g><animateMotion dur="4.6s" fill="freeze" calcMode="linear" keyTimes="0;0.3;1" keyPoints="0;0;1" path="' + ruta + '"/>' +
       '<g>' + persona(color) + '<animateTransform attributeName="transform" type="scale" values="1.25;1.25;0.78" keyTimes="0;0.3;1" dur="4.6s" fill="freeze"/></g></g>';
   }
-  var CAMINOS = '<svg class="caminos" viewBox="0 0 400 236" role="img" aria-label="Dos personas, cada una por su camino, se encuentran y siguen juntas por un solo camino hacia el amanecer">' +
-    '<defs><radialGradient id="luz" cx="50%" cy="100%" r="62%"><stop offset="0" stop-color="#FFE3A6" stop-opacity=".95"/><stop offset=".55" stop-color="#F6C46A" stop-opacity=".3"/><stop offset="1" stop-color="#F6C46A" stop-opacity="0"/></radialGradient>' +
-    '<linearGradient id="uno" gradientUnits="userSpaceOnUse" x1="0" y1="146" x2="0" y2="80"><stop offset="0" stop-color="#2AB3B1"/><stop offset="1" stop-color="#F3C877"/></linearGradient>' +
-    '<clipPath id="revela"><rect x="0" y="236" width="400" height="0"><animate attributeName="y" values="236;236;78" keyTimes="0;0.08;1" dur="2.6s" fill="freeze"/><animate attributeName="height" values="0;0;158" keyTimes="0;0.08;1" dur="2.6s" fill="freeze"/></rect></clipPath></defs>' +
-    '<g opacity="0"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.6;1" dur="5.6s" fill="freeze"/><path d="M56 80 A144 74 0 0 1 344 80 Z" fill="url(#luz)"/><path d="M170 80 A30 30 0 0 1 230 80 Z" fill="#F6C46A"/></g>' +
-    '<path d="M0 80 Q 60 64 120 74 T 230 70 T 400 76 L 400 80 L 0 80 Z" fill="#CFEAE9" opacity=".8"/>' +
-    '<line x1="0" y1="80" x2="400" y2="80" stroke="#B9CACA" stroke-width="1"/>' +
-    '<g clip-path="url(#revela)">' +
-    '<path d="M8 236 C 74 210, 142 176, 190 148 L 199 143 L 197 155 C 158 182, 106 214, 64 236 Z" fill="#2AB3B1"/>' +
-    '<path d="M392 236 C 326 210, 258 176, 210 148 L 201 143 L 203 155 C 242 182, 294 214, 336 236 Z" fill="#E2A23B"/>' +
-    '<path d="M189 148 L 211 148 L 201.4 80 L 198.6 80 Z" fill="url(#uno)"/>' +
-    '</g>' +
-    caminante('a', '#0B4F51', 'M44 228 C 96 206, 152 176, 192 146') +
-    caminante('b', '#9A5B12', 'M356 228 C 304 206, 248 176, 208 146') +
-    '<line x1="196" y1="135" x2="204" y2="135" stroke="#4A5057" stroke-width="2.4" stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.85;1" dur="5s" fill="freeze"/></line>' +
-    '</svg>';
+  var CAMINOS = '<svg class="caminos" viewBox="0 0 400 250" role="img" aria-label="Dos personas, cada una por su camino, se encuentran y siguen juntas por un solo camino">' +
+    '<defs><clipPath id="revela"><rect x="0" y="250" width="400" height="0"><animate attributeName="y" values="250;250;94" keyTimes="0;0.08;1" dur="2.6s" fill="freeze"/><animate attributeName="height" values="0;0;156" keyTimes="0;0.08;1" dur="2.6s" fill="freeze"/></rect></clipPath></defs>' +
+    '<rect width="400" height="250" fill="#CFE8E6"/><path d="M132 96a68 58 0 0 1 136 0Z" fill="#E6B24C"/><path d="M-20 96L44 40l34 30 26-18 54 44ZM242 96l58-42 30 22 34-34 56 54Z" fill="#97A4E6"/><rect y="95" width="400" height="155" fill="#A3CC72"/>' +
+    '<g clip-path="url(#revela)"><path d="M8 250C74 220 142 188 190 160L200 154L197 168C158 196 106 226 64 250Z" fill="#6CC0C4"/><path d="M392 250C326 220 258 188 210 160L200 154L203 168C242 196 294 226 336 250Z" fill="#FF7F57"/><path d="M189 161L211 161L202 95L198 95Z" fill="#F2EDE4"/></g>' +
+    caminante('a', '#1B2145', 'M44 242 C 96 220, 152 192, 191 172') + caminante('b', '#8A3A22', 'M356 242 C 304 220, 248 192, 209 172') +
+    '<path d="M196 162h8" stroke="#1B2145" stroke-width="2.6" stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.85;1" dur="5s" fill="freeze"/></path></svg>';
   /* ===== LANDING DEL CURSO (24-nov-2026) =====
      Misma arquitectura y nivel que el landing de Metanoia (vLandingV3): portada con «‹ Mi Mapa», cifras, introducción,
      las cuatro semanas, cómo lo vivirán, una semana típica, lo que se llevarán, acompañamiento, privacidad, para quién
@@ -105,10 +95,10 @@
      colores del libro y el dibujo de dos caminos que se unen. Nada de esto copia elementos de Metanoia. */
   var WA_INSCRIBIR = 'https://wa.me/573173708570?text=' + encodeURIComponent('Hola, queremos inscribirnos en el curso prematrimonial Uniendo Caminos de THE WAY.');
   var SEMS = [
-    { n: 1, c: '#2AB3B1', t: 'El diseño', s: 'De la boda al pacto', p: 'Qué es el matrimonio según Dios, los mitos que traemos y las reglas que nunca hemos dicho. Dejar padre y madre sin dejar de honrarlos.', a: 'Acuerdo 1 · Expectativas y familias' },
-    { n: 2, c: '#E0896A', t: 'Amar de verdad', s: 'Más allá del enamoramiento', p: 'El amor que se decide y se cultiva. Cómo da y recibe amor cada uno, amor y honra, respeto y admiración, y la sexualidad según el diseño de Dios.', a: 'Acuerdo 2 · El afecto y la intimidad' },
-    { n: 3, c: '#3E8FB0', t: 'Hablar y pelear bien', s: 'La verdad dicha en amor', p: 'Escuchar de verdad, reconocer cómo nos defendemos, discutir sin herir y saber pedir perdón. Y las señales que piden ayuda.', a: 'Acuerdo 3 · Nuestro protocolo para el conflicto' },
-    { n: 4, c: '#D9962E', t: 'Un hogar con propósito', s: 'Si el Señor no edifica la casa', p: 'Liderar sin imponer, el dinero sin secretos, hijos, casa y trabajo, y una vida espiritual compartida.', a: 'El Pacto de pareja' }
+    { n: 1, c: '#E6B24C', t: 'El diseño', s: 'De la boda al pacto', p: 'Qué es el matrimonio según Dios, los mitos que traemos y las reglas que nunca hemos dicho. Dejar padre y madre sin dejar de honrarlos.', a: 'Acuerdo 1 · Expectativas y familias' },
+    { n: 2, c: '#6CC0C4', t: 'Amar de verdad', s: 'Más allá del enamoramiento', p: 'El amor que se decide y se cultiva. Cómo da y recibe amor cada uno, amor y honra, respeto y admiración, y la sexualidad según el diseño de Dios.', a: 'Acuerdo 2 · El afecto y la intimidad' },
+    { n: 3, c: '#97A4E6', t: 'Hablar y pelear bien', s: 'La verdad dicha en amor', p: 'Escuchar de verdad, reconocer cómo nos defendemos, discutir sin herir y saber pedir perdón. Y las señales que piden ayuda.', a: 'Acuerdo 3 · Nuestro protocolo para el conflicto' },
+    { n: 4, c: '#A3CC72', t: 'Un hogar con propósito', s: 'Si el Señor no edifica la casa', p: 'Liderar sin imponer, el dinero sin secretos, hijos, casa y trabajo, y una vida espiritual compartida.', a: 'El Pacto de pareja' }
   ];
   var IC = {
     palabra: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/><path d="M7 8h2M15 8h2"/></svg>',
@@ -158,7 +148,7 @@
       '<section class="lc-sec"><h2 class="lc-h">Cuatro semanas</h2><p class="lc-s">Cada semana termina con una cita y un acuerdo escrito. Al final, los acuerdos se vuelven su Pacto.</p><div class="lc-wks">' + semanas + '</div></section>' +
       '<section class="lc-sec"><h2 class="lc-h">Cómo lo vivirán</h2><div class="lc-how">' +
       '<div><span class="lc-i">' + IC.palabra + '</span><b>La Palabra</b><p>Cada lunes, una enseñanza bíblica breve abre la semana: el diseño de Dios para el matrimonio.</p></div>' +
-      '<div><span class="lc-i">' + IC.libro + '</span><b>El libro</b><p><i>Asegure el éxito en su matrimonio antes de casarse</i>, de Les y Leslie Parrott. Lo leen en su resumen del BookClub, o completo si lo prefieren.</p></div>' +
+      '<div><span class="lc-i">' + IC.libro + '</span><b>El libro</b><p><i>Asegure el éxito en su matrimonio antes de casarse</i>, de Les y Leslie Parrott. El curso trae el resumen completo, repartido por días.</p></div>' +
       '<div><span class="lc-i">' + IC.dos + '</span><b>La cita</b><p>Los viernes se sientan juntos, guiados paso a paso, y escriben un acuerdo. Es el corazón del curso.</p></div></div></section>' +
       '<section class="lc-sec"><h2 class="lc-h">Una semana típica</h2><p class="lc-s">Unos 20 minutos al día, de lunes a jueves; la cita del viernes, entre 45 y 60.</p><ol class="lc-semana">' + semanaTipo + '</ol>' +
       '<div class="lc-dots" aria-hidden="true">' + puntos + '</div><p class="lc-s lc-c">Cada punto es un día. El último de cada semana es la cita de los dos.</p></section>' +
@@ -311,10 +301,27 @@
     return '<header class="ub">' + (op.volver ? '<button class="ub-mm" data-ir="inicio">‹ Salir de la cita</button>' : '<a class="ub-mm" href="../mi-mapa/">‹ Mi Mapa</a>') +
       '<div class="ub-t"><b>Uniendo Caminos</b><small>' + esc(sub) + '</small></div>' +
       (op.sinMenu ? '' : '<nav class="ub-tabs" aria-label="Secciones del curso">' + tabs.map(function (t) { return '<button data-ir="' + t[0] + '"' + (t[0] === act ? ' aria-current="page"' : '') + '>' + I2[t[2]] + t[1] + '</button>'; }).join('') + '</nav>') +
-      (op.sinMenu || op.volver || !st.persona ? '' : '<nav class="forma" aria-label="Forma de ver el curso"><button data-ir="ebook">' + I2.libro + 'eBook</button><span aria-current="page">App</span></nav>') +
+      (op.sinMenu || !st.persona ? '' : selector(act === 'inicio' && forma() === 'ebook')) +
       (op.sinMenu || !st.persona ? '' : '<div class="duo only-dd" title="' + (o ? 'Unidos' : 'Aún sin unir') + '"><span class="av yo">' + inicial(primerNombre(st.u)) + '</span><span class="lk"></span><span class="av el"' + (o ? '' : ' style="opacity:.35"') + '>' + (o ? inicial(o.nombre) : '?') + '</span><span class="nm only-d"><b>' + esc(primerNombre(st.u)) + (o ? ' y ' + esc(o.nombre) : '') + '</b>' + (o ? 'Unidos' : 'Falta tu pareja') + '</span></div>') +
       (op.sinMenu ? '' : '<button class="ib" data-ir="mas" aria-label="Más: pareja, inventario y PIN">' + I2.aj + '</button>') + '</header>';
   }
+  /* la forma de vivir el curso: eBook (la principal) o App; se recuerda en este aparato y el avance es uno solo */
+  function forma() { try { return localStorage.getItem('uc-forma') === 'app' ? 'app' : 'ebook'; } catch (e) { return 'ebook'; } }
+  function ponerForma(f) { try { localStorage.setItem('uc-forma', f); } catch (e) { } }
+  function selector(eb) { return '<nav class="forma" aria-label="Forma de ver el curso">' + (eb ? '<button data-act="forma-app">App</button><span aria-current="page">eBook</span>' : '<span aria-current="page">App</span><button data-act="forma-ebook">eBook</button>') + '</nav>'; }
+  /* las cosas del campamento: un objeto y un color por paso (los mismos del eBook) */
+  var COL6 = [['#E6B24C', '#C58F2C'], ['#6CC0C4', '#4FA5A9'], ['#A3CC72', '#86B257'], ['#FF7F57', '#E0663F'], ['#97A4E6', '#7F8CD4'], ['#F6DD9C', '#E6B24C']];
+  function objDe(t) {
+    if (/^La Palabra/.test(t)) return 1; if (/^Leer$|Esta semana/.test(t)) return 2; if (/ejercicio|notar|Escribir/i.test(t)) return 4;
+    if (/orar|cerrar$|en voz alta/i.test(t)) return 5; if (/Antes de empezar|fin de semana|líder/.test(t)) return 0; if (/^Empezar/.test(t)) return 1; return 3;
+  }
+  function obj(i) { return '<svg class="obj" aria-hidden="true"><use href="#o' + i + '"/></svg>'; }
+  /* la lectura bíblica (NBLA y The Message) y el resumen del libro: el mismo texto del eBook */
+  var LEC = null;
+  function lecturas() { return LEC ? Promise.resolve(LEC) : fetch('libro/lecturas.json').then(function (x) { return x.json(); }).then(function (x) { return (LEC = x); }).catch(function () { return { biblia: {}, libro: {} }; }); }
+  function vistos() { try { return JSON.parse(localStorage.getItem('uc-vistos') || '{}'); } catch (e) { return {}; } }
+  function ponerVisto(k) { var v = vistos(); v[k] = 1; try { localStorage.setItem('uc-vistos', JSON.stringify(v)); } catch (e) { } }
+  function verBiblia() { var m = false; try { m = localStorage.getItem('uc-ver') === 'msg'; } catch (e) { } document.documentElement.classList.toggle('v-msg', m); document.querySelectorAll('.versiones button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.ver === 'msg') === m)); }); }
   function navInf(act) {
     var t = [['inicio', 'Hoy', 'sol'], ['camino', 'Caminos', 'camino'], ['cita', 'Cita', 'cita'], ['pacto', 'Pacto', 'pacto']];
     return '<nav class="nav" aria-label="Secciones del curso">' + t.map(function (x) { return '<button data-ir="' + x[0] + '"' + (x[0] === act ? ' aria-current="page"' : '') + '>' + I2[x[2]] + x[1] + '</button>'; }).join('') + '</nav>';
@@ -338,25 +345,25 @@
     function ult(H) { var u = 0; for (var i = 0; i < 4; i++) if (H && H[i]) u = i + 1; return u; }
     function tramo(y, H) { var k = ult(H); if (!k) return ''; return 'M30 ' + y + ' L' + X[k - 1] + ' ' + y + (k === 4 && citaHecha ? ' C 268 ' + y + ', 272 ' + M[1] + ', ' + (M[0] - 16) + ' ' + M[1] : ''); }
     function dot(x, y, ok, cur, col) {
-      if (ok) return '<circle cx="' + x + '" cy="' + y + '" r="7.5" fill="' + col + '"/><path d="M' + (x - 3.4) + ' ' + (y + 0.2) + 'l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+      if (ok) return '<circle cx="' + x + '" cy="' + y + '" r="7.5" fill="' + col + '"/><path d="M' + (x - 3.4) + ' ' + (y + 0.2) + 'l2.4 2.4 4.6-4.8" fill="none" stroke="#1B2145" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
       if (cur) return '<circle cx="' + x + '" cy="' + y + '" r="12" fill="' + col + '" opacity=".16"/><circle cx="' + x + '" cy="' + y + '" r="7.5" fill="var(--card)" stroke="' + col + '" stroke-width="3"/>';
-      return '<circle cx="' + x + '" cy="' + y + '" r="6.5" fill="var(--card)" stroke="#B9C7C7" stroke-width="1.6" stroke-dasharray="2.6 2.4"/>';
+      return '<circle cx="' + x + '" cy="' + y + '" r="6.5" fill="var(--card)" stroke="#B8AF9E" stroke-width="1.6" stroke-dasharray="2.6 2.4"/>';
     }
-    var gB = B ? 'var(--g)' : '#C9D6D6';
+    var gB = B ? 'var(--g)' : '#C9C1B1';
     return '<svg class="carril" viewBox="0 0 340 130" role="img" aria-label="Su semana: ' + esc(nA) + ' ' + ult(A) + ' de 4 días' + (B ? ', ' + esc(nB) + ' ' + ult(B) + ' de 4' : '') + '; el viernes, la cita">' +
-      '<defs><linearGradient id="u1" x1="0" x2="1"><stop offset="0" stop-color="#2AB3B1"/><stop offset="1" stop-color="#D9962E"/></linearGradient></defs>' +
+      
       dias.map(function (d, i) { return '<text class="lbl" x="' + X[i] + '" y="' + (M[1] + 4) + '" text-anchor="middle">' + d + '</text>'; }).join('') +
-      '<path d="' + ruta(yA) + '" fill="none" stroke="#C9D6D6" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>' +
-      '<path d="' + ruta(yB) + '" fill="none" stroke="#C9D6D6" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>' +
+      '<path d="' + ruta(yA) + '" fill="none" stroke="#C9C1B1" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>' +
+      '<path d="' + ruta(yB) + '" fill="none" stroke="#C9C1B1" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>' +
       '<path d="' + tramo(yA, A) + '" fill="none" stroke="var(--tl)" stroke-width="4" stroke-linecap="round"/>' +
       (B ? '<path d="' + tramo(yB, B) + '" fill="none" stroke="var(--g)" stroke-width="4" stroke-linecap="round"/>' : '') +
-      '<path d="M' + (M[0] + 16) + ' ' + M[1] + ' L 340 ' + M[1] + '" stroke="url(#u1)" stroke-width="4" stroke-linecap="round" opacity="' + (citaHecha ? 1 : 0.35) + '"/>' +
-      '<circle cx="14" cy="' + yA + '" r="12" fill="var(--tl)"/><text x="14" y="' + (yA + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="DM Sans,sans-serif">' + inicial(nA) + '</text>' +
-      '<circle cx="14" cy="' + yB + '" r="12" fill="' + gB + '"/><text x="14" y="' + (yB + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="DM Sans,sans-serif">' + (B ? inicial(nB) : '?') + '</text>' +
+      '<path d="M' + (M[0] + 16) + ' ' + M[1] + ' L 340 ' + M[1] + '" stroke="#FF7F57" stroke-width="4" stroke-linecap="round" opacity="' + (citaHecha ? 1 : 0.35) + '"/>' +
+      '<circle cx="14" cy="' + yA + '" r="12" fill="var(--tl)"/><text x="14" y="' + (yA + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#1B2145" font-family="Outfit,sans-serif">' + inicial(nA) + '</text>' +
+      '<circle cx="14" cy="' + yB + '" r="12" fill="' + gB + '"/><text x="14" y="' + (yB + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#1B2145" font-family="Outfit,sans-serif">' + (B ? inicial(nB) : '?') + '</text>' +
       X.map(function (x, i) { return dot(x, yA, A[i], i === hoyIdx && !A[i], 'var(--tl)') + (B ? dot(x, yB, B[i], i === hoyIdx && !B[i], 'var(--g)') : dot(x, yB, false, false, '')); }).join('') +
       '<circle cx="' + M[0] + '" cy="' + M[1] + '" r="17" fill="' + (citaHecha ? 'var(--g)' : 'var(--card)') + '" stroke="var(--g)" stroke-width="3.5"/>' +
-      '<circle cx="' + M[0] + '" cy="' + M[1] + '" r="9" fill="none" stroke="' + (citaHecha ? '#fff' : 'var(--tl)') + '" stroke-width="2.5"/>' +
-      '<text class="lblc" x="' + M[0] + '" y="' + (M[1] + 34) + '" text-anchor="middle">CITA · ' + esc(fecha.toUpperCase()) + '</text></svg>';
+      '<circle cx="' + M[0] + '" cy="' + M[1] + '" r="9" fill="none" stroke="' + '#1B2145' + '" stroke-width="2.5"/>' +
+      '<text class="lblc" x="' + M[0] + '" y="' + (M[1] + 34) + '" text-anchor="middle">Cita · ' + esc(fecha) + '</text></svg>';
   }
   function semanaCard(w) {
     var o = otro(), A = [], B = o ? [] : null, b0 = (w - 1) * 5, hc = hoyCal(), hoyIdx = hc > b0 && hc < b0 + 5 ? hc - b0 - 1 : -1;
@@ -367,7 +374,7 @@
     return '<div class="card sem"><div class="sem-h"><b>Su semana ' + w + '</b><small>' + fechaCorta(fechaDe(b0 + 1)) + ' – ' + fechaCorta(fechaDe(w * 5)) + '</small></div>' +
       carril(A, B, hoyIdx, citaH, fechaCorta(fechaDe(w * 5)).replace(/ \S+$/, ''), nom, o ? o.nombre : '') +
       '<div class="ley"><span><i class="a"></i>' + esc(nom) + ' (tú) · ' + cA + ' de 4</span>' +
-      (o ? '<span><i class="b"></i>' + esc(o.nombre) + ' · ' + cB + ' de 4' + (yaHoy ? ' · ya hizo el de hoy' : '') + '</span>' : '<span><i class="b" style="background:#C9D6D6"></i>Cuando se unan, aquí verán a su pareja</span>') + '</div></div>';
+      (o ? '<span><i class="b"></i>' + esc(o.nombre) + ' · ' + cB + ' de 4' + (yaHoy ? ' · ya hizo el de hoy' : '') + '</span>' : '<span><i class="b" style="background:#C9C1B1"></i>Cuando se unan, aquí verán a su pareja</span>') + '</div></div>';
   }
   function proxCita(sig) {
     var w = semDe(sig), c = w * 5; if (hecha(c) && w < 4) c += 5; if (hecha(c)) return '';
@@ -390,66 +397,96 @@
   }
 
   /* ---------- HOY ---------- */
+  function ficha(o, t, estado, atr, texto) {
+    return '<button class="fi ' + estado + '" ' + atr + ' style="--c1:' + COL6[o][0] + ';--c2:' + COL6[o][1] + '">' + obj(o) + '<b>' + esc(t) + '</b>' + (estado === 'ok' ? '<i class="ck" aria-label="Hecho"></i>' : estado === 'cur' ? '<em>' + (texto || 'Te toca') + '</em>' : '') + '</button>';
+  }
   function heroDia(n) {
-    var j = st.jor[n], jj = st.base.indice[n - 1], w = semDe(n), L = j ? pasosDe(j) : [], hechos = Math.min(pasoVisto(n), L.length), he = hecha(n);
-    if (he) hechos = L.length;
-    var f = fechaDe(n), fl = f === hoyISO() ? 'Hoy · ' + fechaLarga(f) : f < hoyISO() ? 'Se abrió el ' + fechaLarga(f) : fechaLarga(f);
-    var mins = (j && j.meta.match(/(\d+(?: a \d+)?) minutos/)) || null;
-    var cta = esCita(n) ? '<button class="btn gold w" data-ir="cita" data-n="' + n + '">' + (hechos ? 'Seguir con la cita' : 'Empezar la cita') + '</button>'
-      : '<button class="btn w" data-jornada="' + n + '">' + (he ? 'Volver a leerlo' : hechos ? 'Seguir donde quedé' : 'Comenzar') + '</button>';
-    var tiles = L.filter(function (p) { return !p.prep && !p.despues; }).slice(0, 6).map(function (p) {
-      var i = L.indexOf(p), ok = i < hechos, cu = i === hechos && !he;
-      return '<button class="paso ' + (ok ? 'ok' : cu ? 'cur' : '') + '" ' + (esCita(n) ? 'data-ir="cita" data-n="' + n + '"' : 'data-jornada="' + n + '"') + ' data-paso="' + i + '"><small>' + (ok ? '✓ Hecho' : cu ? 'AHORA' : String(i + 1).padStart(2, '0')) + '</small><b>' + esc(p.t) + '</b></button>';
-    }).join('');
-    return '<section class="hoy"><div class="sol" aria-hidden="true"></div>' +
-      '<div class="hoy-top"><span class="chipw" style="--c:' + wc(w) + '"><i></i>Semana ' + w + ' · ' + SEMS[w - 1].t + '</span><span class="pill">Día ' + n + ' de 20</span></div>' +
-      '<h1>' + inline(titDia(n)) + '</h1><div class="eye" style="position:relative">' + esc(fl) + '</div>' +
-      '<div class="meta"><span class="modo' + (jj.modo === 'pareja' ? ' par' : '') + '">' + I2[MODO2[jj.modo][1]] + MODO2[jj.modo][0] + '</span>' + (mins ? '<span class="modo">' + I2.reloj + mins[1] + ' minutos</span>' : '') + '</div>' +
-      '<div class="hoy-pr" style="--p:' + (L.length ? Math.round(100 * hechos / L.length) : 0) + '%"><span class="bar"><i></i></span><small>' + hechos + ' de ' + L.length + ' pasos</small></div>' + cta +
-      '<button class="btn sec w abre-eb" data-ir="ebook" data-n="' + n + '">' + I2.libro + 'Leer y escuchar en el eBook</button>' +
-      (tiles ? '<div class="pasos">' + tiles + '</div>' : '') + '</section>';
+    var j = st.jor[n], jj = st.base.indice[n - 1], w = semDe(n), L = j ? pasosDe(j) : [], he = hecha(n), hechos = he ? L.length : Math.min(pasoVisto(n), L.length), eb = forma() === 'ebook';
+    var f = fechaDe(n), mins = (j && j.meta.match(/(\d+(?: a \d+)?) minutos/)) || null, pal = n % 5 === 1, pv = pal && (he || hechos > 0 || vistos()['b' + w]);
+    var ir_ = function (k) { return eb ? 'data-ir="ebook" data-n="' + n + '" data-paso="' + k + '"' : (esCita(n) ? 'data-ir="cita" data-n="' : 'data-jornada="') + n + '" data-paso="' + k + '"'; };
+    var fichas = (pal ? [ficha(1, 'La Palabra', pv ? 'ok' : 'cur', eb ? 'data-ir="ebook" data-n="' + n + '" data-en="b' + w + '"' : 'data-jornada="' + n + '" data-paso="-1"')] : []).concat(L.map(function (p, i) {
+      if (p.prep || p.despues) return ''; return ficha(objDe(p.t), p.t, i < hechos ? 'ok' : !he && (!pal || pv) && L.slice(hechos, i).every(function (x) { return x.prep; }) ? 'cur' : '', ir_(i));
+    })).filter(Boolean);
+    var cta = eb ? '<button class="btn gold w" data-ir="ebook" data-n="' + n + '" data-paso="' + hechos + '">' + (he ? 'Volver a abrirlo' : hechos ? 'Seguir en el eBook' : 'Abrir el día en el eBook') + '</button><button class="btn cla w" data-ir="ebook" data-n="' + n + '" data-paso="' + hechos + '" data-voz="1">Escucharlo de corrido</button>'
+      : '<button class="btn gold w" ' + (esCita(n) ? 'data-ir="cita" data-n="' + n + '"' : 'data-jornada="' + n + '"') + '>' + (he ? 'Volver a leerlo' : hechos || pv ? 'Continuar donde quedé' : esCita(n) ? 'Empezar la cita' : 'Comenzar') + '</button>';
+    return '<section class="hoy"><p class="hk">Semana ' + w + ' · ' + SEMS[w - 1].t + '</p><h1>' + inline(titDia(n)) + '</h1><p class="hm">Día ' + n + ' de 20 · ' + esc(f === hoyISO() ? 'Hoy, ' + DIAS_SEM[deISO(f).getDay()] : fechaLarga(f)) + ' · ' + (jj.modo === 'pareja' ? 'Los dos juntos' : jj.modo === 'individual' ? 'Cada uno por su lado' : 'Cada uno o juntos') + (mins ? ' · ' + mins[1] + ' minutos' : '') + '</p>' +
+      '<div class="fichas n' + fichas.length + '">' + fichas.join('') + '</div><div class="ctas">' + cta + '</div></section>';
   }
   function pantallaInicio() {
     var sig = siguiente(), w = semDe(sig), o = otro(), arriba = '', hero;
     if (!st.persona.pareja || !st.pareja || st.miembros < 2 || st.formPareja) arriba = tarjetaPareja();
     if (!abierta(1)) {
-      var d = diasEntre(hoyISO(), st.persona.inicio);
-      hero = '<section class="hoy"><div class="sol" aria-hidden="true"></div><div class="hoy-top"><span class="chipw" style="--c:var(--w1)"><i></i>Antes de empezar</span><span class="pill">' + (d === 1 ? 'Falta 1 día' : 'Faltan ' + d + ' días') + '</span></div>' +
-        '<h1>Empiezan el ' + esc(fechaLarga(st.persona.inicio)) + '</h1><p style="position:relative;margin:0 0 14px;color:var(--mu)">Cada día del curso se abre en su fecha, de lunes a viernes. Mientras tanto, dejen todo listo:</p>' +
-        '<div class="pasos"><button class="paso ' + (st.persona.inv['inicial:hecho'] ? 'ok' : 'cur') + '" data-act="inv" data-cual="inicial"><small>' + (st.persona.inv['inicial:hecho'] ? '✓ Hecho' : '01') + '</small><b>Mi inventario</b></button>' +
-        '<button class="paso ' + (o ? 'ok' : '') + '" data-ir="mas"><small>' + (o ? '✓ Hecho' : '02') + '</small><b>Unir cuentas</b></button><a class="paso" href="' + BOOK + '" target="_blank" rel="noopener"><small>03</small><b>Ver el libro</b></a></div></section>';
+      var d = diasEntre(hoyISO(), st.persona.inicio), iv = st.persona.inv['inicial:hecho'];
+      hero = '<section class="hoy"><p class="hk">' + (d === 1 ? 'Falta 1 día' : 'Faltan ' + d + ' días') + '</p><h1>Empiezan el ' + esc(fechaLarga(st.persona.inicio)) + '</h1><p class="hm">Cada día del curso se abre en su fecha, de lunes a viernes. Mientras tanto, dejen todo listo.</p>' +
+        '<div class="fichas n3">' + ficha(3, 'Cómo funciona', vistos().como ? 'ok' : 'cur', 'data-ir="ebook" data-en="como"', 'Empiecen aquí') + ficha(4, 'Mi inventario', iv ? 'ok' : '', 'data-act="inv" data-cual="inicial"') + ficha(0, 'Unir cuentas', o ? 'ok' : '', 'data-ir="mas"') + '</div></section>';
     } else if (misHechos().length === 20) {
-      hero = '<section class="hoy fin"><div class="sol" aria-hidden="true"></div><div class="hoy-top"><span class="chipw" style="--c:var(--g)"><i></i>Camino recorrido</span><span class="pill">20 de 20</span></div><h1>Terminaron el camino</h1><p style="position:relative;margin:0 0 16px">Prepararon algo más grande que una boda: un pacto. Guárdenlo en un lugar visible y revísenlo una noche al mes durante el primer año.</p><button class="btn gold w" data-ir="pacto">Ver nuestro Pacto</button></section>';
+      hero = '<section class="hoy"><p class="hk">20 de 20 días</p><h1>Terminaron el camino</h1><p class="hm">Prepararon algo más grande que una boda: un pacto. Guárdenlo en un lugar visible y revísenlo una noche al mes durante el primer año.</p><div class="ctas"><button class="btn gold w" data-ir="pacto">Ver nuestro Pacto</button><button class="btn cla w" data-ir="lider" data-n="4">Cuéntenle a su líder</button></div></section>';
     } else if (hecha(sig)) {
       var prox = sig < 20 ? sig + 1 : 20;
-      hero = '<section class="hoy"><div class="sol" aria-hidden="true"></div><div class="hoy-top"><span class="chipw" style="--c:' + wc(w) + '"><i></i>Estás al día</span><span class="pill">' + misHechos().length + ' de 20</span></div><h1>Hoy ya caminaste tu parte</h1>' +
-        '<p style="position:relative;margin:0 0 14px;color:var(--mu)">El Día ' + prox + ', «' + esc(titCorto(prox)) + '», se abre el ' + esc(fechaLarga(fechaDe(prox))) + '.</p><button class="btn sec w" data-jornada="' + sig + '">Volver a leer el Día ' + sig + '</button></section>';
+      hero = '<section class="hoy"><p class="hk">Van ' + misHechos().length + ' de 20 días</p><h1>Hoy ya caminaste tu parte</h1><p class="hm">El Día ' + prox + ', «' + esc(titCorto(prox)) + '», se abre el ' + esc(fechaLarga(fechaDe(prox))) + '.</p><div class="ctas">' +
+        (esCita(sig) ? '<button class="btn gold w" data-ir="lider" data-n="' + semDe(sig) + '">Cuéntenle a su líder</button>' : '') + '<button class="btn ' + (esCita(sig) ? 'cla' : 'gold') + ' w" ' + (forma() === 'ebook' ? 'data-ir="ebook" data-n="' + sig + '" data-paso="0"' : 'data-jornada="' + sig + '"') + '>Volver a leer el Día ' + sig + '</button></div></section>';
     } else hero = heroDia(sig);
     var atras = []; for (var n = sig + 1; n <= 20; n++) if (abierta(n) && !hecha(n)) atras.push(n);
     var ponerse = atras.length ? '<div class="card ponerse"><div class="eye">Para ponerte al día</div><p class="nota" style="margin:4px 0 0">Ya están abiertos. Puedes hacerlos en orden cuando termines el Día ' + sig + '.</p>' + atras.map(filaDia).join('') + '</div>' : '';
     var mov = '<div class="only-m" style="display:grid;gap:14px;margin-top:16px">' + ponerse + semanaCard(w) + proxCita(sig) + miniPacto() + '</div>';
     var esc_ = '<div class="only-d"><h2 class="h-s">Semana ' + w + ' · ' + SEMS[w - 1].t + '</h2>' + semanaDias(w) + (ponerse ? '<div style="margin-top:16px">' + ponerse + '</div>' : '') + '</div>';
     st.vista = 'inicio';
-    pintar(shell('inicio', arriba + hero + mov + esc_, semanaCard(w) + proxCita(sig) + miniPacto() + privCard()));
+    pintar(shell('inicio', hero + (arriba ? '<div style="margin-top:16px">' + arriba + '</div>' : '') + mov + esc_, semanaCard(w) + proxCita(sig) + miniPacto() + privCard()));
   }
 
   /* ---------- LA JORNADA POR PASOS ---------- */
+  function limpiaBC(t) {
+    return t.replace(/\*\*Para leer esta semana:\*\* en BookClub,[^\n]*/g, '**Para leer esta semana:** el resumen del libro de los Parrott viene aquí mismo, dentro de cada día. No tienen que abrir nada más.')
+      .replace(/\*\*Para leer \(10 min\):\*\* el resumen de BookClub, ([^\n]*?)\.( Léela con la guía de abajo\.)?(?=\n|$)/g, function (m, a, g) { return '**Para leer (10 min):** el resumen del libro, ' + a + '. Lo tienes aquí abajo' + (g ? ', y después la guía para leerlo' : '') + '.'; })
+      .replace(/\s*\(o (ver )?el video, si está\)/g, '');
+  }
+  function conLibro(n, items) {   /* el resumen del libro, completo, en el lugar donde el día lo pide */
+    var lib = LEC && LEC.libro[n];
+    return items.map(function (it) {
+      if (it.t !== 'sec') return htmlItems([it]);
+      var t = limpiaBC(it.md); if (!lib || !/\*\*Para leer \(10 min\):\*\*/.test(t)) return '<div class="lee">' + md(t) + '</div>';
+      var p = t.split('\n\n'), a = p.shift(); return '<div class="lee">' + md(a) + '</div><div class="lee">' + lib + '</div>' + (p.length ? '<div class="lee">' + md(p.join('\n\n')) + '</div>' : '');
+    }).join('');
+  }
+  function puntos(n, L, i, visto, pal) {
+    var a = pal ? [-1] : []; L.forEach(function (x, k) { a.push(k); });
+    return '<div class="pts">' + a.map(function (k) { var ok = k < 0 ? visto > 0 || vistos()['b' + semDe(n)] : k < visto; return '<button data-jornada="' + n + '" data-paso="' + k + '" class="' + (k === i ? 'cur' : ok ? 'ok' : '') + '" aria-label="' + esc(k < 0 ? 'La Palabra' : L[k].t) + '"' + (k === i ? ' aria-current="step"' : '') + '></button>'; }).join('') + '</div>';
+  }
+  function escena(op) {
+    verBiblia();
+    pintar('<div class="uc e27" style="--c1:' + COL6[op.o][0] + ';--c2:' + COL6[op.o][1] + '"><header class="eh"><div class="ein"><div class="et"><button class="atras" data-ir="inicio">‹ Hoy</button>' + selector(false) + '</div><div class="eb"><div><small>' + op.k + '</small><h1>' + esc(op.t) + '</h1>' + (op.pts || '') + '</div>' + obj(op.o) + '</div></div></header>' +
+      '<main class="ec">' + op.c + '</main><footer class="ep"><div>' + (op.voz === false ? '' : '<button class="bv" id="b-voz" data-act="voz">' + VOZ_ON + '</button>') + op.sig + '</div></footer></div>');
+    verBiblia();
+  }
+  var VOZ_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg><span>Escuchar</span>', VOZ_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg><span>Pausa</span>';
+  function vozPantalla() {
+    var c = document.querySelector('.ec,.cpaso'); if (!c || !window.UC_VOZ) return;
+    var sel = '.lee p,.lee li,.lee h3,.lee h4,.lee h5,.ej-l,.ej-a p,.ej-a li,.form-pareja h3,.k,.ref,[data-a]';
+    var els = Array.prototype.filter.call(c.querySelectorAll(sel), function (e) { return e.getClientRects().length && !e.closest('.regla,.puerta,.nota,.cif') && !e.querySelector('p,[data-a]'); });
+    UC_VOZ.toca(els, function (x) { var b = document.getElementById('b-voz'); if (b) b.innerHTML = x === 'on' ? VOZ_OFF : x === 'pausa' ? VOZ_ON.replace('Escuchar', 'Seguir') : VOZ_ON; });
+  }
   function pantallaJornada(n) {
-    var j = st.jor[n], L = pasosDe(j), i = Math.max(0, Math.min(st.paso || 0, L.length - 1)), p = L[i], w = semDe(n), visto = hecha(n) ? L.length : pasoVisto(n), ult = i === L.length - 1;
-    var mins = j.meta.match(/(\d+(?: a \d+)?) minutos/);
-    var tren = '<div class="tren">' + L.map(function (x, k) { return '<button class="e ' + (k < visto && k !== i ? 'ok' : k === i ? 'cur' : '') + '" data-jornada="' + n + '" data-paso="' + k + '" aria-label="Paso ' + (k + 1) + ': ' + esc(x.t) + '"' + (k === i ? ' aria-current="step"' : '') + '><i>' + (k < visto && k !== i ? '✓' : k + 1) + '</i><span>' + esc(x.t) + '</span></button>'; }).join('') + '</div>';
-    var head = '<section class="jh" style="--c:' + wc(w) + '"><button class="back" data-ir="inicio">‹ Hoy</button><span class="eye">Semana ' + w + ' · ' + esc(fechaLarga(fechaDe(n))) + ' · Día ' + n + ' de 20</span><h1>' + inline(j.titulo) + '</h1>' +
-      '<div class="meta"><span class="modo">' + I2[MODO2[j.modo][1]] + MODO2[j.modo][0] + '</span>' + (mins ? '<span class="modo">' + I2.reloj + mins[1] + ' minutos</span>' : '') + '</div>' + (L.length > 1 ? tren : '') + '</section>';
-    var puente = /leer/i.test(p.t) && /BookClub/i.test(p.items.map(function (x) { return x.md || ''; }).join(' ')) ? '<div class="puente">' + I2.libro + '<div><b>Resumen en BookClub</b>Asegure el éxito en su matrimonio antes de casarse</div><a class="btn sm" href="' + BOOK + '" target="_blank" rel="noopener">Abrir</a></div>' : '';
-    var sigTxt = ult ? (hecha(n) ? 'Volver a Hoy' : 'Terminar el día') : 'Listo · siguiente paso';
-    var sigAct = ult ? (hecha(n) ? 'data-ir="inicio"' : 'data-act="terminar-dia" data-n="' + n + '"') : 'data-act="paso-sig" data-n="' + n + '" data-i="' + i + '"';
-    var antAct = i > 0 ? 'data-jornada="' + n + '" data-paso="' + (i - 1) + '"' : 'data-ir="inicio"';
-    var escena = '<section class="card esc"><div class="k"><i>' + I2[iconoPaso(p.t)] + '</i><div><small>Paso ' + (i + 1) + ' de ' + L.length + (p.min ? ' · ' + p.min + ' min' : '') + '</small><b>' + esc(p.t) + '</b>' + (p.sub ? '<em class="sub">' + esc(p.sub.charAt(0).toUpperCase() + p.sub.slice(1)) + '</em>' : '') + '</div></div>' + puente + htmlItems(p.items) +
-      (ult ? '<div class="fin-dia">' + (hecha(n) ? '<button class="btn-txt" data-act="hecha" data-n="' + n + '">Desmarcar este día</button>' : '') + '</div>' : '') +
-      '<div class="jfoot"><button class="btn sec sm" ' + antAct + '>' + (i > 0 ? '‹ Paso anterior' : '‹ Volver a Hoy') + '</button><button class="btn" ' + sigAct + '>' + sigTxt + '</button></div></section>';
-    var rail = '<div class="card rpasos"><h4>Los pasos de hoy <small>' + Math.min(visto, L.length) + ' de ' + L.length + '</small></h4>' + L.map(function (x, k) { return '<button class="rp ' + (k < visto ? 'ok' : '') + (k === i ? ' cur' : '') + '" data-jornada="' + n + '" data-paso="' + k + '"><i>' + (k < visto ? '✓' : k + 1) + '</i>' + esc(x.t) + (x.min ? '<small>' + x.min + ' min</small>' : '') + '</button>'; }).join('') + '</div>' + semanaCard(w) + privCard();
-    var jbar = '<div class="jbar"><button class="btn sec" ' + antAct + '>‹ ' + (i > 0 ? 'Anterior' : 'Hoy') + '</button><button class="btn" ' + sigAct + '>' + sigTxt + '</button></div>';
-    pintar(shell('inicio', head + escena, rail, { sinNav: true, extra: jbar }));
+    var j = st.jor[n], L = pasosDe(j), pal = n % 5 === 1, i = Math.max(pal ? -1 : 0, Math.min(st.paso || 0, L.length - 1)), w = semDe(n), visto = hecha(n) ? L.length : pasoVisto(n), D = DIAS_SEM[deISO(fechaDe(n)).getDay()], tot = L.length + (pal ? 1 : 0);
+    D = D.charAt(0).toUpperCase() + D.slice(1);
+    if (i < 0) return escena({ o: 1, k: 'Semana ' + w + ' · ' + D, t: 'La Palabra', pts: puntos(n, L, i, visto, pal), c: '<p class="esn">Paso 1 de ' + tot + '</p><h2>La Palabra de esta semana</h2><div class="lee">' + ((LEC && LEC.biblia[w]) || '') + '</div>',
+      sig: '<button class="bs" data-act="palabra" data-n="' + n + '">Siguiente ›</button>' });
+    var p = L[i], ult = i === L.length - 1;
+    var sig = ult ? (hecha(n) ? '<button class="bs" data-ir="inicio">Volver a Hoy</button>' : '<button class="bs" data-act="terminar-dia" data-n="' + n + '">Cerrar el día</button>') : '<button class="bs" data-act="paso-sig" data-n="' + n + '" data-i="' + i + '">Siguiente ›</button>';
+    escena({ o: objDe(p.t), k: D + ' · Día ' + n + ' de 20', t: p.t, pts: tot > 1 ? puntos(n, L, i, visto, pal) : '', sig: sig,
+      c: '<p class="esn">Paso ' + (i + 1 + (pal ? 1 : 0)) + ' de ' + tot + (p.min ? ' · ' + p.min + ' minutos' : '') + '</p>' + (p.sub ? '<h2>' + esc(p.sub.charAt(0).toUpperCase() + p.sub.slice(1)) + '</h2>' : i === 0 ? '<h2>' + inline(j.titulo) + '</h2>' : '') + conLibro(n, p.items) +
+        (ult && hecha(n) ? '<p class="fin-dia"><button class="btn-txt" data-act="hecha" data-n="' + n + '">Desmarcar este día</button></p>' : '') });
+  }
+  function pantallaLider(w) {
+    st.vista = 'lider'; st.n = w;
+    escena({ o: 0, voz: false, k: 'Fin de la semana ' + w, t: 'Cuéntenle a su líder', c: '<div class="lider"></div>', sig: '<button class="bs" data-ir="inicio">Volver a Hoy</button>' });
+    var l = UC_LIDER(document.querySelector('.lider'), w); lideres().then(l.lideres);
+  }
+  /* el contacto de su líder: un documento propio que solo esa persona puede leer; si no está, la pareja escoge el chat */
+  var LID = null;
+  function lideres() {
+    if (LID) return Promise.resolve(LID);
+    return Promise.resolve().then(function () { return P.sesion().firestore(); }).then(function (d) { return d.collection('acompanantes').doc(st.u.uid).get(); })
+      .then(function (x) { var l = x.exists && x.data().lideres; return (LID = Array.isArray(l) ? l.filter(function (y) { return y && y.nombre && /^\d{8,15}$/.test(y.whatsapp || ''); }).slice(0, 3) : []); }).catch(function () { return []; });
   }
 
   /* ---------- EL MODO CITA ---------- */
@@ -494,10 +531,10 @@
     if (conReloj) relojPara(n, i, p.min);
     var circulo = conReloj ? '<div class="reloj"><svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="' + R + '" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/><circle id="rl-c" cx="110" cy="110" r="' + R + '" fill="none" stroke="#E8B25A" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + LL + ' ' + LL + '"/></svg><div class="in"><small>Paso ' + (i + 1) + ' de ' + L.length + '</small><b id="rl-t">' + fmt(reloj.resta) + '</b><span id="rl-s"></span></div><button data-act="reloj" aria-label="Pausar o seguir el reloj"></button></div>'
       : '<div class="icono-paso">' + I2[p.prep ? 'dos' : p.despues ? 'camino' : 'lapiz'] + '</div><p class="paso-n">Paso ' + (i + 1) + ' de ' + L.length + '</p>';
-    var sigB = ult ? (hecha(n) ? '<button class="btn" data-ir="pacto">Ver nuestro Pacto ›</button>' : '<button class="btn" data-act="terminar-cita" data-n="' + n + '">Terminar la cita ✓</button>') : '<button class="btn" data-act="cita-sig" data-n="' + n + '" data-i="' + i + '">Siguiente paso ›</button>';
+    var sigB = ult ? (hecha(n) ? '<button class="btn" data-ir="pacto">Ver nuestro Pacto ›</button>' : '<button class="btn" data-act="terminar-cita" data-n="' + n + '">Cerrar la cita</button>') : '<button class="btn" data-act="cita-sig" data-n="' + n + '" data-i="' + i + '">Siguiente ›</button>';
     var izqB = conReloj ? '<button class="pausa" id="rl-b" data-act="reloj">' + I2.pausa + 'Pausa</button>' : '<button class="pausa" ' + (i > 0 ? 'data-ir="cita" data-n="' + n + '" data-paso="' + (i - 1) + '"' : 'data-ir="inicio"') + '>‹ ' + (i > 0 ? 'Anterior' : 'Hoy') + '</button>';
     var lista = p.prep ? '<div class="cpasos">' + L.filter(function (x) { return !x.prep && !x.despues; }).map(function (x) { return '<div><span>' + esc(x.t) + '</span><small>' + (x.min ? x.min + ' min' : '') + '</small></div>'; }).join('') + '</div>' : '';
-    var paso = '<div class="cpaso"><h2>' + esc(p.t) + '</h2>' + htmlItems(p.items) + lista + (p.despues ? '' : regla) + '<div class="cbar">' + izqB + sigB + '</div>' +
+    var paso = '<div class="cpaso"><h2>' + esc(p.t) + '</h2>' + htmlItems(p.items) + lista + (p.despues ? '' : regla) + '<div class="cbar">' + izqB + '<button class="pausa" id="b-voz" data-act="voz">' + VOZ_ON + '</button>' + sigB + '</div>' +
       (i > 0 && conReloj ? '<p style="text-align:center;margin:12px 0 0"><button class="btn-txt" data-ir="cita" data-n="' + n + '" data-paso="' + (i - 1) + '">‹ Paso anterior</button></p>' : '') + '</div>';
     var tension = '<div class="regla only-d" style="margin-top:20px">' + I2.reloj + '<div><b>Si se pone tensa:</b> pausen. Digan «necesito un momento», tomen 20 minutos y vuelvan. Si no logran volver con calma, anoten el tema como pendiente para su mentor.</div></div>';
     pintar(shell('cita', '<div class="chead">' + cab + segs + '</div></div><div class="cgrid"><div class="cizq">' + circulo + tension + '</div>' + paso + '</div>', '', { cm: true, sinNav: true, volver: true, sub: 'Modo cita · Semana ' + w }));
@@ -514,25 +551,23 @@
       pA.push([ruta(-1, ini[0]), w]); pB.push([ruta(1, ini[1]), w]);
       for (var k = 0; k < 4; k++) { var y = yb - 46 - k * 34, n = (w - 1) * 5 + k + 1; dots += '<g data-n="' + n + '" data-who="A" data-x="' + (C - s) + '" data-y="' + y + '"></g><g data-n="' + n + '" data-who="B" data-x="' + (C + s) + '" data-y="' + y + '"></g>'; }
       var nc = w * 5, hechaC = nA.indexOf(nc) >= 0 && (!hayB || nB.indexOf(nc) >= 0);
-      dots += '<circle cx="' + C + '" cy="' + yt + '" r="15" fill="' + (hechaC ? 'var(--g)' : 'var(--card)') + '" stroke="var(--g)" stroke-width="3.5"/><circle cx="' + C + '" cy="' + yt + '" r="8" fill="none" stroke="' + (hechaC ? '#fff' : 'var(--tl)') + '" stroke-width="2.5"/>';
+      dots += '<circle cx="' + C + '" cy="' + yt + '" r="15" fill="' + (hechaC ? 'var(--g)' : 'var(--card)') + '" stroke="var(--g)" stroke-width="3.5"/><circle cx="' + C + '" cy="' + yt + '" r="8" fill="none" stroke="' + '#1B2145' + '" stroke-width="2.5"/>';
       var dentro = s > 70, lx = dentro ? C : C + s + 18, ly = yb - 108, an = dentro ? 'middle' : 'start';
       lab += '<text class="wl" x="' + lx + '" y="' + ly + '" text-anchor="' + an + '" fill="' + wc(w) + '">Semana ' + w + '</text><text class="wt" x="' + lx + '" y="' + (ly + 19) + '" text-anchor="' + an + '">' + (dentro ? [SEMS[w - 1].t] : partir(SEMS[w - 1].t)).map(function (t, q) { return '<tspan x="' + lx + '" dy="' + (q ? 18 : 0) + '">' + esc(t) + '</tspan>'; }).join('') + '</text>';
       lab += '<text class="dl" x="' + (C + 22) + '" y="' + (yt - 16) + '">Cita ' + w + ' · ' + fechaCorta(fechaDe(nc)) + '</text>';
     }
     var yp = base - 4 * H, todo = nA.indexOf(20) >= 0;
-    var gris = function (d) { return '<path d="' + d + '" fill="none" stroke="#C9D6D6" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>'; };
+    var gris = function (d) { return '<path d="' + d + '" fill="none" stroke="#C9C1B1" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>'; };
     return '<svg viewBox="0 0 360 ' + (base + 40) + '" role="img" aria-label="Sus caminos: cada semana se acercan más, hasta el Pacto">' +
-      '<defs><radialGradient id="luzT" cx="50%" cy="100%" r="62%"><stop offset="0" stop-color="#FFE3A6" stop-opacity=".95"/><stop offset=".6" stop-color="#F6C46A" stop-opacity=".25"/><stop offset="1" stop-color="#F6C46A" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="unoT" gradientUnits="userSpaceOnUse" x1="0" y1="' + yp + '" x2="0" y2="' + (yp - 70) + '"><stop offset="0" stop-color="#2AB3B1"/><stop offset="1" stop-color="#E2A23B"/></linearGradient></defs>' +
-      '<path d="M' + (C - 110) + ' ' + (yp - 70) + ' A110 64 0 0 1 ' + (C + 110) + ' ' + (yp - 70) + ' Z" fill="url(#luzT)"/><path d="M' + (C - 26) + ' ' + (yp - 70) + ' A26 26 0 0 1 ' + (C + 26) + ' ' + (yp - 70) + ' Z" fill="#F6C46A"/><line x1="40" x2="320" y1="' + (yp - 70) + '" y2="' + (yp - 70) + '" stroke="#E4D8BE"/>' +
-      '<path d="M' + C + ' ' + yp + ' L ' + C + ' ' + (yp - 70) + '" stroke="' + (todo ? 'url(#unoT)' : '#C9D6D6') + '" stroke-width="' + (todo ? 6 : 2.5) + '" stroke-linecap="round"' + (todo ? '' : ' stroke-dasharray="1 6"') + '/>' +
-      '<text x="' + C + '" y="' + (yp - 86) + '" text-anchor="middle" class="wl" fill="var(--g)">El Pacto · ' + esc(fechaLarga(fechaDe(20))) + '</text>' +
+      '<path d="M' + (C - 110) + ' ' + (yp - 70) + ' A110 64 0 0 1 ' + (C + 110) + ' ' + (yp - 70) + ' Z" fill="none"/><path d="M' + (C - 26) + ' ' + (yp - 70) + ' A26 26 0 0 1 ' + (C + 26) + ' ' + (yp - 70) + ' Z" fill="#E6B24C"/><line x1="40" x2="320" y1="' + (yp - 70) + '" y2="' + (yp - 70) + '" stroke="#D8CFBF"/>' +
+      '<path d="M' + C + ' ' + yp + ' L ' + C + ' ' + (yp - 70) + '" stroke="' + (todo ? '#FF7F57' : '#C9C1B1') + '" stroke-width="' + (todo ? 6 : 2.5) + '" stroke-linecap="round"' + (todo ? '' : ' stroke-dasharray="1 6"') + '/>' +
+      '<text x="' + C + '" y="' + (yp - 106) + '" text-anchor="middle" class="wl" fill="var(--g)">El Pacto · ' + esc(fechaLarga(fechaDe(20))) + '</text>' +
       pA.map(function (x) { return gris(x[0]); }).join('') + pB.map(function (x) { return gris(x[0]); }).join('') +
       pA.map(function (x) { return '<path class="hecho" data-who="A" data-w="' + x[1] + '" d="' + x[0] + '" fill="none" stroke="var(--tl)" stroke-width="5" stroke-linecap="round"/>'; }).join('') +
       (hayB ? pB.map(function (x) { return '<path class="hecho" data-who="B" data-w="' + x[1] + '" d="' + x[0] + '" fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round"/>'; }).join('') : '') +
       lab + dots +
-      '<circle cx="' + (C - 150) + '" cy="' + (base + 24) + '" r="14" fill="var(--tl)"/><text x="' + (C - 150) + '" y="' + (base + 28.5) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="DM Sans,sans-serif">' + inicial(primerNombre(st.u)) + '</text>' +
-      '<circle cx="' + (C + 150) + '" cy="' + (base + 24) + '" r="14" fill="' + (hayB ? 'var(--g)' : '#C9D6D6') + '"/><text x="' + (C + 150) + '" y="' + (base + 28.5) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="DM Sans,sans-serif">' + (hayB ? inicial(otro().nombre) : '?') + '</text>' +
+      '<circle cx="' + (C - 150) + '" cy="' + (base + 24) + '" r="14" fill="var(--tl)"/><text x="' + (C - 150) + '" y="' + (base + 28.5) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#1B2145" font-family="Outfit,sans-serif">' + inicial(primerNombre(st.u)) + '</text>' +
+      '<circle cx="' + (C + 150) + '" cy="' + (base + 24) + '" r="14" fill="' + (hayB ? 'var(--g)' : '#C9C1B1') + '"/><text x="' + (C + 150) + '" y="' + (base + 28.5) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#1B2145" font-family="Outfit,sans-serif">' + (hayB ? inicial(otro().nombre) : '?') + '</text>' +
       '<text data-hc="' + hc + '" style="display:none"></text></svg>';
   }
   function pintarTrenza(el, hA, hB) {
@@ -548,7 +583,7 @@
     el.querySelectorAll('g[data-n]').forEach(function (g) {
       var n = Number(g.dataset.n), who = g.dataset.who, H = who === 'A' ? hA : hB, ok = H.indexOf(n) >= 0, x = g.dataset.x, y = g.dataset.y, c = who === 'A' ? 'var(--tl)' : 'var(--g)';
       if (who === 'B' && !hayB) ok = false;
-      g.innerHTML = ok ? '<circle cx="' + x + '" cy="' + y + '" r="7" fill="' + c + '"/>' : (n === hc && (who === 'A' || hayB)) ? '<circle cx="' + x + '" cy="' + y + '" r="12" fill="' + c + '" opacity=".16"/><circle cx="' + x + '" cy="' + y + '" r="7" fill="var(--card)" stroke="' + c + '" stroke-width="3"/>' : '<circle cx="' + x + '" cy="' + y + '" r="5.5" fill="var(--card)" stroke="#B9C7C7" stroke-width="1.5" stroke-dasharray="2.4 2.2"/>';
+      g.innerHTML = ok ? '<circle cx="' + x + '" cy="' + y + '" r="7" fill="' + c + '"/>' : (n === hc && (who === 'A' || hayB)) ? '<circle cx="' + x + '" cy="' + y + '" r="12" fill="' + c + '" opacity=".16"/><circle cx="' + x + '" cy="' + y + '" r="7" fill="var(--card)" stroke="' + c + '" stroke-width="3"/>' : '<circle cx="' + x + '" cy="' + y + '" r="5.5" fill="var(--card)" stroke="#B8AF9E" stroke-width="1.5" stroke-dasharray="2.4 2.2"/>';
     });
   }
   function filaDia(n) {
@@ -595,7 +630,7 @@
       (abierta(20) ? '<button class="btn ' + (invF ? 'sec' : '') + '" data-act="inv" data-cual="final">' + (invF ? 'Ver mi inventario final' : 'Llenar el inventario final') + '</button>' : '<span class="nota">El final se abre el día 20.</span>') + '</div></section>';
     var imp = '';
     var priv = '<section class="tarjeta"><h3>Privacidad</h3><p>Lo que escribes se cifra en tu aparato con tu PIN. Los acuerdos, con el PIN de pareja. Ni su mentor ni LHS pueden leerlo.</p><div class="fila"><button class="btn sec" data-act="bloquear">Bloquear con mi PIN</button><button class="btn-txt" data-act="salir">Cerrar sesión</button></div></section>';
-    var libro = '<section class="tarjeta"><h3>El libro</h3><p><i>Asegure el éxito en su matrimonio antes de casarse</i>, de Les y Leslie Parrott. Léanlo en su resumen del BookClub, o completo si lo prefieren.</p><div class="fila"><a class="btn sec" href="' + BOOK + '" target="_blank" rel="noopener">Abrir el resumen</a></div></section>';
+    var libro = '<section class="tarjeta"><h3>El libro</h3><p><i>Asegure el éxito en su matrimonio antes de casarse</i>, de Les y Leslie Parrott. El curso trae el resumen completo, repartido por días. También lo pueden leer de seguido en BOOKCLUB.</p><div class="fila"><a class="btn sec" href="' + BOOK + '" target="_blank" rel="noopener">Abrir en BOOKCLUB</a><button class="btn sec" data-ir="ebook" data-en="como">Cómo funciona el curso</button></div></section>';
     st.vista = 'mas';
     pintar(shell('', '<div class="cam-h" style="margin-bottom:16px"><span class="eye">Más</span><h1>Su espacio</h1></div><div class="mas"><div>' + tarjetaPareja() + inv + '</div><div>' + imp + libro + priv + '</div></div>'));
   }
@@ -760,27 +795,50 @@
     if (v === 'mas') return pantallaMas();
     if (v === 'cita') return pantallaCita(st.n);
     if (v === 'jornada') return pantallaJornada(st.n);
+    if (v === 'lider') return pantallaLider(st.n);
     return pantallaInicio();
   }
   function conservando(fn) { var y = window.scrollY; fn(); window.scrollTo(0, y); }
   async function cargar(n) { if (!st.jor[n]) { pantallaCargando(); st.jor[n] = await P.jornada(n); } }
   function marcarHash(h) { try { history.replaceState(null, '', location.pathname + (h ? '#' + h : '')); } catch (e) { } }
   /* ---------- eBook: el mismo curso en forma de libro, encima de la app (la sesión y el PIN siguen abiertos) ---------- */
-  var ebook = null;
-  function abrirEbook(n) {
-    if (ebook) return;
+  var ebook = null, alCerrar = null;
+  function abrirEbook(n, paso, en, voz) {
+    if (ebook) return; if (window.UC_VOZ) UC_VOZ.para(); ponerForma('ebook'); if (en) ponerVisto(en);
+    var q = []; if (en) q.push('en=' + en); else if (Number(n)) { q.push('dia=' + Number(n)); if (paso != null && paso !== '') q.push('paso=' + Number(paso)); } if (voz) q.push('voz=1');
     ebook = document.createElement('iframe');
     ebook.className = 'ebook'; ebook.title = 'eBook de Uniendo Caminos'; ebook.allow = 'autoplay; fullscreen; screen-wake-lock';
-    ebook.src = 'libro/index.html' + (n ? '?dia=' + Number(n) : '');
+    ebook.src = 'libro/index.html' + (q.length ? '?' + q.join('&') : '');
     document.body.appendChild(ebook); document.documentElement.classList.add('con-ebook'); ebook.focus();
     try { history.pushState({ ebook: 1 }, '', location.href); } catch (e) { }
   }
-  function quitarEbook() { if (!ebook) return; ebook.remove(); ebook = null; document.documentElement.classList.remove('con-ebook'); }
+  function quitarEbook() {
+    if (!ebook) return; ebook.remove(); ebook = null; document.documentElement.classList.remove('con-ebook');
+    var f = alCerrar; alCerrar = null; if (f) f(); else if (st.persona && st.base) conservando(render);   /* lo avanzado en el eBook ya se ve aquí */
+  }
   window.addEventListener('popstate', quitarEbook);   /* el botón «atrás» del celular vuelve a la app */
-  window.UC_EBOOK = { cerrar: function () { var puesto = history.state && history.state.ebook; quitarEbook(); if (puesto) history.back(); } };
+  /* El avance lo guarda SIEMPRE la app, con lo de siempre (guardarPaso y terminarDia). El eBook solo avisa. En fila, y si no hay red se reintenta. */
+  var fila = Promise.resolve(), faltan = [];
+  function enFila(f) { fila = fila.then(f).catch(function (e) { console.error(e); faltan.push(f); clearTimeout(enFila.t); enFila.t = setTimeout(reintenta, 8000); }); return fila; }
+  function reintenta() { var x = faltan; faltan = []; x.forEach(enFila); }
+  window.addEventListener('online', reintenta);
+  window.UC_EBOOK = {
+    cerrar: function (f) { alCerrar = typeof f === 'function' ? f : null; var puesto = history.state && history.state.ebook; if (puesto) history.back(); else quitarEbook(); },
+    app: function (n, k) { ponerForma('app'); this.cerrar(function () { if (n && abierta(n)) ir('jornada', n, k == null ? '' : k); else ir('inicio'); }); },
+    ir: function (v) { this.cerrar(function () { if (v === 'inventario') { st.vista = 'inv-inicial'; pantallaInventario('inicial'); } else ir(v); }); },
+    estado: function () {
+      var h = {}, p = {}, f = {}, a = 0; if (!st.persona) return { hoy: 1, hechos: h, pasos: p, abiertas: 0, fechas: f };
+      for (var n = 1; n <= 20; n++) { if (hecha(n)) h[n] = true; p[n] = pasoVisto(n); f[n] = fechaLarga(fechaDe(n)); if (abierta(n)) a = n; }
+      return { hoy: siguiente(), hechos: h, pasos: p, abiertas: a, fechas: f };
+    },
+    paso: function (n, k) { return enFila(function () { return guardarPaso(n, k); }); },
+    dia: function (n) { return enFila(async function () { if (hecha(n)) return; if (!st.jor[n]) st.jor[n] = await P.jornada(n); return terminarDia(n); }); },
+    lider: function () { return lideres(); }
+  };
 
   async function ir(vista, n, paso) {
-    if (vista === 'ebook') return abrirEbook(n);
+    if (vista === 'ebook') return abrirEbook(n, paso);
+    if (vista === 'lider') { document.title = 'Cuéntenle a su líder · Uniendo Caminos'; return pantallaLider(Number(n) || semDe(siguiente())); }
     try {
       var tt = { inicio: 'Hoy', camino: 'Sus caminos', pacto: 'El Pacto', mas: 'Más', cita: 'La cita', jornada: 'Día ' + n };
       if (vista === 'inicio' || vista === 'camino' || vista === 'pacto' || vista === 'mas') {
@@ -792,7 +850,8 @@
         if (esCita(n)) return ir('cita', n, paso);
         await cargar(n);
         var N = pasosDe(st.jor[n]).length;
-        st.vista = 'jornada'; st.n = n; st.paso = paso != null && paso !== '' ? Math.min(Number(paso), N - 1) : (hecha(n) ? 0 : Math.min(pasoVisto(n), N - 1));
+        await lecturas(); var p0 = n % 5 === 1 && !vistos()['b' + semDe(n)] ? -1 : 0;
+        st.vista = 'jornada'; st.n = n; st.paso = paso != null && paso !== '' ? Math.min(Number(paso), N - 1) : (hecha(n) ? p0 : pasoVisto(n) ? Math.min(pasoVisto(n), N - 1) : p0);
         document.title = 'Día ' + n + ' · Uniendo Caminos'; pantallaJornada(n); marcarHash('dia-' + n); return;
       }
       if (vista === 'cita') {
@@ -820,6 +879,9 @@
   }
   $app.addEventListener('click', async function (e) {
     var b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.ver) { try { localStorage.setItem('uc-ver', b.dataset.ver); } catch (x) { } if (window.UC_VOZ) UC_VOZ.para(); return verBiblia(); }
+    if (b.dataset.app) return ir(b.dataset.app);
+    if (b.dataset.ir === 'ebook') return abrirEbook(b.dataset.n, b.dataset.paso, b.dataset.en, b.dataset.voz);
     if (b.dataset.jornada) return ir('jornada', b.dataset.jornada, b.dataset.paso);
     if (b.dataset.ir) return ir(b.dataset.ir, b.dataset.n || (b.dataset.ir === 'jornada' ? st.n : null), b.dataset.paso);
     var act = b.dataset.act; if (!act) return;
@@ -847,13 +909,17 @@
         if (!confirm('Se borrará todo lo que escribiste en este curso. No se puede deshacer. ¿Continuar?')) return;
         await P.borrarPersona(); return pantallaCrear();
       }
+      if (act === 'voz') return vozPantalla();
+      if (act === 'forma-app') { ponerForma('app'); return render(); }
+      if (act === 'forma-ebook') { ponerForma('ebook'); return st.vista === 'jornada' || st.vista === 'cita' ? abrirEbook(st.n, st.paso < 0 ? 0 : st.paso, st.paso < 0 ? 'b' + semDe(st.n) : '') : st.vista === 'lider' ? abrirEbook(0, 0, 'e' + st.n) : abierta(1) ? abrirEbook(siguiente(), Math.min(pasoVisto(siguiente()), pasosDe(st.jor[siguiente()]).length - 1)) : abrirEbook(0, 0, 'como'); }
+      if (act === 'palabra') { ponerVisto('b' + semDe(Number(b.dataset.n))); return ir('jornada', b.dataset.n, 0); }
       if (act === 'paso-sig') {
         var n0 = Number(b.dataset.n), i0 = Number(b.dataset.i);
         b.disabled = true; await guardarPaso(n0, i0 + 1); return ir('jornada', n0, i0 + 1);
       }
       if (act === 'terminar-dia') {
         var nd = Number(b.dataset.n); b.disabled = true; await terminarDia(nd);
-        st.aviso = ''; await ir('inicio'); return toast('Día ' + nd + ' listo. ¡Un paso más en su camino!');
+        st.aviso = ''; await ir('inicio'); return toast('Día ' + nd + ' hecho.');
       }
       if (act === 'cita-sig') {
         var nc = Number(b.dataset.n), ic = Number(b.dataset.i);
@@ -861,7 +927,7 @@
       }
       if (act === 'terminar-cita') {
         var nt = Number(b.dataset.n); b.disabled = true; await terminarDia(nt);
-        await ir('pacto'); return toast(nt === 20 ? '¡Cita 4 terminada! Su Pacto está escrito.' : 'Cita ' + semDe(nt) + ' terminada. Su acuerdo quedó en el Pacto.');
+        await ir('lider', semDe(nt)); return toast('Cita ' + semDe(nt) + ' hecha.');
       }
       if (act === 'reloj') {
         if (reloj.corre) { reloj.resta = Math.max(0, reloj.fin - Date.now()); reloj.corre = false; }

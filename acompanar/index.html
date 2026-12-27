@@ -1427,7 +1427,7 @@ function conDescendientes(ds,A){var s=[];ds.forEach(function(g){descendientes(g,
 async function cargarEquipo(){
   try{var s=await db.collection('equipo').get();Q.equipo={};s.forEach(function(d){Q.equipo[d.id]=d.data()});Q.error=false}catch(e){console.error(e);Q.error=true}
   Q.listo=true;
-  if(!Q.error){var yo=Q.equipo[S.yo.uid];if(yo)S.equipo=yo;await publicarDirectorio();pintarPersonas();pintarInscritos()}
+  if(!Q.error){var yo=Q.equipo[S.yo.uid];if(yo)S.equipo=yo;await publicarDirectorio();publicarAcompanantes();pintarPersonas();pintarInscritos()}
   pintarEquipo();
 }
 /* La inscripción necesita los nombres de los grupos (solo nombre e identificador); se actualiza cuando cambian. */
@@ -1435,6 +1435,16 @@ async function publicarDirectorio(){
   var L=Object.keys(S.grupos).filter(function(g){return g!==SIN_GRUPO}).map(function(g){return{id:g,nombre:nombreGrupo(g)}}).sort(function(a,b){return a.nombre.localeCompare(b.nombre,'es')});
   var firma=function(x){return(x||[]).map(function(g){return g.id+'='+g.nombre}).join('|')};
   try{var ref=db.collection('directorio').doc('grupos'),s=await ref.get();if(s.exists&&firma(s.data().lista)===firma(L))return;await ref.set({lista:L,actualizado:ts()})}catch(e){console.error(e)}
+}
+/* Uniendo Caminos, «Cuéntenle a su líder» (27-dic-2026): cada participante puede leer SOLO el contacto de quien lo acompaña. Se actualiza solo cuando cambia. */
+async function publicarAcompanantes(){
+  if(!esAdmin())return;
+  try{var ya={},s=await db.collection('acompanantes').get();s.forEach(function(d){ya[d.id]=JSON.stringify((d.data().lideres||[]).map(function(l){return[l.nombre,l.whatsapp]}))});
+    var L=S.personas.filter(function(p){return p.curso==='preparados'});
+    for(var i=0;i<L.length;i++){var p=L[i],ls=lideresDe(p.grupo).filter(function(l){return l.uid!==p.uid}).map(function(l){var n=String(l.whatsapp||'').replace(/\D/g,'');return{nombre:String(l.nombre).slice(0,80),whatsapp:n.length===10?'57'+n:n}}).filter(function(l){return l.whatsapp.length>=11&&l.whatsapp.length<=15}).slice(0,3);
+      if((ya[p.uid]||'[]')===JSON.stringify(ls.map(function(l){return[l.nombre,l.whatsapp]})))continue;
+      await db.collection('acompanantes').doc(p.uid).set({lideres:ls,actualizado:ts()})}
+  }catch(e){console.warn('contacto del líder: sin permiso todavía')}
 }
 function anotar(que,sobre){return db.collection('cambios').add({de:S.yo.uid,que:String(que).slice(0,200),sobre:String(sobre).slice(0,128),t:ts()}).catch(function(e){console.error(e)})}
 function nombreUid(u){if(u===S.yo.uid)return'Tú';var p=porUid(u)||S.quitadas.find(function(x){return x.uid===u})||(I.perfiles[u]);return p?(bonito(p.nombre)||'Sin nombre'):'Cuenta del equipo sin ficha'}
