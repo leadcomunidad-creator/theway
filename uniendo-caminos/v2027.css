@@ -121,3 +121,4 @@ html:not(.hl) .l-on{background:#F6DD9C;color:#1B2145;border-radius:6px}::highlig
 @media (max-width:599px){.uc .fi.cur .obj{transform:translateX(26px)}}
 .uc.e27:has(.lider) .bs{background:var(--n2);color:var(--k)!important}
 @media (max-width:599px){.uc :is(.n3,.n5,.n6) .fi em{display:none}.uc :is(.n3,.n5,.n6) .fi.cur .obj{transform:none}}
+@media (max-width:899px){html body .lc .lc-bot{padding-bottom:36px}}
