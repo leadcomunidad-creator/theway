@@ -800,7 +800,7 @@ function pareja(p){return p.pareja?porUid(p.pareja,p.curso):null}
 function tieneWa(p){return!!String(p&&p.whatsapp||'').replace(/\D/g,'')}
 function rellenar(t,p,extra){var r=p.r||{cerrados:0,va:1};
   t=String(t||'').split('[nombre]').join(primerNombre(p)).split('[N_DIAS]').join(dias(r.cerrados)).split('[FALTAN]').join(dias(Math.max(0,NDIAS-r.cerrados))).split('[N]').join(String(r.cerrados)).split('[D]').join(String(r.va));
-  if(extra)Object.keys(extra).forEach(function(k){t=t.split('['+k+']').join(extra[k])});return t}
+  if(extra)Object.keys(extra).forEach(function(k){t=t.split('['+k+']').join(extra[k])});return t.split('Protocolo Metanoia').join('Metanoia')}
 function saludo(p){return rellenar(G().saludo||'Hola, [nombre] 👋',p)}
 function textoWa(m,p,extra){if(m&&m.id==='bienvenida')return textoBienvenida(p.curso||CURSO,primerNombre(p),p.correo,quienAcompana(p));if(!listo(m))return saludo(p);if(m.personal)return rellenar(m.texto,p,extra);return saludo(p)+'\n\n'+rellenar(m.texto,p,extra)}
 function waHtml(t){return esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/(^|[\s(¿¡«])_([^_\n]+)_(?=$|[\s.,;:!?)»])/gm,'$1<i>$2</i>')}
