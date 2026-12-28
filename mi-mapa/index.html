@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
+<head><script>/* 27-dic-2026: el mapa nuevo vive en Inicio */if(window.top===window.self)location.replace('../inicio/#mapa')</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#080C12">
@@ -750,7 +750,7 @@ function pos(){for(var i=0;i<Motor.SEMANAS;i++)if(!ws(i).completa)return i;retur
 function doorSt(r){if(sim.join[r])return 'in';if(r>0)for(var w=0;w<4;w++)if(!ws(4*(r-1)+w).completa)return 'lock';return 'ready'}
 function txt(i){var e=ws(i);return !SIM||!e?'':e.completa?'Semana terminada':e.bloqueada?(e.abre?'Se desbloquea el '+F(e.abre):'Aún sin unirse a la ruta'):e.abiertos+' de 5 días abiertos · '+e.hechos+' terminados'}
 /* A56 (7-nov): DÓNDE CURSA LA PERSONA. Cada curso ocupa un lugar fijo del mapa: expedición (exp), montaña (mt: 0 Identidad, 1 Sanidad, 2 Renovación) y ruta (0 a 2).
-   Hoy el curso en marcha es Protocolo Metanoia (Expedición Mentalidad · Montaña Renovación · Ruta 2). A futuro, AQUI se toma del curso que la persona esté cursando. */
+   Hoy el curso en marcha es Metanoia (Expedición Mentalidad · Montaña Renovación · Ruta 2). A futuro, AQUI se toma del curso que la persona esté cursando. */
 var UBIC={metanoia:{nom:'Metanoia',exp:0,mt:2,ruta:1,url:'../metanoia/index.html'}},AQUI=UBIC.metanoia;
 function enId(){return AQUI.mt===0&&AQUI.exp===0}
 function aquiXY(){if(AQUI.mt>0){var D=PVD[PVS[AQUI.mt].k].DOOR[AQUI.ruta];return {mx:D[0],my:D[1]}}return pq||S[p]}
@@ -773,12 +773,12 @@ for(var r=0;r<=3;r++){(function(r){var b=document.createElement('button');b.type
 var MLP=[{mx:71.5,my:80.5,c:'mlb b0'},{mx:37.6,my:60.6,c:'mlb'},{mx:25.5,my:38.6,c:'mlb mll'},{mx:22.1,my:28.9,c:'mlb'}];
 MLP.forEach(function(m,r){var l=document.createElement('div');l.className='ml '+m.c;l.style.left=m.mx+'%';l.style.top=m.my+'%';l.innerHTML='<b>'+DN[r][0]+'</b><small>'+DN[r][1]+'</small>';wo.appendChild(l)});
 /* ---- Montañas Sanidad y Renovación (D69): mismo diseño que Identidad, todo bloqueado hasta que se abran ---- */
-var PVD={"sanidad": {"TRAIL": [[[50.8, 85.6], [54.4, 71.7], [39.1, 68.1]], [[43.8, 57.4], [44.5, 51.3], [33.2, 46.3]], [[23.9, 38.3], [28.2, 36.7], [25.5, 33.5]]], "DOOR": [[43.9, 92.2], [40.4, 60.0], [21.4, 41.8]], "CAMP": [[37.1, 62.7], [25.4, 41.6], [22.8, 30.8]]}, "renovacion": {"TRAIL": [[[50.1, 86.1], [56.9, 73.1], [43.4, 68.5]], [[44.1, 57.4], [44.0, 51.3], [32.9, 45.4]], [[24.8, 38.3], [28.9, 35.9], [25.2, 33.3]]], "DOOR": [[44.8, 92.2], [40.4, 60.0], [21.4, 41.8]], "CAMP": [[37.1, 62.7], [25.4, 41.6], [22.8, 30.8]]}},cur=0,PVS=[null,{src:'../assets/v3/mimapa/sanidad-1600.webp',k:'sanidad',nom:'Sanidad',mt:'SANIDAD',n:2,rutas:['Por revelar','Por revelar','Por revelar']},{src:'../assets/v3/mimapa/renovacion-1600.webp',k:'renovacion',nom:'Renovación',mt:'RENOVACIÓN',n:3,rutas:['Por revelar','Protocolo Metanoia','Por revelar']}],PEAK=[35.2,9.8],PVL=[],ART0=$('art').src,ART0A=$('art').alt;
+var PVD={"sanidad": {"TRAIL": [[[50.8, 85.6], [54.4, 71.7], [39.1, 68.1]], [[43.8, 57.4], [44.5, 51.3], [33.2, 46.3]], [[23.9, 38.3], [28.2, 36.7], [25.5, 33.5]]], "DOOR": [[43.9, 92.2], [40.4, 60.0], [21.4, 41.8]], "CAMP": [[37.1, 62.7], [25.4, 41.6], [22.8, 30.8]]}, "renovacion": {"TRAIL": [[[50.1, 86.1], [56.9, 73.1], [43.4, 68.5]], [[44.1, 57.4], [44.0, 51.3], [32.9, 45.4]], [[24.8, 38.3], [28.9, 35.9], [25.2, 33.3]]], "DOOR": [[44.8, 92.2], [40.4, 60.0], [21.4, 41.8]], "CAMP": [[37.1, 62.7], [25.4, 41.6], [22.8, 30.8]]}},cur=0,PVS=[null,{src:'../assets/v3/mimapa/sanidad-1600.webp',k:'sanidad',nom:'Sanidad',mt:'SANIDAD',n:2,rutas:['Por revelar','Por revelar','Por revelar']},{src:'../assets/v3/mimapa/renovacion-1600.webp',k:'renovacion',nom:'Renovación',mt:'RENOVACIÓN',n:3,rutas:['Por revelar','Metanoia','Por revelar']}],PEAK=[35.2,9.8],PVL=[],ART0=$('art').src,ART0A=$('art').alt;
 function pvMk(par,x,y,cls,html,label,fn){var b=document.createElement('button');b.type='button';b.className=cls;b.style.left=x+'%';b.style.top=y+'%';b.dataset.s='locked';b.innerHTML=html;b.setAttribute('aria-label',label);b.onclick=function(e){e.stopPropagation();fn(b)};par.appendChild(b);return b}
 function buildPv(k){var v=PVS[k],d=PVD[v.k],P=$('pv');P.innerHTML='';
  for(var r=0;r<3;r++){
   for(var w=0;w<4;w++){var pt=w<3?d.TRAIL[r][w]:d.CAMP[r];(function(r,w){pvMk(P,pt[0],pt[1],'mk st','<span>'+(w+1)+'</span>','Ruta '+(r+1)+' · Etapa '+(w+1)+' — aún bloqueada',function(b){popPv(b,'Ruta '+(r+1)+' · Etapa '+(w+1)+' de 4',v.rutas[r],'Esta etapa se abre cuando llegue su tiempo. Todavía no se revela.',true)})})(r,w)}
-  var dp=d.DOOR[r];(function(r){pvMk(P,dp[0],dp[1],'dr',FLAG,'Ruta '+(r+1)+' · Inicio de ruta: '+v.rutas[r]+(v.k==='renovacion'&&r===1?'':' — aún cerrada'),function(b){if(v.k==='renovacion'&&r===1){popPv(b,'Ruta 2 · Inicio de ruta','Protocolo Metanoia','Mentalidad → Renovación · 20 jornadas. Se abre por autorización de Juan.',false);var l=$('pL');l.hidden=false;l.textContent='Ingresar';l.removeAttribute('aria-disabled');l.tabIndex=0;l.href=AQUI.url;return}popPv(b,'Ruta '+(r+1)+' · Inicio de ruta',v.rutas[r],r?'Esta ruta se abre al terminar la ruta anterior.':'Esta ruta se abre al terminar la montaña anterior.',false)})})(r);
+  var dp=d.DOOR[r];(function(r){pvMk(P,dp[0],dp[1],'dr',FLAG,'Ruta '+(r+1)+' · Inicio de ruta: '+v.rutas[r]+(v.k==='renovacion'&&r===1?'':' — aún cerrada'),function(b){if(v.k==='renovacion'&&r===1){popPv(b,'Ruta 2 · Inicio de ruta','Metanoia','Mentalidad → Renovación · 20 jornadas. Se abre por autorización de Juan.',false);var l=$('pL');l.hidden=false;l.textContent='Ingresar';l.removeAttribute('aria-disabled');l.tabIndex=0;l.href=AQUI.url;return}popPv(b,'Ruta '+(r+1)+' · Inicio de ruta',v.rutas[r],r?'Esta ruta se abre al terminar la ruta anterior.':'Esta ruta se abre al terminar la montaña anterior.',false)})})(r);
   var c=d.CAMP[r],l=document.createElement('div');l.className='ml mlb'+(r===1?' mll':'');l.style.left=c[0]+'%';l.style.top=c[1]+'%';var pr=v.rutas[r]==='Por revelar';l.innerHTML='<b>'+(pr?'RUTA '+(r+1):v.rutas[r].toUpperCase())+'</b><small>'+(pr?'Por revelar · 4 etapas':'Ruta '+(r+1)+' · 4 etapas')+'</small>';P.appendChild(l)}
  pvMk(P,PEAK[0],PEAK[1],'mk pk',LOCK,'Cumbre de '+v.nom,function(b){popPv(b,'Fin del ascenso','Cumbre de '+v.nom,'La cumbre de esta montaña aún no se revela.',false)});
  P.querySelectorAll('.dr').forEach(function(b){b.dataset.s='lock'});if(v.k==='renovacion'){var dd=P.querySelectorAll('.dr')[1];if(dd){dd.dataset.s='';dd.classList.add('go')}}}
@@ -1019,7 +1019,7 @@ if(document.documentElement.getAttribute('data-piel')==='v3')(function(){
  var Pn=document.createElement('aside');Pn.id='v3p';Pn.setAttribute('aria-label','Ficha y recorrido');
  Pn.innerHTML='<div id="v3card"></div><p class="v3p-t" id="v3pT"></p><div class="v3p-rows" id="v3pR"></div><button type="button" class="v3p-all" id="v3pAll">Ver todas las expediciones ›</button>';
  document.body.appendChild(Pn);
- $('v3pAll').onclick=function(){location.href='../inicio/#rutas'};
+ $('v3pAll').onclick=function(){location.href='../inscripcion/'};
  /* dónde va cada cosa según el ancho */
  var antes='';
  function lay(){var an=mq.matches,dentro=an&&!fview,k=an+'|'+dentro;
@@ -1027,9 +1027,9 @@ if(document.documentElement.getAttribute('data-piel')==='v3')(function(){
   if(dentro){if(q.parentNode!==$('v3card'))$('v3card').appendChild(q)}else if(q.parentNode!==qPadre)qPadre.insertBefore(q,qSig);
   /* el mapa cambia de ancho (aparece o se va el panel): el mismo recálculo que un cambio de tamaño de la ventana */
   if(k!==antes){antes=k;dispatchEvent(new Event('resize'))}}
- /* ficha por defecto: la misma que hoy al tocar la bandera de Protocolo Metanoia (buildPv, ruta 2 de Renovación) */
- var DEF_O='Ruta 2 · Inicio de ruta',DEF_T='Protocolo Metanoia';
- function def(){if(fview)return;if(V3.meta){V3.meta($('v3card'));return} /* Parte 2: la ficha de Protocolo Metanoia con el avance del curso */
+ /* ficha por defecto: la misma que hoy al tocar la bandera de Metanoia (buildPv, ruta 2 de Renovación) */
+ var DEF_O='Ruta 2 · Inicio de ruta',DEF_T='Metanoia';
+ function def(){if(fview)return;if(V3.meta){V3.meta($('v3card'));return} /* Parte 2: la ficha de Metanoia con el avance del curso */
   popPv($('v3card'),DEF_O,DEF_T,'Mentalidad → Renovación · 20 jornadas. Se abre por autorización de Juan.',false);
   var l=$('pL');l.hidden=false;l.textContent='Ingresar';l.removeAttribute('aria-disabled');l.tabIndex=0;l.href=AQUI.url}
  function marca(){q.classList.toggle('v3def',($('pO').textContent===DEF_O&&$('pT').textContent===DEF_T)||!!(V3.esMeta&&V3.esMeta()))}
@@ -1138,7 +1138,7 @@ if(document.documentElement.getAttribute('data-piel')==='v3')(function(){
  function decorar(){if(!cur)return;var P=$('pv'),A=avance(),ren=cur===AQUI.mt,sts=P.querySelectorAll('.mk.st'),drs=P.querySelectorAll('.dr'),mls=P.querySelectorAll('.ml'),pk=P.querySelector('.mk.pk');
   for(var i=0;i<sts.length;i++){var r=Math.floor(i/4),mia=ren&&r===AQUI.ruta,b=sts[i];b.classList.toggle('v3niebla',!mia);if(!mia)continue;
    (function(b,w){var e=estW(A,w);b.dataset.s=e==='hecha'?'reached':e==='futura'?'locked':'open';b.classList.toggle('v3hoy',e==='hoy');b.innerHTML=e==='hecha'?CHK:'<span>'+(w+1)+'</span>';
-    b.setAttribute('aria-label','Ruta 2 · Etapa '+(w+1)+' de 4 · Protocolo Metanoia: Semana '+(w+1)+' · '+SEM[w].n+' — '+EST[e]);
+    b.setAttribute('aria-label','Ruta 2 · Etapa '+(w+1)+' de 4 · Metanoia: Semana '+(w+1)+' · '+SEM[w].n+' — '+EST[e]);
     b.onclick=function(ev){ev.stopPropagation();etapa(w,b)}})(b,i%4)}
   for(var d=0;d<drs.length;d++){var miaD=ren&&d===AQUI.ruta;drs[d].classList.toggle('v3niebla',!miaD);if(miaD)drs[d].onclick=function(ev){ev.stopPropagation();meta(this)}}
   for(var m=0;m<mls.length;m++)mls[m].classList.toggle('v3niebla6',!(ren&&m===AQUI.ruta));
@@ -1161,14 +1161,14 @@ if(document.documentElement.getAttribute('data-piel')==='v3')(function(){
  function datos(a){a=a.filter(Boolean);return '<dl class="v3st" style="--n:'+a.length+'">'+a.map(function(z){return '<div><dt>'+z[0]+'</dt><dd>'+z[1]+'</dd></div>'}).join('')+'</dl>'}
  function boton(texto,href){var l=$('pL');l.hidden=false;l.textContent=texto;l.href=href;l.removeAttribute('aria-disabled');l.removeAttribute('tabindex')}
  function meta(el){var A=avance(),cw=Math.min(A.cw,3),ok=enHoy(A);
-  popPv(el,'Ruta 2 · Estás aquí','Protocolo Metanoia',A.k==='fin'?'Curso completo · 20 de 20 jornadas':A.k==='espera'?espera(A):'Hoy · Día '+A.n+' · '+DIAS[(A.n-1)%5],true);
+  popPv(el,'Ruta 2 · Estás aquí','Metanoia',A.k==='fin'?'Curso completo · 20 de 20 jornadas':A.k==='espera'?espera(A):'Hoy · Día '+A.n+' · '+DIAS[(A.n-1)%5],true);
   if(ok)boton('Continuar · Día '+A.n,'../metanoia/index.html?ir=hoy');else boton('Ver el curso',AQUI.url);
   x.innerHTML=chips(A.cw)+datos([['Semana',(cw+1)+' de 4'],['Jornadas',A.h+' de 20'],['Piedras',String(A.h)]]);b2.hidden=!ok;listo('meta')}
  function etapa(w,el){var A=avance(),e=estW(A,w),hw=hechasW(A,w),ab=abreW(A,w),abierta=!!ab&&ab<=hoyD();
   var d=e==='hoy'?(A.k==='espera'?espera(A)+'.':A.k==='nuevo'?'El Día 1 te espera. Cada jornada terminada suma una piedra a tu sendero.':'Día '+A.n+' en curso. Cada jornada terminada suma una piedra a tu sendero.')
    :e==='futura'?(ab?'Se abre el '+F(ab)+', hayas terminado o no la semana anterior.':'Se abre el lunes siguiente a la semana anterior, hayas terminado o no.')
    :(ab?'Abrió el '+F(ab)+'. ':'')+(hw===5?'Semana terminada.':'Te quedan '+(5-hw)+' jornadas por terminar.');
-  popPv(el,'Ruta 2 · Etapa '+(w+1)+' de 4 · Protocolo Metanoia','Semana '+(w+1)+' · '+SEM[w].n,d,true);
+  popPv(el,'Ruta 2 · Etapa '+(w+1)+' de 4 · Metanoia','Semana '+(w+1)+' · '+SEM[w].n,d,true);
   if(e==='hoy'&&enHoy(A))boton('Continuar · Día '+A.n,'../metanoia/index.html?ir=hoy');else if(e!=='futura')boton('Ver el curso',AQUI.url);
   var dots='',dias='';for(var j=0;j<5;j++){var n=5*w+j+1,h=!!A.dn[n],hy=!h&&n===A.n&&enHoy(A);
    dots+='<i class="'+(h?'h':hy?'hoy':'')+'"></i>';dias+='<li class="'+(h?'h':hy?'hoy':'')+'"><b>Día '+n+'</b><span>'+DIAS[j]+'</span><em>'+(h?'HECHA':hy?'HOY':DIAS[j].slice(0,3).toUpperCase())+'</em></li>'}
@@ -1195,7 +1195,7 @@ if(document.documentElement.getAttribute('data-piel')==='v3')(function(){
  if(mode==='mountain'&&!fview){var g1=goal('mountain');cam.tx=g1.tx;cam.ty=g1.ty;cam.s=g1.s;put()}
  if(mode==='position'&&!fview){var g0=goal('position');cam.tx=g0.tx;cam.ty=g0.ty;cam.s=g0.s;put()} /* la cámara inicial se calculó antes de este bloque */
  /* al cargar, la Parte 1 ya dibujó su ficha por defecto (la de la bandera); se cambia por la ficha con el avance */
- if(!fview&&!q.hidden&&$('pO').textContent==='Ruta 2 · Inicio de ruta'&&$('pT').textContent==='Protocolo Metanoia')meta($('v3card'));
+ if(!fview&&!q.hidden&&$('pO').textContent==='Ruta 2 · Inicio de ruta'&&$('pT').textContent==='Metanoia')meta($('v3card'));
 })();
 /* ═══ REDISEÑO V3 · MI MAPA · Parte 3: el viaje y la luz (orden 2026-11-13_2353, aprobada por Juan el 14-nov a las 00:16) ═══
    Solo con data-piel="v3". (1) Ilustraciones HD de assets/v3/mimapa/ con srcset (sin v3 siguen las de dentro del HTML);
