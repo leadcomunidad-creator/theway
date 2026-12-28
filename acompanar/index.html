@@ -936,7 +936,8 @@ function abrirFicha(uid,curso){
   else if(r.hoyYa)h+='<p class="porque cri">Hoy no le toca un mensaje nuevo: «'+esc(tituloMsg(r.hoy))+'» ya se le envió el '+fechaCorta(r.hoyYa)+'. Cuando cierre ese día, le llega el siguiente.</p>';
   else if(yaA||(r.plan&&r.porque))h+='<p class="porque cri">'+esc(porQueNo(r))+'</p>';
   else h+='<p class="porque cri">Hoy no le toca ningún mensaje.</p>';
-  if(r.plan&&r.terminado)h+='<div class="acc"><a class="btn" href="../assets/acompanar/logro-metanoia.jpg" download="Llegaste-Metanoia.jpg">Descargar la imagen para adjuntar</a></div>';
+  var logro={metanoia:['logro-metanoia','Metanoia'],preparados:['logro-uniendo','Uniendo-Caminos']}[p.curso];
+  if(r.terminado&&logro)h+='<div class="acc"><a class="btn" href="../assets/acompanar/'+logro[0]+'.jpg" download="Llegaste-'+logro[1]+'.jpg">Descargar la imagen para adjuntar</a></div>';
   var pm=msg('pedir-numero-pareja');
   h+='<div class="opciones">'+(env&&enviado?botonEnviar(p,m,'Enviar de nuevo',null,null,'opc i-env'):'')+(yaA&&tieneWa(p)?botonEnviar(p,yaA,'Enviar de nuevo «'+tituloMsg(yaA)+'»',null,null,'opc i-env'):'')+(!m&&r.hoyYa&&tieneWa(p)?botonEnviar(p,r.hoy,'Enviar de nuevo «'+tituloMsg(r.hoy)+'»',null,null,'opc i-env'):'')+
     (!tieneWa(p)&&q&&tieneWa(q)&&listo(pm)?botonEnviar(p,pm,'Pedirle el número a '+primerNombre(q),{pareja:primerNombre(p)},q,'opc i-env'):'')+
