@@ -142,3 +142,6 @@ html:not(.hl) .l-on{background:#F6DD9C;color:#1B2145;border-radius:6px}::highlig
 @media (min-width:640px){.lc-top{padding:0 32px}}
 @media (min-width:700px){.lc .lc-hero-in{grid-template-columns:minmax(0,1fr) 36%;align-items:center;gap:28px;padding-top:40px;padding-bottom:46px}.lc .lc-art{order:2;justify-self:stretch;display:flex;justify-content:flex-end}.lc .lc-art .parche{width:100%;max-width:370px}.lc .lc-hcta{max-width:380px}}
 @media (min-width:1024px){.lc .lc-bot{display:none}}
+/* PIN y bienvenida */
+.uc .tarjeta.estrecha{max-width:520px;border-radius:26px;overflow:hidden;padding:0 20px 24px}.uc .pin-art{max-width:none;margin:0 -20px 24px;padding:26px 0;background:#6CC0C4;display:flex;justify-content:center}.uc .pin-art .parche{width:172px;height:auto;overflow:visible}
+.uc .tarjeta.estrecha h2{font:800 34px/1 var(--serif);letter-spacing:-.035em;margin:0 0 12px}.uc .alerta{border:0;border-radius:18px;background:#F6DD9C;color:#1B2145;padding:16px 18px}

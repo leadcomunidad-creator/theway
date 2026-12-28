@@ -136,7 +136,7 @@
     }).join('');
     var lateral = '<aside class="lc-side" aria-label="Entrar al curso"><small class="w">Habilidad · Relacionales · Parejas</small><b class="t">Uniendo Caminos</b><span class="lc-sub">Curso prematrimonial · 4 semanas</span><hr>' + bloqueRequisitos() + B.html + '<p class="lc-nota">' + B.nota + '</p><a class="btn sec lc-back" href="../inicio/#rutas">Ver otras rutas</a></aside>';
     pintar('<div class="lc">' +
-      '<header class="lc-hero"><div class="lc-top"><b>THE WAY</b><a href="../inicio/#rutas">‹ Volver</a></div>' +
+      '<header class="lc-hero"><div class="lc-top"><b>THE WAY</b><a href="../inicio/' + (st.acceso ? '#cursos' : '#rutas') + '">‹ Volver</a></div>' +
       '<div class="lc-hero-in"><div class="lc-art">' + (window.TW27 ? TW27.parche('preparados') : CAMINOS) + '</div>' +
       '<div class="lc-tit"><p class="lc-eye">The Way · Habilidad · Relacionales</p><h1><span class="t1">Uniendo</span><span class="t2">Caminos</span></h1>' +
       '<p class="lc-tag">De la boda al pacto</p><p class="lc-vers">«…se unirá a su mujer, y serán una sola carne».<span>Génesis 2:24</span></p>' +
@@ -674,13 +674,13 @@
   }
 
   function pantallaSinAcceso() {
-    pintar(marco('<section class="tarjeta estrecha"><div class="pin-art">' + CAMINOS + '</div><h2>Tu cuenta todavía no tiene acceso</h2><p>Entraste como <strong>' + esc(st.u.correo || st.u.nombre) + '</strong>. Si ya hicieron la inscripción, escríbeles a tus líderes para que activen el curso para esta cuenta.</p><div class="fila"><a class="btn" href="../inscripcion/?curso=preparados">Inscribirnos</a><button class="btn sec" data-act="salir">Entrar con otra cuenta</button></div></section>', { sinMenu: true }));
+    pintar(marco('<section class="tarjeta estrecha"><div class="pin-art">' + (window.TW27 ? TW27.parche('preparados') : CAMINOS) + '</div><h2>Tu cuenta todavía no tiene acceso</h2><p>Entraste como <strong>' + esc(st.u.correo || st.u.nombre) + '</strong>. Si ya hicieron la inscripción, escríbeles a tus líderes para que activen el curso para esta cuenta.</p><div class="fila"><a class="btn" href="../inscripcion/?curso=preparados">Inscribirnos</a><button class="btn sec" data-act="salir">Entrar con otra cuenta</button></div></section>', { sinMenu: true }));
     congelarDibujo();
   }
   function pantallaCrear() {
     var L = lunes(), porDefecto = L[0] === hoyISO() ? 0 : 1;
     var opciones = L.map(function (l, i) { return '<option value="' + l + '"' + (i === porDefecto ? ' selected' : '') + '>' + fechaLarga(l) + (l < hoyISO() ? ' (ya empezó esta semana)' : '') + '</option>'; }).join('');
-    pintar(marco('<section class="tarjeta estrecha"><div class="pin-art">' + CAMINOS + '</div><h2>Bienvenidos a Uniendo Caminos</h2>' +
+    pintar(marco('<section class="tarjeta estrecha"><div class="pin-art">' + (window.TW27 ? TW27.parche('preparados') : CAMINOS) + '</div><h2>Bienvenidos a Uniendo Caminos</h2>' +
       '<p>Antes de empezar, crea tu <strong>PIN personal</strong>. Con él se cifra todo lo que escribas: ni tu pareja, ni tus líderes, ni LHS pueden leerlo.</p>' +
       '<label class="campo-l">Tu PIN (mínimo 6 letras o números)<input type="password" id="pin1" autocomplete="new-password" inputmode="text" maxlength="40"></label>' +
       '<label class="campo-l">Escríbelo otra vez<input type="password" id="pin2" autocomplete="new-password" maxlength="40"></label>' +
@@ -692,7 +692,7 @@
     congelarDibujo();
   }
   function pantallaPin(msg) {
-    pintar(marco('<section class="tarjeta estrecha"><div class="pin-art">' + CAMINOS + '</div><h2>Hola' + (st.u.nombre ? ', ' + esc(st.u.nombre.split(' ')[0]) : '') + '</h2><p>Escribe tu PIN para abrir lo tuyo.</p>' +
+    pintar(marco('<section class="tarjeta estrecha"><div class="pin-art">' + (window.TW27 ? TW27.parche('preparados') : CAMINOS) + '</div><h2>Hola' + (st.u.nombre ? ', ' + esc(st.u.nombre.split(' ')[0]) : '') + '</h2><p>Escribe tu PIN para abrir lo tuyo.</p>' +
       '<label class="campo-l">PIN<input type="password" id="pin" autocomplete="current-password" maxlength="40"></label>' +
       '<p class="error" id="err">' + esc(msg || '') + '</p><button class="btn w" data-act="abrir">Abrir</button>' +
       '<details class="olvido"><summary>Olvidé mi PIN</summary><p>Lo que escribiste está cifrado con tu PIN y no se puede recuperar. Si no lo recuerdas, puedes empezar de nuevo: se borra lo que escribiste (lo de pareja no se borra).</p><button class="btn peligro" data-act="reiniciar">Borrar lo mío y empezar de nuevo</button></details>' +
