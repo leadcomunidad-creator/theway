@@ -114,3 +114,23 @@ html[data-piel=v3]:has(#app .calm.bv) body .bar.b3>:not(.back3,.hudt){display:no
 html[data-piel=v3] #app .calm.bv .btn.pri{background:#1B2145;border-color:#1B2145;color:#F2EDE4;width:100%;max-width:360px;min-height:54px}
 @container app (min-width:700px){html[data-piel=v3] #app .cl3-hero .tag{max-width:none}}
 html[data-piel=v3]:has(#app .calm.bv) body .bar.b3>.hudt{display:block!important;order:2}
+
+/* 27-12: «Hoy» con las mismas medidas que en Uniendo Caminos */
+html[data-piel=v3] body .bar.b3 .dp3{display:none!important}
+.camp.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.camp.n3 .fi b{font:600 14.5px/1.12 var(--f-ui);letter-spacing:0;text-align:center}
+@container app (min-width:700px){.camp.n3{gap:13px}.camp.n3 .fi b{font-size:18px}}
+@container app (max-width:699px){html[data-piel=v3] #app .hoy3w{padding:16px 16px 60px}html[data-piel=v3] #app .h27{padding:20px 16px 18px}html[data-piel=v3] #app .h27 .sm27{font-size:15.5px}}
+html[data-piel=v3] #app .camp .fi b{font:600 14.5px/1.12 var(--f-ui)!important;letter-spacing:0!important;text-align:center}.camp{gap:9px}.camp.c5 .fi:first-child{grid-column:1/-1}
+@container app (min-width:900px){html[data-piel=v3] #app .hoy3w>.b2{display:none!important}}
+.sm27w{display:none}html[data-piel=v3] #app .sm27w h2{font-size:22px;line-height:1.1;margin:30px 2px 12px}
+.sd27{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.sd27 button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:138px;padding:14px;border:2px solid transparent;border-radius:16px;background:var(--surface);color:#1B2145;font-family:var(--f-ui);cursor:pointer}.sd27 button.cur{border-color:#E6B24C}.sd27 button:disabled{cursor:default}
+html[data-piel=v3] #app .sd27 small{font:500 14px/1.2 var(--f-ui);color:#5A5F7C}.sd27 b{font:600 15px/1.25 var(--f-ui);margin:6px 0 10px}.sd27 span{margin-top:auto;font-size:13px;color:#5A5F7C}.sd27 .cur span,.sd27 .done span{font-weight:600;color:#1B2145}
+@container app (min-width:700px){.camp{gap:13px}html[data-piel=v3] #app .camp .fi b{font-size:18px!important}.camp.c5{grid-template-columns:repeat(6,minmax(0,1fr))}.camp.c5 .fi{grid-column:span 2}.camp.c5 .fi:first-child,.camp.c5 .fi:nth-child(2){grid-column:span 3}.camp.c6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container app (min-width:900px){.sm27w{display:block}html[data-piel=v3][data-v3v=hoy3] #app .hoy3w{max-width:none;padding:28px 28px 60px}html[data-piel=v3][data-v3v=hoy3] #app .rail{border:0;width:350px;padding:28px 28px 60px 0;box-sizing:border-box}html[data-piel=v3][data-v3v=hoy3] #app .body:not([data-side=open]) .side{display:none!important}
+.camp.c5{grid-template-columns:repeat(5,minmax(0,1fr))}.camp.c5 .fi,.camp.c5 .fi:first-child,.camp.c5 .fi:nth-child(2){grid-column:auto}.camp.c5 .fi .obj{width:92px}html[data-piel=v3] #app .camp.c5 .fi b{font-size:16px!important}}
+@container app (min-width:1240px){html[data-piel=v3][data-v3v=hoy3] #app .body:not([data-side=open]){width:100%;max-width:1240px;margin:0 auto}}
+html[data-piel=v3] #app .h27 .meta,html[data-piel=v3] #app .h27 .meta em{font-size:16px!important;line-height:1.4}
+@container app (min-width:700px){html[data-piel=v3] #app .h27 .sm27,html[data-piel=v3] #app .h27 .meta,html[data-piel=v3] #app .h27 .meta em{font-size:18.5px!important}.camp .fi{min-height:196px}.camp .fi .obj{width:124px;height:122px}.camp .fi::before{height:74px}}
+@container app (min-width:700px) and (max-width:899px){html[data-piel=v3][data-v3v=hoy3] #app .hoy3w{max-width:none;padding:22px 24px 60px}}
+@container app (min-width:900px){.camp.c5 .fi .obj{width:92px;height:96px}html[data-piel=v3] #app .h27 h2{font-size:56px}html[data-piel=v3][data-v3v=hoy3] body .bar.b3 .hamb{display:none!important}}
+@media (min-width:900px) and (max-width:1279px){html[data-piel=v3][data-v3v=hoy3] body .bar.b3 .hudt{display:block!important}html[data-piel=v3][data-v3v=hoy3] body .bar.b3 .topnav .ibtn{padding-inline:9px}}
