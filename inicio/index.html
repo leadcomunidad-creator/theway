@@ -18,7 +18,7 @@
 html,body{height:100%;overflow:hidden;background:var(--n);color:var(--n);font:400 16px/1.45 var(--ui);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--n);outline-offset:3px}.rayas :focus-visible,.barra :focus-visible{outline-color:var(--m)}
-.app{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.app{height:100vh;height:100svh;max-height:var(--cabe,none);display:flex;flex-direction:column;overflow:hidden}
 h1,h2,h3{font-family:var(--tit);font-weight:800;letter-spacing:-.04em;line-height:.95}
 h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 .marca{display:flex;align-items:center;gap:9px;font:800 16px var(--tit);letter-spacing:-.01em}.marca svg{width:32px;height:32px;display:block}.marca img{width:32px;height:32px;display:block}
@@ -117,7 +117,9 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 <body>
 <script src="../diseno/arte.js"></script>
 <script src="../diseno/2027.js"></script>
-<script src="../diseno/abre.js"></script><script>TWABRE.empieza()</script>
+<script>/* La barra de abajo siempre cabe: al abrir la app instalada, Android a veces reporta 56 puntos de más (la barra de direcciones que ahí no existe) */
+(function(){var r=document.documentElement,v=window.visualViewport;function mide(){var h=innerHeight;if(v&&v.scale<1.01)h=Math.min(h,Math.ceil(v.height));if(h>240)r.style.setProperty('--cabe',h+'px')}
+mide();['resize','pageshow','orientationchange'].forEach(function(e){addEventListener(e,mide)});if(v)v.addEventListener('resize',mide);document.addEventListener('visibilitychange',mide);[300,1000,2500,5000].forEach(function(t){setTimeout(mide,t)})})()</script><script src="../diseno/abre.js"></script><script>TWABRE.empieza()</script>
 <div class="app">
   <div class="carga" id="carga" role="status" hidden><span class="giro" aria-hidden="true"></span><p id="cargaT">Abriendo THE WAY…</p><button class="oro" type="button" id="reintentar" hidden>Intentar de nuevo</button></div>
 
