@@ -17,13 +17,13 @@ function dientes(p,lado){
     a=b}
   return o}
 /* la misma carpa de la portada, con la abertura que se le pida */
-function carpa(ap,xi,xo,ci,co){
+function carpa(ap,xi,xo,ci,co,lado){
   var iz=[195,ap,195-ci,490,195-xi,684],de=[195,ap,195+ci,490,195+xi,684],y,k=0,
   r='<path d="'+q(iz)+'H'+(195-xo)+'Q'+(195-co)+' 500 195 262Z" fill="#FF7F57"/><path d="'+q(de)+'H'+(195+xo)+'Q'+(195+co)+' 500 195 262Z" fill="#E2683F"/>'
   +'<path d="M195 '+Math.min(299,ap)+'V'+ap+'" stroke="'+N+'" stroke-width="12" stroke-linecap="round"/><path d="'+q(iz)+q(de)+'" stroke="'+N+'" stroke-width="10" fill="none"/>'+dientes(iz,1)+dientes(de,-1);
   for(y=299;y<ap-4;y+=4.6)r+='<rect x="'+(k++%2?189.6:193.4)+'" y="'+y+'" width="7" height="3.6" rx="1.3" fill="'+K+'"/>';
   return[r+'<g transform="translate(195 '+ap+')"><path d="M-9 -15H9L13 9Q0 15 -13 9Z" fill="'+K+'" stroke="'+N+'" stroke-width="3" stroke-linejoin="round"/><g transform="rotate(9)"><path d="M0 -4V13" stroke="'+N+'" stroke-width="7" stroke-linecap="round"/><path d="M0 -4V13" stroke="'+K+'" stroke-width="2.6" stroke-linecap="round"/><path d="M-7 13H7L9 45Q0 53 -9 45Z" fill="#6CC0C4" stroke="'+N+'" stroke-width="3" stroke-linejoin="round"/><circle cy="39" r="3.6" fill="'+N+'"/></g></g>',
-    'M195 '+ap+'Q'+(195-ci)+' 490 '+(195-xi)+' 684V1700H'+(195+xi)+'V684Q'+(195+ci)+' 490 195 '+ap+'Z']}
+    'M195 '+ap+'Q'+(195-ci)+' 490 '+(195-xi)+' 684H'+(195-xi-lado)+'V1700H'+(195+xi+lado)+'V684H'+(195+xi)+'Q'+(195+ci)+' 490 195 '+ap+'Z']}
 function donde(ancha){/* escala y lugar del dibujo tal como está en la portada */
   var W=innerWidth,H=innerHeight,w=ancha?236:169,vw=2*w+44,g=null;try{g=JSON.parse(lee('tw_abre'))}catch(e){}
   if(!g||g.W!==W||g.H!==H)g=ancha?{x:W*.46,y:84,w:W*.54,h:H-84-Math.max(56,Math.min(96,H*.09))}:{x:0,y:H*.27,w:W,h:H*.73-(W<540?98:122)};
@@ -31,19 +31,24 @@ function donde(ancha){/* escala y lugar del dibujo tal como está en la portada 
 function monta(){
   var ancha=innerWidth>=900||innerHeight<=500&&innerWidth>=540,P=donde(ancha),base=TW27.escena(ancha),d=document.createElement('div'),W=innerWidth,H=innerHeight;
   d.innerHTML=base;var svg=d.firstChild,clip=svg.querySelector('clipPath path'),paisaje=svg.querySelector('g[clip-path]'),vientos=svg.querySelector('path');
-  var h=[].slice.call(svg.childNodes),i=h.indexOf(paisaje);h.slice(i+1).forEach(function(e){e.remove()});
-  var ns='http://www.w3.org/2000/svg',m=document.createElementNS(ns,'g'),telas=document.createElementNS(ns,'g');
-  while(svg.firstChild)m.appendChild(svg.firstChild);m.appendChild(telas);svg.appendChild(m);
+  var h=[].slice.call(svg.childNodes),i=h.indexOf(paisaje);h=h.slice(i+1);
+  /* las telas y la cremallera se dibujan aquí; el piso, las botas, la lámpara y el morral se quedan los de la portada */
+  var corte=0;h.forEach(function(e,j){if(/translate\(195 338\)/.test(e.getAttribute&&e.getAttribute('transform')||''))corte=j+1});h.slice(0,corte).forEach(function(e){e.remove()});h=h.slice(corte);
+  var cielo=paisaje.querySelector('rect');cielo.setAttribute('y',-900);cielo.setAttribute('height',1620);
+  var ns='http://www.w3.org/2000/svg',m=document.createElementNS(ns,'g'),telas=document.createElementNS(ns,'g'),suelo=document.createElementNS(ns,'g'),verde=document.createElementNS(ns,'rect'),bajo=document.createElementNS(ns,'rect');
+  function caja4(e,y,c){e.setAttribute('x',-3000);e.setAttribute('y',y);e.setAttribute('width',6400);e.setAttribute('height',1600);e.setAttribute('fill',c)}
+  caja4(verde,740,'#A3CC72');caja4(bajo,684,N);paisaje.insertBefore(verde,cielo.nextSibling);suelo.appendChild(bajo);h.forEach(function(e){suelo.appendChild(e)});
+  while(svg.firstChild)m.appendChild(svg.firstChild);m.appendChild(telas);m.appendChild(suelo);svg.appendChild(m);
   svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('style','display:block');svg.removeAttribute('class');svg.setAttribute('aria-hidden','true');
   caja=document.createElement('div');caja.id='twabre';caja.setAttribute('role','status');caja.setAttribute('aria-label','Abriendo THE WAY');
   caja.style.cssText='position:fixed;inset:0;z-index:99999;overflow:hidden;background:'+N;caja.appendChild(svg);document.body.appendChild(caja);
   var F=Math.max(W/860,H/470),X0=ancha?228:163,O0=ancha?286:221,C0=ancha?72:46,D0=ancha?152:122;
   return function(t){
-    var a=suave(t/.62),z=suave((t-.3)/.7),c=carpa(mezcla(338,274,suave(t/.4)),mezcla(X0,760,a),mezcla(O0,860,a),mezcla(C0,420,a),mezcla(D0,520,a)),s=mezcla(P.s,F,z);
+    var a=suave(t/.62),z=suave((t-.3)/.7),c=carpa(mezcla(338,274,suave(t/.4)),mezcla(X0,760,a),mezcla(O0,860,a),mezcla(C0,420,a),mezcla(D0,520,a),2600*suave((t-.16)/.34)),s=mezcla(P.s,F,z);
     telas.innerHTML=c[0];clip.setAttribute('d',c[1]);telas.setAttribute('opacity',1);
     /* la cámara avanza hacia la montaña: al final el camino llena la pantalla */
     m.setAttribute('transform','translate('+mezcla(P.x,W/2-196*F,z)+' '+mezcla(P.y,H/2-505*F,z)+') scale('+s+')');
-    var sube='translate(0 '+(-520*suave((t-.36)/.55))+')';telas.setAttribute('transform',sube);clip.setAttribute('transform',sube)}}
+    var sube='translate(0 '+(-520*suave((t-.36)/.55))+')';telas.setAttribute('transform',sube);clip.setAttribute('transform',sube);suelo.setAttribute('transform','translate(0 '+(760*suave((t-.06)/.6))+')')}}
 function sale(){if(!caja)return;var c=caja;caja=null;c.style.pointerEvents='none';
   if(quieto||!c.animate){c.remove();return}
   c.animate([{opacity:1},{opacity:0}],{duration:280,fill:'forwards'}).onfinish=function(){c.remove()}}
