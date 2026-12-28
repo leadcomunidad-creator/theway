@@ -129,7 +129,7 @@ html:not(.hl) .l-on{background:#F6DD9C;color:#1B2145;border-radius:6px}::highlig
 .uc .bajo-bru{max-width:820px;margin:0 auto;padding:26px 16px 0}
 @media(min-width:600px) and (orientation:portrait){.uc .pg>.bru27{height:calc(100dvh - 140px)}.uc .pg>.bru27 h2{font-size:33px!important}}
 @media(min-width:900px){.uc .pg>.bru27{height:calc(100dvh - 74px)}.uc .pg>.bru27 h2{font-size:clamp(25px,2.6vw,38px)!important}.uc .pg:has(>.bru27){padding-bottom:60px}}
-/* presentación del curso: mismo molde que Protocolo Metanoia (barra, parche, botón arriba y colores por semana) */
+/* presentación del curso: mismo molde que Metanoia (barra, parche, botón arriba y colores por semana) */
 .lc-top{background:#1B2145;color:#F2EDE4;display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:0 16px;box-sizing:border-box}.lc-top b{font:800 19px var(--serif);letter-spacing:-.01em}.lc-top a{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:99px;background:#2A3263;color:#F2EDE4;font:600 14px var(--sans);text-decoration:none}
 .lc .lc-hero-in{padding-top:34px;padding-bottom:30px;justify-items:start;text-align:left;gap:22px}.lc .lc-art{justify-self:center}.lc .lc-art .parche{display:block;width:min(250px,64vw);height:auto;overflow:visible}.lc .lc-tit{width:100%}.lc .lc-tit h1{margin:8px 0 10px}.lc .lc-tit .t1,.lc .lc-tit .t2{letter-spacing:-.045em}.lc .lc-vers{margin-left:0}
 .lc .lc-hcta{display:block;margin-top:20px}.lc .lc-hcta .lc-nota{text-align:left}.lc .lc-cta{background:#1B2145!important;color:#F2EDE4!important}

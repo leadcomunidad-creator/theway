@@ -429,7 +429,7 @@ details.quitadas{margin-top:14px}details.quitadas>summary{color:var(--gold-l);mi
 (function(){'use strict';
 /* Lista de cursos del panel. Para sumar un curso nuevo se agrega una línea aquí (y sus mensajes en guiones/{id}).
    avance = dónde está lo que se lee de cada persona. Metanoia: su avance. Uniendo Caminos: solo los hitos (nunca lo escrito, que va cifrado). */
-var CURSOS={metanoia:{nombre:'Protocolo Metanoia',avance:['apps','metanoia','usuarios']},preparados:{nombre:'Uniendo Caminos',avance:['apps','preparados','hitos']}};
+var CURSOS={metanoia:{nombre:'Metanoia',avance:['apps','metanoia','usuarios']},preparados:{nombre:'Uniendo Caminos',avance:['apps','preparados','hitos']}};
 var CURSO='metanoia', SIN_GRUPO='sin_grupo', NDIAS=20, GC='metanoia', PAGINA=50;
 var $=function(id){return document.getElementById(id)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -474,7 +474,7 @@ var NUEVOS=[
   "clase": "acompanamiento",
   "titulo": "No ha entrado · el lunes siguiente",
   "estado": "aprobado",
-  "texto": "Hoy puede ser tu Día 1 🙌\n\nTu acceso a *Protocolo Metanoia* ya está listo. Empieza esta semana y camina con nosotros.\n\nSi tienes algún problema para entrar, cuéntanos y te ayudamos 🤍",
+  "texto": "Hoy puede ser tu Día 1 🙌\n\nTu acceso a *Metanoia* ya está listo. Empieza esta semana y camina con nosotros.\n\nSi tienes algún problema para entrar, cuéntanos y te ayudamos 🤍",
   "cuando": {
    "alerta": "sin_entrar"
   }
@@ -484,7 +484,7 @@ var NUEVOS=[
   "clase": "acompanamiento",
   "titulo": "No ha entrado · a la mitad",
   "estado": "aprobado",
-  "texto": "Te esperamos en *Protocolo Metanoia* 👀\n\nTodavía no has entrado y no queremos que te lo pierdas. Estás a tiempo: empiezas desde el *Día 1*. ¿Arrancas esta semana?\n\n¿Algo te ha frenado? Cuéntanos 🤍",
+  "texto": "Te esperamos en *Metanoia* 👀\n\nTodavía no has entrado y no queremos que te lo pierdas. Estás a tiempo: empiezas desde el *Día 1*. ¿Arrancas esta semana?\n\n¿Algo te ha frenado? Cuéntanos 🤍",
   "cuando": {
    "alerta": "sin_entrar_mitad"
   }
@@ -504,7 +504,7 @@ var NUEVOS=[
   "clase": "acompanamiento",
   "titulo": "Atrasado sin ninguna lección",
   "estado": "aprobado",
-  "texto": "Vimos que ya entraste a *Protocolo Metanoia*, pero todavía no has hecho tu primera lección.\n\n¿Algo no se entendió o te faltó tiempo? Cuéntanos, queremos ayudarte 🤍",
+  "texto": "Vimos que ya entraste a *Metanoia*, pero todavía no has hecho tu primera lección.\n\n¿Algo no se entendió o te faltó tiempo? Cuéntanos, queremos ayudarte 🤍",
   "cuando": {
    "alerta": "atrasado_sin_avance"
   }
@@ -584,7 +584,7 @@ var NUEVOS=[
   "clase": "acompanamiento",
   "titulo": "Un mes antes de cumplir el año",
   "estado": "aprobado",
-  "texto": "Te queda *un mes* de acceso a *Protocolo Metanoia* ⏳\n\nTe faltan *[FALTAN]*. Todavía estás a tiempo, y nos encantaría verte llegar 💪",
+  "texto": "Te queda *un mes* de acceso a *Metanoia* ⏳\n\nTe faltan *[FALTAN]*. Todavía estás a tiempo, y nos encantaría verte llegar 💪",
   "cuando": {
    "alerta": "ano"
   }
@@ -594,7 +594,7 @@ var NUEVOS=[
   "clase": "acompanamiento",
   "titulo": "Terminó el curso",
   "estado": "aprobado",
-  "texto": "Hola, [nombre] 🎉\n\n🏔️ *¡Terminaste Protocolo Metanoia!*\n\nFueron 20 días: reemplazar, reentrenar, replantear y recuperar. No es poca cosa 👏\n\nMetanoia es un cambio de mente, y eso no termina hoy: se sigue practicando.\n\nAntes de pasar la página, vuelve a tu Bitácora y pregúntate: *¿qué cambió en mi manera de pensar?* Si quieres contármelo, me encantará leerte 🤍\n\nPronto te contamos el siguiente paso.",
+  "texto": "Hola, [nombre] 🎉\n\n🏔️ *¡Terminaste Metanoia!*\n\nFueron 20 días: reemplazar, reentrenar, replantear y recuperar. No es poca cosa 👏\n\nMetanoia es un cambio de mente, y eso no termina hoy: se sigue practicando.\n\nAntes de pasar la página, vuelve a tu Bitácora y pregúntate: *¿qué cambió en mi manera de pensar?* Si quieres contármelo, me encantará leerte 🤍\n\nPronto te contamos el siguiente paso.",
   "cuando": {
    "evento": "curso_cerrado"
   },
@@ -668,7 +668,7 @@ function analizar(p){
   r.tocaHoy=(r.hoy&&!r.hoyEnviado&&!r.hoyYa)?r.hoy:(r.accionPendiente?r.accion:null);
   return r;
 }
-/* ---------- Protocolo Metanoia: el recorrido aprobado (8-dic) ---------- */
+/* ---------- Metanoia: el recorrido aprobado (8-dic) ---------- */
 function sumar(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
 function lunesSiguiente(d){return sumar(d,((8-d.getDay())%7)||7)}
 function diaFecha(d){return DIAS[d.getDay()].toLowerCase()+' '+fechaCorta(d.getTime())}
@@ -936,7 +936,7 @@ function abrirFicha(uid,curso){
   else if(r.hoyYa)h+='<p class="porque cri">Hoy no le toca un mensaje nuevo: «'+esc(tituloMsg(r.hoy))+'» ya se le envió el '+fechaCorta(r.hoyYa)+'. Cuando cierre ese día, le llega el siguiente.</p>';
   else if(yaA||(r.plan&&r.porque))h+='<p class="porque cri">'+esc(porQueNo(r))+'</p>';
   else h+='<p class="porque cri">Hoy no le toca ningún mensaje.</p>';
-  if(r.plan&&r.terminado)h+='<div class="acc"><a class="btn" href="../assets/acompanar/logro-metanoia.jpg" download="Llegaste-Protocolo-Metanoia.jpg">Descargar la imagen para adjuntar</a></div>';
+  if(r.plan&&r.terminado)h+='<div class="acc"><a class="btn" href="../assets/acompanar/logro-metanoia.jpg" download="Llegaste-Metanoia.jpg">Descargar la imagen para adjuntar</a></div>';
   var pm=msg('pedir-numero-pareja');
   h+='<div class="opciones">'+(env&&enviado?botonEnviar(p,m,'Enviar de nuevo',null,null,'opc i-env'):'')+(yaA&&tieneWa(p)?botonEnviar(p,yaA,'Enviar de nuevo «'+tituloMsg(yaA)+'»',null,null,'opc i-env'):'')+(!m&&r.hoyYa&&tieneWa(p)?botonEnviar(p,r.hoy,'Enviar de nuevo «'+tituloMsg(r.hoy)+'»',null,null,'opc i-env'):'')+
     (!tieneWa(p)&&q&&tieneWa(q)&&listo(pm)?botonEnviar(p,pm,'Pedirle el número a '+primerNombre(q),{pareja:primerNombre(p)},q,'opc i-env'):'')+

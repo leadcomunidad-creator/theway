@@ -132,7 +132,7 @@ var MAX=880000; /* tope del comprobante guardado (texto), con margen bajo el de 
 var $=function(id){return document.getElementById(id)};
 /* Lo propio de cada curso. Un curso nuevo sin entrada usa los textos generales. */
 var CURSOS_TXT={
-  metanoia:{sub:'Acceso a THE WAY · 4 semanas, 20 días',perks:['Protocolo Metanoia · 20 días','Mi Mapa con las 3 expediciones','Bitácora privada y Mapa Personal']},
+  metanoia:{sub:'Acceso a THE WAY · 4 semanas, 20 días',perks:['Metanoia · 20 días','Mi Mapa con las 3 expediciones','Bitácora privada y Mapa Personal']},
   preparados:{sub:'Para los dos · 4 semanas, 20 días',perks:['Uniendo Caminos · 20 días','4 citas de pareja y su Pacto','Lo que escriben va cifrado: solo ustedes lo leen']},
   general:{sub:'Acceso a THE WAY',perks:['Tu curso dentro de THE WAY','Mi Mapa con las 3 expediciones','Acompañamiento durante el camino']}};
 var ESCENAS={inicio:['Empieza desde adentro','Tu mochila','está lista.'],espera:['Bienvenido a THE WAY','Nos vemos en','el camino.'],abierto:['Tu acceso está activo','Tu camino','está abierto.']};
@@ -165,9 +165,11 @@ var LINEAS={'jesus-es':'discipulado',metanoia:'discipulado'},PAGINA={metanoia:'.
 var TEMAS=[['Parejas',[{id:'preparados',n:'Uniendo Caminos',s:'Antes de casarse · para los dos'},{n:'Fortalecer el matrimonio'},{n:'Matrimonios en crisis'}]],['Personales',[]],['Vocacionales',[]]];
 var LILA=['#97A4E6','#7F8CD4','#B4BEF0'],TURQ=['#6CC0C4','#4FA5A9','#93D3D6'],CORAL=['#FF7F57','#E0663F','#FF9C7C'];
 function tabla(c,x){x.col=c[0];x.osc=c[1];x.cla=c[2];return x}
+/* el catálogo todavía dice «Protocolo Metanoia»: el curso se llama «Metanoia» (Juan, 28-dic-2026) */
+function nom(c){return c&&c.nombre==='Protocolo Metanoia'?Object.assign({},c,{nombre:'Metanoia'}):c}
 function listaDeCursos(){
   return Promise.all([db.collection('catalogo').get(),yo?leer(db.collection('derechos').doc(yo.uid)).catch(function(){return null}):null]).then(function(r){
-    var cat={},apps=(r[1]&&r[1].apps)||{};r[0].forEach(function(d){cat[d.id]=d.data()});
+    var cat={},apps=(r[1]&&r[1].apps)||{};r[0].forEach(function(d){cat[d.id]=nom(d.data())});
     var mio=function(id){return!!(apps[id]&&apps[id].activo===true)},abierto=function(id){return!!(cat[id]&&cat[id].abierto)};
     var valor=function(id){return textoOfertas(cat[id]).replace(/ COP/g,'')},pagina=function(id){return PAGINA[id]?PAGINA[id]+(mio(id)?'':'?conocer'):'?curso='+encodeURIComponent(id)};
     var wa='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, quiero hacer un curso de THE WAY y no sé cuál escoger.');
@@ -331,7 +333,7 @@ function iniciar(){
     if(!CURSO)return listaDeCursos();
     return leer(db.collection('catalogo').doc(CURSO)).then(function(c){
       if(!c){catalogo=null;pintar('<h1>Inscripción aún <em>no disponible.</em></h1><p class="lema">Todavía no abrimos la inscripción en línea de este curso. Escríbenos por WhatsApp y te ayudamos.</p><a class="btn oro" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, quiero inscribirme en un curso de THE WAY')+'" target="_blank" rel="noopener">Escribir por WhatsApp</a><p><a href="./">Ver los cursos con inscripción abierta</a></p>');return}
-      catalogo=c;if(!yo)return pantallaEntrar();
+      catalogo=nom(c);if(!yo)return pantallaEntrar();
       yo.correo=String(yo.correo||'').toLowerCase();
       return leer(db.collection('derechos').doc(yo.uid)).then(function(der){
         if(der&&der.apps&&der.apps[CURSO]&&der.apps[CURSO].activo===true)return yaTiene();
