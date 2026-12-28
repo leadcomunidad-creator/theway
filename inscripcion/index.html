@@ -144,8 +144,8 @@ var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){r
 var pesos=function(n){return n>0?'$'+Number(n).toLocaleString('es-CO')+' COP':'Gratis'};
 var CURSO=(new URLSearchParams(location.search).get('curso')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40);
 /* Código de regalo (28-dic-2026, Juan): la persona ve el precio y paga $0; el superadministrador lo confirma en el panel, igual que un pago.
-   Los códigos los crea el panel (colección «codigos»). El enlace del regalo trae ?codigo= y lo deja puesto. */
-var CODIGO=limpioCodigo(new URLSearchParams(location.search).get('codigo')),REGALO=null;
+   Los códigos los crea el panel (colección «codigos»). El enlace es siempre el normal: la persona escribe el código. */
+var REGALO=null;
 function limpioCodigo(t){return String(t||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,24)}
 var db=null,yo=null,catalogo=null,perfil=null,ocupado=false,MODO='';
 /* Opciones de un curso: «pareja» = solo en pareja; si no, «solo yo» y, cuando tiene precioPareja, también en pareja. */
@@ -211,11 +211,10 @@ function listaDeCursos(){
 }
 function pantallaEntrar(){
   escena('inicio');
-  pintar(cabecera('Tu','registro.',CODIGO?'Tres pasos: tus datos, tu grupo y tu regalo.':'Cuatro pasos: tus datos, tu grupo, la transferencia y el comprobante.')+ficha()+
+  pintar(cabecera('Tu','registro.','Cuatro pasos: tus datos, tu grupo, la transferencia y el comprobante.')+ficha()+
     (catalogo.abierto?'':'<div class="caja aviso">Las inscripciones de este curso están cerradas. Si ya tienes acceso o te invitaron, entra con tu cuenta.</div>')+
-    (CODIGO?'<div class="regalo"><b>Tienes un regalo</b><span>Tu código '+esc(CODIGO)+' ya está puesto. Entra con tu cuenta para usarlo.</span></div>':'')+
     paso(1,'Tus datos')+'<p class="nota" style="margin:0">Entra con tu cuenta de Google: con esa misma cuenta usarás el curso.</p><button class="btn oro" type="button" id="entrar">Entrar con Google</button><p class="error" id="err" role="alert"></p>'+
-    (ofertas(catalogo).some(function(o){return o.precio>0})?paso(2,'Tu grupo',true)+(CODIGO?paso(3,'Tu regalo',true):paso(3,'Transferencia',true)+paso(4,'Comprobante',true)):''));
+    (ofertas(catalogo).some(function(o){return o.precio>0})?paso(2,'Tu grupo',true)+paso(3,'Transferencia',true)+paso(4,'Comprobante',true):''));
   $('entrar').addEventListener('click',function(){TW_SESION.entrar().then(iniciar,function(e){if(e&&e.code!=='cancelado')$('err').textContent='No pudimos completar el ingreso. Inténtalo de nuevo.'})})
 }
 /* Aviso a THE WAY por WhatsApp con el mensaje ya escrito (28-nov, Juan). Sirve para cualquier curso: toma su nombre del catálogo.
@@ -272,7 +271,7 @@ function formulario(solicitudAnterior){
   /* con un código válido se quitan la transferencia y el comprobante, y se ve el valor del curso, el regalo y el total en cero */
   function verRegalo(){if(!$('regaloVer'))return;var r=REGALO,p=pesos(elegida().precio).replace(' COP','');$('regaloVer').hidden=!r;$('bloqueTransferir').hidden=!!r;$('tituloPago').textContent=r?'Tu regalo':'Transferencia';
     var l=document.querySelector('.lema');if(l)l.textContent=r?'Tres pasos: tus datos, tu grupo y tu regalo. Tu acceso queda activo cuando lo confirmemos.':'Cuatro pasos: tus datos, tu grupo, la transferencia y el comprobante. Tu acceso queda activo cuando validemos el pago.';
-    if(r)$('regaloVer').innerHTML='<b>'+(r.para?'Un regalo para '+esc(r.para):'Este curso es un regalo')+'</b><p><span>Valor del curso</span><s>'+esc(p)+'</s></p><p><span>Tu regalo</span><i>− '+esc(p)+'</i></p><p class="total"><span>Total</span><strong>$0</strong></p><small>Código '+esc(r.codigo)+' · <button type="button" id="quitarCodigo">Quitar</button></small>'}
+    if(r)$('regaloVer').innerHTML='<b>'+(r.para?'Un regalo para '+esc(r.para):'Este curso es un regalo')+'</b><p><span>Valor del curso</span><s>'+esc(p)+'</s></p><p><span>'+(elegida().k==='pareja'?'Dejan de pagar':'Dejas de pagar')+'</span><i>− '+esc(p)+'</i></p><p class="total"><span>Total</span><strong>$0</strong></p><small>Código '+esc(r.codigo)+' · <button type="button" id="quitarCodigo">Quitar</button></small>'}
   function usarCodigo(){var c=limpioCodigo($('codigo').value),e=$('errCodigo'),b=$('usarCodigo');e.textContent='';if(c.length<4){e.textContent='Escribe tu código completo.';return}
     b.disabled=true;leer(db.collection('codigos').doc(c)).then(function(d){b.disabled=false;
       if(!d||d.curso!==CURSO){e.textContent='Ese código no es de este curso. Revísalo o escríbenos.';return}
@@ -280,7 +279,7 @@ function formulario(solicitudAnterior){
       REGALO={codigo:c,para:d.para||''};verRegalo();listo()},function(x){console.error(x);b.disabled=false;e.textContent='No pudimos revisar el código. Inténtalo de nuevo.'})}
   if($('codigo')){$('usarCodigo').addEventListener('click',usarCodigo);$('codigo').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();usarCodigo()}});
     $('regaloVer').addEventListener('click',function(e){if(e.target.id==='quitarCodigo'){REGALO=null;$('codigo').value='';verRegalo();listo()}});
-    REGALO=null;if(CODIGO){$('codigo').value=CODIGO;usarCodigo()}}
+    REGALO=null}
   [].forEach.call(document.querySelectorAll('input[name=modo]'),function(r){r.addEventListener('change',function(){MODO=this.value;aplicarModo();listo()})});aplicarModo();
   $('f').addEventListener('input',listo);$('f').addEventListener('change',function(){var a=$('archivo');if(a){var f=a.files[0];$('nombreArchivo').textContent=f?f.name:'Toca para subir tu comprobante';$('soltar').classList.toggle('lleno',!!f)}listo()});listo();
   if(algunPago)$('copiarValor').addEventListener('click',function(){copiar(String(elegida().precio),this)});

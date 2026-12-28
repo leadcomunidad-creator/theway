@@ -1417,7 +1417,7 @@ async function estadoCodigo(k){
   catch(e){console.error(e);toast('No se pudo guardar. Inténtalo de nuevo.')}
 }
 function mensajeCodigo(k){var c=I.codigos[k],dos=!!(I.catalogo[c.curso]||{}).pareja,u=enlaceIns(c.curso);
-  return'*Un regalo para '+(c.para||(dos?'ustedes':'ti'))+'*\n\n'+(dos?'Les':'Te')+' regalo el curso '+cursoNom(c.curso)+', en THE WAY.\n\n'+(dos?'Uno de los dos abre este enlace, entra con su cuenta de Google y hace la inscripción de ambos. El código ya viene puesto:':'Abre este enlace, entra con tu cuenta de Google y haz tu inscripción. El código ya viene puesto:')+'\n'+u+(u.indexOf('?')<0?'?':'&')+'codigo='+k+'\n\nCódigo: '+k+'\n\n'+(dos?'Verán':'Verás')+' el precio del curso y, al final, el total en cero. Cuando confirme la inscripción, '+(dos?'les':'te')+' aviso para empezar.'}
+  return'*Un regalo para '+(c.para||(dos?'ustedes':'ti'))+'*\n\n'+(dos?'Les':'Te')+' regalo el curso '+cursoNom(c.curso)+', en THE WAY.\n\n'+(dos?'Uno de los dos abre este enlace, entra con su cuenta de Google y hace la inscripción de ambos:':'Abre este enlace, entra con tu cuenta de Google y haz tu inscripción:')+'\n'+u+'\n\nCuando '+(dos?'lleguen':'llegues')+' al pago, '+(dos?'escriban':'escribe')+' este código:\n*'+k+'*\n\n'+(dos?'Ahí verán':'Ahí verás')+' cuánto '+(dos?'dejan':'dejas')+' de pagar y el total en cero. Cuando confirme la inscripción, '+(dos?'les':'te')+' aviso para empezar.'}
 async function guardarCurso(id){
   var nom=$('cn-'+id).value.trim(),solo=$('cs-'+id).checked,par=$('cj-'+id).checked,abierto=$('ca-'+id).checked;
   var num=function(i){return $(i+'-'+id).value.replace(/[.$\s]/g,'')},ps=num('cp'),pp=num('cpp');
