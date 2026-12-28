@@ -1117,7 +1117,7 @@ body.bare .bar.hud .topnav .ibtn.on{background:color-mix(in srgb,var(--gold) 14%
  <aside class="cl3-side" aria-label="Inscripción"><small class="w">Mentalidad · Renovación</small><b class="t">Protocolo Metanoia</b><hr><h2 class="cl3-h">Requisitos</h2><p class="cl3-s">Basta con cumplir uno de los dos.</p>
  <div class="cl3-r"><span aria-hidden="true">1</span><div><b>Haber cursado la montaña Sanidad y el primer curso de Renovación</b></div></div>
  <div class="cl3-r ok"><span aria-hidden="true">✓</span><div><b>O que el curso esté autorizado sin requisito previo</b><small>Abierto: no necesitas haber hecho otro curso</small></div></div>
-<a class="btn pri cl3-cta" href="../inscripcion/?curso=metanoia">Inscribirme</a><a class="btn ghost cl3-back" href="../inicio/#rutas">Ver otros cursos</a></aside></div>
+<a class="btn pri cl3-cta" href="../inscripcion/?curso=metanoia">Inscribirme</a><a class="btn ghost cl3-back" href="../inscripcion/">Ver otros cursos</a></aside></div>
  <div class="cl3-bot"><a class="btn pri cl3-cta" href="../inscripcion/?curso=metanoia">Inscribirme</a></div></div></template>
 <script src="../diseno/arte.js"></script><script src="../diseno/2027.js"></script>
 <script>window.FINAL=true;window.GATED=true;window.GEO={"TRAIL": [[[50.1, 86.1], [56.9, 73.1], [43.4, 68.5]], [[44.1, 57.4], [44.0, 51.3], [32.9, 45.4]], [[24.8, 38.3], [28.9, 35.9], [25.2, 33.3]]], "CAMP": [[37.1, 62.7], [25.4, 41.6], [22.8, 30.8]], "DOOR": [[44.8, 92.2], [40.4, 60.0], [21.4, 41.8]]};</script>
@@ -1185,7 +1185,7 @@ body.bare .bar.hud .topnav .ibtn.on{background:color-mix(in srgb,var(--gold) 14%
    a:[{id:'two',txt:'Entrar con otra cuenta',pri:true,fn:function(){salir('../index.html')}},{id:'twm',txt:'‹ Volver al mapa',pri:false,fn:function(){location.href=window.MAPA_URL||'../inicio/#mapa'}}]});
  }
  /* La página del curso antes de inscribirse (27-dic-2026): la misma presentación aprobada, sin entrar al curso ni guardar nada */
- function presentacion(){document.documentElement.setAttribute('data-piel','v3');app.innerHTML=NAV.replace(' id="salir"','').replace('>Salir<','>‹ Volver<').replace('../index.html','../inicio/#rutas')+'<div class="body"><main class="main" id="main" tabindex="-1">'+document.getElementById('presenta').innerHTML+'</main></div>'}
+ function presentacion(){document.documentElement.setAttribute('data-piel','v3');app.innerHTML=NAV.replace(' id="salir"','').replace('>Salir<','>‹ Volver<').replace('../index.html','../inscripcion/')+'<div class="body"><main class="main" id="main" tabindex="-1">'+document.getElementById('presenta').innerHTML+'</main></div>'}
  function arrancar(){
   var P=window.TW_PROVEEDOR;
   if(!P||typeof P.base!=='function'||typeof P.jornada!=='function'){pantalla({t:'El curso no está disponible por ahora',p:['Inténtalo de nuevo en unos minutos.'],rol:'alert'});return}

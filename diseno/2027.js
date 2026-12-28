@@ -44,7 +44,7 @@ function morral(e){
     rect(-150,16,300,52,26,L)+circ(-124,42,17,'#7F8CD4')+circ(-124,42,8,L)+rect(-78,12,16,60,5,N)+rect(62,12,16,60,5,N)+rect(-78,72,16,104,0,N)+rect(62,72,16,104,0,N);
   var d=e.tipo==='libre'?-22:0;b+=circ(d,114,32,M)+pol([[d-22,128],[d-9,102],[d-3,112],[d+4,94],[d+22,128]],N)+
     rect(-142,172,284,180,24,'#3D8C90')+rect(-142,166,284,180,24,K)+'<rect x="-133" y="175" width="266" height="162" rx="17" fill="none" stroke="#C9C1B1" stroke-width="2" stroke-dasharray="7 6"/>'+rect(-82,158,24,22,6,M)+rect(58,158,24,22,6,M);
-  if(e.tipo==='libre')b+=enlace('#rutas',rect(-133,175,266,162,17,'transparent')+tx(0,228,e.a,31,N)+tx(0,261,e.b,31,N)+rect(-60,280,120,44,22,N)+'<path d="M-15 302h28m-9 -9l9 9l-9 9" stroke="'+K+'" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',e.a+' '+e.b)+
+  if(e.tipo==='libre')b+=enlace('../inscripcion/',rect(-133,175,266,162,17,'transparent')+tx(0,228,e.a,31,N)+tx(0,261,e.b,31,N)+rect(-60,280,120,44,22,N)+'<path d="M-15 302h28m-9 -9l9 9l-9 9" stroke="'+K+'" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',e.a+' '+e.b)+
     bolsillo(-142,372,138,92,M,'#C58F2C','como','Cómo funciona','#como')+bolsillo(4,372,138,92,V,'#86B257','ay','Ayuda','#ayuda');
   else{
     if(e.tipo==='texto'){b+=to(0,212,e.ojo,14,N);e.t.forEach(function(t,i){b+=tx(0,(e.t.length>1?246:e.b?251:246)+29*i,t,e.t.length>1?29:30,N)});
@@ -54,8 +54,9 @@ function morral(e){
       n.forEach(function(t,i){b+=tx(2,y+25*i,t,n.length>1?25:26,N,'start')});yb=y+25*(n.length-1);
       if(n.length<2)z.forEach(function(t,i){b+=to(3,yb+21+16*i,t,13,N,'start')});
       b+=enlace(c.h,btn(2,z.length>1&&n.length<2?290:n.length>1?276:280,118,z.length>1&&n.length<2?40:44,c.b+' →',N,K,c.b.length>8?15:17),c.b+' · '+n.join(' '))}
-    else e.c.slice(0,2).forEach(function(c,i){var y=216+80*i;b+=g(-129,y-36,.36,parche(c.id,c.hechos,c.hoy,1))+tx(-49,y-3,c.largo[0],20,N,'start')+tx(-49,y+17,c.largo[1],20,N,'start')+enlace(c.h,btn(48,y-21,82,42,c.b.length>6?c.b:c.b+' →',N,K,c.b.length>8?13:14.5),c.b+' · '+c.largo.join(' '))+(i?'<path d="M-49 256H126" stroke="#C9C1B1" stroke-width="2" stroke-dasharray="7 6"/>':'')});
-    b+=bolsillo(-142,372,83,92,M,'#C58F2C','cta','Ver cursos','#rutas')+bolsillo(-54,372,108,92,L,'#7F8CD4','como','Cómo funciona','#como',12.6)+bolsillo(59,372,83,92,V,'#86B257','ay','Ayuda','#ayuda')}
+    else if(e.c.length<3)e.c.slice(0,2).forEach(function(c,i){var y=216+80*i;b+=g(-129,y-36,.36,parche(c.id,c.hechos,c.hoy,1))+tx(-49,y-3,c.largo[0],20,N,'start')+tx(-49,y+17,c.largo[1],20,N,'start')+enlace(c.h,btn(48,y-21,82,42,c.b.length>6?c.b:c.b+' →',N,K,c.b.length>8?13:14.5),c.b+' · '+c.largo.join(' '))+(i?'<path d="M-49 256H126" stroke="#C9C1B1" stroke-width="2" stroke-dasharray="7 6"/>':'')});
+    else e.c.slice(0,3).forEach(function(c,i){/* uno por línea: Discipulado, Inteligencias y Habilidades */var y=201+55*i;b+=g(-130,y-23,.235,parche(c.id,c.hechos,c.hoy,1))+tx(-74,y+(c.largo[1]?-2:6),c.largo[0],16.5,N,'start')+(c.largo[1]?tx(-74,y+14,c.largo[1],16.5,N,'start'):'')+enlace(c.h,btn(48,y-18,82,38,c.b.length>6?c.b:c.b+' →',N,K,c.b.length>8?13:14.5),c.b+' · '+c.largo.join(' '))+(i<2?'<path d="M-74 '+(y+27)+'H126" stroke="#C9C1B1" stroke-width="2" stroke-dasharray="7 6"/>':'')});
+    b+=bolsillo(-142,372,83,92,M,'#C58F2C','cta','Ver cursos','../inscripcion/')+bolsillo(-54,372,108,92,L,'#7F8CD4','como','Cómo funciona','#como',12.6)+bolsillo(59,372,83,92,V,'#86B257','ay','Ayuda','#ayuda')}
   var w=e.pin.length>14?146:118;b+='<path d="M70 98Q96 92 104 112" stroke="'+K+'" stroke-width="3" fill="none"/><g transform="rotate(8 104 112)">'+rect(160-w,110,w,30,8,C)+circ(160-w+9,125,w>120?0:3.5,N)+tx(160-w/2+(w>120?0:5),129.5,e.pin,w>120?11:11.5,N)+'</g>';
   return svg('-178 -14 356 508',b,'morral')}
 

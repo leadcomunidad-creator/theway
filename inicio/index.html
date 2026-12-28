@@ -153,8 +153,8 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 (function(){'use strict';
 var WA='573173708570';
 var CURSOS={
-  metanoia:{n:'Protocolo Metanoia',corto:'Metanoia',ruta:'../metanoia/',mon:[0,2],mod:2,largo:['Protocolo','Metanoia'],quiere:'Mi manera de pensar',sub:'Protocolo Metanoia · 4 semanas',eje:'Mentalidad'},
-  preparados:{n:'Uniendo Caminos',corto:'Uniendo',ruta:'../uniendo-caminos/',mon:[2,1],mod:1,largo:['Uniendo','Caminos'],quiere:'Mi relación antes de casarme',sub:'Uniendo Caminos · para los dos · 4 semanas',eje:'Habilidad'}};
+  metanoia:{n:'Protocolo Metanoia',corto:'Metanoia',ruta:'../metanoia/',mon:[0,2],mod:2,largo:['Protocolo','Metanoia']},
+  preparados:{n:'Uniendo Caminos',corto:'Uniendo',ruta:'../uniendo-caminos/',mon:[2,1],mod:1,largo:['Uniendo','Caminos']}};
 var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 var $=function(i){return document.getElementById(i)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -235,21 +235,20 @@ function estado(m){
     return{t:['Ya casi','estás dentro.'],m:{pin:'AQUÍ EMPIEZAS',tipo:'texto',ojo:'Inscripción en revisión',t:['Confirmando','tu pago'],n:['Te escribiremos por WhatsApp','cuando tu acceso esté activo.']}}}
   return{t:['Tu camino','empieza aquí.'],m:{pin:'TU CAMPAMENTO BASE',tipo:'libre',a:'Encontrar',b:'mi curso'}};
 }
-function destino(id){return M.mios.some(function(c){return c.id===id})?CURSOS[id].ruta:CURSOS[id].ruta+'?conocer'}
 function wa(t){var n=M.nombre?' Soy '+M.nombre+'.':'';return'https://wa.me/'+WA+'?text='+encodeURIComponent(t+n+(M.correo?' Entré con '+M.correo+'.':''))}
 var VISTAS={
-  rutas:function(){return{rayas:1,t:['¿Qué quieres','trabajar?'],h:Object.keys(CURSOS).map(function(id){var C=CURSOS[id];return'<section class="parche-f">'+TW27.parche(id)+'<div><small>'+C.quiere+'</small><h2>'+C.largo.join('<br>')+'</h2><a class="oro" href="'+destino(id)+'">'+(M.mios.some(function(c){return c.id===id})?'Entrar':'Conocer')+' →</a></div></section>'}).join('')+'<div class="eje">Más adelante en el camino</div>'+[['Campamento Base','Jesús Es','Pronto'],['Mentalidad · Identidad','De Regreso a Casa','Aún cerrada'],['Mentalidad · Identidad','Sit Walk Stand','Aún cerrada'],['Mentalidad · Identidad','Como en el Cielo','Aún cerrada'],['Mentalidad','Sanidad','Pronto'],['Expedición 2','Capacidad','Pronto'],['Habilidad · Parejas','Fortalecer el matrimonio','Pronto'],['Habilidad · Parejas','Matrimonios en crisis','Pronto'],['Habilidad','Personales','Pronto'],['Habilidad','Vocacionales','Pronto']].map(function(r){return'<div class="pronto"><span><small>'+r[0]+'</small>'+r[1]+'</span><span>'+r[2]+'</span></div>'}).join('')}},
   cursos:function(){
-    if(!M.mios.length)return{rayas:1,t:['Aún no tienes','un curso.'],h:'<div class="vacio"><i></i><p>Cuando te inscribas,<br>tu curso aparecerá aquí.</p><a class="oro" href="#rutas">Encontrar mi curso</a></div>'};
-    return{rayas:1,t:['Tus cursos.',''],h:M.mios.map(function(c){var C=CURSOS[c.id],a=c.a;return'<section class="parche-f">'+TW27.parche(c.id,a.hechos,a.terminado?0:a.sigue)+'<div><small style="color:'+(c.id==='metanoia'?'var(--l)':'var(--c)')+'">'+(a.terminado?'Terminado':a.n?'En camino':'Aquí empiezas')+'</small><h2>'+C.largo.join('<br>')+'</h2><span>'+(a.terminado?'':'Día '+a.sigue+' · ')+a.n+' de 20 días</span><a class="oro" href="'+esc(a.terminado?C.ruta:rutaHoy(c))+'">'+(a.terminado?'Repasar':'Día '+a.sigue)+' →</a></div></section>'}).join('')+'<a class="fila todo" style="margin-top:auto" href="#rutas">Ver otros cursos</a>'}},
+    if(!M.mios.length)return{rayas:1,t:['Aún no tienes','un curso.'],h:'<div class="vacio"><i></i><p>Cuando te inscribas,<br>tu curso aparecerá aquí.</p><a class="oro" href="../inscripcion/">Encontrar mi curso</a></div>'};
+    return{rayas:1,t:['Tus cursos.',''],h:M.mios.map(function(c){var C=CURSOS[c.id],a=c.a;return'<section class="parche-f">'+TW27.parche(c.id,a.hechos,a.terminado?0:a.sigue)+'<div><small style="color:'+(c.id==='metanoia'?'var(--l)':'var(--c)')+'">'+(a.terminado?'Terminado':a.n?'En camino':'Aquí empiezas')+'</small><h2>'+C.largo.join('<br>')+'</h2><span>'+(a.terminado?'':'Día '+a.sigue+' · ')+a.n+' de 20 días</span><a class="oro" href="'+esc(a.terminado?C.ruta:rutaHoy(c))+'">'+(a.terminado?'Repasar':'Día '+a.sigue)+' →</a></div></section>'}).join('')+'<a class="fila todo" style="margin-top:auto" href="../inscripcion/">Ver otros cursos</a>'}},
   como:function(){/* textos de la portada («Cómo funciona») */
     var P=[['Expediciones','Son los grandes procesos de transformación que propone THE WAY. Las tres son Mentalidad, Capacidad y Habilidad.'],['Montañas','Son los temas centrales que se recorren dentro de cada expedición. Cada tema es una montaña por conquistar.'],['Cursos','Son los recorridos concretos dentro de cada montaña, mediante pequeños pasos diarios y guiados.']];
-    return{fondo:'var(--l)',t:['Cómo','funciona.'],h:TW27.pasos('Cada curso dura cuatro semanas, de lunes a viernes.')+'<h2 class="ay27-h">Un camino por etapas</h2><p class="intro">THE WAY es un proceso continuo de transformación con Jesús, diseñado para que la verdad transforme progresivamente tu realidad: tu manera de pensar, vivir y relacionarte.</p>'+P.map(function(p,i){return'<div class="paso" style="--col:'+['var(--m)','var(--v)','var(--c)'][i]+'"><i>'+(i+1)+'</i><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div></div>'}).join('')+'<a class="oro ancho" href="#rutas">Encontrar mi curso</a>'}},
+    return{fondo:'var(--l)',t:['Cómo','funciona.'],h:TW27.pasos('Cada curso dura cuatro semanas, de lunes a viernes.')+'<h2 class="ay27-h">Un camino por etapas</h2><p class="intro">THE WAY es un proceso continuo de transformación con Jesús, diseñado para que la verdad transforme progresivamente tu realidad: tu manera de pensar, vivir y relacionarte.</p>'+P.map(function(p,i){return'<div class="paso" style="--col:'+['var(--m)','var(--v)','var(--c)'][i]+'"><i>'+(i+1)+'</i><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div></div>'}).join('')+'<a class="oro ancho" href="../inscripcion/">Encontrar mi curso</a>'}},
   ayuda:function(){var L=[['No puedo entrar','Hola, no puedo entrar a THE WAY.'],['Ya pagué y no veo mi acceso','Hola, ya pagué y todavía no veo mi acceso.'],['Quiero inscribirme con mi pareja','Hola, quiero inscribirme con mi pareja.'],['Tengo otra pregunta','Hola, tengo una pregunta sobre THE WAY.']];
     return{fondo:'var(--v)',t:['¿En qué te','ayudamos?'],h:L.map(function(x){return'<a class="fila" target="_blank" rel="noopener" href="'+esc(wa(x[1]))+'">'+x[0]+'</a>'}).join('')+'<p class="nota">Se abre WhatsApp con el mensaje ya escrito.</p>'}},
   cuenta:function(){return{fondo:'var(--t)',t:['Tu','cuenta.'],h:'<section class="ficha todo"><h2>'+esc(M.nombre||'Tu cuenta')+'</h2><p>'+esc(M.correo)+'</p></section>'+(M.equipo?'<a class="fila" href="../acompanar/">Acompañar</a>':'')+'<button class="salir" type="button" id="salir">Salir</button>'}}};
 function pintar(){
   if(!M)return;
+  if(location.hash==='#rutas'){location.replace('../inscripcion/');return}/* desde el 28-dic-2026 los cursos se escogen en la señal del camino */
   var v=location.hash.slice(1),V=VISTAS[v],mapa=v==='mapa';
   $('carga').hidden=true;$('barra').hidden=false;$('v-inicio').hidden=!!V||mapa;$('v-sec').hidden=!V;verMapa(mapa);
   if(V){var s=V();$('v-sec').classList.toggle('rayas',!!s.rayas);$('v-sec').style.setProperty('--fondo',s.fondo||'var(--k)');$('secT').innerHTML=esc(s.t[0])+' <em>'+esc(s.t[1])+'</em>';$('cuerpo').innerHTML=s.h;$('v-sec').scrollTop=0}
@@ -259,7 +258,7 @@ function pintar(){
   var uno=M.mios.length===1?M.mios[0]:null;
   $('nCursoT').textContent=uno?CURSOS[uno.id].corto:'Mis cursos';$('nCurso').setAttribute('href',uno?rutaHoy(uno):'#cursos');
   try{localStorage.setItem('tw_barra',JSON.stringify({u:M.yo.uid,t:$('nCursoT').textContent,h:uno?rutaHoy(uno).replace('../',''):'inicio/#cursos'}))}catch(e){}
-  $('barra').classList.toggle('clara',v==='cursos'||v==='rutas');
+  $('barra').classList.toggle('clara',v==='cursos');
   if(mapa&&M)pintarMapa();
   [['nInicio',!V&&!mapa],['nMapa',mapa],['nCurso',v==='cursos']].forEach(function(x){if(x[1])$(x[0]).setAttribute('aria-current','page');else $(x[0]).removeAttribute('aria-current')});
 }
