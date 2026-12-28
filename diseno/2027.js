@@ -65,21 +65,22 @@ var EXP=[['Mentalidad',L,['Identidad','Sanidad','Renovación']],['Capacidad',T,[
 function forma(cx,cy,rx,ry,s,k){var ph=A.fases[s],o=[],i;for(i=0;i<72;i++){var t=i/36*Math.PI,w=1+.075*Math.sin(2*t+ph[0])+.05*Math.sin(3*t+ph[1])+.028*Math.sin(5*t+ph[2]+k*2);o.push([cx+rx*k*w*Math.cos(t),cy+ry*k*w*Math.sin(t)])}return o}
 function aqui(x,y,z){return g(x,y,z,rect(-56,-40,112,29,14.5,N)+pol([[-9,-13],[9,-13],[0,0]],N)+to(0,-20.5,'Estás aquí',15,K))}
 var HOJA={cel:[364,572,1,58,50],tab:[736,804,1.75,58,50],hor:[1096,524,1.2,76,58]};
-function mapa(m,donde){/* donde: [expedición, montaña] o null = Campamento Base */
+function mapa(m,donde){/* donde: [expedición, montaña], una lista de ellas (quien está en dos cursos) o null = Campamento Base */
+  var DS=donde?(Array.isArray(donde[0])?donde:[donde]):[];donde=DS[0];
   var q=HOJA[m],W=q[0],H=q[1],z=q[2],ho=m==='hor',f=function(p){return[p[0]*W,p[1]*H]},l,e,i,b='',c='';
   var PS=ho?[[[.36,.79],[.2,.72],[.13,.36]],[[.42,.44],[.5,.2],[.67,.24]],[[.66,.76],[.82,.66],[.89,.3]]]:[[[.2,.77],[.16,.5],[.21,.22]],[[.51,.66],[.48,.4],[.53,.14]],[[.82,.78],[.85,.52],[.8,.26]]],B0=f(ho?[.51,.86]:[.5,.905]);
   var o=f(ho?[.02,1]:[.04,1]);b+=pol(A.lagos.map(function(p){return[o[0]+p[0]*z,o[1]+p[1]*z]}),T);o=f(ho?[.34,.2]:[.66,.3]);b+=pol(A.lago2.map(function(p){return[o[0]+p[0]*z,o[1]+p[1]*z]}),T);
-  function es(e,i){return donde&&donde[0]===e&&donde[1]===i}
+  function es(e,i){return DS.some(function(d){return d[0]===e&&d[1]===i})}
   for(l=0;l<9;l++)for(e=0;e<3;e++)for(i=0;i<3;i++){var p=f(PS[e][i]),s=(es(e,i)?1.12:1)*z;b+=pol(forma(p[0],p[1],q[3]*s,q[4]*s,e*5+i+2,RK[l]),CV[l])}
   for(e=0;e<3;e++){var pt=PS[e].map(f),R=[[B0[0],B0[1]-12*z]];if(e!==1)R.push([(B0[0]+pt[0][0])/2,B0[1]-(ho?-2:4)*z]);c+='<path d="'+linea(suave(R.concat(pt)))+'" stroke="'+N+'" stroke-width="'+4*z+'" stroke-dasharray="'+1.5*z+' '+9.5*z+'" stroke-linecap="round" fill="none"/>'}
   c+=carpa(B0[0],B0[1]+16*z,.62*z)+rot(B0[0],B0[1]+30*z,'Campamento Base',.95*z,N,K);
   for(e=0;e<3;e++)for(i=0;i<3;i++){var u=f(PS[e][i]),on=es(e,i),x=u[0],y=u[1];c+=pol([[x-11*z,y+6*z],[x-3*z,y-9*z],[x+z,y-3*z],[x+4*z,y-12*z],[x+12*z,y+6*z]],N)+rot(x,y+20*z,EXP[e][2][i],.95*z,on?N:EXP[e][1],on?K:N,12.5)}
-  var a=donde?f(PS[donde[0]][donde[1]]):[B0[0],B0[1]-14*z];c+=aqui(a[0],a[1]-12*z,.86*z);
+  (DS.length?DS.map(function(d){return f(PS[d[0]][d[1]])}):[[B0[0],B0[1]-14*z]]).forEach(function(a){c+=aqui(a[0],a[1]-12*z,.86*z)});
   if(!donde)c+='';
   if(m!=='cel'){var w=f(ho?[.955,.88]:[.93,.09]);c+=g(w[0],w[1],.85*z,circ(0,0,30,N)+circ(0,0,23,K)+pol([[0,-19],[6,0],[-6,0]],C)+pol([[0,19],[6,0],[-6,0]],N))}
   var n=ho?6:4,pl='',j;for(j=1;j<n;j+=2)pl+='<rect x="'+W/n*j+'" width="'+W/n+'" height="'+H+'" fill="'+N+'" opacity=".05"/>';pl+='<rect y="'+H/2+'" width="'+W+'" height="'+H/2+'" fill="'+N+'" opacity=".025"/>';
   var k='hj'+(++id);
-  return svg('-12 -14 '+(W+30)+' '+(H+34),'<g transform="rotate('+(ho?-1:-2)+' '+W/2+' '+H/2+')">'+rect(7*z,9*z,W,H,0,'#B98322')+rect(0,0,W,H,0,K)+'<clipPath id="'+k+'"><rect width="'+W+'" height="'+H+'"/></clipPath><g clip-path="url(#'+k+')">'+b+pl+c+'</g></g>','hoja',donde?'El mapa completo: estás en '+EXP[donde[0]][2][donde[1]]:'El mapa completo: estás en el Campamento Base')}
+  return svg('-12 -14 '+(W+30)+' '+(H+34),'<g transform="rotate('+(ho?-1:-2)+' '+W/2+' '+H/2+')">'+rect(7*z,9*z,W,H,0,'#B98322')+rect(0,0,W,H,0,K)+'<clipPath id="'+k+'"><rect width="'+W+'" height="'+H+'"/></clipPath><g clip-path="url(#'+k+')">'+b+pl+c+'</g></g>','hoja',donde?'El mapa completo: estás en '+DS.map(function(d){return EXP[d[0]][2][d[1]]}).join(' y en '):'El mapa completo: estás en el Campamento Base')}
 
 /* ---- una montaña de lado: tres franjas, un módulo en cada una ---- */
 function montana(mod,sem){/* mod: 1 a 3 (0 = ninguno); sem: semana en que va (1 a 4, 5 = terminó el módulo) */
