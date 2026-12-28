@@ -24,3 +24,6 @@ html body .escoger{border:2px solid #1B2145;border-radius:18px;background:#FFFDF
 html body .toast{background:#1B2145;color:#F2EDE4;border:0}html body .estado{background:#1B2145;color:#F2EDE4}html body .estado :is(h1,p){color:#F2EDE4;text-shadow:none}html body .estado .cta{background:#E6B24C;color:#1B2145}html body .estado .btn{background:#2A3263;color:#F2EDE4}
 html body .mapa{background:#1B2145}html body .mapa .frase{text-shadow:none}html body .mapa .frase :is(h1,.oro,.sub,.eye){color:#F2EDE4}
 @media(min-width:900px){html body .panel{padding-top:98px}html body .arte{height:100vh;padding:120px 36px 40px}html body .inicio .arte{height:100vh;max-height:none}html body .arte .frase h1{font-size:clamp(46px,4.600vw,74px)}#carpa27{height:58%}}
+
+/* entrada del panel: el título cabe completo en celular */
+body #estado h1{font-size:clamp(28px,10.5vw,64px)!important;overflow-wrap:normal}
