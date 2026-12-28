@@ -147,6 +147,7 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 
 <script src="../diseno/arte.js"></script>
 <script src="../diseno/2027.js"></script>
+<script src="../diseno/abre.js"></script><script>TWABRE.empieza()</script>
 <script src="../compartido/sesion.js"></script>
 <script>
 /* Inicio de THE WAY (diseño 2027 aprobado por Juan el 26 y 27-dic-2026: el morral, los parches y el mapa). Primera pantalla al entrar: continuar el curso o encontrar uno.
@@ -251,7 +252,7 @@ function pintar(){
   if(!M)return;
   if(location.hash==='#rutas'){location.replace('../inscripcion/');return}/* desde el 28-dic-2026 los cursos se escogen en la señal del camino */
   var v=location.hash.slice(1),V=VISTAS[v],mapa=v==='mapa';
-  $('carga').hidden=true;$('barra').hidden=false;$('v-inicio').hidden=!!V||mapa;$('v-sec').hidden=!V;verMapa(mapa);
+  TWABRE.lista();$('carga').hidden=true;$('barra').hidden=false;$('v-inicio').hidden=!!V||mapa;$('v-sec').hidden=!V;verMapa(mapa);
   if(V){var s=V();$('v-sec').classList.toggle('rayas',!!s.rayas);$('v-sec').style.setProperty('--fondo',s.fondo||'var(--k)');$('secT').innerHTML=esc(s.t[0])+' <em>'+esc(s.t[1])+'</em>';$('cuerpo').innerHTML=s.h;$('v-sec').scrollTop=0}
   else if(!mapa){var e=estado(M),nom=String(M.nombre||'').trim().split(/\s+/)[0];
     if(nom&&(nom===nom.toUpperCase()||nom===nom.toLowerCase()))nom=nom.charAt(0).toUpperCase()+nom.slice(1).toLowerCase();
@@ -289,7 +290,7 @@ $('pisoA').innerHTML=TW27.bota();$('pisoB').innerHTML=TW27.lamp();
 function abrir(){
   if(!M){M=guardado();if(M)pintar()}
   if(!M){$('carga').hidden=false;$('reintentar').hidden=true;$('cargaT').textContent='Abriendo THE WAY…'}
-  cargar().then(function(m){var igual=M&&JSON.stringify(M)===JSON.stringify(m);M=m;try{localStorage.setItem(GUARDADO,JSON.stringify(m))}catch(e){}if(!igual)pintar()},function(e){console.error(e);if(M)return;$('cargaT').textContent='No pudimos cargar tu camino. Revisa tu conexión.';$('reintentar').hidden=false});
+  cargar().then(function(m){var igual=M&&JSON.stringify(M)===JSON.stringify(m);M=m;try{localStorage.setItem(GUARDADO,JSON.stringify(m))}catch(e){}if(!igual)pintar()},function(e){console.error(e);if(M)return;TWABRE.lista();$('cargaT').textContent='No pudimos cargar tu camino. Revisa tu conexión.';$('reintentar').hidden=false});
 }
 $('reintentar').addEventListener('click',function(){location.reload()});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#salir')){try{localStorage.removeItem('tw_nick');localStorage.removeItem('tw_inicio_ultimo');localStorage.removeItem('tw_barra')}catch(x){}Promise.resolve(window.TW_SESION.salir()).catch(function(){}).then(function(){location.href='../index.html'})}});
