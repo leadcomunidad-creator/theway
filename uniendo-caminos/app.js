@@ -111,10 +111,10 @@
     info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'
   };
   function botonCurso() {
-    var u = st.u, nombre = u && u.nombre ? u.nombre.split(' ')[0] : '';
+    var u = st.u;
     if (!u) return { html: '<button class="btn lc-cta" data-act="entrar">Entrar con Google</button>', nota: 'Cada uno entra con su propia cuenta de Google.' };
     if (st.acceso === false) return { html: '<a class="btn lc-cta" href="../inscripcion/?curso=preparados">Inscribirnos</a>',nota: 'Tu cuenta (' + esc(u.correo || u.nombre) + ') aún no tiene este curso. <button class="btn-txt" data-act="salir">Usar otra cuenta</button>' };
-    return { html: '<button class="btn lc-cta" data-act="continuar">' + (nombre ? 'Entrar al curso, ' + esc(nombre) : 'Entrar al curso') + '</button>', nota: 'Ya están inscritos. <button class="btn-txt" data-act="salir">Usar otra cuenta</button>' };
+    return { html: '<button class="btn lc-cta" data-act="continuar">' + (st.empezo === true ? 'Continuar' : st.empezo === false ? 'Comenzar el curso' : 'Entrar al curso') + '</button>', nota: 'Ya están inscritos. <button class="btn-txt" data-act="salir">Usar otra cuenta</button>' };
   }
   function bloqueRequisitos() {
     return '<h2 class="lc-h">Para quién es</h2>' +
@@ -139,12 +139,12 @@
       '<header class="lc-hero"><div class="lc-top"><b>THE WAY</b><a href="../inicio/' + (st.acceso ? '#cursos' : '#rutas') + '">‹ Volver</a></div>' +
       '<div class="lc-hero-in"><div class="lc-art">' + (window.TW27 ? TW27.parche('preparados') : CAMINOS) + '</div>' +
       '<div class="lc-tit"><p class="lc-eye">The Way · Habilidad · Relacionales</p><h1><span class="t1">Uniendo</span><span class="t2">Caminos</span></h1>' +
-      '<p class="lc-tag">De la boda al pacto</p><p class="lc-vers">«…se unirá a su mujer, y serán una sola carne».<span>Génesis 2:24</span></p>' +
-      '<div class="lc-hcta">' + B.html + '<p class="lc-nota">' + B.nota + '</p></div></div></div></header>' +
+      '<p class="lc-tag">De la boda al pacto</p>' +
+      '<div class="lc-hcta">' + B.html + (st.u ? '' : '<p class="lc-nota">' + B.nota + '</p>') + '</div></div></div></header>' +
       '<div class="lc-g"><main class="lc-m">' +
-      '<div class="lc-f"><div><b>4</b><span>semanas</span></div><div><b>20</b><span>días, de lunes a viernes</span></div><div><b>4</b><span>citas de pareja</span></div><div><b>1</b><span>Pacto firmado</span></div></div>' +
+      '<div class="lc-f"><div><b>4</b><span>semanas</span></div><div><b>20</b><span>jornadas</span></div><div><b>4</b><span>citas de pareja</span></div></div>' +
       '<div class="lc-intro"><p>Una boda se prepara durante meses. El matrimonio, casi nunca. Muchas parejas llegan al altar con todo listo para la fiesta y casi nada conversado sobre lo que empieza al día siguiente.</p>' +
-      '<p><b>Uniendo Caminos</b> es un curso prematrimonial de cuatro semanas para conocerse de verdad, hablar lo que no han hablado y salir con acuerdos claros. Cada uno llega completo en Cristo; juntos aprenden a caminar como uno solo.</p></div>' +
+      '<p><b>Uniendo Caminos</b> es un curso prematrimonial de cuatro semanas para conocerse de verdad, hablar lo que no han hablado y salir con acuerdos claros. Cada uno llega completo en Cristo; juntos aprenden a caminar como uno solo.</p><p class="lc-vers">«…se unirá a su mujer, y serán una sola carne».<span>Génesis 2:24</span></p></div>' +
       '<section class="lc-sec"><h2 class="lc-h">Cuatro semanas</h2><p class="lc-s">Cada semana termina con una cita y un acuerdo escrito. Al final, los acuerdos se vuelven su Pacto.</p><div class="lc-wks">' + semanas + '</div></section>' +
       '<section class="lc-sec"><h2 class="lc-h">Cómo lo vivirán</h2><div class="lc-how">' +
       '<div><span class="lc-i">' + IC.palabra + '</span><b>La Palabra</b><p>Cada lunes, una enseñanza bíblica breve abre la semana: el diseño de Dios para el matrimonio.</p></div>' +
@@ -680,7 +680,7 @@
   function pantallaCrear() {
     var L = lunes(), porDefecto = L[0] === hoyISO() ? 0 : 1;
     var opciones = L.map(function (l, i) { return '<option value="' + l + '"' + (i === porDefecto ? ' selected' : '') + '>' + fechaLarga(l) + (l < hoyISO() ? ' (ya empezó esta semana)' : '') + '</option>'; }).join('');
-    pintar(marco('<section class="tarjeta estrecha"><div class="pin-art">' + (window.TW27 ? TW27.parche('preparados') : CAMINOS) + '</div><h2>Bienvenidos a Uniendo Caminos</h2>' +
+    pintar(marco('<section class="tarjeta estrecha"><div class="pin-art">' + (window.TW27 ? TW27.parche('preparados') : CAMINOS) + '</div><p class="bv-o">Antes del Día 1</p><h2>Bienvenidos a Uniendo Caminos</h2>' +
       '<p>Antes de empezar, crea tu <strong>PIN personal</strong>. Con él se cifra todo lo que escribas: ni tu pareja, ni tus líderes, ni LHS pueden leerlo.</p>' +
       '<label class="campo-l">Tu PIN (mínimo 6 letras o números)<input type="password" id="pin1" autocomplete="new-password" inputmode="text" maxlength="40"></label>' +
       '<label class="campo-l">Escríbelo otra vez<input type="password" id="pin2" autocomplete="new-password" maxlength="40"></label>' +
@@ -1079,6 +1079,9 @@
     st.acceso = null;
     if (st.u) { try { st.acceso = await P.tieneDerecho(); } catch (x) { st.acceso = null; } }
     if (st.u && st.acceso === true && /[?&]ir=hoy(&|$)/.test(location.search)) return seguir();
+    /* la portada dice «Comenzar» o «Continuar», igual que en Metanoia */
+    st.empezo = null;
+    if (st.u && st.acceso === true) { try { st.empezo = (await P.estadoPersona()) !== 'nuevo'; } catch (x) { st.empezo = null; } }
     pantallaLanding();
   }
   async function seguir() {

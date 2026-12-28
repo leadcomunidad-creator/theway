@@ -108,3 +108,9 @@ html[data-piel=v3] #app .cl3-side .w{color:var(--muted,#5A5F7C);letter-spacing:0
 html[data-piel=v3] #app .calm::before{background:var(--c,#6CC0C4)!important}html[data-piel=v3] #app .final-sun{background:none!important;display:none}
 html[data-piel=v3] #app .calm.bv::before{display:none}html[data-piel=v3] #app .bv-p{margin:-36px -22px 26px;padding:26px 0;background:#6CC0C4;display:flex;justify-content:center}html[data-piel=v3] #app .bv-p .parche{width:172px;height:auto;overflow:visible}
 @container app (min-width:700px){html[data-piel=v3] #app .bv-p{margin:0 0 30px;border-radius:28px;padding:34px 0}html[data-piel=v3] #app .bv-p .parche{width:230px}}
+
+/* 27-12: la bienvenida con la misma barra y el mismo botón que Uniendo Caminos */
+html[data-piel=v3]:has(#app .calm.bv) body .bar.b3>:not(.back3,.hudt){display:none!important}
+html[data-piel=v3] #app .calm.bv .btn.pri{background:#1B2145;border-color:#1B2145;color:#F2EDE4;width:100%;max-width:360px;min-height:54px}
+@container app (min-width:700px){html[data-piel=v3] #app .cl3-hero .tag{max-width:none}}
+html[data-piel=v3]:has(#app .calm.bv) body .bar.b3>.hudt{display:block!important;order:2}

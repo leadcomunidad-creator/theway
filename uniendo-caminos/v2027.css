@@ -145,3 +145,34 @@ html:not(.hl) .l-on{background:#F6DD9C;color:#1B2145;border-radius:6px}::highlig
 /* PIN y bienvenida */
 .uc .tarjeta.estrecha{max-width:520px;border-radius:26px;overflow:hidden;padding:0 20px 24px}.uc .pin-art{max-width:none;margin:0 -20px 24px;padding:26px 0;background:#6CC0C4;display:flex;justify-content:center}.uc .pin-art .parche{width:172px;height:auto;overflow:visible}
 .uc .tarjeta.estrecha h2{font:800 34px/1 var(--serif);letter-spacing:-.035em;margin:0 0 12px}.uc .alerta{border:0;border-radius:18px;background:#F6DD9C;color:#1B2145;padding:16px 18px}
+
+/* 27-12: el mismo molde de medidas que Metanoia (portada, bienvenida y barras) */
+.lc-top b{font-size:20px;line-height:1;letter-spacing:-.03em}
+.lc .lc-eye{font:600 14px/1.3 var(--sans)}.lc .lc-tit .t1,.lc .lc-tit .t2{font-size:clamp(46px,13vw,92px);line-height:.9;letter-spacing:-.05em}.lc .lc-tit h1{margin:8px 0 10px}.lc .lc-tag{font:500 20px/1.3 var(--sans);margin:0}.lc .lc-hcta{margin-top:18px}.lc .lc-cta{font:600 16px/1.2 var(--sans);min-height:54px;padding:0 22px;box-sizing:border-box}
+.lc .lc-f{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lc .lc-f div{border-radius:18px;padding:12px}.lc .lc-f b{font-size:36px;letter-spacing:-.02em}.lc .lc-f span{line-height:1.27;margin-top:2px}
+.lc .lc-intro{margin-top:18px}.lc .lc-intro p{font:400 18px/1.6 var(--lit)!important;margin:0 0 .85em}.lc .lc-intro .lc-vers span{display:block;font:600 15px var(--sans);margin-top:2px}
+.lc .lc-h,.lc .lc-side .lc-h{font-size:33px;letter-spacing:-.025em}
+.lc .lc-wk small{font-size:15px}.lc .lc-wk b{font-size:29px;line-height:1.05}.lc .lc-wk em{font:600 15px/1.25 var(--sans)}.lc .lc-wk p{font-size:16px;line-height:1.55}
+.lc .lc-how>div,.lc .lc-card{padding:20px;border-radius:22px}.lc .lc-i{width:40px;height:40px;border-radius:12px}.lc :is(.lc-how,.lc-card) b{letter-spacing:-.02em}.lc .lc-how p,.lc .lc-card p,.lc .lc-pacto p{font-size:16px;line-height:1.5}
+.lc .lc-dots small{font:600 13px var(--sans);letter-spacing:0}.lc .lc-pacto{padding:22px}
+.lc .lc-r{border-radius:18px}.lc .lc-r b{font-size:16px;line-height:1.4}.lc .lc-r small{font-size:14px;line-height:1.35}
+.lc .lc-side{border-radius:26px;padding:20px}.lc .lc-side .t{font-size:30px;letter-spacing:-.03em}.lc .lc-side .w{font-size:14px}.lc .lc-back{font:600 16px/1.2 var(--sans);min-height:44px;padding:0 22px}
+@media (min-width:640px){.lc-top{padding:0 34px}}
+@media (min-width:700px){.lc .lc-hcta{max-width:360px;margin-top:22px}}
+@media (min-width:1024px){.lc .lc-g{padding-top:22px}}
+.uc .ub{padding:9px 12px 10px;gap:10px}.uc .ub-mm{width:74px;padding:0;justify-content:center;box-sizing:border-box;font:600 14px/1 var(--sans)}.uc .ub-t b{font:800 17px/21px var(--serif);letter-spacing:-.02em}.uc .ub-t small{font:500 13px/15px var(--sans);color:#97A4E6;margin-top:2px}.uc .ib{width:40px;height:40px}
+@media (min-width:431px){.uc .ub-mm{width:84px}.uc .ub-t b{font-size:19px}}
+@media (min-width:900px){.uc .ub{padding:0 16px;min-height:65px;box-sizing:border-box}}
+@media (max-width:899px){.uc .nav button{padding:14px 2px 0;justify-content:flex-start}}
+.uc .pg:has(>.tarjeta.estrecha){padding:0 22px 70px;max-width:640px!important;box-sizing:border-box}
+.uc .tarjeta.estrecha{background:none;max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;overflow:visible}.uc .tarjeta.estrecha .pin-art{margin:0 -22px 26px}
+.uc .bv-o{font:600 14px/1.3 var(--sans)!important;color:var(--mu,#5A5F7C);margin:0 0 14px}.uc .tarjeta.estrecha h2{font-size:clamp(40px,10vw,72px);line-height:.95;letter-spacing:-.025em;margin:0 0 22px}.uc .tarjeta.estrecha h2+p{font:400 18.4px/1.6 var(--lit)}
+.uc .tarjeta.estrecha .btn.w{background:#1B2145;color:#F2EDE4!important;font:600 16px/1.2 var(--sans);min-height:54px;max-width:360px}
+@media (min-width:700px){.uc .pg:has(>.tarjeta.estrecha){padding-top:36px}.uc .tarjeta.estrecha .pin-art{margin:0 0 30px;border-radius:28px;padding:34px 0}.uc .tarjeta.estrecha .pin-art .parche{width:230px}}
+@media (max-width:699px){.lc .lc-hero-in{gap:18px}}
+.uc .ub:not(:has(.forma)){min-height:59px;box-sizing:border-box}.uc .forma{padding:2px}
+@media (min-width:900px){.uc .ub:not(:has(.forma)){min-height:65px}.lc-top a{padding:0 22px}}
+.uc .bv-o+h2{padding-top:7px}
+@media (min-width:640px){.lc-top{padding:0 max(16px,2.4vw)}}
+@media (min-width:431px){.uc .ub:not(:has(.forma)){min-height:65px;padding:0 16px}}
+@media (min-width:1024px) and (max-width:1239px){.lc .lc-g{grid-template-columns:minmax(0,1fr) 340px}}
