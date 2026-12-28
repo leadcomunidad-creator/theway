@@ -122,3 +122,6 @@ html:not(.hl) .l-on{background:#F6DD9C;color:#1B2145;border-radius:6px}::highlig
 .uc.e27:has(.lider) .bs{background:var(--n2);color:var(--k)!important}
 @media (max-width:599px){.uc :is(.n3,.n5,.n6) .fi em{display:none}.uc :is(.n3,.n5,.n6) .fi.cur .obj{transform:none}}
 @media (max-width:899px){html body .lc .lc-bot{padding-bottom:36px}}
+/* lo que falta antes del Pacto */
+.uc .faltan{margin:0 0 22px;padding:20px 20px 8px;border-radius:20px;background:#F6DD9C;color:#1B2145;text-align:left}.uc .faltan>b{font:800 22px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}.uc .faltan p{margin:8px 0 12px;color:#1B2145;font-size:16px}
+.uc .faltan button{display:flex;gap:12px;align-items:center;width:100%;min-height:54px;padding:8px 0;border:0;border-top:1.5px solid rgba(27,33,69,.25);background:none;color:#1B2145;text-align:left;font:500 17px/1.25 Outfit,sans-serif;cursor:pointer}.uc .faltan button span{flex:1}.uc .faltan button b{font-weight:600;white-space:nowrap}

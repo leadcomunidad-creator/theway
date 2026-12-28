@@ -70,7 +70,7 @@
   function pinValido(p) { return typeof p === 'string' && p.length >= 6 && p.length <= 40; }
   function codigoBonito(c) { return c.slice(0, 5) + '-' + c.slice(5); }
   function pintar(html) { if (window.UC_VOZ) UC_VOZ.para(); $app.innerHTML = html; window.scrollTo(0, 0); }
-  function estadoGuardado(txt) { var e = document.getElementById('guardado'); if (e) e.textContent = txt; }
+  function estadoGuardado(txt) { var e = document.getElementById('guardado'); if (e) e.textContent = txt; if (ebook && window.UC_EBOOK.alGuardar) UC_EBOOK.alGuardar(txt); }
   /* ---------- pantallas de entrada ---------- */
   function pantallaCargando(t) { pintar('<div class="centro"><div class="giro" aria-hidden="true"></div><p>' + esc(t || 'Abriendo el curso…') + '</p></div>'); }
   /* Landing (decisiones de Juan, 24-nov-2026): sin montaña; nombre «Uniendo Caminos»; colores de la portada del libro.
@@ -154,8 +154,8 @@
       '<div class="lc-dots" aria-hidden="true">' + puntos + '</div><p class="lc-s lc-c">Cada punto es un día. El último de cada semana es la cita de los dos.</p></section>' +
       '<section class="lc-sec"><h2 class="lc-h">Lo que se llevarán</h2><div class="lc-pacto"><div class="doc" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><em></em><em></em></div>' +
       '<div><b>Su Pacto de pareja</b><p>Una página escrita entre los dos: por qué se casan, sus familias, el afecto, el conflicto, el dinero, los hijos, la casa, el trabajo y su fe. Lo firman y lo revisan durante el primer año.</p></div></div></section>' +
-      '<section class="lc-sec lc-duo"><div class="lc-card"><span class="lc-i">' + IC.mentor + '</span><b>Acompañados</b><p>Un matrimonio mentor, su líder de grupo si está casado, los acompaña en tres encuentros: al inicio, a mitad del camino y al cierre.</p></div>' +
-      '<div class="lc-card"><span class="lc-i">' + IC.candado + '</span><b>Solo para ustedes</b><p>Lo que escriben se cifra en su celular con su PIN. Ni su mentor ni LHS pueden leerlo: solo cada uno y, en los acuerdos, los dos.</p></div></section>' +
+      '<section class="lc-sec lc-duo"><div class="lc-card"><span class="lc-i">' + IC.mentor + '</span><b>Acompañados</b><p>Un matrimonio que lidera una Mesa o un grupo en casa los acompaña en tres encuentros: al inicio, a mitad del camino y al cierre. Lo ideal es que ustedes asistan a ese grupo.</p></div>' +
+      '<div class="lc-card"><span class="lc-i">' + IC.candado + '</span><b>Solo para ustedes</b><p>Lo que escriben se cifra en su celular con su PIN. Ni sus líderes ni LHS pueden leerlo: solo cada uno y, en los acuerdos, los dos.</p></div></section>' +
       '<section class="lc-sec lc-rq">' + bloqueRequisitos() + '</section>' +
       '</main>' + lateral + '</div>' +
       '<div class="lc-bot">' + B.html + '<p class="lc-nota">' + B.nota + '</p></div></div>');
@@ -217,6 +217,26 @@
     var v = { nombre: primerNombre(st.u), hechos: misHechos() }, k = '_av:' + st.u.uid, c = st.pareja.campos[k];
     if (c && JSON.stringify(c.v) === JSON.stringify(v)) return;
     P.guardarPareja(function (x) { x.campos[k] = { v: v, t: Date.now() }; }).then(function (d) { st.pareja = d; }).catch(function (e) { console.error(e); });
+  }
+  function miSexo() { var c = st.persona && st.persona.campos._sexo; return c && (c.v === 'el' || c.v === 'ella') ? c.v : ''; }
+  async function ponerSexo(v) { if (v !== 'el' && v !== 'ella') return; st.persona = await P.guardarPersona(function (p) { p.campos._sexo = { v: v, t: Date.now() }; }); }
+  /* lo que quedó sin responder, para mostrarlo antes del Pacto (los «Pendiente» y el Pacto mismo no cuentan) */
+  function faltantes() {
+    var o = []; if (!st.persona.inv['inicial:hecho']) o.push({ n: 0 });
+    for (var n = 1; n <= 19; n++) {
+      if (!abierta(n) || !st.jor[n]) continue; var c = 0, k = -1;
+      pasosDe(st.jor[n]).forEach(function (p, i) { p.items.forEach(function (it) {
+        var f = it.t === 'campo' ? (String(valorP(it.id)).trim() ? 0 : 1) : it.t === 'formulario' && st.pareja && st.miembros > 1 ? it.campos.filter(function (x) { return !/^\*\*Pendiente/.test(x.etiqueta) && !String(valorC(x.id)).trim(); }).length : 0;
+        if (f) { c += f; if (k < 0) k = i; }
+      }); });
+      if (c) o.push({ n: n, c: c, k: k });
+    }
+    return o;
+  }
+  function tarjetaFaltan() {
+    var L = faltantes(); if (!L.length) return '';
+    return '<div class="faltan"><b>Antes del Pacto, falta responder</b><p>Toquen cada uno para ir a ese espacio. También pueden seguir sin responder.</p>' + L.map(function (x) {
+      return '<button ' + (!x.n ? 'data-act="inv" data-cual="inicial"' : (esCita(x.n) ? 'data-ir="cita" data-n="' : 'data-jornada="') + x.n + '" data-paso="' + x.k + '"') + '><span>' + (x.n ? 'Día ' + x.n + ' · ' + esc(titCorto(x.n)) : 'Tu inventario inicial') + '</span><b>' + (x.n ? x.c + (x.c > 1 ? ' preguntas' : ' pregunta') : 'Por terminar') + ' ›</b></button>'; }).join('') + '</div>';
   }
   function acuerdoEscrito(pref) { var c = st.pareja && st.pareja.campos; if (!c) return false; for (var k in c) if (k.indexOf(pref + '-') === 0 && c[k] && String(c[k].v || '').trim()) return true; return false; }
   var ACU = [{ p: 'acuerdo1', n: 5, t: 'Expectativas y familias' }, { p: 'acuerdo2', n: 10, t: 'El afecto y la intimidad' }, { p: 'acuerdo3', n: 15, t: 'Nuestro protocolo para el conflicto' }, { p: 'pacto', n: 20, t: 'Nuestro hogar con propósito' }];
@@ -386,7 +406,7 @@
     var rayas = ''; for (var r = 0; r < 7; r++) rayas += '<i' + (r < k * 2 ? ' class="on"' : '') + (r === 0 ? ' style="width:70%"' : '') + '></i>';
     return '<button class="card mp" data-ir="pacto" style="width:100%;text-align:left"><div class="hoja" aria-hidden="true">' + rayas + '</div><div><b>Su Pacto se va escribiendo</b><ul>' + lis + '</ul></div></button>';
   }
-  function privCard() { return '<div class="card privc">' + I2.candado + '<div><b>Solo para ustedes.</b> Lo de cada uno se cifra con su PIN; los acuerdos, con el PIN de pareja. Ni su mentor ni LHS pueden leerlo.</div></div>'; }
+  function privCard() { return '<div class="card privc">' + I2.candado + '<div><b>Solo para ustedes.</b> Lo de cada uno se cifra con su PIN; los acuerdos, con el PIN de pareja. Ni sus líderes ni LHS pueden leerlo.</div></div>'; }
   function semanaDias(w) {
     var h = '';
     for (var k = 1; k <= 5; k++) {
@@ -418,13 +438,13 @@
     if (!abierta(1)) {
       var d = diasEntre(hoyISO(), st.persona.inicio), iv = st.persona.inv['inicial:hecho'];
       hero = '<section class="hoy"><p class="hk">' + (d === 1 ? 'Falta 1 día' : 'Faltan ' + d + ' días') + '</p><h1>Empiezan el ' + esc(fechaLarga(st.persona.inicio)) + '</h1><p class="hm">Cada día del curso se abre en su fecha, de lunes a viernes. Mientras tanto, dejen todo listo.</p>' +
-        '<div class="fichas n3">' + ficha(3, 'Cómo funciona', vistos().como ? 'ok' : 'cur', 'data-ir="ebook" data-en="como"', 'Empiecen aquí') + ficha(4, 'Mi inventario', iv ? 'ok' : '', 'data-act="inv" data-cual="inicial"') + ficha(0, 'Unir cuentas', o ? 'ok' : '', 'data-ir="mas"') + '</div></section>';
+        '<div class="fichas n3">' + ficha(3, 'Cómo funciona', vistos().como ? 'ok' : 'cur', 'data-ir="ebook" data-en="como"', 'Empiecen aquí') + ficha(4, 'Mi inventario', iv ? 'ok' : '', forma() === 'ebook' ? 'data-ir="ebook" data-en="inventario"' : 'data-act="inv" data-cual="inicial"') + ficha(0, 'Unir cuentas', o ? 'ok' : '', 'data-ir="mas"') + '</div></section>';
     } else if (misHechos().length === 20) {
-      hero = '<section class="hoy"><p class="hk">20 de 20 días</p><h1>Terminaron el camino</h1><p class="hm">Prepararon algo más grande que una boda: un pacto. Guárdenlo en un lugar visible y revísenlo una noche al mes durante el primer año.</p><div class="ctas"><button class="btn gold w" data-ir="pacto">Ver nuestro Pacto</button><button class="btn cla w" data-ir="lider" data-n="4">Cuéntenle a su líder</button></div></section>';
+      hero = '<section class="hoy"><p class="hk">20 de 20 días</p><h1>Terminaron el camino</h1><p class="hm">Prepararon algo más grande que una boda: un pacto. Guárdenlo en un lugar visible y revísenlo una noche al mes durante el primer año.</p><div class="ctas"><button class="btn gold w" data-ir="pacto">Ver nuestro Pacto</button><button class="btn cla w" data-ir="lider" data-n="4">Cuéntale a tu líder</button></div></section>';
     } else if (hecha(sig)) {
       var prox = sig < 20 ? sig + 1 : 20;
       hero = '<section class="hoy"><p class="hk">Van ' + misHechos().length + ' de 20 días</p><h1>Hoy ya caminaste tu parte</h1><p class="hm">El Día ' + prox + ', «' + esc(titCorto(prox)) + '», se abre el ' + esc(fechaLarga(fechaDe(prox))) + '.</p><div class="ctas">' +
-        (esCita(sig) ? '<button class="btn gold w" data-ir="lider" data-n="' + semDe(sig) + '">Cuéntenle a su líder</button>' : '') + '<button class="btn ' + (esCita(sig) ? 'cla' : 'gold') + ' w" ' + (forma() === 'ebook' ? 'data-ir="ebook" data-n="' + sig + '" data-paso="0"' : 'data-jornada="' + sig + '"') + '>Volver a leer el Día ' + sig + '</button></div></section>';
+        (esCita(sig) ? '<button class="btn gold w" data-ir="lider" data-n="' + semDe(sig) + '">Cuéntale a tu líder</button>' : '') + '<button class="btn ' + (esCita(sig) ? 'cla' : 'gold') + ' w" ' + (forma() === 'ebook' ? 'data-ir="ebook" data-n="' + sig + '" data-paso="0"' : 'data-jornada="' + sig + '"') + '>Volver a leer el Día ' + sig + '</button></div></section>';
     } else hero = heroDia(sig);
     var atras = []; for (var n = sig + 1; n <= 20; n++) if (abierta(n) && !hecha(n)) atras.push(n);
     var ponerse = atras.length ? '<div class="card ponerse"><div class="eye">Para ponerte al día</div><p class="nota" style="margin:4px 0 0">Ya están abiertos. Puedes hacerlos en orden cuando termines el Día ' + sig + '.</p>' + atras.map(filaDia).join('') + '</div>' : '';
@@ -435,6 +455,15 @@
   }
 
   /* ---------- LA JORNADA POR PASOS ---------- */
+  /* lo acompaña un matrimonio, y todo se escribe aquí (Juan, 27-dic): la misma lista la usa el eBook (armar_2027.py) */
+  var LIDERES_T = [['Su líder o mentor los acompaña', 'Sus líderes los acompañan'], ['con el mentor presente', 'con sus líderes presentes'], ['con nuestro mentor', 'con nuestros líderes'],
+    ['con su mentor', 'con sus líderes'], ['con el líder de tu grupo', 'con uno de tus líderes'], ['con tu líder', 'con uno de tus líderes'], ['Escribe en tu cuaderno o en la app:', 'Escribe aquí mismo:'], ['en tu cuaderno o en la app', 'aquí mismo']];
+  function textoCurso(x) {   /* recorre el contenido recién cargado, solo en pantalla */
+    if (typeof x === 'string') { LIDERES_T.forEach(function (r) { x = x.split(r[0]).join(r[1]); }); return x; }
+    if (Array.isArray(x)) return x.map(textoCurso);
+    if (x && typeof x === 'object') Object.keys(x).forEach(function (k) { x[k] = textoCurso(x[k]); });
+    return x;
+  }
   function limpiaBC(t) {
     return t.replace(/\*\*Para leer esta semana:\*\* en BookClub,[^\n]*/g, '**Para leer esta semana:** el resumen del libro de los Parrott viene aquí mismo, dentro de cada día. No tienen que abrir nada más.')
       .replace(/\*\*Para leer \(10 min\):\*\* el resumen de BookClub, ([^\n]*?)\.( Léela con la guía de abajo\.)?(?=\n|$)/g, function (m, a, g) { return '**Para leer (10 min):** el resumen del libro, ' + a + '. Lo tienes aquí abajo' + (g ? ', y después la guía para leerlo' : '') + '.'; })
@@ -478,10 +507,10 @@
   }
   function pantallaLider(w) {
     st.vista = 'lider'; st.n = w;
-    escena({ o: 0, voz: false, k: 'Fin de la semana ' + w, t: 'Cuéntenle a su líder', c: '<div class="lider"></div>', sig: '<button class="bs" data-ir="inicio">Volver a Hoy</button>' });
-    var l = UC_LIDER(document.querySelector('.lider'), w); lideres().then(l.lideres);
+    escena({ o: 0, voz: false, k: 'Fin de la semana ' + w, t: 'Cuéntale a tu líder', c: '<div class="lider"></div>', sig: '<button class="bs" data-ir="inicio">Volver a Hoy</button>' });
+    var l = UC_LIDER(document.querySelector('.lider'), w); if (miSexo()) l.sexo(miSexo()); l.alMarcar = function (v) { ponerSexo(v).catch(function (x) { console.error(x); }); }; lideres().then(l.lideres);
   }
-  /* el contacto de su líder: un documento propio que solo esa persona puede leer; si no está, la pareja escoge el chat */
+  /* el contacto de sus líderes: un documento propio que solo esa persona puede leer; si no está, cada uno escoge el chat */
   var LID = null;
   function lideres() {
     if (LID) return Promise.resolve(LID);
@@ -534,9 +563,9 @@
     var sigB = ult ? (hecha(n) ? '<button class="btn" data-ir="pacto">Ver nuestro Pacto ›</button>' : '<button class="btn" data-act="terminar-cita" data-n="' + n + '">Cerrar la cita</button>') : '<button class="btn" data-act="cita-sig" data-n="' + n + '" data-i="' + i + '">Siguiente ›</button>';
     var izqB = conReloj ? '<button class="pausa" id="rl-b" data-act="reloj">' + I2.pausa + 'Pausa</button>' : '<button class="pausa" ' + (i > 0 ? 'data-ir="cita" data-n="' + n + '" data-paso="' + (i - 1) + '"' : 'data-ir="inicio"') + '>‹ ' + (i > 0 ? 'Anterior' : 'Hoy') + '</button>';
     var lista = p.prep ? '<div class="cpasos">' + L.filter(function (x) { return !x.prep && !x.despues; }).map(function (x) { return '<div><span>' + esc(x.t) + '</span><small>' + (x.min ? x.min + ' min' : '') + '</small></div>'; }).join('') + '</div>' : '';
-    var paso = '<div class="cpaso"><h2>' + esc(p.t) + '</h2>' + htmlItems(p.items) + lista + (p.despues ? '' : regla) + '<div class="cbar">' + izqB + '<button class="pausa" id="b-voz" data-act="voz">' + VOZ_ON + '</button>' + sigB + '</div>' +
+    var paso = '<div class="cpaso"><h2>' + esc(p.t) + '</h2>' + (n === 20 && p.prep ? tarjetaFaltan() : '') + htmlItems(p.items) + lista + (p.despues ? '' : regla) + '<div class="cbar">' + izqB + '<button class="pausa" id="b-voz" data-act="voz">' + VOZ_ON + '</button>' + sigB + '</div>' +
       (i > 0 && conReloj ? '<p style="text-align:center;margin:12px 0 0"><button class="btn-txt" data-ir="cita" data-n="' + n + '" data-paso="' + (i - 1) + '">‹ Paso anterior</button></p>' : '') + '</div>';
-    var tension = '<div class="regla only-d" style="margin-top:20px">' + I2.reloj + '<div><b>Si se pone tensa:</b> pausen. Digan «necesito un momento», tomen 20 minutos y vuelvan. Si no logran volver con calma, anoten el tema como pendiente para su mentor.</div></div>';
+    var tension = '<div class="regla only-d" style="margin-top:20px">' + I2.reloj + '<div><b>Si se pone tensa:</b> pausen. Digan «necesito un momento», tomen 20 minutos y vuelvan. Si no logran volver con calma, anoten el tema como pendiente para hablarlo con sus líderes.</div></div>';
     pintar(shell('cita', '<div class="chead">' + cab + segs + '</div></div><div class="cgrid"><div class="cizq">' + circulo + tension + '</div>' + paso + '</div>', '', { cm: true, sinNav: true, volver: true, sub: 'Modo cita · Semana ' + w }));
     if (conReloj) relojTick();
   }
@@ -615,9 +644,10 @@
       else cuerpo = '<div class="vacio">' + (i < 3 ? 'Lo escriben juntos en la Cita ' + (i + 1) + ', el ' + esc(fechaLarga(fechaDe(a.n))) + '.' : 'En la Cita 4, el ' + esc(fechaLarga(fechaDe(20))) + ', copian lo esencial de los tres acuerdos y escriben su Pacto: dinero, hijos, casa, trabajo, fe y su primer año.') + '</div>';
       return '<div class="pa' + (escrito ? '' : ' pend') + '"><span class="n">' + (i + 1) + '</span><h3>' + esc(a.t) + '</h3><div class="de">' + (i < 3 ? 'Acuerdo ' + (i + 1) : 'El Pacto completo') + ' · Cita ' + (i + 1) + ', ' + esc(fechaCorta(fechaDe(a.n))) + '</div>' + cuerpo + '</div>';
     }).join('');
-    var aviso = !o ? '<p class="aviso">Los acuerdos se escriben entre los dos. Primero unan sus cuentas desde <button class="btn-txt" data-ir="mas">Más</button>; mientras tanto, pueden escribirlos en papel.</p>' : '';
+    var aviso = !o ? '<p class="aviso">Los acuerdos se escriben entre los dos. Primero unan sus cuentas desde <button class="btn-txt" data-ir="mas">Más</button>.</p>' : '';
+    var faltan = abierta(20) ? tarjetaFaltan() : '', yaPacto = acuerdoEscrito('pacto'); if (!yaPacto) aviso += faltan;   /* antes del Pacto; si ya lo escribieron, debajo */
     var main = aviso + '<article class="pacto"><span class="eye">Uniendo Caminos · Nuestro</span><h1>Pacto</h1><p class="nos">Nosotros, <b>' + esc(yo) + '</b> y <b>' + esc(el) + '</b>, delante de Dios y como preparación para nuestro matrimonio, acordamos:</p><p class="vers">«…y serán una sola carne» · Génesis 2:24</p><hr>' + secs +
-      '<div class="firmas"><div>' + esc(yo) + '</div><div>' + esc(el) + '</div></div><div class="pacto-acc"></div></article>';
+      '<div class="firmas"><div>' + esc(yo) + '</div><div>' + esc(el) + '</div></div><div class="pacto-acc"></div></article>' + (yaPacto && faltan ? '<div style="margin-top:22px">' + faltan.replace('Antes del Pacto, falta responder', 'Espacios sin responder').replace(' También pueden seguir sin responder.', '') + '</div>' : '');
     st.vista = 'pacto';
     pintar(shell('pacto', main));
   }
@@ -629,24 +659,26 @@
       '<button class="btn ' + (invI ? 'sec' : '') + '" data-act="inv" data-cual="inicial">' + (invI ? 'Ver mi inventario inicial' : 'Llenar el inventario inicial') + '</button>' +
       (abierta(20) ? '<button class="btn ' + (invF ? 'sec' : '') + '" data-act="inv" data-cual="final">' + (invF ? 'Ver mi inventario final' : 'Llenar el inventario final') + '</button>' : '<span class="nota">El final se abre el día 20.</span>') + '</div></section>';
     var imp = '';
-    var priv = '<section class="tarjeta"><h3>Privacidad</h3><p>Lo que escribes se cifra en tu aparato con tu PIN. Los acuerdos, con el PIN de pareja. Ni su mentor ni LHS pueden leerlo.</p><div class="fila"><button class="btn sec" data-act="bloquear">Bloquear con mi PIN</button><button class="btn-txt" data-act="salir">Cerrar sesión</button></div></section>';
+    var priv = '<section class="tarjeta"><h3>Privacidad</h3><p>Lo que escribes se cifra en tu aparato con tu PIN. Los acuerdos, con el PIN de pareja. Ni sus líderes ni LHS pueden leerlo.</p><div class="fila"><button class="btn sec" data-act="bloquear">Bloquear con mi PIN</button><button class="btn-txt" data-act="salir">Cerrar sesión</button></div></section>';
+    var soy = '<section class="tarjeta"><h3>¿Quién eres en la pareja?</h3><p>Así, cada semana, él le escribe al líder y ella a la líder.</p><div class="fila">' + [['el', 'Él'], ['ella', 'Ella']].map(function (x) { return '<button class="btn ' + (miSexo() === x[0] ? '' : 'sec') + '" aria-pressed="' + (miSexo() === x[0]) + '" data-act="soy" data-s="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></section>';
     var libro = '<section class="tarjeta"><h3>El libro</h3><p><i>Asegure el éxito en su matrimonio antes de casarse</i>, de Les y Leslie Parrott. El curso trae el resumen completo, repartido por días. También lo pueden leer de seguido en BOOKCLUB.</p><div class="fila"><a class="btn sec" href="' + BOOK + '" target="_blank" rel="noopener">Abrir en BOOKCLUB</a><button class="btn sec" data-ir="ebook" data-en="como">Cómo funciona el curso</button></div></section>';
     st.vista = 'mas';
-    pintar(shell('', '<div class="cam-h" style="margin-bottom:16px"><span class="eye">Más</span><h1>Su espacio</h1></div><div class="mas"><div>' + tarjetaPareja() + inv + '</div><div>' + imp + libro + priv + '</div></div>'));
+    pintar(shell('', '<div class="cam-h" style="margin-bottom:16px"><span class="eye">Más</span><h1>Su espacio</h1></div><div class="mas"><div>' + tarjetaPareja() + inv + '</div><div>' + imp + soy + libro + priv + '</div></div>'));
   }
 
   function pantallaSinAcceso() {
-    pintar(marco('<section class="tarjeta estrecha"><div class="pin-art">' + CAMINOS + '</div><h2>Tu cuenta todavía no tiene acceso</h2><p>Entraste como <strong>' + esc(st.u.correo || st.u.nombre) + '</strong>. Si ya hicieron la inscripción, escríbele a tu líder para que active el curso para esta cuenta.</p><div class="fila"><a class="btn" href="../inscripcion/?curso=preparados">Inscribirnos</a><button class="btn sec" data-act="salir">Entrar con otra cuenta</button></div></section>', { sinMenu: true }));
+    pintar(marco('<section class="tarjeta estrecha"><div class="pin-art">' + CAMINOS + '</div><h2>Tu cuenta todavía no tiene acceso</h2><p>Entraste como <strong>' + esc(st.u.correo || st.u.nombre) + '</strong>. Si ya hicieron la inscripción, escríbeles a tus líderes para que activen el curso para esta cuenta.</p><div class="fila"><a class="btn" href="../inscripcion/?curso=preparados">Inscribirnos</a><button class="btn sec" data-act="salir">Entrar con otra cuenta</button></div></section>', { sinMenu: true }));
     congelarDibujo();
   }
   function pantallaCrear() {
     var L = lunes(), porDefecto = L[0] === hoyISO() ? 0 : 1;
     var opciones = L.map(function (l, i) { return '<option value="' + l + '"' + (i === porDefecto ? ' selected' : '') + '>' + fechaLarga(l) + (l < hoyISO() ? ' (ya empezó esta semana)' : '') + '</option>'; }).join('');
     pintar(marco('<section class="tarjeta estrecha"><div class="pin-art">' + CAMINOS + '</div><h2>Bienvenidos a Uniendo Caminos</h2>' +
-      '<p>Antes de empezar, crea tu <strong>PIN personal</strong>. Con él se cifra todo lo que escribas: ni tu pareja, ni tu mentor, ni LHS pueden leerlo.</p>' +
+      '<p>Antes de empezar, crea tu <strong>PIN personal</strong>. Con él se cifra todo lo que escribas: ni tu pareja, ni tus líderes, ni LHS pueden leerlo.</p>' +
       '<label class="campo-l">Tu PIN (mínimo 6 letras o números)<input type="password" id="pin1" autocomplete="new-password" inputmode="text" maxlength="40"></label>' +
       '<label class="campo-l">Escríbelo otra vez<input type="password" id="pin2" autocomplete="new-password" maxlength="40"></label>' +
       '<div class="alerta"><strong>Importante:</strong> si olvidas tu PIN, lo que escribiste no se puede recuperar. Nadie puede abrirlo, ni siquiera nosotros. Anótalo en un lugar seguro.</div>' +
+      '<p class="campo-l" id="q-sx">¿Quién eres en la pareja?</p><div class="radios" role="radiogroup" aria-labelledby="q-sx">' + [['el', 'Él'], ['ella', 'Ella']].map(function (x) { return '<label class="r ancho"><input type="radio" name="sexo" value="' + x[0] + '"><span>' + x[1] + '</span></label>'; }).join('') + '</div>' +
       '<label class="campo-l">¿Qué lunes empiezan?<select id="inicio">' + opciones + '</select></label>' +
       '<p class="nota">Cada día del curso se abre en su fecha, de lunes a viernes. Pónganse de acuerdo para empezar el mismo lunes.</p>' +
       '<p class="error" id="err"></p><button class="btn w" data-act="crear">Crear mi PIN y empezar</button></section>', { sinMenu: true }));
@@ -687,7 +719,7 @@
     if (bq.t === 'campo') return '<div class="ej"><label class="ej-l" for="c-' + bq.id + '">' + inline(bq.etiqueta) + '</label>' + (bq.ayuda ? '<div class="ej-a">' + md(bq.ayuda) + '</div>' : '') + '<textarea id="c-' + bq.id + '" data-campo="' + bq.id + '" rows="3">' + esc(valorP(bq.id)) + '</textarea></div>';
     if (bq.t === 'formulario') {
       var cuerpo;
-      if (!st.pareja || st.miembros < 2) cuerpo = '<p class="aviso">Para escribir esto juntos, primero unan sus cuentas (en Más). Mientras tanto, pueden escribirlo en papel.</p>';
+      if (!st.pareja || st.miembros < 2) cuerpo = '<p class="aviso">Para escribir esto juntos, primero unan sus cuentas; después lo escriben aquí mismo. <button class="btn-txt" data-ir="mas">Unir nuestras cuentas</button></p>';
       else cuerpo = (bq.intro ? '<div class="lee">' + md(bq.intro) + '</div>' : '') + bq.campos.map(function (c) {
         return '<div class="ej"><label class="ej-l" for="f-' + c.id + '">' + inline(c.etiqueta) + '</label>' + (c.ayuda ? '<div class="ej-a">' + md(c.ayuda) + '</div>' : '') + '<textarea id="f-' + c.id + '" data-formulario="' + c.id + '" rows="3">' + esc(valorC(c.id)) + '</textarea></div>';
       }).join('') + '<p class="nota" id="guardado" aria-live="polite">Lo escriben entre los dos: lo que uno escribe le aparece al otro, cifrado con su PIN de pareja.</p>';
@@ -711,14 +743,14 @@
     var pv = v(inv.privada.id);
     var privada = '<section class="privada"><h3>Una pregunta solo para ti</h3><p>' + inline(inv.privada.etiqueta) + '</p><div class="radios">' +
       ['No', 'Sí'].map(function (k) { return '<label class="r ancho"><input type="radio" name="privada" value="' + k + '" data-inv="' + inv.privada.id + '"' + (pv === k ? ' checked' : '') + '><span>' + k + '</span></label>'; }).join('') + '</div>' +
-      '<div class="alerta" id="ayuda-privada"' + (pv === 'Sí' ? '' : ' hidden') + '>Gracias por responder con honestidad. Esto no lo ve nadie más. Te animamos a hablar a solas con el líder de tu grupo o con el líder principal de LHS; si hay violencia o peligro, busca ayuda de inmediato. Pedir ayuda es parte de prepararse bien.</div></section>';
+      '<div class="alerta" id="ayuda-privada"' + (pv === 'Sí' ? '' : ' hidden') + '>Gracias por responder con honestidad. Esto no lo ve nadie más. Te animamos a hablar a solas con uno de tus líderes o con el líder principal de LHS; si hay violencia o peligro, busca ayuda de inmediato. Pedir ayuda es parte de prepararse bien.</div></section>';
     pintar(marco('<article class="jornada"><p class="sobre">Herramienta personal · 15 minutos</p><h1>Inventario ' + cual + '</h1><div class="texto">' + md(inv.intro) + '</div>' +
       grupos.join('') + '<h3>Tres preguntas abiertas</h3>' + abiertas + privada +
       '<div class="cierre"><p id="guardado" class="nota" aria-live="polite"></p><button class="btn" data-act="inv-listo" data-cual="' + cual + '">Listo</button></div></article>'));
   }
 
   /* ---------- imprimir ---------- */
-  async function todasLasJornadas() { for (var n = 1; n <= 20; n++) if (!st.jor[n]) st.jor[n] = await P.jornada(n); }
+  async function todasLasJornadas() { for (var n = 1; n <= 20; n++) if (!st.jor[n]) st.jor[n] = textoCurso(await P.jornada(n)); }
   async function imprimir(que, n) { return; /* 29-nov: no se permite imprimir */
     pantallaCargando('Preparando para imprimir…');
     var partes = [], titulo = '';
@@ -757,22 +789,28 @@
   }
 
   /* ---------- guardado ---------- */
-  var esperas = {};
+  var esperas = {}, sinGuardar = {};
+  function regrabar() { var x = sinGuardar; sinGuardar = {}; Object.keys(x).forEach(function (k) { programar(k, x[k]); }); }
+  window.addEventListener('online', regrabar);
+  /* las tres maneras de escribir (lo personal, lo de pareja y el inventario): las usan la App y el eBook */
+  function guardaCampo(id, v) { var t = Date.now(); programar('c' + id, function () { return P.guardarPersona(function (p) { p.campos[id] = { v: v, t: t }; }).then(function (d) { st.persona = d; }); }); }
+  function guardaJuntos(id, v) { var t = Date.now(); programar('f' + id, function () { return P.guardarPareja(function (c) { c.campos[id] = { v: v, t: t }; }).then(function (d) { st.pareja = d; }); }); }
+  function guardaInv(clave, v) { var t = Date.now(); programar('i' + clave, function () { return P.guardarPersona(function (p) { p.inv[clave] = { v: v, t: t }; }).then(function (d) { st.persona = d; }); }); }
   function programar(clave, fn) {
     estadoGuardado('Guardando…');
-    clearTimeout(esperas[clave]);
+    clearTimeout(esperas[clave]); delete sinGuardar[clave];
     esperas[clave] = setTimeout(async function () {
       st.guardando++;
-      try { await fn(); estadoGuardado('Guardado y cifrado ✓'); }
-      catch (e) { console.error(e); estadoGuardado('No se pudo guardar. Revisa tu conexión; lo intentaremos otra vez al seguir escribiendo.'); }
+      try { await fn(); delete sinGuardar[clave]; estadoGuardado('Guardado y cifrado ✓'); }
+      catch (e) { console.error(e); sinGuardar[clave] = fn; estadoGuardado('Sin conexión. No cierres el curso: se guarda solo cuando vuelva la red.'); clearTimeout(programar.t); programar.t = setTimeout(regrabar, 8000); }
       finally { st.guardando--; }
     }, 700);
   }
 
   $app.addEventListener('input', function (e) {
-    var t = e.target, ahora = Date.now();
-    if (t.dataset.campo) { var id = t.dataset.campo, v = t.value; programar('c' + id, function () { return P.guardarPersona(function (p) { p.campos[id] = { v: v, t: ahora }; }).then(function (d) { st.persona = d; }); }); }
-    if (t.dataset.formulario) { var fid = t.dataset.formulario, fv = t.value; programar('f' + fid, function () { return P.guardarPareja(function (c) { c.campos[fid] = { v: fv, t: ahora }; }).then(function (d) { st.pareja = d; }); }); }
+    var t = e.target;
+    if (t.dataset.campo) guardaCampo(t.dataset.campo, t.value);
+    if (t.dataset.formulario) guardaJuntos(t.dataset.formulario, t.value);
     if (t.dataset.inv && t.tagName === 'TEXTAREA') guardarInv(t.dataset.inv, t.value);
   });
   $app.addEventListener('change', function (e) {
@@ -783,8 +821,7 @@
     }
   });
   function guardarInv(id, v) {
-    var cual = st.vista === 'inv-final' ? 'final' : 'inicial', clave = cual + ':' + id, ahora = Date.now();
-    programar('i' + clave, function () { return P.guardarPersona(function (p) { p.inv[clave] = { v: v, t: ahora }; }).then(function (d) { st.persona = d; }); });
+    guardaInv((st.vista === 'inv-final' ? 'final' : 'inicial') + ':' + id, v);
   }
 
   /* ---------- acciones ---------- */
@@ -799,7 +836,7 @@
     return pantallaInicio();
   }
   function conservando(fn) { var y = window.scrollY; fn(); window.scrollTo(0, y); }
-  async function cargar(n) { if (!st.jor[n]) { pantallaCargando(); st.jor[n] = await P.jornada(n); } }
+  async function cargar(n) { if (!st.jor[n]) { pantallaCargando(); st.jor[n] = textoCurso(await P.jornada(n)); } }
   function marcarHash(h) { try { history.replaceState(null, '', location.pathname + (h ? '#' + h : '')); } catch (e) { } }
   /* ---------- eBook: el mismo curso en forma de libro, encima de la app (la sesión y el PIN siguen abiertos) ---------- */
   var ebook = null, alCerrar = null;
@@ -813,7 +850,7 @@
     try { history.pushState({ ebook: 1 }, '', location.href); } catch (e) { }
   }
   function quitarEbook() {
-    if (!ebook) return; ebook.remove(); ebook = null; document.documentElement.classList.remove('con-ebook');
+    if (!ebook) return; UC_EBOOK.alGuardar = UC_EBOOK.alCambiar = null; ebook.remove(); ebook = null; document.documentElement.classList.remove('con-ebook');
     var f = alCerrar; alCerrar = null; if (f) f(); else if (st.persona && st.base) conservando(render);   /* lo avanzado en el eBook ya se ve aquí */
   }
   window.addEventListener('popstate', quitarEbook);   /* el botón «atrás» del celular vuelve a la app */
@@ -832,13 +869,23 @@
       return { hoy: siguiente(), hechos: h, pasos: p, abiertas: a, fechas: f };
     },
     paso: function (n, k) { return enFila(function () { return guardarPaso(n, k); }); },
-    dia: function (n) { return enFila(async function () { if (hecha(n)) return; if (!st.jor[n]) st.jor[n] = await P.jornada(n); return terminarDia(n); }); },
-    lider: function () { return lideres(); }
+    dia: function (n) { return enFila(async function () { if (hecha(n)) return; if (!st.jor[n]) st.jor[n] = textoCurso(await P.jornada(n)); return terminarDia(n); }); },
+    lider: function () { return lideres(); },
+    /* lo escrito: el eBook lo muestra y avisa cada cambio; se guarda aquí, igual que en la App */
+    valores: function () {
+      var a = {}, b = {}, i = {}, o = st.persona ? otro() : null, k;
+      if (st.persona) { for (k in st.persona.campos) if (k[0] !== '_') a[k] = valorP(k); for (k in st.persona.inv) i[k] = st.persona.inv[k].v; }
+      if (st.pareja) for (k in st.pareja.campos) if (k[0] !== '_') b[k] = valorC(k);
+      return { campos: a, pareja: b, inv: i, unidos: !!st.pareja && st.miembros > 1, sexo: miSexo(), yo: primerNombre(st.u) || '', el: o && !o.sinDatos ? o.nombre : '' };
+    },
+    escribe: function (que, id, v) { if (que === 'campo') guardaCampo(id, v); else if (que === 'formulario') guardaJuntos(id, v); else if (que === 'inv') guardaInv(id, v); },
+    sexo: function (v) { return enFila(function () { return ponerSexo(v); }); },
+    alGuardar: null, alCambiar: null
   };
 
   async function ir(vista, n, paso) {
     if (vista === 'ebook') return abrirEbook(n, paso);
-    if (vista === 'lider') { document.title = 'Cuéntenle a su líder · Uniendo Caminos'; return pantallaLider(Number(n) || semDe(siguiente())); }
+    if (vista === 'lider') { document.title = 'Cuéntale a tu líder · Uniendo Caminos'; return pantallaLider(Number(n) || semDe(siguiente())); }
     try {
       var tt = { inicio: 'Hoy', camino: 'Sus caminos', pacto: 'El Pacto', mas: 'Más', cita: 'La cita', jornada: 'Día ' + n };
       if (vista === 'inicio' || vista === 'camino' || vista === 'pacto' || vista === 'mas') {
@@ -856,7 +903,7 @@
       }
       if (vista === 'cita') {
         n = Number(n) || citaActual();
-        if (abierta(n)) await cargar(n); else if (!st.jor[n]) { try { st.jor[n] = await P.jornada(n); } catch (x) { /* la vista previa funciona sin el contenido */ } }
+        if (abierta(n)) await cargar(n); else if (!st.jor[n]) { try { st.jor[n] = textoCurso(await P.jornada(n)); } catch (x) { /* la vista previa funciona sin el contenido */ } }
         st.vista = 'cita'; st.n = n; st.paso = 0;
         if (st.jor[n]) {
           var L = pasosDe(st.jor[n]);
@@ -881,6 +928,12 @@
     var b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.ver) { try { localStorage.setItem('uc-ver', b.dataset.ver); } catch (x) { } if (window.UC_VOZ) UC_VOZ.para(); return verBiblia(); }
     if (b.dataset.app) return ir(b.dataset.app);
+    /* quien va en eBook escribe en el eBook: los días y los acuerdos se abren ahí */
+    if (forma() === 'ebook' && ['inicio', 'camino', 'pacto', 'mas'].indexOf(st.vista) >= 0) {
+      var nE = Number(b.dataset.jornada || (b.dataset.ir === 'cita' && b.dataset.n)), kE = b.dataset.paso;
+      if (nE && abierta(nE) && st.jor[nE]) { if (kE === 'escribir') pasosDe(st.jor[nE]).forEach(function (x, i) { if (/^Escribir/i.test(x.t)) kE = i; }); return abrirEbook(nE, kE != null && kE !== '' ? kE : hecha(nE) ? 0 : Math.min(pasoVisto(nE), pasosDe(st.jor[nE]).length - 1)); }
+      if (b.dataset.act === 'inv') return abrirEbook(0, 0, b.dataset.cual === 'final' ? 'inventario-final' : 'inventario');
+    }
     if (b.dataset.ir === 'ebook') return abrirEbook(b.dataset.n, b.dataset.paso, b.dataset.en, b.dataset.voz);
     if (b.dataset.jornada) return ir('jornada', b.dataset.jornada, b.dataset.paso);
     if (b.dataset.ir) return ir(b.dataset.ir, b.dataset.n || (b.dataset.ir === 'jornada' ? st.n : null), b.dataset.paso);
@@ -895,8 +948,10 @@
         var p1 = document.getElementById('pin1').value, p2 = document.getElementById('pin2').value;
         if (!pinValido(p1)) { err.textContent = 'El PIN debe tener al menos 6 letras o números.'; return; }
         if (p1 !== p2) { err.textContent = 'Los dos PIN no coinciden.'; return; }
+        var sx = document.querySelector('[name=sexo]:checked'); if (!sx) { err.textContent = 'Marca si eres él o ella.'; return; } sx = sx.value;
+        var ini = document.getElementById('inicio') ? document.getElementById('inicio').value : lunes()[0];
         b.disabled = true; pantallaCargando('Creando tu espacio cifrado…');
-        st.persona = await P.crearPersona(p1, document.getElementById('inicio') ? document.getElementById('inicio').value : lunes()[0]);
+        st.persona = await P.crearPersona(p1, ini); await ponerSexo(sx).catch(function (x) { console.error(x); });   /* si falla, se pregunta otra vez al escribirle a su líder */
         return despuesDeAbrir();
       }
       if (act === 'abrir') {
@@ -910,6 +965,7 @@
         await P.borrarPersona(); return pantallaCrear();
       }
       if (act === 'voz') return vozPantalla();
+      if (act === 'soy') { await ponerSexo(b.dataset.s); return conservando(render); }
       if (act === 'forma-app') { ponerForma('app'); return render(); }
       if (act === 'forma-ebook') { ponerForma('ebook'); return st.vista === 'jornada' || st.vista === 'cita' ? abrirEbook(st.n, st.paso < 0 ? 0 : st.paso, st.paso < 0 ? 'b' + semDe(st.n) : '') : st.vista === 'lider' ? abrirEbook(0, 0, 'e' + st.n) : abierta(1) ? abrirEbook(siguiente(), Math.min(pasoVisto(siguiente()), pasosDe(st.jor[siguiente()]).length - 1)) : abrirEbook(0, 0, 'como'); }
       if (act === 'palabra') { ponerVisto('b' + semDe(Number(b.dataset.n))); return ir('jornada', b.dataset.n, 0); }
@@ -991,6 +1047,7 @@
     P.escucharPareja(function (datos, miembros) {
       st.pareja = datos; var antes = st.miembros; st.miembros = miembros;
       if (antes < 2 && miembros >= 2) compartirAvance();
+      if (ebook && UC_EBOOK.alCambiar) UC_EBOOK.alCambiar();
       var a = document.activeElement, escribiendo = a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT');
       if (escribiendo) return;
       if (['inicio', 'camino', 'pacto', 'mas', 'jornada'].indexOf(st.vista) >= 0) conservando(render);
@@ -1000,9 +1057,9 @@
 
   async function despuesDeAbrir() {
     pantallaCargando();
-    if (!st.base) st.base = await P.base();
+    if (!st.base) st.base = textoCurso(await P.base());
     await abrirParejaSegura();
-    for (var n = 1; n <= 20; n++) if (abierta(n) && !st.jor[n]) st.jor[n] = await P.jornada(n);
+    for (var n = 1; n <= 20; n++) if (abierta(n) && !st.jor[n]) st.jor[n] = textoCurso(await P.jornada(n));
     var h = location.hash, m;
     if ((m = h.match(/^#dia-(\d+)$/)) && abierta(Number(m[1]))) return ir('jornada', m[1]);
     if ((m = h.match(/^#cita-(\d+)$/))) return ir('cita', m[1]);

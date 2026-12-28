@@ -270,6 +270,7 @@ ol.recorrido li.futuro{opacity:.5}
 .x{min-width:44px;min-height:44px;color:var(--danger);text-align:center}
 .mlista{max-height:280px;overflow:auto}
 .quita{display:flex;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid var(--line)}.quita span{flex:1;min-width:0;overflow-wrap:anywhere}
+.sx{display:flex;gap:6px;flex:none}.sx button{min-width:48px;min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:none;color:inherit;font:inherit;cursor:pointer}.sx [aria-pressed=true]{background:var(--gold-l);color:#1B2145;border-color:var(--gold-l)}
 details.quitadas{margin-top:14px}details.quitadas>summary{color:var(--gold-l);min-height:44px;display:flex;align-items:center}
 /* entrada, avisos */
 .estado{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;overflow:auto;text-align:center;padding:12vh 24px 40px;background:#08173a url(../assets/acompanar/campamento-noche.webp) center bottom/cover}
@@ -1247,7 +1248,7 @@ function fichaDeUid(u){return porUid(u)||S.quitadas.find(function(x){return x.ui
 /* Quienes lideran directamente un grupo (también un superadministrador anotado en él). */
 function uidsLideres(g){return Object.keys(Q.equipo).filter(function(u){var e=Q.equipo[u];return(e.rol==='lider'?directos(e.grupos||[],S.grupos):e.grupos||[]).indexOf(g)>=0})}
 function lideresDe(g){if(!g||g===SIN_GRUPO)return[];return uidsLideres(g).map(function(u){var f=fichaDeUid(u),p=I.perfiles[u];
-  return{uid:u,nombre:bonito((f&&f.nombre)||(p&&p.nombre)||(u===S.yo.uid&&S.yo.nombre))||'Sin nombre',whatsapp:(f&&f.whatsapp)||(p&&p.whatsapp)||''}})}
+  return{uid:u,nombre:bonito((f&&f.nombre)||(p&&p.nombre)||(u===S.yo.uid&&S.yo.nombre))||'Sin nombre',whatsapp:(f&&f.whatsapp)||(p&&p.whatsapp)||'',sexo:(Q.sexo||{})[u]||''}})}
 function misDirectos(){var e=S.equipo||{},L=(e.grupos||[]).filter(function(g){return S.grupos[g]});return e.rol==='admin'?L:directos(L,S.grupos)}
 function quienAcompana(p){var g=p.grupo||SIN_GRUPO;if(g===SIN_GRUPO)return[];
   if(esAdmin())return lideresDe(g).map(function(l){return l.nombre});
@@ -1427,7 +1428,7 @@ function conDescendientes(ds,A){var s=[];ds.forEach(function(g){descendientes(g,
 async function cargarEquipo(){
   try{var s=await db.collection('equipo').get();Q.equipo={};s.forEach(function(d){Q.equipo[d.id]=d.data()});Q.error=false}catch(e){console.error(e);Q.error=true}
   Q.listo=true;
-  if(!Q.error){var yo=Q.equipo[S.yo.uid];if(yo)S.equipo=yo;await publicarDirectorio();publicarAcompanantes();pintarPersonas();pintarInscritos()}
+  if(!Q.error){var yo=Q.equipo[S.yo.uid];if(yo)S.equipo=yo;await publicarDirectorio();await cargarSexos();publicarAcompanantes();pintarPersonas();pintarInscritos()}
   pintarEquipo();
 }
 /* La inscripción necesita los nombres de los grupos (solo nombre e identificador); se actualiza cuando cambian. */
@@ -1436,16 +1437,21 @@ async function publicarDirectorio(){
   var firma=function(x){return(x||[]).map(function(g){return g.id+'='+g.nombre}).join('|')};
   try{var ref=db.collection('directorio').doc('grupos'),s=await ref.get();if(s.exists&&firma(s.data().lista)===firma(L))return;await ref.set({lista:L,actualizado:ts()})}catch(e){console.error(e)}
 }
-/* Uniendo Caminos, «Cuéntenle a su líder» (27-dic-2026): cada participante puede leer SOLO el contacto de quien lo acompaña. Se actualiza solo cuando cambia. */
+/* Uniendo Caminos, «Cuéntale a tu líder» (27-dic-2026): cada participante puede leer SOLO el contacto del matrimonio que lo acompaña; él le escribe al líder y ella a la líder. Se actualiza solo cuando cambia. */
 async function publicarAcompanantes(){
   if(!esAdmin())return;
-  try{var ya={},s=await db.collection('acompanantes').get();s.forEach(function(d){ya[d.id]=JSON.stringify((d.data().lideres||[]).map(function(l){return[l.nombre,l.whatsapp]}))});
+  try{var ya={},s=await db.collection('acompanantes').get();s.forEach(function(d){ya[d.id]=JSON.stringify((d.data().lideres||[]).map(function(l){return[l.nombre,l.whatsapp,l.sexo||'']}))});
     var L=S.personas.filter(function(p){return p.curso==='preparados'});
-    for(var i=0;i<L.length;i++){var p=L[i],ls=lideresDe(p.grupo).filter(function(l){return l.uid!==p.uid}).map(function(l){var n=String(l.whatsapp||'').replace(/\D/g,'');return{nombre:String(l.nombre).slice(0,80),whatsapp:n.length===10?'57'+n:n}}).filter(function(l){return l.whatsapp.length>=11&&l.whatsapp.length<=15}).slice(0,3);
-      if((ya[p.uid]||'[]')===JSON.stringify(ls.map(function(l){return[l.nombre,l.whatsapp]})))continue;
+    for(var i=0;i<L.length;i++){var p=L[i],ls=lideresDe(p.grupo).filter(function(l){return l.uid!==p.uid}).map(function(l){var n=String(l.whatsapp||'').replace(/\D/g,'');return{nombre:String(l.nombre).slice(0,80),whatsapp:n.length===10?'57'+n:n,sexo:l.sexo||''}}).filter(function(l){return l.whatsapp.length>=11&&l.whatsapp.length<=15}).slice(0,3);
+      if((ya[p.uid]||'[]')===JSON.stringify(ls.map(function(l){return[l.nombre,l.whatsapp,l.sexo]})))continue;
       await db.collection('acompanantes').doc(p.uid).set({lideres:ls,actualizado:ts()})}
   }catch(e){console.warn('contacto del líder: sin permiso todavía')}
 }
+/* Quién es él y quién es ella en el matrimonio de líderes: se marca una vez, en Equipo. Solo lo ve y lo cambia el superadministrador. */
+async function cargarSexos(){Q.sexo=Q.sexo||{};if(!esAdmin())return;try{var s=await db.collection('lideres').get();Q.sexo={};s.forEach(function(d){Q.sexo[d.id]=d.data().sexo})}catch(e){console.warn('él y ella: sin permiso todavía')}}
+async function guardarSexo(u,v){await db.collection('lideres').doc(u).set({sexo:v,actualizado:ts()});Q.sexo[u]=v}
+function marcarSexo(u,v){hacer(function(){return guardarSexo(u,v)},'Guardado.')}
+function elElla(u){var v=(Q.sexo||{})[u];return'<div class="sx" role="group" aria-label="¿Es él o ella?">'+[['el','Él'],['ella','Ella']].map(function(x){return'<button type="button" aria-pressed="'+(v===x[0])+'" data-sexo="'+x[0]+'" data-uid="'+esc(u)+'">'+x[1]+'</button>'}).join('')+'</div>'}
 function anotar(que,sobre){return db.collection('cambios').add({de:S.yo.uid,que:String(que).slice(0,200),sobre:String(sobre).slice(0,128),t:ts()}).catch(function(e){console.error(e)})}
 function nombreUid(u){if(u===S.yo.uid)return'Tú';var p=porUid(u)||S.quitadas.find(function(x){return x.uid===u})||(I.perfiles[u]);return p?(bonito(p.nombre)||'Sin nombre'):'Cuenta del equipo sin ficha'}
 function nombreGrupo(g){return(S.grupos[g]&&S.grupos[g].nombre)||g}
@@ -1476,11 +1482,12 @@ function guardarGrupo(id){
   hacer(async function(){var antes=fotoDirectos(),d={nombre:nom,tipo:tipo,padre:padre};await db.collection('grupos').doc(id).set(d);S.grupos[id]=d;await recalcular(antes);await anotar('editó el grupo '+antesNom+(antesNom!==nom?' (ahora '+nom+')':''),id)},'Guardado.');
 }
 function darLider(){
-  var u=$('l-persona').value,g=$('l-grupo').value;if(!u||!g){toast('Escoge la persona y el grupo.');return}
+  var u=$('l-persona').value,g=$('l-grupo').value,sx=$('l-sexo').value;if(!u||!g){toast('Escoge la persona y el grupo.');return}
+  if(!sx&&!(Q.sexo||{})[u]){toast('Marca si es él o ella.');return}
   var yaAdmin=(Q.equipo[u]||{}).rol==='admin';
   if(!confirm(yaAdmin?'¿Anotar a '+nombreUid(u)+' como líder de «'+nombreGrupo(g)+'»? Sigue viendo todo.':nombreUid(u)+' podrá ver a las personas de «'+nombreGrupo(g)+'» y de los grupos que dependen de él. ¿Continuar?'))return;
-  if((Q.equipo[u]||{}).rol==='admin'){hacer(async function(){var d=(Q.equipo[u].grupos||[]).filter(function(x){return S.grupos[x]});if(d.indexOf(g)<0)d.push(g);await db.collection('equipo').doc(u).set({rol:'admin',grupos:d});await anotar('hizo líder de '+nombreGrupo(g),u)},'Líder asignado.');return}
-  hacer(async function(){var d=directos((Q.equipo[u]||{}).grupos||[],S.grupos);if(d.indexOf(g)<0)d.push(g);var L=conDescendientes(d,S.grupos);await db.collection('equipo').doc(u).set({rol:'lider',grupos:L});await anotar('hizo líder de '+nombreGrupo(g),u)},'Líder asignado.');
+  if((Q.equipo[u]||{}).rol==='admin'){hacer(async function(){var d=(Q.equipo[u].grupos||[]).filter(function(x){return S.grupos[x]});if(d.indexOf(g)<0)d.push(g);await db.collection('equipo').doc(u).set({rol:'admin',grupos:d});if(sx)await guardarSexo(u,sx).catch(function(e){console.error(e)});await anotar('hizo líder de '+nombreGrupo(g),u)},'Líder asignado.');return}
+  hacer(async function(){var d=directos((Q.equipo[u]||{}).grupos||[],S.grupos);if(d.indexOf(g)<0)d.push(g);var L=conDescendientes(d,S.grupos);await db.collection('equipo').doc(u).set({rol:'lider',grupos:L});if(sx)await guardarSexo(u,sx).catch(function(e){console.error(e)});await anotar('hizo líder de '+nombreGrupo(g),u)},'Líder asignado.');
 }
 function quitarLider(u,g){
   if(!confirm('¿Quitar a '+nombreUid(u)+' como líder de «'+nombreGrupo(g)+'»?'))return;
@@ -1508,7 +1515,7 @@ function pintarEquipo(){
   var lideres=function(g){return uidsLideres(g)};
   var vistos={},rama=function(g){if(vistos[g])return'';vistos[g]=1;var L=lideres(g),i=ids.indexOf(g);
     return'<li class="rama"><details class="gr" id="gr-'+esc(g)+'" data-g="'+esc(g)+'"><summary><span class="av" aria-hidden="true" style="--c:'+SEMC[i%4]+'">'+esc(L.length?nombreUid(L[0]).charAt(0):'?')+'</span><span class="t"><b>'+esc(nombreGrupo(g))+'</b><small>'+esc(TIPOS[A[g].tipo]||A[g].tipo||'')+' · '+cuantos(g)+(cuantos(g)===1?' persona':' personas')+' · '+(L.length?L.map(function(u){return'Líder: '+esc(nombreUid(u))}).join(' · '):'<span class="chip alerta">Sin líder</span>')+'</small></span><span class="go" aria-hidden="true">›</span></summary><div><div class="lid">'+
-      L.map(function(u){return'<div class="quita" style="width:100%"><span>'+esc(nombreUid(u))+'</span><button type="button" class="x" aria-label="Quitar a '+esc(nombreUid(u))+'" data-quitar-lider="'+esc(u)+'" data-grupo="'+esc(g)+'">✕</button></div>'}).join('')+'</div>'+
+      L.map(function(u){return'<div class="quita" style="width:100%"><span>'+esc(nombreUid(u))+'</span>'+(esAdmin()?elElla(u):'')+'<button type="button" class="x" aria-label="Quitar a '+esc(nombreUid(u))+'" data-quitar-lider="'+esc(u)+'" data-grupo="'+esc(g)+'">✕</button></div>'}).join('')+'</div>'+
       (Q.editando===g?'<div class="editar-g"><label class="cl" for="eg-nombre">Nombre</label><input id="eg-nombre" type="text" maxlength="80" value="'+esc(nombreGrupo(g))+'"><label class="cl" for="eg-tipo">Tipo</label><select id="eg-tipo">'+Object.keys(TIPOS).map(function(k){return'<option value="'+k+'"'+(A[g].tipo===k?' selected':'')+'>'+esc(TIPOS[k])+'</option>'}).join('')+'</select><label class="cl" for="eg-padre">Depende de</label><select id="eg-padre"><option value="">Ninguno</option>'+op(padreDe(g,A),descendientes(g,A))+'</select><div class="acc"><button class="cta" type="button" data-guardar-grupo="'+esc(g)+'">Guardar cambios</button><button class="enlace" type="button" data-editar-grupo="">Cancelar</button></div></div>':'<div class="acc"><button class="btn" type="button" data-editar-grupo="'+esc(g)+'">Editar grupo</button></div>')+'</div></details>'+
       (function(){var H=ids.filter(function(h){return padreDe(h,A)===g});return H.length?'<ul>'+H.map(rama).join('')+'</ul>':''})()+'</li>'};
   var arbol=ids.filter(function(g){return!padreDe(g,A)}).map(rama).join('');
@@ -1517,7 +1524,7 @@ function pintarEquipo(){
   var caja=function(id,titulo,cuerpo){return'<details class="plegable" id="'+id+'"><summary>'+titulo+'</summary><div>'+cuerpo+'</div></details>'};
   v.innerHTML='<h2 class="sec">Grupos <small>'+ids.length+' · '+cuantos(SIN_GRUPO)+(cuantos(SIN_GRUPO)===1?' persona':' personas')+' sin grupo</small></h2>'+(arbol?'<ul class="arbol">'+arbol+'</ul>':'<p class="vacio">Todavía no hay grupos.</p>')+'<h2 class="sec">Organizar</h2>'+
     caja('o-crear','Crear un grupo','<label class="cl" for="g-nombre">Nombre</label><input id="g-nombre" type="text" maxlength="80"><label class="cl" for="g-tipo">Tipo</label><select id="g-tipo"><option value="casa">Grupo en Casa</option><option value="mesa">Las Mesas</option><option value="red">Red (agrupa otros grupos)</option></select><label class="cl" for="g-padre">Depende de</label><select id="g-padre"><option value="">Ninguno</option>'+op('')+'</select><div class="acc"><button class="cta" type="button" id="crearGrupo">Crear grupo</button></div>')+
-    caja('o-lider','Asignar un líder','<p class="ins">La persona debe estar ya en THE WAY. Entra al panel con su misma cuenta de Google.</p><label class="cl" for="l-persona">Persona</label><select id="l-persona"><option value="">Escoge…</option>'+optP+'</select><label class="cl" for="l-grupo">Grupo</label><select id="l-grupo"><option value="">Escoge…</option>'+op('')+'</select><div class="acc"><button class="cta" type="button" id="darLider">Asignar líder</button></div>')+
+    caja('o-lider','Asignar un líder','<p class="ins">La persona debe estar ya en THE WAY. Entra al panel con su misma cuenta de Google. Si lidera un matrimonio, asigna primero a uno y después al otro en el mismo grupo.</p><label class="cl" for="l-persona">Persona</label><select id="l-persona"><option value="">Escoge…</option>'+optP+'</select><label class="cl" for="l-grupo">Grupo</label><select id="l-grupo"><option value="">Escoge…</option>'+op('')+'</select><label class="cl" for="l-sexo">¿Es él o ella?</label><select id="l-sexo"><option value="">Escoge…</option><option value="el">Él</option><option value="ella">Ella</option></select><div class="acc"><button class="cta" type="button" id="darLider">Asignar líder</button></div>')+
     caja('o-mover','Mover personas','<label class="cl" for="m-grupo">Llevar al grupo</label><select id="m-grupo">'+op('')+'<option value="'+SIN_GRUPO+'">Sin grupo</option></select><label class="cl" for="m-buscar">Buscar</label><input id="m-buscar" type="search" placeholder="Nombre" autocomplete="off"><div id="m-lista" class="mlista">'+gente.map(function(x){return'<label class="cm"><input type="checkbox" value="'+esc(x.p.uid)+'"><span>'+esc(nombreDe(x.p))+' <small>· '+esc(nombreGrupo(x.p.grupo||SIN_GRUPO))+'</small></span></label>'}).join('')+'</div><div class="acc"><button class="cta" type="button" id="moverPersonas">Mover las marcadas</button></div>')+
     caja('o-admin','Superadministradores','<p class="ins">Ven y cambian todo. Nadie puede cambiar su propio acceso.</p><ul>'+admins.map(function(u){return'<li class="quita"><span>'+esc(nombreUid(u))+'</span>'+(u===S.yo.uid?'':'<button type="button" class="enlace peligro" data-quitar-admin="'+esc(u)+'">Quitar</button>')+'</li>'}).join('')+'</ul><label class="cl" for="a-persona">Dar acceso de superadministrador a</label><select id="a-persona"><option value="">Escoge…</option>'+optP+'</select><div class="acc"><button class="cta" type="button" id="darAdmin">Dar acceso</button></div>');
   abiertos.forEach(function(i){var d=$(i);if(d)d.open=true});
@@ -1525,6 +1532,7 @@ function pintarEquipo(){
 document.addEventListener('click',function(e){var el;
   if(e.target.closest('#crearGrupo'))return crearGrupo();
   if(e.target.closest('#darLider'))return darLider();
+  if((el=e.target.closest('[data-sexo]')))return marcarSexo(el.getAttribute('data-uid'),el.getAttribute('data-sexo'));
   if(e.target.closest('#moverPersonas'))return moverPersonas();
   if(e.target.closest('#darAdmin')){var u=$('a-persona').value;if(u)superadmin(u,true);else toast('Escoge la persona.');return}
   if((el=e.target.closest('[data-quitar-admin]')))return superadmin(el.getAttribute('data-quitar-admin'),false);
