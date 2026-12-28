@@ -2,12 +2,10 @@
    El Inicio deja anotado en este aparato cuál es el curso del tercer botón (tw_barra). Aquí solo se lee: no toca el avance. */
 (function () { 'use strict';
   var yo = document.currentScript, donde = (yo && yo.getAttribute('data-donde')) || '';
-  var B = '#twBarra{position:fixed;left:0;right:0;bottom:0;z-index:200;height:calc(78px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;padding:0 10px calc(12px + env(safe-area-inset-bottom,0px));box-sizing:border-box;background:#080C12;border-top:1px solid rgba(200,168,75,.22);font-family:"DM Sans",system-ui,sans-serif}'
-    + '#twBarra a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:44px;font-size:12px;font-weight:500;line-height:1.2;color:#98A8B2!important;text-decoration:none;text-align:center}'
-    + '#twBarra svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}'
-    + '#twBarra a[aria-current]{color:#DEC06A!important;font-weight:700}#twBarra a,.scales button{-webkit-tap-highlight-color:transparent}'
-    + '#twBarra .centro span{width:60px;height:60px;margin-top:-30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#24364C,#0F1A27);border:2px solid #C8A84B;color:#DEC06A}#twBarra .centro svg{width:30px;height:30px}'
-    + '@media (orientation:landscape) and (min-width:700px){#twBarra{left:50%;right:auto;transform:translateX(-50%);top:9px;bottom:auto;height:auto;display:flex;gap:4px;align-items:center;padding:3px;background:rgba(8,12,18,.94);border:1px solid rgba(200,168,75,.3);border-radius:99px;white-space:nowrap}#twBarra a{flex-direction:row;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;font-size:14px}#twBarra a[aria-current]{background:#C8A84B;color:#100A00!important}#twBarra .centro span{width:auto;height:auto;margin:0;border:0;background:none;color:inherit}#twBarra svg,#twBarra .centro svg{width:19px;height:19px}}';
+  var B = '#twBarra{position:fixed;left:0;right:0;bottom:0;z-index:200;height:calc(74px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-around;align-items:center;padding:0 0 env(safe-area-inset-bottom,0px);box-sizing:border-box;background:#1B2145;font-family:Outfit,system-ui,sans-serif}'
+    + '#twBarra a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:96px;min-height:56px;font-size:13px;font-weight:600;line-height:1.2;color:#B9BEDC!important;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}'
+    + '#twBarra svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}#twBarra a[aria-current]{color:#E6B24C!important}#twBarra span{display:contents}'
+    + '@media(min-width:600px){#twBarra{height:calc(86px + env(safe-area-inset-bottom,0px));justify-content:center;gap:clamp(20px,9vw,150px)}#twBarra a{font-size:16px;min-width:150px}#twBarra svg{width:28px;height:28px}}';
   var P = {
     /* Mi Mapa: las vistas son botones como los del Inicio; la barra común está siempre. */
     mapa: '#twBarra{display:grid}html body #twIni,html body #lec#lec,html body .dock .lec,html body .vsw.vsw,html body #hudP{display:none!important}'
@@ -27,8 +25,8 @@
       + '@media(min-width:900px){html[data-piel=v3] body nav .scales.scales{position:fixed!important;z-index:160;left:calc((100vw - var(--v3pw,0px))/2);bottom:16px;transform:translateX(-50%);display:grid!important;grid-template-columns:repeat(4,104px);gap:10px;padding:10px!important;background:rgba(8,12,18,.82)!important;border-radius:22px!important}}'
       + '@media(min-width:900px) and (orientation:portrait){html[data-piel=v3] body nav .scales.scales{bottom:calc(92px + env(safe-area-inset-bottom,0px))}}',
     /* Presentación de Metanoia: sin «Mi Mapa», con la barra. Dentro de una jornada no aparece. */
-    metanoia: '#twBarra{display:none}html:has(.cl3) #twBarra{display:grid}html body .cl3 .cl3-mm{display:none!important}html body .cl3{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}',
-    uniendo: '#twBarra{display:none}html:has(.lc) #twBarra{display:grid}html body .lc .lc-mm{display:none!important}html body .lc{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}'
+    metanoia: '#twBarra{display:none}html:has(.cl3) #twBarra{display:flex}html body .cl3 .cl3-mm{display:none!important}html body .cl3{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}',
+    uniendo: '#twBarra{display:none}html:has(.lc) #twBarra{display:flex}html body .lc .lc-mm{display:none!important}html body .lc{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}'
       + 'html body .lc .lc-bot{bottom:calc(78px + env(safe-area-inset-bottom,0px))}'
   };
   var dentro = donde === 'mapa' && window.top !== window.self;

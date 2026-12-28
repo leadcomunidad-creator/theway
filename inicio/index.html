@@ -3,208 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080C12">
+<meta name="theme-color" content="#1B2145">
 <meta name="robots" content="noindex">
 <title>THE WAY · Inicio</title>
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital@1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../diseno/2027.css">
 <style>
-:root{--night:#080C12;--surface:#111C28;--gold:#C8A84B;--gold-l:#DEC06A;--green:#6DC48A;--muted:#98A8B2;--soft:#C3D0D8;--text:#EAE8E0;--line:rgba(255,255,255,.09)}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-html,body{height:100%;overflow:hidden;background:var(--night);color:var(--text);font:400 15px/1.45 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{height:100%;overflow:hidden;background:var(--n);color:var(--n);font:400 16px/1.45 var(--ui);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid #F2D27A;outline-offset:2px}
-.app{position:fixed;top:0;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden}
-h1{font:400 clamp(38px,11vw,48px)/.96 'Bebas Neue',sans-serif}h1 em{display:block;font-style:normal;color:var(--gold)}
-.marca{display:flex;align-items:center;gap:8px;font:400 22px/1 'Bebas Neue';letter-spacing:1px}.marca b{color:var(--gold);font-weight:400}.marca svg{width:28px;height:28px}
-.yo{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(200,168,75,.6);background:rgba(8,12,18,.55);color:var(--gold-l);display:grid;place-items:center}
-.yo svg{width:20px;height:20px}
-.volver{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.18);font-weight:700;font-size:13px}
-.arriba{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 0}
-/* inicio */
-#v-inicio{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none}
-.pos{position:relative;flex:1 1 0;min-height:190px;overflow:hidden}
-.pos>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 92%}
-.pos:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,18,.82),rgba(8,12,18,.25) 36%,rgba(8,12,18,0) 62%,var(--night));pointer-events:none}
-.pos .arriba,.saludo,.pin{position:relative;z-index:1}
-.saludo{padding:14px 22px 0}.saludo p{font:italic 22px 'Crimson Pro',serif;color:var(--soft)}
-.pin{position:absolute;left:0;right:0;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:7px}
-.pin i{width:14px;height:14px;border-radius:50%;background:var(--gold-l);box-shadow:0 0 0 6px rgba(222,192,106,.22),0 0 26px 8px rgba(222,192,106,.55)}
-.pin b{font-size:9.5px;letter-spacing:1.4px;background:var(--gold);color:#100A00;padding:4px 10px;border-radius:99px}
-.abajo{flex:none;padding:8px 16px 14px;display:flex;flex-direction:column;gap:12px}
-.tarjeta{border-radius:18px;padding:15px 16px;background:linear-gradient(160deg,#1B2838,#111C28);border:1px solid rgba(200,168,75,.55);display:flex;flex-direction:column;gap:6px}
-.ojo{font-size:10.5px;font-weight:700;letter-spacing:2px;color:var(--gold-l);text-transform:uppercase}
-.tarjeta h2{font:400 31px/1 'Bebas Neue';letter-spacing:.4px}.tarjeta p{font-size:13.5px;color:var(--muted)}
-.fila-curso{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}.fila-curso h2{min-width:0;font:400 29px/1 'Bebas Neue';letter-spacing:.4px}
-.fila-curso .oro{flex:none;margin:0;min-height:46px;padding:0 18px;font-size:16px;white-space:nowrap}
-.piedras{display:flex;gap:4px;padding-top:6px}.piedras i{flex:1;height:6px;border-radius:3px;background:#3A4A56}.piedras i.h{background:var(--green)}.piedras i.y{background:var(--gold)}
-.oro{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin-top:8px;border-radius:14px;background:var(--gold);color:#100A00;font-weight:700;font-size:17px}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.pad a{display:flex;flex-direction:column;align-items:center;gap:7px;color:#C9D2D8;font-size:12px;font-weight:500;text-align:center}
-.pad span{width:100%;height:62px;border-radius:18px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--gold-l)}
-.pad svg{width:26px;height:26px}.pad .wa span{color:var(--green)}
-.pad .fuerte{color:var(--gold-l);font-weight:700}.pad .fuerte span{background:var(--gold);border-color:var(--gold);color:#100A00}
+:focus-visible{outline:3px solid var(--n);outline-offset:3px}.rayas :focus-visible,.barra :focus-visible{outline-color:var(--m)}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+h1,h2,h3{font-family:var(--tit);font-weight:800;letter-spacing:-.04em;line-height:.95}
+h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
+.marca{display:flex;align-items:center;gap:9px;font:800 16px var(--tit);letter-spacing:-.01em}.marca img{width:32px;height:32px;display:block}
+.yo{width:44px;height:44px;flex:none;border-radius:50%;background:var(--n);color:var(--k);display:grid;place-items:center}
+.volver{display:flex;align-items:center;min-height:44px;font-weight:600}
+.arriba{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(20px + env(safe-area-inset-top,0px)) 22px 0}
+/* Inicio: el morral */
+#v-inicio{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:var(--c);overflow:hidden}
+#v-inicio:after{content:'';position:absolute;left:0;right:0;bottom:0;height:34px;background:var(--piso)}
+.saludo{flex:none;padding:14px 22px 0}.saludo p{font-size:17px;font-weight:600;margin-bottom:6px}
+#morral{position:relative;z-index:1;flex:1;min-height:0;padding:12px 12px 22px;display:flex;justify-content:center}
+.morral{width:100%;height:100%;display:block;overflow:visible}.morral a{cursor:pointer}.morral text{pointer-events:none}
+.piso{display:none}
 /* secciones */
-.sec{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none}
-.sec>h1{padding:16px 22px 0}
-.cuerpo{flex:1 0 auto;display:flex;flex-direction:column;gap:12px;padding:18px 16px 16px}
-.eje{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--green)}
-.curso{position:relative;display:flex;align-items:flex-end;min-height:180px;flex:1 0 180px;max-height:240px;border-radius:20px;overflow:hidden;border:1px solid rgba(200,168,75,.6)}
-.curso img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.curso:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,18,0) 20%,rgba(8,12,18,.95) 85%)}
-.curso div{position:relative;z-index:1;padding:16px}.curso b{display:block;font:400 28px/1 'Bebas Neue'}.curso small{font-size:13px;color:var(--soft)}
-.pronto{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;border-radius:16px;border:1px dashed rgba(255,255,255,.2);color:var(--muted)}
-.pronto{flex:none;gap:12px;min-height:60px}.pronto small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.pronto span:first-child{color:var(--text)}.pronto span:last-child{flex:none;font-size:12px}
-.curso{flex:none;height:190px}
-.fila{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:0 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);font-weight:500}
-.fila:after{content:'›';color:var(--gold-l);font-size:22px}
-.paso{display:flex;gap:14px;align-items:center;padding:14px 6px;border-bottom:1px solid var(--line)}
-.paso i{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-l);display:grid;place-items:center;font:normal 20px 'Bebas Neue'}
-.paso b{display:block}.paso small{font-size:13px;color:var(--muted)}
-.final{margin-top:auto}
-.intro{padding:0 6px;line-height:1.55;color:var(--soft)}
-.nota{font-size:13px;color:var(--muted);text-align:center}
-.salir{min-height:50px;color:#E99A9A;font-weight:500}
-.foto{flex:1 0 180px;border-radius:20px;object-fit:cover;width:100%;min-height:180px}
-/* Mi Mapa vive aquí mismo: se carga una vez y queda listo; la barra no se vuelve a dibujar */
-#v-mapa{flex:1;min-height:0;display:none;flex-direction:column;background:var(--night)}
-#v-mapa.on{display:flex}
-.escena{position:relative;flex:1;min-height:0;overflow:hidden}
-.capa{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .8s ease,transform .8s ease;transform-origin:30% 52%}
-.capa.on{opacity:1;pointer-events:auto}
-#capaDonde{transform:scale(1)}#capaDonde:not(.on){transform:scale(1.35)}
-#capaTodo{transform:scale(1)}#capaTodo:not(.on){transform:scale(.75)}
-.capa .lienzo{position:absolute;left:0;top:0;transition:transform .9s ease}
-.capa img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-.velo-a,.velo-b{position:absolute;left:0;right:0;pointer-events:none}
-.velo-a{top:0;height:90px;background:linear-gradient(180deg,rgba(8,12,18,.7),rgba(8,12,18,0))}
-.velo-b{bottom:0;height:260px;background:linear-gradient(180deg,rgba(8,12,18,0),#080C12 72%)}
-.mpin{position:absolute;width:200px;margin-left:-100px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;transition:left .9s ease,top .9s ease;z-index:2}
-.mpin b{font-size:10.5px;letter-spacing:1.4px;background:var(--gold);color:#100A00;padding:6px 12px;border-radius:99px;white-space:nowrap}
-.mpin i{width:18px;height:18px;border-radius:50%;background:#FFF3C9;box-shadow:0 0 0 8px rgba(222,192,106,.35),0 0 30px 12px rgba(222,192,106,.6)}
-.mverde{position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;transform:translate(-50%,-100%);pointer-events:none}
-.mverde b{font-size:10px;letter-spacing:1.4px;background:var(--green);color:#100A00;padding:5px 10px;border-radius:99px;white-space:nowrap}
-.mverde i{width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(109,196,138,.3)}
-.minfo{position:absolute;left:22px;right:22px;bottom:18px;z-index:2;display:flex;flex-direction:column;gap:10px;max-width:520px}
-.minfo .ojo{color:var(--green)}.minfo h2{font:400 34px/1 'Bebas Neue';letter-spacing:.4px}
-.mbarras{display:flex;gap:6px}.mbarras button,.mbarras span{flex:1;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:0;text-align:left;font-size:11px;color:var(--muted);font-weight:500}
-.mbarras i{display:block;height:6px;border-radius:4px;background:#3A4A56}.mbarras .h i{background:var(--green)}.mbarras .a i{background:var(--gold)}.mbarras .a{color:var(--gold-l);font-weight:700}
-.mbarras button.v i{background:#3F6B52}.mbarras button.a i{background:var(--gold)}.mbarras button.n i{background:#3A4A56}
-.mvistas{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;gap:12px;padding:6px 16px 12px;width:100%;max-width:680px;margin:0 auto}
-.minfo{bottom:94px!important}
-.mvistas button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text);font-size:12px;font-weight:700}
-.mvistas span{width:100%;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--surface);border:1px solid rgba(255,255,255,.1);color:var(--gold-l)}
-.mvistas svg{width:24px;height:24px}.mvistas [aria-pressed=true]{color:var(--gold-l)}.mvistas [aria-pressed=true] span{background:var(--gold);border-color:var(--gold);color:#100A00}
-@media (orientation:landscape) and (min-width:700px){.mvistas{left:auto;right:24px;bottom:20px;width:270px;padding:0}.minfo{bottom:18px!important;right:auto;width:min(420px,50%)}}
-@media (orientation:landscape) and (min-width:700px) and (max-height:460px){.mvistas span{height:38px}.minfo h2{font-size:26px}.minfo{bottom:10px!important}.mvistas{bottom:10px}}
-.barra{position:relative;z-index:3}
-.barra a{outline-offset:-2px}.barra a:focus:not(:focus-visible){outline:0}
+.sec{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;background:var(--fondo,var(--k))}.sec::-webkit-scrollbar{display:none}
+.sec>h1{flex:none;padding:14px 22px 0}
+.cuerpo{flex:1 0 auto;display:flex;flex-direction:column;gap:12px;padding:22px 16px 24px}
+.rayas{background:repeating-linear-gradient(90deg,var(--n) 0 18px,#232A54 18px 26px);color:var(--k)}.rayas .yo{background:var(--m);color:var(--n)}
+.parche-f{display:flex;align-items:center;gap:18px;margin:0 0 14px -4px}.parche-f .parche{flex:none;width:54%;max-width:216px;height:auto;display:block}
+.parche-f small,.parche-f span{display:block;font-size:14.5px;font-weight:600;line-height:1.3}.parche-f h2{font-size:29px;margin:5px 0 8px}
+.oro{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:12px;padding:0 22px;border-radius:26px;background:var(--m);color:var(--n);font-weight:600;font-size:16.5px;white-space:nowrap}
+.ancho{display:flex;min-height:54px;border-radius:28px;font-size:17px;margin-top:auto;background:var(--n);color:var(--k)}.rayas .ancho{background:var(--m);color:var(--n)}
+.eje{font:800 21px var(--tit);letter-spacing:-.02em;padding:10px 6px 0}
+.pronto{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:62px;padding:8px 18px;border-radius:20px;background:var(--n2)}
+.pronto small{display:block;font-size:13px;color:#B9BEDC}.pronto span:first-child{font-weight:600}.pronto span:last-child{flex:none;font-size:14px;color:#B9BEDC}
+.fila{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding:0 20px;border-radius:22px;background:var(--k);font-weight:600;font-size:17px}
+.fila:after{content:'→';font-size:19px}.rayas .fila{background:var(--n2)}
+.paso{display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:22px;background:var(--k)}
+.paso i{flex:none;width:44px;height:44px;border-radius:14px;background:var(--col);display:grid;place-items:center;font:normal 800 21px var(--tit)}
+.paso b{display:block;font:800 21px/1.1 var(--tit);letter-spacing:-.02em}.paso small{font-size:15px;line-height:1.4;display:block;margin-top:3px}
+.intro{padding:0 6px 8px;font-size:17px;line-height:1.5}.nota{font-size:15px;text-align:center;padding:6px}
+.ficha{border-radius:24px;background:var(--n);color:var(--k);padding:22px}.ficha h2{font-size:29px}.ficha p{margin-top:8px;color:#C9CFF0;overflow-wrap:anywhere}
+.salir{min-height:54px;font-weight:600;border-radius:28px;box-shadow:inset 0 0 0 2px var(--n)}
+.vacio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font-size:17px}.vacio i{width:210px;height:210px;border-radius:50%;border:4px dashed var(--l);background:#232A54}
+/* Mi Mapa */
+#v-mapa{flex:1;min-height:0;display:none;flex-direction:column;background:var(--m)}#v-mapa.on{display:flex}#v-mapa.lado{background:var(--pal)}
+.m-enc{flex:none;padding:calc(20px + env(safe-area-inset-top,0px)) 22px 0}.m-enc p{font-size:14px;font-weight:600}.m-enc h1{font-size:36px;margin-top:3px}
+.ley{display:flex;gap:16px;margin-top:9px;font-size:13.5px;font-weight:600}.ley span{display:flex;align-items:center;gap:6px}.ley i{width:12px;height:12px;border-radius:50%;border:2px solid var(--n)}
+#lienzo{position:relative;flex:1;min-height:0;padding:8px 6px 4px}
+.hoja,.monte{position:relative;z-index:1;width:100%;height:100%;display:block;overflow:visible}
+.lado #lienzo{padding:0 0 18px;overflow:hidden}.lado #lienzo:after{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:#6E9F45}
+.mods{flex:none;display:grid;gap:6px;padding:12px 16px 0;background:var(--m)}
+.mod{display:flex;align-items:center;gap:11px;min-height:48px;padding:0 14px 0 8px;border-radius:16px;background:#EFCF8E}
+.mod i{flex:none;width:34px;height:34px;border-radius:11px;background:var(--col);display:grid;place-items:center;font:normal 800 18px var(--tit)}
+.mod b{display:block;font:800 17px/1.1 var(--tit);letter-spacing:-.02em}.mod small{font-size:13px;font-weight:600}.mod span{flex:1;min-width:0}
+.mod.on{min-height:56px;background:var(--n);color:var(--k)}.mod.on i{color:var(--n)}.mod em{font-style:normal;font-weight:600;font-size:15px;background:var(--m);color:var(--n);border-radius:18px;padding:9px 16px}
+.vistas{flex:none;display:flex;margin:10px 16px 12px;padding:4px;border-radius:25px;background:#D39E38;background-clip:padding-box}
+#v-mapa .pie{flex:none;background:var(--m)}
+.vistas button{flex:1;min-height:42px;border-radius:21px;font-weight:600;font-size:15px}.vistas [aria-pressed=true]{background:var(--n);color:var(--k)}
 /* barra */
-.barra{flex:none;height:calc(78px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;padding:0 10px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(200,168,75,.22)}
-.barra a{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;justify-content:flex-end;font-size:12px;font-weight:500;color:var(--muted);text-align:center}
-.barra svg{width:24px;height:24px}.barra a[aria-current]{color:var(--gold-l);font-weight:700}
-.barra .centro span{width:60px;height:60px;margin-top:-30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#24364C,#0F1A27);border:2px solid var(--gold);color:var(--gold-l)}
-.barra .centro svg{width:30px;height:30px}
-.carga{flex:1;display:grid;place-content:center;gap:16px;text-align:center;padding:24px}
-.giro{width:28px;height:28px;margin:0 auto;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:g 1s linear infinite}
+.barra{flex:none;height:calc(74px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:flex;justify-content:space-around;align-items:center;background:var(--n);color:#B9BEDC;position:relative;z-index:3}
+.barra a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:96px;min-height:56px;font-size:13px;font-weight:600}.barra a[aria-current]{color:var(--m)}
+.barra em{font-style:normal}.barra svg{width:24px;height:24px}
+.barra.clara{background:var(--k);color:#6A6F90}.barra.clara a[aria-current]{color:var(--n)}
+.carga{flex:1;display:grid;place-content:center;gap:16px;text-align:center;padding:24px;color:var(--k)}.carga .oro{justify-self:center}
+.giro{width:30px;height:30px;margin:0 auto;border:4px solid var(--n3);border-top-color:var(--m);border-radius:50%;animation:g 1s linear infinite}
 @keyframes g{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-@media(max-height:760px) and (max-width:899px){.abajo{padding:6px 14px 8px;gap:8px}.pad span{height:48px;border-radius:15px}.tarjeta{padding:10px 14px}.saludo{padding-top:6px}.saludo p{font-size:19px}.saludo h1{font-size:34px}.pin{bottom:6px}}
-@media(max-height:620px) and (max-width:899px){.pin{display:none}.pos{min-height:150px}.pad span{height:40px}.fila-curso h2{font-size:24px}}
-/* tableta vertical: la misma pantalla del celular, a todo el ancho, con el contenido centrado */
+@media(max-height:700px) and (orientation:portrait) and (max-width:599px){h1{font-size:40px}.arriba{padding-top:12px}.saludo{padding-top:6px}.saludo p{font-size:15px;margin-bottom:3px}.saludo em{display:inline}.saludo h1{font-size:30px}.barra{height:64px}.m-enc{padding-top:12px}.mod{min-height:42px}.mod.on{min-height:48px}}
+/* tableta de pie */
 @media(min-width:600px) and (orientation:portrait){
-  .app{max-width:none}
-  .saludo,.pos .arriba,.abajo{width:100%;max-width:680px;margin-left:auto;margin-right:auto}
-  .saludo h1{font-size:60px}.saludo p{font-size:28px}.abajo{gap:16px;padding-bottom:22px}.pad span{height:78px}.pad a{font-size:14px}.fila-curso h2{font-size:34px}
-  .barra{padding-left:calc((100% - 680px)/2);padding-right:calc((100% - 680px)/2)}
-  .sec>*{width:100%;max-width:680px;margin-left:auto;margin-right:auto}
+  html{font-size:20px}.marca{font-size:22px}.marca img{width:44px;height:44px}.yo{width:56px;height:56px}.yo svg{width:28px;height:28px}.volver{font-size:21px}
+  .arriba{padding:34px 40px 0}.saludo{padding:24px 40px 0}.saludo p{font-size:24px}.saludo h1{font-size:min(11.2vw,92px);white-space:nowrap}.saludo h1 em{display:inline}
+  #morral{padding:26px 40px 50px}#v-inicio:after{height:86px}
+  .piso{display:block;position:absolute;z-index:2;bottom:52px}.piso .bota,.piso .lamp{display:block}.piso.a{left:36px;width:104px}.piso.b{right:44px;width:62px}.piso svg{width:100%;height:auto;overflow:visible}
+  .sec>h1{padding:22px 40px 0;font-size:84px}.cuerpo{padding:34px 40px 40px;gap:18px}
+  .parche-f{gap:40px;margin-bottom:26px}.parche-f .parche{width:44%;max-width:326px}.parche-f h2{font-size:52px}.parche-f small,.parche-f span{font-size:24px}.oro{min-height:70px;font-size:26px;border-radius:36px;padding:0 36px;margin-top:20px}.ancho{min-height:74px;font-size:23px;margin-top:auto}
+  .fila,.pronto{min-height:88px;font-size:22px;padding:10px 28px;border-radius:26px}.pronto small{font-size:17px}.pronto span:last-child{font-size:18px}.eje{font-size:29px}
+  .paso{padding:26px;gap:24px}.paso i{width:66px;height:66px;font-size:32px;border-radius:20px}.paso b{font-size:31px}.paso small{font-size:21px}.intro{font-size:23px}.nota{font-size:19px}.ficha{padding:32px}.ficha h2{font-size:44px}.ficha p{font-size:21px}.salir{min-height:74px;font-size:22px;border-radius:38px}.vacio{font-size:23px}.vacio i{width:320px;height:320px}
+  .m-enc{padding:36px 40px 0}.m-enc p{font-size:23px}.m-enc h1{font-size:62px}.ley{font-size:21px;gap:30px;margin-top:14px}.ley i{width:19px;height:19px}#lienzo{padding:14px 26px 6px}
+  .mods{padding:20px 40px 0;gap:9px}.mod{min-height:62px;border-radius:20px;gap:16px;padding:0 20px 0 12px}.mod i{width:44px;height:44px;font-size:24px}.mod b{font-size:23px}.mod small{font-size:16.5px}.mod.on{min-height:78px}.mod em{font-size:20px;padding:12px 26px;border-radius:26px}
+  .vistas{margin:16px 40px 20px;border-radius:32px}.vistas button{min-height:54px;font-size:20px;border-radius:27px}
+  .barra{height:100px;padding-left:60px;padding-right:60px}.barra a{font-size:17px;min-width:150px;gap:6px}.barra svg{width:31px;height:31px}
 }
-/* horizontal (tableta, celular acostado y computador): solo crece el mapa; la franja de la derecha mantiene su ancho; la barra va arriba */
-@media (orientation:landscape) and (min-width:700px){
-  .app{max-width:none;--franja:clamp(340px,38vw,420px)}
-  .barra{order:-1;height:64px;display:flex;justify-content:center;align-items:center;gap:8px;padding:0;border-top:0;border-bottom:1px solid var(--line)}
-  .barra a{flex-direction:row;justify-content:center;min-height:44px;padding:0 22px;border-radius:99px;font-size:15px;gap:8px}
-  .barra a[aria-current]{background:var(--gold);color:#100A00}
-  .barra .centro span{width:auto;height:auto;margin:0;border:0;background:none;color:inherit}.barra svg,.barra .centro svg{width:20px;height:20px}
-  #v-inicio{display:grid;grid-template-columns:minmax(0,1fr) var(--franja);grid-template-rows:auto 1fr auto auto 1fr;overflow:hidden}
-  .pos{display:contents}.pos>img{position:static;grid-column:1;grid-row:1/-1;width:100%;height:100%;min-height:0;object-position:50% 80%}.pos:after{display:none}
-  .pos .arriba{grid-column:2;grid-row:1;align-self:start;padding:16px 22px 0}
-  .saludo{grid-column:2;grid-row:3;padding:0 22px 14px}.saludo h1{font-size:50px}.saludo p{font-size:23px}
-  .abajo{grid-column:2;grid-row:4;padding:0 22px}
-  .pin{position:static;grid-column:1;grid-row:5;align-self:end;padding-bottom:22px;pointer-events:none}
-  .sec>*{width:100%;max-width:640px;margin-left:auto;margin-right:auto}
+/* tableta acostada y computador */
+@media(orientation:landscape) and (min-width:700px){
+  .marca{font-size:21px}.marca img{width:42px;height:42px}.yo{width:52px;height:52px}.arriba{padding:26px 40px 0}
+  #v-inicio{display:grid;grid-template:auto 1fr/minmax(0,46%) minmax(0,1fr)}#v-inicio .arriba{grid-column:1/-1;position:relative;z-index:2}
+  .saludo{padding:clamp(6px,5vh,46px) 0 0 40px}.saludo p{font-size:22px;margin-bottom:10px}.saludo h1{font-size:clamp(44px,7.1vw,104px)}
+  #morral{padding:0 40px 38px;margin-top:-56px}#v-inicio:after{height:clamp(40px,11vh,110px)}
+  .piso{display:block;position:absolute;z-index:1;bottom:clamp(20px,6vh,60px)}.piso svg{display:block;height:clamp(56px,17vh,150px);width:auto;overflow:visible}.piso.a{left:60px}.piso.b{left:31%}
+  .volver{font-size:19px}.sec>h1{padding:14px 40px 0;font-size:clamp(42px,5.4vw,72px)}.sec>h1 em{display:inline}
+  .sec>*{width:100%;max-width:1240px;margin-left:auto;margin-right:auto}.cuerpo{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;align-content:start;padding:32px 40px 40px}.cuerpo>.todo,.cuerpo>.eje,.cuerpo>.ancho,.cuerpo>.intro,.cuerpo>.nota,.cuerpo>.vacio{grid-column:1/-1}
+  .parche-f{gap:30px}.parche-f .parche{width:52%;max-width:320px}.parche-f h2{font-size:clamp(30px,3.3vw,44px)}.parche-f small,.parche-f span{font-size:18px}.oro{min-height:56px;font-size:20px;border-radius:30px;padding:0 28px}.ancho{justify-self:center;min-width:min(440px,100%);font-size:19px}.eje{font-size:25px}
+  .fila,.pronto{min-height:74px}.fila{font-size:19px}.paso{padding:22px;align-items:flex-start}.cuerpo>.paso{grid-column:1/-1}.intro{font-size:20px;max-width:880px}
+  #v-mapa.on{display:grid;grid-template:auto 1fr auto/1fr}.m-enc{display:flex;align-items:flex-end;justify-content:space-between;padding:22px 40px 0}.m-enc p{font-size:17px}.m-enc h1{font-size:clamp(34px,4.2vw,52px)}.ley{font-size:17px;gap:24px}#lienzo{padding:6px 24px}
+  .vistas{width:min(520px,100%);margin:8px auto 14px}
+  #v-mapa.lado{grid-template:auto 1fr auto/minmax(0,1fr) minmax(360px,42%)}.lado .m-enc{grid-column:2;display:block;background:var(--m);padding-top:clamp(20px,9vh,90px)}.lado #lienzo{grid-column:1;grid-row:1/-1;padding:16px 0 18px}.lado .mods{grid-column:2;align-content:start;padding:26px 40px 0;gap:10px;overflow-y:auto}.lado .pie{grid-column:2}.lado .vistas{width:auto;margin:10px 40px 20px}
+  .mod{min-height:62px;padding:0 18px 0 12px}.mod.on{min-height:78px}.mod i{width:42px;height:42px;font-size:22px}.mod b{font-size:20px}.mod small{font-size:15px}
+  .barra{height:86px}.barra a{font-size:16px;min-width:150px}.barra svg{width:28px;height:28px}.barra{justify-content:center;gap:clamp(20px,9vw,150px)}
 }
-@media (orientation:landscape) and (min-width:700px) and (max-height:460px){
-  .barra{height:46px!important}.barra a{min-height:36px!important}.saludo p{display:none}.saludo h1{font-size:26px!important}.piedras,.fila-curso+p{display:none}.ojo{font-size:9.5px}.tarjeta{padding:7px 10px!important;gap:3px}.fila-curso{margin-top:2px}.fila-curso h2{font-size:20px!important}.fila-curso .oro{min-height:32px!important;font-size:14px}.pad span{height:32px!important}.pad a{font-size:10.5px;gap:3px}.pad svg{width:20px;height:20px}.yo{width:32px!important;height:32px!important}.abajo{gap:6px!important}
-}
-@media (orientation:landscape) and (min-width:700px) and (max-height:640px){
-  .barra{height:52px}.barra a{min-height:40px}.pos .arriba{padding-top:8px}.saludo{padding-bottom:6px}.saludo h1{font-size:32px}.saludo h1 em{display:inline}.saludo p{font-size:18px}
-  .abajo{gap:8px}.tarjeta{padding:9px 12px}.fila-curso h2{font-size:23px}.fila-curso .oro{min-height:38px}.pad span{height:40px}.pad{gap:8px}.yo{width:38px;height:38px}.pin{padding-bottom:8px}
-}
+@media(orientation:landscape) and (min-width:700px) and (max-height:520px){.barra{height:56px}.barra a{flex-direction:row;font-size:14px;min-height:44px}.barra svg{width:20px;height:20px}.arriba{padding-top:10px}.saludo h1{font-size:44px}.saludo p{font-size:16px;margin-bottom:4px}#morral{padding-bottom:14px;margin-top:-50px}.yo{width:44px;height:44px}.marca img{width:30px;height:30px}.lado .m-enc{padding-top:12px}.lado .mods{padding-top:10px;gap:5px}.mod{min-height:40px}.mod.on{min-height:48px}.vistas button{min-height:34px}.lado .vistas{margin:6px 40px 8px}.m-enc{padding-top:8px}.m-enc h1{font-size:28px}}
 </style>
-<style data-sin-imprimir>@media print{html body{display:none!important}}</style>
 </head>
 <body>
 <div class="app">
   <div class="carga" id="carga" role="status"><span class="giro" aria-hidden="true"></span><p id="cargaT">Abriendo THE WAY…</p><button class="oro" type="button" id="reintentar" hidden>Intentar de nuevo</button></div>
 
   <main id="v-inicio" hidden>
-    <div class="pos">
-      <img src="../assets/v3/mimapa/general-1600.webp" alt="">
-      <header class="arriba"><span class="marca"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="2,56 15,29 28,56" fill="#A8C4D4"/><polygon points="36,56 50,25 62,56" fill="#2B4A70"/><polygon points="12,56 32,8 52,56" fill="#C8A84B"/></svg><span>THE <b>WAY</b></span></span>
-        <a class="yo" href="#cuenta" aria-label="Mi cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a></header>
-      <div class="saludo"><p id="hola"></p><h1 id="titulo"></h1></div>
-      <div class="pin"><i></i><b id="pin"></b></div>
-    </div>
-    <div class="abajo">
-      <section class="tarjeta" id="tarjeta" hidden></section>
-      <nav class="pad" aria-label="Accesos">
-        <a href="#rutas" id="bRutas"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><em id="bRutasT" style="font-style:normal">Ver rutas</em></a>
-        <a href="#como"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg></span>Cómo funciona</a>
-        <a href="#ayuda" class="wa"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg></span>Ayuda</a>
-      </nav>
-    </div>
+    <header class="arriba"><span class="marca"><img src="../diseno/marca.png" alt="">THE WAY</span><a class="yo" href="#cuenta" aria-label="Mi cuenta" data-ic="yo"></a></header>
+    <div class="saludo"><p id="hola"></p><h1 id="titulo"></h1></div>
+    <div id="morral"></div>
+    <div class="piso a" id="pisoA" aria-hidden="true"></div><div class="piso b" id="pisoB" aria-hidden="true"></div>
   </main>
 
   <main class="sec" id="v-sec" hidden>
-    <header class="arriba"><a class="volver" href="#inicio">‹ Inicio</a><a class="yo" href="#cuenta" aria-label="Mi cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a></header>
+    <header class="arriba"><a class="volver" href="#inicio">‹ Inicio</a><a class="yo" href="#cuenta" aria-label="Mi cuenta" data-ic="yo"></a></header>
     <h1 id="secT"></h1>
     <div class="cuerpo" id="cuerpo"></div>
   </main>
 
   <main id="v-mapa" aria-label="Mi Mapa">
-    <div class="escena" id="escena">
-      <div class="capa" id="capaDonde"><div class="lienzo" id="lDonde"><img id="iDonde" alt="" decoding="async"></div></div>
-      <div class="capa" id="capaTodo"><div class="lienzo" id="lTodo"><img id="iTodo" src="../assets/v3/mimapa/general-1600.webp" alt="Todo el camino: tres expediciones desde el Campamento Base" decoding="async"><div class="mverde" id="mVerde" hidden><b>UNIENDO CAMINOS</b><i></i></div></div></div>
-      <div class="velo-a"></div><div class="velo-b"></div>
-      <div class="mpin" id="mPin"><b>ESTÁS AQUÍ</b><i></i></div>
-      <div class="minfo"><div class="ojo" id="mOjo"></div><h2 id="mTitulo"></h2><div class="mbarras" id="mBarras"></div></div>
-      <div class="mvistas" role="group" aria-label="Vista del mapa">
-        <button type="button" id="bDonde" aria-pressed="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>Dónde voy</button>
-        <button type="button" id="bTodo" aria-pressed="false"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M1 20 6 11l3 5 4-9 4 7 2-3 4 9z"/></svg></span>Todo el camino</button>
-      </div>
-    </div>
+    <header class="m-enc"><div><p id="mOjo"></p><h1 id="mTitulo"></h1></div><div class="ley" id="mLey"></div></header>
+    <div id="lienzo"></div>
+    <div class="mods" id="mMods"></div>
+    <div class="pie"><div class="vistas" id="mVistas" role="group" aria-label="Vista del mapa"><button type="button" id="bDonde">Mi montaña</button><button type="button" id="bTodo">Todo el camino</button></div></div>
   </main>
 
   <nav class="barra" id="barra" aria-label="Navegación principal" hidden>
-    <a href="#inicio" id="nInicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 20l6-12 6 12M10 20l2-4 2 4M12 8V4l3 1.5-3 1.5"/></svg>Inicio</a>
-    <a href="#mapa" class="centro" id="nMapa"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 20 9 7l4 7 3-4 6 10z"/></svg></span>Mapa</a>
-    <a href="#cursos" id="nCurso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a1 1 0 0 1 1-1h5l2 2h7a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM8 12h8M8 16h5"/></svg><em id="nCursoT" style="font-style:normal">Mis cursos</em></a>
+    <a href="#inicio" id="nInicio" data-ic="ini"><em>Inicio</em></a>
+    <a href="#mapa" id="nMapa" data-ic="map"><em>Mapa</em></a>
+    <a href="#cursos" id="nCurso" data-ic="cur"><em id="nCursoT">Mis cursos</em></a>
   </nav>
 </div>
 
+<script src="../diseno/arte.js"></script>
+<script src="../diseno/2027.js"></script>
 <script src="../compartido/sesion.js"></script>
 <script>
-/* Inicio de THE WAY (diseño aprobado por Juan el 1-dic-2026). Primera pantalla al entrar: continuar el curso o encontrar uno.
+/* Inicio de THE WAY (diseño 2027 aprobado por Juan el 26 y 27-dic-2026: el morral, los parches y el mapa). Primera pantalla al entrar: continuar el curso o encontrar uno.
    SOLO LEE: no escribe avance, derechos ni inscripciones, y no toca cómo se guarda nada. */
 (function(){'use strict';
 var WA='573173708570';
 var CURSOS={
-  metanoia:{n:'Protocolo Metanoia',corto:'Metanoia',ruta:'../metanoia/',quiere:'Mi manera de pensar',sub:'Protocolo Metanoia · 4 semanas',img:'../assets/ligero/camino-916.webp',eje:'MENTALIDAD'},
-  preparados:{n:'Uniendo Caminos',corto:'Uniendo',ruta:'../uniendo-caminos/',quiere:'Mi relación antes de casarme',sub:'Uniendo Caminos · para los dos · 4 semanas',img:'../assets/acompanar/uniendo-noche.webp',eje:'HABILIDAD'}};
+  metanoia:{n:'Protocolo Metanoia',corto:'Metanoia',ruta:'../metanoia/',mon:[0,2],mod:2,largo:['Protocolo','Metanoia'],quiere:'Mi manera de pensar',sub:'Protocolo Metanoia · 4 semanas',eje:'Mentalidad'},
+  preparados:{n:'Uniendo Caminos',corto:'Uniendo',ruta:'../uniendo-caminos/',mon:[2,1],mod:1,largo:['Uniendo','Caminos'],quiere:'Mi relación antes de casarme',sub:'Uniendo Caminos · para los dos · 4 semanas',eje:'Habilidad'}};
 var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 var $=function(i){return document.getElementById(i)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -261,106 +210,80 @@ function cargar(){
   });
 }
 /* ---- pantallas ---- */
-function piedras(a,hoy){var h='';for(var i=1;i<=20;i++)h+='<i class="'+(a.hechos[i]?'h':i===hoy?'y':'')+'"></i>';return'<div class="piedras" role="img" aria-label="'+a.n+' de 20 jornadas">'+h+'</div>'}
-function tarjeta(ojo,titulo,texto,extra){return'<div class="ojo">'+esc(ojo)+'</div><h2>'+esc(titulo)+'</h2><p>'+esc(texto)+'</p>'+(extra||'')}
 function rutaHoy(c){return CURSOS[c.id].ruta+(c.a.n&&!c.a.terminado?'?ir=hoy':'')}
 /* Cómo va cada curso: texto del botón y adónde lleva (quien ya cursa entra directo a su día) */
 function franja(c){
-  var C=CURSOS[c.id],a=c.a,hoy=d0(new Date()),ini=a.inicio?fromIso(a.inicio):lunesDe(hoy),f={nombre:C.corto==='Uniendo'?C.n:C.corto,t:'Día '+a.sigue,h:rutaHoy(c),nota:''};
-  if(a.terminado){f.t='Repasar';f.h=C.ruta}
-  else if(c.id==='metanoia'&&hoy<ini&&!a.n){f.t='Ver curso';f.nota='Empieza el '+DIAS[ini.getDay()]+' '+ini.getDate()+' de '+MESES[ini.getMonth()]}
-  else if(c.id==='metanoia'&&a.n&&a.sigue>ritmo(ini,hoy)){f.t='Repasar';f.alDia=true;f.nota=esFinde(addD(hoy,1))?'Vas al día · nos vemos el lunes':'Vas al día · nos vemos mañana'}
-  return'<div class="fila-curso"><h2>'+esc(f.nombre)+'</h2><a class="oro" href="'+esc(f.h)+'">'+esc(f.t)+' <span aria-hidden="true">→</span></a></div>'+(f.nota?'<p>'+esc(f.nota)+'</p>':'')+piedras(a,a.terminado||f.alDia?0:a.sigue);
+  var C=CURSOS[c.id],a=c.a,hoy=d0(new Date()),ini=a.inicio?fromIso(a.inicio):lunesDe(hoy);
+  var f={id:c.id,hechos:a.hechos,hoy:a.terminado?0:a.sigue,nombre:c.id==='metanoia'?['Metanoia']:C.largo,largo:C.largo,ojo:a.n?'Continúa donde vas':'Aquí empiezas',b:'Día '+a.sigue,h:rutaHoy(c),nota:[a.n+' de 20 jornadas']};
+  if(a.terminado){f.b='Repasar';f.h=C.ruta}
+  else if(c.id==='metanoia'&&hoy<ini&&!a.n){f.b='Ver curso';f.nota=['Empieza el '+DIAS[ini.getDay()],ini.getDate()+' de '+MESES[ini.getMonth()]]}
+  else if(c.id==='metanoia'&&a.n&&a.sigue>ritmo(ini,hoy)){f.b='Repasar';f.hoy=0;f.nota=['Vas al día · nos',esFinde(addD(hoy,1))?'vemos el lunes':'vemos mañana']}
+  return f;
 }
-function boton(href,t){return'<a class="oro" href="'+esc(href)+'">'+esc(t)+' <span aria-hidden="true">→</span></a>'}
 function estado(m){
   var c=m.mios[0],p=m.pendiente;
   if(c){var vivos=m.mios.filter(function(x){return!x.a.terminado});
-    if(!vivos.length)return{t:['Llegaste al','campamento.'],pin:'TÚ ESTÁS AQUÍ',fuerte:'Mi siguiente ruta'};
-    var filas=vivos.map(franja).join(''),a=c.a,hoy=d0(new Date()),ini=a.inicio?fromIso(a.inicio):lunesDe(hoy),uno=vivos.length===1&&c.id==='metanoia';
-    var antes=uno&&hoy<ini&&!a.n,alDia=uno&&a.n&&a.sigue>ritmo(ini,hoy);
-    return{t:antes?['Tu camino','está listo.']:alDia?['Hoy','cumpliste.']:['Sigue','caminando.'],pin:antes?'AQUÍ EMPIEZAS':'TÚ ESTÁS AQUÍ',card:'<div class="ojo">'+(antes?'Tu ruta':'Continúa donde vas')+'</div>'+filas}}
-  if(p){var K=CURSOS[p.curso],ins='../inscripcion/?curso='+p.curso;
-    if(p.tipo==='invitado')return{t:['Tu camino','está listo.'],pin:'AQUÍ EMPIEZAS',card:tarjeta('Tu pareja ya hizo la inscripción',K.n,'La inscripción es para los dos.',boton(ins,'Activar mi acceso'))};
-    if(p.tipo==='activar')return{t:['Tu camino','está listo.'],pin:'AQUÍ EMPIEZAS',card:tarjeta('Falta un paso',K.n,'Activa tu acceso para empezar.',boton(ins,'Activar mi acceso'))};
-    if(p.tipo==='rechazada')return{t:['Falta','un detalle.'],pin:'AQUÍ EMPIEZAS',card:tarjeta('Tu inscripción necesita una corrección',K.n,'Revisa el motivo y vuelve a enviarla.',boton(ins,'Corregir'))};
-    return{t:['Ya casi','estás dentro.'],pin:'AQUÍ EMPIEZAS',card:tarjeta('Inscripción en revisión','Confirmando tu pago','Te escribiremos por WhatsApp cuando tu acceso esté activo.')}}
-  return{t:['Tu camino','empieza aquí.'],pin:'TU CAMPAMENTO BASE',fuerte:'Encontrar mi curso'};
+    if(!vivos.length)return{t:['Llegaste al','campamento.'],m:{pin:'TÚ ESTÁS AQUÍ',tipo:'libre',a:'Mi siguiente',b:'ruta'}};
+    var a=c.a,hoy=d0(new Date()),ini=a.inicio?fromIso(a.inicio):lunesDe(hoy),uno=vivos.length===1&&c.id==='metanoia';
+    var antes=vivos.every(function(x){return!x.a.n})&&(!uno||hoy<ini),alDia=uno&&a.n&&a.sigue>ritmo(ini,hoy);
+    return{t:antes?['Tu camino','está listo.']:alDia?['Hoy','cumpliste.']:['Sigue','caminando.'],m:{pin:antes&&uno?'AQUÍ EMPIEZAS':'TÚ ESTÁS AQUÍ',tipo:vivos.length>1?'dos':'uno',c:vivos.map(franja)}}}
+  if(p){var K=CURSOS[p.curso],ins='../inscripcion/?curso='+p.curso,M_=function(ojo,b,n){return{pin:'AQUÍ EMPIEZAS',tipo:'texto',ojo:ojo,t:[K.n],b:b,h:ins,n:n}};
+    if(p.tipo==='invitado')return{t:['Tu camino','está listo.'],m:M_('Tu pareja ya hizo la inscripción','Activar mi acceso')};
+    if(p.tipo==='activar')return{t:['Tu camino','está listo.'],m:M_('Falta un paso','Activar mi acceso')};
+    if(p.tipo==='rechazada')return{t:['Falta','un detalle.'],m:M_('Revisa el motivo y envíala de nuevo','Corregir')};
+    return{t:['Ya casi','estás dentro.'],m:{pin:'AQUÍ EMPIEZAS',tipo:'texto',ojo:'Inscripción en revisión',t:['Confirmando','tu pago'],n:['Te escribiremos por WhatsApp','cuando tu acceso esté activo.']}}}
+  return{t:['Tu camino','empieza aquí.'],m:{pin:'TU CAMPAMENTO BASE',tipo:'libre',a:'Encontrar',b:'mi curso'}};
 }
-function destino(id){return M.mios.some(function(c){return c.id===id})?CURSOS[id].ruta:'../inscripcion/?curso='+id}
+function destino(id){return M.mios.some(function(c){return c.id===id})?CURSOS[id].ruta:CURSOS[id].ruta+'?conocer'}
 function wa(t){var n=M.nombre?' Soy '+M.nombre+'.':'';return'https://wa.me/'+WA+'?text='+encodeURIComponent(t+n+(M.correo?' Entré con '+M.correo+'.':''))}
 var VISTAS={
-  rutas:function(){return{t:['¿Qué quieres','trabajar?'],h:Object.keys(CURSOS).map(function(id){var C=CURSOS[id];return'<div class="eje">'+C.eje+'</div><a class="curso" href="'+destino(id)+'"><img src="'+C.img+'" alt=""><div><b>'+C.quiere+'</b><small>'+C.sub+'</small></div></a>'}).join('')+'<div class="eje">MÁS ADELANTE EN EL CAMINO</div>'+[['Campamento Base','Jesús Es','Pronto'],['Mentalidad · Identidad','De Regreso a Casa','Aún cerrada'],['Mentalidad · Identidad','Sit Walk Stand','Aún cerrada'],['Mentalidad · Identidad','Como en el Cielo','Aún cerrada'],['Mentalidad','Sanidad','Pronto'],['Expedición 2','Capacidad','Pronto'],['Habilidad · Parejas','Fortalecer el matrimonio','Pronto'],['Habilidad · Parejas','Matrimonios en crisis','Pronto'],['Habilidad','Personales','Pronto'],['Habilidad','Vocacionales','Pronto']].map(function(r){return'<div class="pronto"><span><small>'+r[0]+'</small>'+r[1]+'</span><span>'+r[2]+'</span></div>'}).join('')}},
+  rutas:function(){return{rayas:1,t:['¿Qué quieres','trabajar?'],h:Object.keys(CURSOS).map(function(id){var C=CURSOS[id];return'<section class="parche-f">'+TW27.parche(id)+'<div><small>'+C.quiere+'</small><h2>'+C.largo.join('<br>')+'</h2><a class="oro" href="'+destino(id)+'">'+(M.mios.some(function(c){return c.id===id})?'Entrar':'Conocer')+' →</a></div></section>'}).join('')+'<div class="eje">Más adelante en el camino</div>'+[['Campamento Base','Jesús Es','Pronto'],['Mentalidad · Identidad','De Regreso a Casa','Aún cerrada'],['Mentalidad · Identidad','Sit Walk Stand','Aún cerrada'],['Mentalidad · Identidad','Como en el Cielo','Aún cerrada'],['Mentalidad','Sanidad','Pronto'],['Expedición 2','Capacidad','Pronto'],['Habilidad · Parejas','Fortalecer el matrimonio','Pronto'],['Habilidad · Parejas','Matrimonios en crisis','Pronto'],['Habilidad','Personales','Pronto'],['Habilidad','Vocacionales','Pronto']].map(function(r){return'<div class="pronto"><span><small>'+r[0]+'</small>'+r[1]+'</span><span>'+r[2]+'</span></div>'}).join('')}},
   cursos:function(){
-    if(!M.mios.length)return{t:['Aún no tienes','un curso.'],h:'<img class="foto" src="../assets/ligero/montana.webp" alt=""><p class="nota">Cuando te inscribas, tu curso aparecerá aquí.</p><a class="oro" href="#rutas">Encontrar mi curso</a>'};
-    return{t:['Tus','cursos.'],h:M.mios.map(function(c){var C=CURSOS[c.id],a=c.a;return'<section class="tarjeta">'+tarjeta(a.terminado?'Terminado':'En camino',C.n,(a.terminado?'':'Día '+a.sigue+' · ')+a.n+' de 20 jornadas',piedras(a)+boton(a.terminado?C.ruta:rutaHoy(c),a.terminado?'Repasar':'Día '+a.sigue))+'</section>'}).join('')+'<a class="fila" href="#rutas">Ver otras rutas</a>'}},
+    if(!M.mios.length)return{rayas:1,t:['Aún no tienes','un curso.'],h:'<div class="vacio"><i></i><p>Cuando te inscribas,<br>tu curso aparecerá aquí.</p><a class="oro" href="#rutas">Encontrar mi curso</a></div>'};
+    return{rayas:1,t:['Tus cursos.',''],h:M.mios.map(function(c){var C=CURSOS[c.id],a=c.a;return'<section class="parche-f">'+TW27.parche(c.id,a.hechos,a.terminado?0:a.sigue)+'<div><small style="color:'+(c.id==='metanoia'?'var(--l)':'var(--c)')+'">'+(a.terminado?'Terminado':a.n?'En camino':'Aquí empiezas')+'</small><h2>'+C.largo.join('<br>')+'</h2><span>'+(a.terminado?'':'Día '+a.sigue+' · ')+a.n+' de 20 jornadas</span><a class="oro" href="'+esc(a.terminado?C.ruta:rutaHoy(c))+'">'+(a.terminado?'Repasar':'Día '+a.sigue)+' →</a></div></section>'}).join('')+'<a class="fila todo" style="margin-top:auto" href="#rutas">Ver otras rutas</a>'}},
   como:function(){/* textos de la portada («Cómo funciona») */
     var P=[['Expediciones','Son los grandes procesos de transformación que propone THE WAY. Las tres son Mentalidad, Capacidad y Habilidad.'],['Montañas','Son los temas centrales que se recorren dentro de cada expedición. Cada tema es una montaña por conquistar.'],['Rutas','Son los recorridos concretos dentro de cada montaña, mediante pequeños pasos diarios y guiados.']];
-    return{t:['No es un curso,','es una expedición.'],h:'<p class="intro">THE WAY es un proceso continuo de transformación con Jesús, diseñado para que la verdad transforme progresivamente tu realidad: tu manera de pensar, vivir y relacionarte.</p>'+P.map(function(p,i){return'<div class="paso"><i>'+(i+1)+'</i><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div></div>'}).join('')+'<a class="oro final" href="#rutas">Encontrar mi curso</a>'}},
+    return{fondo:'var(--l)',t:['No es un curso,','es una expedición.'],h:'<p class="intro">THE WAY es un proceso continuo de transformación con Jesús, diseñado para que la verdad transforme progresivamente tu realidad: tu manera de pensar, vivir y relacionarte.</p>'+P.map(function(p,i){return'<div class="paso" style="--col:'+['var(--m)','var(--v)','var(--c)'][i]+'"><i>'+(i+1)+'</i><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div></div>'}).join('')+'<a class="oro ancho" href="#rutas">Encontrar mi curso</a>'}},
   ayuda:function(){var L=[['No puedo entrar','Hola, no puedo entrar a THE WAY.'],['Ya pagué y no veo mi acceso','Hola, ya pagué y todavía no veo mi acceso.'],['Quiero inscribirme con mi pareja','Hola, quiero inscribirme con mi pareja.'],['Tengo otra pregunta','Hola, tengo una pregunta sobre THE WAY.']];
-    return{t:['¿En qué te','ayudamos?'],h:L.map(function(x){return'<a class="fila" target="_blank" rel="noopener" href="'+esc(wa(x[1]))+'">'+x[0]+'</a>'}).join('')+'<p class="nota">Se abre WhatsApp con el mensaje ya escrito.</p>'}},
-  cuenta:function(){return{t:['Tu','cuenta.'],h:'<section class="tarjeta"><h2>'+esc(M.nombre||'Tu cuenta')+'</h2><p>'+esc(M.correo)+'</p></section>'+(M.equipo?'<a class="fila" href="../acompanar/">Acompañar</a>':'')+'<button class="salir" type="button" id="salir">Salir</button>'}}};
+    return{fondo:'var(--v)',t:['¿En qué te','ayudamos?'],h:L.map(function(x){return'<a class="fila" target="_blank" rel="noopener" href="'+esc(wa(x[1]))+'">'+x[0]+'</a>'}).join('')+'<p class="nota">Se abre WhatsApp con el mensaje ya escrito.</p>'}},
+  cuenta:function(){return{fondo:'var(--t)',t:['Tu','cuenta.'],h:'<section class="ficha todo"><h2>'+esc(M.nombre||'Tu cuenta')+'</h2><p>'+esc(M.correo)+'</p></section>'+(M.equipo?'<a class="fila" href="../acompanar/">Acompañar</a>':'')+'<button class="salir" type="button" id="salir">Salir</button>'}}};
 function pintar(){
   if(!M)return;
   var v=location.hash.slice(1),V=VISTAS[v],mapa=v==='mapa';
   $('carga').hidden=true;$('barra').hidden=false;$('v-inicio').hidden=!!V||mapa;$('v-sec').hidden=!V;verMapa(mapa);
-  if(V){var s=V();$('secT').innerHTML=esc(s.t[0])+' <em>'+esc(s.t[1])+'</em>';$('cuerpo').innerHTML=s.h;$('v-sec').scrollTop=0}
+  if(V){var s=V();$('v-sec').classList.toggle('rayas',!!s.rayas);$('v-sec').style.setProperty('--fondo',s.fondo||'var(--k)');$('secT').innerHTML=esc(s.t[0])+' <em>'+esc(s.t[1])+'</em>';$('cuerpo').innerHTML=s.h;$('v-sec').scrollTop=0}
   else if(!mapa){var e=estado(M),nom=String(M.nombre||'').trim().split(/\s+/)[0];
     if(nom&&(nom===nom.toUpperCase()||nom===nom.toLowerCase()))nom=nom.charAt(0).toUpperCase()+nom.slice(1).toLowerCase();
-    $('hola').textContent=nom?'Hola, '+nom+'.':'Hola.';$('titulo').innerHTML=esc(e.t[0])+' <em>'+esc(e.t[1])+'</em>';$('pin').textContent=e.pin;
-    $('tarjeta').hidden=!e.card;$('tarjeta').innerHTML=e.card||'';
-    $('bRutas').className=e.fuerte?'fuerte':'';$('bRutasT').textContent=e.fuerte||'Ver rutas'}
+    $('hola').textContent=nom?'Hola, '+nom+'.':'Hola.';$('titulo').innerHTML=esc(e.t[0])+' <em>'+esc(e.t[1])+'</em>';$('morral').innerHTML=TW27.morral(e.m)}
   var uno=M.mios.length===1?M.mios[0]:null;
   $('nCursoT').textContent=uno?CURSOS[uno.id].corto:'Mis cursos';$('nCurso').setAttribute('href',uno?rutaHoy(uno):'#cursos');
   try{localStorage.setItem('tw_barra',JSON.stringify({u:M.yo.uid,t:$('nCursoT').textContent,h:uno?rutaHoy(uno).replace('../',''):'inicio/#cursos'}))}catch(e){}
+  $('barra').classList.toggle('clara',v==='cursos'||v==='rutas');
   if(mapa&&M)pintarMapa();
   [['nInicio',!V&&!mapa],['nMapa',mapa],['nCurso',v==='cursos']].forEach(function(x){if(x[1])$(x[0]).setAttribute('aria-current','page');else $(x[0]).removeAttribute('aria-current')});
 }
 var GUARDADO='tw_inicio_ultimo';
 function guardado(){try{if(!localStorage.getItem('tw_nick'))return null;var g=JSON.parse(localStorage.getItem(GUARDADO)||'null');return g&&g.yo&&g.yo.uid&&Array.isArray(g.mios)&&g.mios.every(function(c){return CURSOS[c.id]&&c.a&&c.a.hechos})?g:null}catch(e){return null}}
-/* Mi Mapa: dos vistas del mismo dibujo. «Dónde voy» de cerca y «Todo el camino» de lejos; la marca «ESTÁS AQUÍ» no cambia de estilo. */
-var VM={vista:'donde',exp:null},ASP=1600/893;
-var SEM=['Reemplazar','Reentrenar','Replantear','Recuperar'];
-var CAMPAS=[[48.5,76],[36.3,62.7],[25.3,41.7],[22.8,30.8]];/* campamentos de la montaña Renovación: semanas 1 a 4 (% de la imagen) */
-function datosMapa(){
-  var c=M&&M.mios.filter(function(x){return!x.a.terminado})[0]||(M&&M.mios[0]),D;
-  if(c&&c.id==='metanoia'){var s=c.a.terminado?4:Math.max(1,Math.min(4,Math.ceil(c.a.sigue/5)));
-    D={img:'../assets/v3/mimapa/renovacion-1600.webp',zoom:1.12,pin:CAMPAS[s-1],todo:[13.9,23.5],exp:'Mentalidad',ojo:'MENTALIDAD · RENOVACIÓN',t:'Protocolo Metanoia',barras:SEM.map(function(n,i){return{n:n,k:i+1<s?'h':i+1===s?'a':''}})}}
-  else if(c){var s2=c.a.terminado?4:Math.max(1,Math.min(4,Math.ceil(c.a.sigue/5)));
-    D={img:'../assets/v3/mimapa/general-1600.webp',zoom:2.6,pin:[80.5,42.9],todo:[80.5,42.9],exp:'Habilidad',ojo:'HABILIDAD · RELACIONALES',t:'Uniendo Caminos',barras:[1,2,3,4].map(function(i){return{n:'Semana '+i,k:i<s2?'h':i===s2?'a':''}})}}
-  else D={img:'../assets/v3/mimapa/general-1600.webp',zoom:2.2,pin:[50,88],todo:[50,88],exp:'Base',ojo:'CAMPAMENTO BASE',t:'Tu camino empieza aquí',barras:[]};
-  return D;
-}
-function cubre(el,zoom,p,ancla){/* acomoda la imagen para cubrir la escena y dejar el punto p (%) en el ancla (% de la escena) */
-  var w=$('escena').clientWidth,h=$('escena').clientHeight,s=Math.max(w/1600,h/893)*zoom,iw=1600*s,ih=893*s;
-  var tx=Math.min(0,Math.max(w-iw,w*ancla[0]-p[0]/100*iw)),ty=Math.min(0,Math.max(h-ih,h*ancla[1]-p[1]/100*ih));
-  el.style.width=iw+'px';el.style.height=ih+'px';el.style.transform='translate('+tx+'px,'+ty+'px)';
-  return{x:tx+p[0]/100*iw,y:ty+p[1]/100*ih,tx:tx,ty:ty,iw:iw,ih:ih};
-}
-var EXPX={Base:50,Mentalidad:14,Capacidad:51.5,Habilidad:88};
+/* Mi Mapa: «Mi montaña» de lado, con sus tres módulos, y «Todo el camino», el mapa de papel con las nueve montañas */
+var VISTA='donde';
 function pintarMapa(){
-  var D=datosMapa(),donde=VM.vista==='donde';if(!VM.exp)VM.exp=D.exp;
-  var iD=$('iDonde');if(iD.getAttribute('src')!==D.img)iD.setAttribute('src',D.img);
-  var landscape=matchMedia('(orientation:landscape) and (min-width:700px)').matches,ancla=landscape?[.5,.46]:[.5,.46];
-  var a=cubre($('lDonde'),D.zoom,D.pin,ancla);
-  /* de lejos se desplaza hacia la expedición elegida; la marca sigue sobre tu montaña */
-  var e=cubre($('lTodo'),1,[EXPX[VM.exp],50],[.5,.5]),posT={x:e.tx+D.todo[0]/100*e.iw,y:e.ty+D.todo[1]/100*e.ih},elegida=e;
-  $('mPin').style.left=(donde?a.x:posT.x)+'px';$('mPin').style.top=((donde?a.y:posT.y)-36)+'px';
-  var vd=$('mVerde'),esU=D.exp==='Habilidad';vd.hidden=esU;vd.style.left=(80.5/100*elegida.iw)+'px';vd.style.top=(42.9/100*elegida.ih-6)+'px';
-  $('capaDonde').classList.toggle('on',donde);$('capaTodo').classList.toggle('on',!donde);
+  var c=M.mios.filter(function(x){return!x.a.terminado})[0]||M.mios[0],C=c&&CURSOS[c.id],donde=!!c&&VISTA==='donde',L=$('lienzo');
+  var hor=matchMedia('(orientation:landscape) and (min-width:700px)').matches,tab=innerWidth>=600;
+  $('v-mapa').classList.toggle('lado',donde);$('mVistas').hidden=!c;$('mMods').hidden=!donde;$('mLey').hidden=donde;
   $('bDonde').setAttribute('aria-pressed',String(donde));$('bTodo').setAttribute('aria-pressed',String(!donde));
-  $('mOjo').textContent=donde?D.ojo:'TODO THE WAY';$('mTitulo').textContent=donde?D.t:'Tu camino';
-  var B=$('mBarras');B.innerHTML='';
-  if(donde)D.barras.forEach(function(x){var e=document.createElement('span');e.className=x.k;e.innerHTML='<i></i>'+esc(x.n);B.appendChild(e)});
-  else['Mentalidad','Capacidad','Habilidad'].forEach(function(n){var e=document.createElement('button');e.type='button';e.className=n===VM.exp?'a':n==='Capacidad'?'n':'v';e.innerHTML='<i></i>'+n;e.addEventListener('click',function(){VM.exp=n;pintarMapa()});B.appendChild(e)});
+  if(donde){var E=TW27.EXP[C.mon[0]],sem=c.a.terminado?5:Math.max(1,Math.min(4,Math.ceil(c.a.sigue/5)));
+    $('mOjo').textContent=E[0];$('mTitulo').textContent=E[2][C.mon[1]];L.innerHTML=TW27.montana(C.mod,sem);
+    $('mMods').innerHTML=[3,2,1].map(function(n){var col=['','var(--v)','var(--l)','#fff'][n],on=n===C.mod;
+      return(on?'<a class="mod on" href="'+esc(rutaHoy(c))+'"':'<div class="mod"')+' style="--col:'+col+'"><i>'+n+'</i><span><b>'+(on?C.n:'Por revelar')+'</b><small>'+(on?(c.a.terminado?'Terminado':'Semana '+sem+' de 4 · Día '+c.a.sigue+' de 20'):'Módulo '+n)+'</small></span>'+(on?'<em>'+(c.a.terminado?'Repasar':'Seguir')+'</em></a>':'</div>')}).join('')}
+  else{$('mOjo').textContent='Nueve montañas';$('mTitulo').textContent='Tu camino';L.innerHTML=TW27.mapa(hor?'hor':tab?'tab':'cel',C?C.mon:null);
+    $('mLey').innerHTML=TW27.EXP.map(function(e){return'<span><i style="background:'+e[1]+'"></i>'+e[0]+'</span>'}).join('')}
 }
-function verMapa(si){
-  var c=$('v-mapa');c.classList.toggle('on',si);c.setAttribute('aria-hidden',String(!si));
-  if(si){var D=datosMapa();$('iDonde').setAttribute('src',D.img);requestAnimationFrame(pintarMapa)}
-}
-$('bDonde').addEventListener('click',function(){VM.vista='donde';pintarMapa()});
-$('bTodo').addEventListener('click',function(){VM.vista='todo';VM.exp=datosMapa().exp;pintarMapa()});
-addEventListener('resize',function(){if($('v-mapa').classList.contains('on'))pintarMapa()});
+function verMapa(si){$('v-mapa').classList.toggle('on',si);$('v-mapa').setAttribute('aria-hidden',String(!si))}
+$('bDonde').addEventListener('click',function(){VISTA='donde';pintarMapa()});
+$('bTodo').addEventListener('click',function(){VISTA='todo';pintarMapa()});
+addEventListener('resize',function(){if(M&&$('v-mapa').classList.contains('on'))pintarMapa()});
+[].forEach.call(document.querySelectorAll('[data-ic]'),function(e){e.insertAdjacentHTML('afterbegin',TW27.ic(e.getAttribute('data-ic')))});
+$('pisoA').innerHTML=TW27.bota();$('pisoB').innerHTML=TW27.lamp();
 function abrir(){
   if(!M){M=guardado();if(M)pintar()}
   if(!M){$('carga').hidden=false;$('reintentar').hidden=true;$('cargaT').textContent='Abriendo THE WAY…'}

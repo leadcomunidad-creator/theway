@@ -89,7 +89,7 @@
     caminante('a', '#1B2145', 'M44 242 C 96 220, 152 192, 191 172') + caminante('b', '#8A3A22', 'M356 242 C 304 220, 248 192, 209 172') +
     '<path d="M196 162h8" stroke="#1B2145" stroke-width="2.6" stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.85;1" dur="5s" fill="freeze"/></path></svg>';
   /* ===== LANDING DEL CURSO (24-nov-2026) =====
-     Misma arquitectura y nivel que el landing de Metanoia (vLandingV3): portada con «‹ Mi Mapa», cifras, introducción,
+     Misma arquitectura y nivel que el landing de Metanoia (vLandingV3): portada con «‹ Mapa», cifras, introducción,
      las cuatro semanas, cómo lo vivirán, una semana típica, lo que se llevarán, acompañamiento, privacidad, para quién
      y botón según la cuenta (tarjeta fija en escritorio, botón fijo abajo en celular). Identidad propia aprobada por Juan:
      colores del libro y el dibujo de dos caminos que se unen. Nada de esto copia elementos de Metanoia. */
@@ -134,9 +134,9 @@
     var semanaTipo = dias.map(function (d, k) {
       return '<li class="' + (k === 4 ? 'cita' : k === 0 ? 'ens' : '') + '"><span class="lc-ti">' + IC[d[3]] + '</span><div><small>' + d[0] + '</small><b>' + d[1] + '</b><p>' + d[2] + '</p></div></li>';
     }).join('');
-    var lateral = '<aside class="lc-side" aria-label="Entrar al curso"><small class="w">Habilidad · Relacionales · Parejas</small><b class="t">Uniendo Caminos</b><span class="lc-sub">Curso prematrimonial · 4 semanas</span><hr>' + bloqueRequisitos() + B.html + '<p class="lc-nota">' + B.nota + '</p><a class="btn sec lc-back" href="../mi-mapa/">Seguir explorando el mapa</a></aside>';
+    var lateral = '<aside class="lc-side" aria-label="Entrar al curso"><small class="w">Habilidad · Relacionales · Parejas</small><b class="t">Uniendo Caminos</b><span class="lc-sub">Curso prematrimonial · 4 semanas</span><hr>' + bloqueRequisitos() + B.html + '<p class="lc-nota">' + B.nota + '</p><a class="btn sec lc-back" href="../inicio/#mapa">Seguir explorando el mapa</a></aside>';
     pintar('<div class="lc">' +
-      '<header class="lc-hero"><a class="lc-mm" href="../mi-mapa/" aria-label="Volver a Mi Mapa">‹ Mi Mapa</a>' +
+      '<header class="lc-hero"><a class="lc-mm" href="../inicio/#mapa" aria-label="Volver a Mi Mapa">‹ Mapa</a>' +
       '<div class="lc-hero-in"><div class="lc-art">' + CAMINOS + '</div>' +
       '<div class="lc-tit"><p class="lc-eye">The Way · Habilidad · Relacionales</p><h1><span class="t1">Uniendo</span><span class="t2">Caminos</span></h1>' +
       '<p class="lc-tag">De la boda al pacto</p><p class="lc-vers">«…se unirá a su mujer, y serán una sola carne».<span>Génesis 2:24</span></p>' +
@@ -318,7 +318,7 @@
     var sig = st.base && st.persona ? siguiente() : 1, w = semDe(sig), o = st.persona ? otro() : null;
     var tabs = [['inicio', 'Hoy', 'sol'], ['camino', 'Sus caminos', 'camino'], ['cita', 'La cita', 'cita'], ['pacto', 'El Pacto', 'pacto']];
     var sub = op.sub || (st.base ? 'Semana ' + w + ' · ' + SEMS[w - 1].t : 'Curso prematrimonial');
-    return '<header class="ub">' + (op.volver ? '<button class="ub-mm" data-ir="inicio">‹ Salir de la cita</button>' : '<a class="ub-mm" href="../mi-mapa/">‹ Mi Mapa</a>') +
+    return '<header class="ub">' + (op.volver ? '<button class="ub-mm" data-ir="inicio">‹ Salir de la cita</button>' : '<a class="ub-mm" href="../inicio/#mapa">‹ Mapa</a>') +
       '<div class="ub-t"><b>Uniendo Caminos</b><small>' + esc(sub) + '</small></div>' +
       (op.sinMenu ? '' : '<nav class="ub-tabs" aria-label="Secciones del curso">' + tabs.map(function (t) { return '<button data-ir="' + t[0] + '"' + (t[0] === act ? ' aria-current="page"' : '') + '>' + I2[t[2]] + t[1] + '</button>'; }).join('') + '</nav>') +
       (op.sinMenu || !st.persona ? '' : selector(act === 'inicio' && forma() === 'ebook')) +
@@ -620,6 +620,15 @@
     return '<button class="dr ' + (he ? 'ok' : cur ? 'cur' : '') + (esCita(n) ? ' vc' : '') + '" ' + (esCita(n) ? 'data-ir="cita" data-n="' + n + '"' : 'data-jornada="' + n + '"') + (ab || esCita(n) ? '' : ' disabled') + '><span class="n">' + n + '</span><span><b>' + esc(titDia(n)) + '</b><small>' + esc(fechaCorta(fechaDe(n))) + ' · ' + MODO2[st.base.indice[n - 1].modo][0] + '</small></span>' +
       '<span class="e">' + (he ? '✓ Hecho' : cur ? 'Hoy' : ab ? 'Abierto' : 'Se abre ' + fechaCorta(fechaDe(n))) + (suyo ? '<i style="background:var(--g)" title="' + esc(o.nombre) + ' ya lo hizo"></i>' : '') + '</span></button>';
   }
+  /* 27-dic-2026 (Juan): el módulo se ve como una brújula; cada cuarto es una semana y la aguja señala el día en que van. Solo lee el avance. */
+  function brujulaUC(hA) {
+    var n = Math.min(20, siguiente()), fin = hA.length >= 20, h = {}, ab = abierta(n); hA.forEach(function (x) { h[x] = 1; });
+    var ir = function (i) { return esCita(i) ? 'data-ir="cita" data-n="' + i + '"' : 'data-jornada="' + i + '"'; };
+    var DL = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
+    var c = fin ? '<p>20 de 20 días</p><h2>Terminaron el camino</h2><button data-ir="pacto">Ver el Pacto</button>'
+      : '<p>Día ' + n + ' de 20 · ' + DL[(n - 1) % 5] + '</p><h2>' + esc(titDia(n)) + '</h2>' + (ab ? '<button ' + ir(n) + '>' + (pasoVisto(n) ? 'Continuar donde quedé' : 'Empezar') + '</button>' : '<p class="av">Se abre ' + esc(fechaCorta(fechaDe(n))) + '.</p>');
+    return '<section class="bru27" aria-label="El módulo completo"><div class="dl">' + TW27.brujula({ semanas: SEMS.map(function (s) { return s.t; }), hechos: h, hoy: n, abierto: function (i) { return abierta(i) || esCita(i); }, dato: ir }) + '</div><div class="cd">' + c + '</div></section>';
+  }
   function pantallaCamino() {
     var o = otro(), hA = misHechos(), hB = o ? o.hechos : [], k = 0; ACU.forEach(function (a) { if (acuerdoEscrito(a.p)) k++; });
     var lista = [1, 2, 3, 4].map(function (w) { var h = 0, d = ''; for (var n = (w - 1) * 5 + 1; n <= w * 5; n++) { if (hecha(n)) h++; d += filaDia(n); } return '<div class="dl-sem"><span class="chipw" style="--c:' + wc(w) + '"><i></i>Semana ' + w + ' · ' + SEMS[w - 1].t + '</span><small>' + h + ' de 5</small></div><div class="dl">' + d + '</div>'; }).join('');
@@ -627,10 +636,8 @@
       '<div class="cifras"><div><b>' + hA.length + '</b><span>de 20 · ' + esc(primerNombre(st.u) || 'tú') + '</span></div><div><b class="g">' + (o ? hB.length : '–') + '</b><span>' + (o ? 'de 20 · ' + esc(o.nombre) : 'falta tu pareja') + '</span></div><div><b>' + k + '</b><span>de 4 · acuerdos</span></div></div>' +
       '<div class="trenza" id="tz">' + trenza(hA, hB, !!o) + '</div><h2 class="h-s">Los 20 días</h2>' + lista;
     st.vista = 'camino';
-    pintar(shell('camino', main, semanaCard(semDe(siguiente())) + proxCita(siguiente()) + miniPacto()));
+    pintar(shell('camino', brujulaUC(hA) + '<div class="bajo-bru">' + main + '</div>'));
     var tz = document.getElementById('tz'); if (tz) pintarTrenza(tz, hA, hB);
-    var g = tz && tz.querySelector('g[data-n="' + Math.max(1, Math.min(20, hoyCal())) + '"][data-who="A"] circle');
-    if (g && hoyCal() > 1) { var r = g.getBoundingClientRect(); window.scrollTo(0, Math.max(0, window.scrollY + r.top - window.innerHeight * 0.45)); }
   }
 
   /* ---------- EL PACTO ---------- */

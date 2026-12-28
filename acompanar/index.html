@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#080C12">
+<meta name="theme-color" content="#1B2145">
 <title>Acompañar · THE WAY</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="THE WAY · El College">
@@ -305,10 +305,11 @@ details.quitadas{margin-top:14px}details.quitadas>summary{color:var(--gold-l);mi
 .tramo [aria-pressed=true]{background:var(--gold);color:var(--ink-on-gold)}
 .editar-g{border:1px solid var(--line2);border-radius:16px;padding:4px 16px 16px;margin-top:12px}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Outfit:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="../diseno/panel.css">
 <style data-sin-imprimir>@media print{html body{display:none!important}}</style></head>
 <body>
 <header class="top" hidden id="cabecera">
-  <a class="logo" href="../inicio/" aria-label="Volver a THE WAY"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><polygon points="2,56 15,29 28,56" fill="#A8C4D4"/><polygon points="36,56 50,25 62,56" fill="#2B4A70"/><polygon points="12,56 32,8 52,56" fill="#C8A84B"/><path d="M25 56C38 52 24 44.5 35 38.5C41 35 29 29.5 32 21" fill="none" stroke="#0C1520" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="0.1 4.2"/></svg><b>THE <span class="oro">WAY</span></b></a>
+  <a class="logo" href="../inicio/" aria-label="Volver a THE WAY"><img src="../diseno/marca.png" alt="" width="36" height="36"><b>THE <span class="oro">WAY</span></b></a>
   <button class="pill" id="aCursos" type="button" hidden>‹ Campamento</button>
   <button class="pill" id="abrirMenu" type="button" aria-expanded="false" aria-controls="menu"><span class="punto" id="pendiente" hidden></span>Menú</button>
 </header>
@@ -329,7 +330,7 @@ details.quitadas{margin-top:14px}details.quitadas>summary{color:var(--gold-l);mi
 
 <main id="app" hidden>
   <section id="v-cursos" class="pant inicio">
-    <div class="arte"><img src="../assets/acompanar/campamento-noche.webp" alt="Un caminante llega a un campamento donde varias personas se reúnen alrededor del fuego">
+    <div class="arte"><div id="carpa27" aria-hidden="true"></div>
       <div class="frase"><div class="eye" id="fechaHoy"></div><h1 id="fraseHoy"></h1><p class="sub" id="porEmpezar"></p><button class="cta" type="button" id="acompanarYa" hidden>Acompañar ahora →</button></div></div>
     <div class="panel"><div class="atajos" id="atajos"></div><h2 class="sec">Junto al fuego <small id="enOrden"></small></h2><div id="cola"></div><button class="enlace" type="button" id="colaMas" hidden></button>
       <h2 class="sec">Tus expediciones</h2><div class="exps" id="listaCursos"></div></div>
@@ -422,6 +423,7 @@ details.quitadas{margin-top:14px}details.quitadas>summary{color:var(--gold-l);mi
 <div class="velo" id="velo" hidden><div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="fNombre" tabindex="-1"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+<script src="../diseno/arte.js"></script><script src="../diseno/2027.js"></script><script>document.getElementById("carpa27").innerHTML=TW27.escena(false)</script>
 <script src="../compartido/sesion.js"></script>
 <script>
 (function(){'use strict';
