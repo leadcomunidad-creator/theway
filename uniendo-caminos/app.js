@@ -3,6 +3,7 @@
 (function () {
   'use strict';
   var P = window.TW_PREP;
+  window.TW_ANTES_DE_SALIR = function () { P.bloquear(); };
   var $app = document.getElementById('app');
   var st = { u: null, base: null, jor: {}, vista: 'inicio', n: 1, pareja: null, miembros: 0, guardando: 0, aviso: '' };
   var DIAS_SEM = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -667,7 +668,7 @@
       '<button class="btn ' + (invI ? 'sec' : '') + '" data-act="inv" data-cual="inicial">' + (invI ? 'Ver mi inventario inicial' : 'Llenar el inventario inicial') + '</button>' +
       (abierta(20) ? '<button class="btn ' + (invF ? 'sec' : '') + '" data-act="inv" data-cual="final">' + (invF ? 'Ver mi inventario final' : 'Llenar el inventario final') + '</button>' : '<span class="nota">El final se abre el día 20.</span>') + '</div></section>';
     var imp = '';
-    var priv = '<section class="tarjeta"><h3>Privacidad</h3><p>Lo que escribes se cifra en tu aparato con tu PIN. Los acuerdos, con el PIN de pareja. Ni sus líderes ni LHS pueden leerlo.</p><div class="fila"><button class="btn sec" data-act="bloquear">Bloquear con mi PIN</button><button class="btn-txt" data-act="salir">Cerrar sesión</button></div></section>';
+    var priv = '<section class="tarjeta"><h3>Privacidad</h3><p>Lo que escribes se cifra en tu aparato con tu PIN. Los acuerdos, con el PIN de pareja. Ni sus líderes ni LHS pueden leerlo.</p><div class="fila"><button class="btn sec" data-act="bloquear">Bloquear con mi PIN</button><button class="btn-txt" data-cerrar-sesion>Cerrar sesión</button></div></section>';
     var soy = '<section class="tarjeta"><h3>¿Quién eres en la pareja?</h3><p>Así, cada semana, él le escribe al líder y ella a la líder.</p><div class="fila">' + [['el', 'Él'], ['ella', 'Ella']].map(function (x) { return '<button class="btn ' + (miSexo() === x[0] ? '' : 'sec') + '" aria-pressed="' + (miSexo() === x[0]) + '" data-act="soy" data-s="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></section>';
     var libro = '<section class="tarjeta"><h3>El libro</h3><p><i>Asegure el éxito en su matrimonio antes de casarse</i>, de Les y Leslie Parrott. El curso trae el resumen completo, repartido por días. También lo pueden leer de seguido en BOOKCLUB.</p><div class="fila"><a class="btn sec" href="' + BOOK + '" target="_blank" rel="noopener">Abrir en BOOKCLUB</a><button class="btn sec" data-ir="ebook" data-en="como">Cómo funciona el curso</button></div></section>';
     st.vista = 'mas';
