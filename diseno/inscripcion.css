@@ -22,7 +22,7 @@ label{font-size:15px!important;font-weight:600!important}input[type=text],input[
 @media(min-width:900px){.lado{height:100vh!important}#arte27 .an{display:none}#arte27 .al{display:block;inset:auto 0 0;height:62vh}.escena{top:48px!important;left:48px!important;right:48px!important}.titular{font-size:clamp(50px,5vw,80px)!important}.escena .perks{background:none;padding:18px 0 0!important}.barra{background:#1B2145}.col{border:0!important}
 }
 @media(max-width:379px){.lado{height:262px!important}.titular{font-size:31px!important}.escena{top:26px;right:170px!important}}
-/* «Empezar hoy»: la señal del camino y la lista de Habilidades (28-dic-2026) */
+/* «Empezar hoy»: la señal del camino y la lista de Habilidad (28-dic-2026) */
 .senal27 .marco{display:none!important}.senal27{background:#F2EDE4!important}#senal svg{display:block}#senal a{text-decoration:none;color:#1B2145}#senal .ltr{cursor:pointer}#senal .ltr:focus-visible{outline:3px solid #1B2145;outline-offset:4px}.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .cab27{position:relative;overflow:hidden}.vol27{position:absolute;left:22px;top:12px;min-height:44px;display:flex;align-items:center;font:600 16px Outfit}
 .cur27s{max-width:720px;margin:0 auto;padding:26px 22px 40px}.cur27s section{margin-bottom:28px}.cur27s h2{font:800 28px/1 "Bricolage Grotesque";letter-spacing:-.035em;margin:0 0 12px}

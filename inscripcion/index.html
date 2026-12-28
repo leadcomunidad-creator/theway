@@ -159,8 +159,8 @@ function cabecera(a,b,lema){return'<h1>'+a+' <em>'+b+'</em></h1>'+(lema?'<p clas
 function fallo(t){pintar('<h1>Algo no <em>salió bien.</em></h1><p class="lema">'+esc(t||'Revisa tu conexión e inténtalo de nuevo.')+'</p><button class="btn" type="button" onclick="location.reload()">Intentar de nuevo</button>')}
 
 /* ---- «Empezar hoy»: la señal del camino (28-dic-2026) ----
-   Tres líneas y hasta tres cursos a la vez, uno de cada una: Discipulado (en orden, salvo lo que Juan abra), Inteligencias (se escoge por cuál empezar) y Habilidades (a la carta).
-   Un curso nuevo del catálogo que no esté en LINEAS sale en Habilidades, bajo «Otros cursos» (o bajo su campo «tema»). Solo lee. */
+   Tres líneas y hasta tres cursos a la vez, uno de cada una, con los nombres del documento maestro: Mentalidad (en orden, salvo lo que Juan abra), Capacidad (se escoge por cuál empezar) y Habilidad (a la carta).
+   Un curso nuevo del catálogo que no esté en LINEAS sale en Habilidad, bajo «Otros cursos» (o bajo su campo «tema»). Solo lee. */
 var LINEAS={'jesus-es':'discipulado',metanoia:'discipulado'},PAGINA={metanoia:'../metanoia/',preparados:'../uniendo-caminos/'};
 var TEMAS=[['Parejas',[{id:'preparados',n:'Uniendo Caminos',s:'Antes de casarse · para los dos'},{n:'Fortalecer el matrimonio'},{n:'Matrimonios en crisis'}]],['Personales',[]],['Vocacionales',[]]];
 var LILA=['#97A4E6','#7F8CD4','#B4BEF0'],TURQ=['#6CC0C4','#4FA5A9','#93D3D6'],CORAL=['#FF7F57','#E0663F','#FF9C7C'];
@@ -185,9 +185,9 @@ function listaDeCursos(){
         tabla(TURQ,{linea:'Inteligencia',titulo:'Física',nota:'Tres cursos, en orden',boton:'Muy pronto',sello:'bota'})]};
       var d=discipulado();
       return{t:['¿Por dónde','empiezas?'],volver:volver,ayuda:wa,L:[
-        tabla(LILA,{linea:'Discipulado',titulo:'Empezar el camino',nota:'Identidad, sanidad y renovación',boton:d.boton,h:d.h,oro:1,sello:'camino'}),
-        tabla(TURQ,{linea:'Inteligencias',titulo:'Crecer en un área',nota:'Espiritual, emocional o física',boton:'Ver las tres',h:'#inteligencias',sello:'brujula',izq:1}),
-        tabla(CORAL,{linea:'Habilidades',titulo:'Un tema puntual',nota:'Pareja, liderazgo, trabajo',boton:'Ver los cursos',h:'#habilidades',sello:'navaja'})]}}
+        tabla(LILA,{linea:'Mentalidad',titulo:'Este es el camino',nota:'Identidad, sanidad y renovación',boton:d.boton,h:d.h,oro:1,sello:'camino'}),
+        tabla(TURQ,{linea:'Capacidad',titulo:'Crecer en un área',nota:'Espiritual, emocional o física',boton:'Ver las tres',h:'#inteligencias',sello:'brujula',izq:1}),
+        tabla(CORAL,{linea:'Habilidad',titulo:'Un tema puntual',nota:'Pareja, liderazgo, trabajo',boton:'Ver los cursos',h:'#habilidades',sello:'navaja'})]}}
     function habilidades(){
       var T=TEMAS.map(function(t){return[t[0],t[1].slice()]}),ya={preparados:1};
       Object.keys(cat).forEach(function(id){if(ya[id]||LINEAS[id]||!(abierto(id)||mio(id)))return;var n=cat[id].tema||'Otros cursos',g=T.filter(function(t){return t[0]===n})[0];if(!g){g=[n,[]];T.push(g)}g[1].unshift({id:id,n:cat[id].nombre,s:''})});
@@ -199,7 +199,7 @@ function listaDeCursos(){
       document.body.classList.add('senal27');S.hidden=false;
       var W=document.documentElement.clientWidth,H=innerHeight,k=v+W+'x'+H,q;if(k===ult)return;
       if(v==='habilidades'){var h=W>=900&&W>H,w=h?Math.round(W*.42):W,a=h?H:Math.round(Math.min(W*.62,430));
-        S.className='lista27'+(h?' ancha':'');S.innerHTML='<div class="cab27">'+TW27S.cabeza(w,a,tabla(CORAL,{linea:'Habilidades',titulo:'Un tema puntual',nota:'Escoge el que necesitas hoy',sello:'navaja'}))+'<a class="vol27" href="#">‹ Volver</a></div><div class="cur27s"><h1 class="oculto">Habilidades</h1>'+habilidades()+'<p class="ay27p">¿No sabes cuál escoger? <a href="'+esc(wa)+'" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p></div>'}
+        S.className='lista27'+(h?' ancha':'');S.innerHTML='<div class="cab27">'+TW27S.cabeza(w,a,tabla(CORAL,{linea:'Habilidad',titulo:'Un tema puntual',nota:'Escoge el que necesitas hoy',sello:'navaja'}))+'<a class="vol27" href="#">‹ Volver</a></div><div class="cur27s"><h1 class="oculto">Habilidad</h1>'+habilidades()+'<p class="ay27p">¿No sabes cuál escoger? <a href="'+esc(wa)+'" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p></div>'}
       else{q=tres(v);S.className='';S.innerHTML='<h1 class="oculto">'+q.t.join(' ')+'</h1>'+TW27S.senal(W,Math.max(H,W>H?540:560),q)}
       if(ult.replace(/\d+x\d+$/,'')!==v||!ult)window.scrollTo(0,0);ult=k}
     ver();addEventListener('hashchange',ver);addEventListener('resize',ver);
