@@ -31,7 +31,7 @@
 <meta name="twitter:image" content="https://thewaylhscol.netlify.app/assets/tarjeta-the-way-2027.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
 <script src="diseno/arte.js"></script><script src="diseno/2027.js"></script>
-<script src="diseno/abre.js"></script>
+<script src="diseno/abre.js"></script><script src="diseno/cuenta27.js"></script>
 <script>
 /* REDISEÑO V3 · interruptor de piel (igual que en metanoia/index.html): ?piel=v3 la activa, ?piel=actual la apaga, ?piel=v2 se recuerda para el curso.
    La elección se guarda en localStorage['tw_piel'] (mismo origen: se comparte con el curso). Solo con v3 se pone data-piel="v3" en <html>. */
@@ -2217,7 +2217,8 @@ function mmCloseRoutes(id) {
    y la página queda como la publicada. Textos: los de esta misma página. Los paneles antiguos no se borran: con v3 quedan ocultos
    (display:none) y ningún botón ni enlace lleva a ellos.
    Estados: visitante (sin sesión) · con sesión (TW_SESION.usuario()). El ingreso es el mismo doLogin() de siempre.
-   «Empezar hoy» abre el WhatsApp de THE WAY (provisional, hasta que exista el formulario propio). */
+   28-dic-2026 (Juan: los dos botones, igual que en STARS y BOOKCLUB): «Ingresar» y «Empezar hoy» abren la misma ventana de Google.
+   Después, «Ingresar» lleva al inicio; «Empezar hoy», a escoger el primer curso («la señal del camino»), o al inicio si la persona ya tiene uno. */
 (function(){
   var H=document.documentElement; if(H.getAttribute('data-piel')!=='v3')return;
   var WA_INSCRIBIR='https://wa.me/573173708570?text=Hola%2C%20quiero%20inscribirme%20en%20el%20taller%20Metanoia';
@@ -2240,7 +2241,7 @@ function mmCloseRoutes(id) {
   function boton(k,ses){
     if(k==='cab') return ses?'<button type="button" class="v3-cta" data-v3b="cab" data-v3-ir="1">Mi camino</button>':'<button type="button" class="v3-cta" data-v3b="cab" data-v3-ir="1">Ingresar</button>';
     return ses?'<button type="button" class="v3-btn v3-btn-gold" data-v3b="'+k+'" data-v3-ir="1">Ir a mi camino</button>'
-              :'<a class="v3-btn v3-btn-gold" data-v3b="'+k+'" href="inscripcion/">Empezar hoy</a>';
+              :'<button type="button" class="v3-btn v3-btn-gold" data-v3b="'+k+'" data-v3-ir="nuevo">Empezar hoy</button>';
   }
   /* las tres montañas de cada expedición, con su nombre */
   function tres(n){return '<svg viewBox="0 0 360 190" role="img" aria-label="Montañas: '+n.join(', ')+'">'+[[72,58],[180,26],[288,58]].map(function(p,i){var x=p[0],y=p[1];
@@ -2257,10 +2258,10 @@ function mmCloseRoutes(id) {
   document.body.insertAdjacentHTML('afterbegin',h.join(''));
 
   function conSesion(){var S=window.TW_SESION;try{return !!(S&&S.usuario&&S.usuario())}catch(e){return false}}
-  function pintar(){var s=conSesion();if(s&&!/[?&]inicio(=|&|$)/.test(location.search)){/* 19-nov-2026: sesión activa sin la marca del aparato (ingresó antes de que existiera): se guarda la marca y se abre Mi Mapa; desde la próxima vez abre directo */try{if(!localStorage.getItem('tw_nick'))localStorage.setItem('tw_nick','caminante')}catch(e){}location.replace('inicio/index.html');return}H.setAttribute('data-v3-estado',s?'sesion':'visitante');
+  function pintar(){if(window._ingresando)return;/* doLogin() ya decide a dónde va */var s=conSesion();if(s&&!/[?&]inicio(=|&|$)/.test(location.search)){/* 19-nov-2026: sesión activa sin la marca del aparato (ingresó antes de que existiera): se guarda la marca y se abre Mi Mapa; desde la próxima vez abre directo */try{if(!localStorage.getItem('tw_nick'))localStorage.setItem('tw_nick','caminante')}catch(e){}location.replace('inicio/index.html');return}H.setAttribute('data-v3-estado',s?'sesion':'visitante');
     ['cab','hero','cierre'].forEach(function(k){var el=document.querySelector('[data-v3b="'+k+'"]');if(el)el.outerHTML=boton(k,s)})}
   /* «Ingresar», «Mi Mapa» e «Ir a Mi Mapa» usan el mismo doLogin() de siempre (con sesión va directo a mi-mapa/index.html) */
-  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-v3-ir]');if(!b)return;e.preventDefault();if(typeof doLogin==='function')doLogin()});
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-v3-ir]');if(!b)return;e.preventDefault();if(typeof doLogin==='function')doLogin(b.getAttribute('data-v3-ir')==='nuevo')});
   var barra=document.getElementById('v3Barra');
   function alBajar(){barra.classList.toggle('v3h-sol',(window.scrollY||window.pageYOffset)>40)}
   window.addEventListener('scroll',alBajar,{passive:true});alBajar();
@@ -2295,23 +2296,27 @@ document.addEventListener('click',function(e){
 /* A84: sin pantalla propia de ingreso. «Mi Mapa» abre directo la ventana de cuentas de Google (compartido/sesion.js), como S.T.A.R.S.
    Cualquier cuenta de Google puede ingresar; el acceso al curso lo decide el derecho (se ve dentro del curso). */
 var _ingresando=false;
-function avisoIngreso(msg){
-  var t=document.getElementById('twAviso');
-  if(!t){t=document.createElement('div');t.id='twAviso';t.setAttribute('role','alert');
-    t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;max-width:min(92vw,420px);padding:12px 18px;border-radius:12px;background:var(--card,#16202e);border:1px solid var(--border,#2a3a4f);color:var(--text,#e8e4d8);font-size:14px;line-height:1.4;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.45)';
-    document.body.appendChild(t)}
-  t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},6000);
-}
+function avisoIngreso(msg){CUENTA27.aviso(msg)}
 function openModal(){doLogin()}
-async function doLogin(){
+/* ¿Ya tiene algún curso activo? Si no se puede leer, se asume que sí y abre el inicio. */
+function tieneCurso(u){
+  return TW_SESION.firestore().then(function(db){return db.collection('derechos').doc(u.uid).get()}).then(function(d){
+    var a=(d.exists&&d.data().apps)||{};return Object.keys(a).some(function(k){return a[k]&&a[k].activo===true})}).catch(function(e){console.error(e);return true});
+}
+var _lista=false;
+document.addEventListener('DOMContentLoaded',function(){if(window.TW_SESION)TW_SESION.listo().then(function(){_lista=true},function(){})});
+async function doLogin(nuevo){
   var S=window.TW_SESION;
   if(!S){avisoIngreso('El ingreso no está disponible por ahora. Inténtalo de nuevo en unos minutos.');return}
   if(_ingresando)return;_ingresando=true;
   try{
+    /* tocó antes de que cargara el ingreso: se espera y se abre Google apenas esté */
+    if(!_lista)await Promise.race([S.listo(),new Promise(function(r){setTimeout(r,4500)})]);
     var u=S.usuario&&S.usuario()||await S.entrar();   /* entrar() se llama de inmediato desde el clic: así el navegador no bloquea la ventana */
     var n=String((u&&(u.nombre||u.correo))||'').split(/[ @]/)[0];
     isLoggedIn=true;try{localStorage.setItem('tw_nick',n||'caminante')}catch(e){}
     try{TWABRE.puerta()}catch(e){}
+    if(nuevo&&!(await tieneCurso(u))){try{sessionStorage.removeItem('tw_abre')}catch(e){}location.href='inscripcion/';return}
     location.href='inicio/index.html';
   }catch(e){
     _ingresando=false;

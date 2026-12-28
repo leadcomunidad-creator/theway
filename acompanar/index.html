@@ -323,7 +323,7 @@ details.quitadas{margin-top:14px}details.quitadas>summary{color:var(--gold-l);mi
   <button type="button" id="t-equipo" data-v="equipo" hidden>Equipo</button>
   <hr>
   <a href="../inicio/">‹ Volver a THE WAY</a>
-  <button type="button" id="salir">Salir</button>
+  <button type="button" id="salir">Cerrar sesión</button>
 </nav>
 
 <div id="estado" class="estado" role="status" aria-live="polite"><span class="cargando" aria-hidden="true"></span><p>Cargando…</p></div>
@@ -424,7 +424,7 @@ details.quitadas{margin-top:14px}details.quitadas>summary{color:var(--gold-l);mi
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="../diseno/arte.js"></script><script src="../diseno/2027.js"></script><script>document.getElementById("carpa27").innerHTML=TW27.escena(false)</script>
-<script src="../compartido/sesion.js"></script>
+<script src="../compartido/sesion.js"></script><script src="../diseno/cuenta27.js"></script><script src="../diseno/salida.js"></script>
 <script>
 (function(){'use strict';
 /* Lista de cursos del panel. Para sumar un curso nuevo se agrega una línea aquí (y sus mensajes en guiones/{id}).
@@ -1600,7 +1600,6 @@ $('buscar').addEventListener('input',pintarCurso);
 $('filtro').addEventListener('change',pintarCurso);
 ['pbuscar','pcurso','pfiltro','pgrupo'].forEach(function(id){$(id).addEventListener(id==='pbuscar'?'input':'change',function(){S.mas=PAGINA;pintarPersonas()})});
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='mcurso'){S.msgCurso=e.target.value;pintarMensajes()}});
-$('salir').addEventListener('click',function(){TW_SESION.salir().then(function(){location.reload()})});
 
 function estado(html){$('estado').innerHTML=html;$('estado').hidden=false;$('app').hidden=true}
 function pedirEntrada(){estado('<h1>Acompañamiento</h1><p>Entra con tu cuenta de Google del equipo de THE WAY.</p><button class="cta" type="button" id="entrar">Entrar con Google</button><p id="errEntrar" role="alert"></p>');

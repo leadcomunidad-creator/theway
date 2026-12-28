@@ -150,7 +150,7 @@ mide();['resize','pageshow','orientationchange'].forEach(function(e){addEventLis
   </nav>
 </div>
 
-<script src="../compartido/sesion.js"></script>
+<script src="../compartido/sesion.js"></script><script src="../diseno/cuenta27.js"></script><script src="../diseno/salida.js"></script>
 <script>
 /* Inicio de THE WAY (diseño 2027 aprobado por Juan el 26 y 27-dic-2026: el morral, los parches y el mapa). Primera pantalla al entrar: continuar el curso o encontrar uno.
    SOLO LEE: no escribe avance, derechos ni inscripciones, y no toca cómo se guarda nada. */
@@ -249,7 +249,7 @@ var VISTAS={
     return{fondo:'var(--l)',t:['Cómo','funciona.'],h:TW27.pasos('Cada curso dura cuatro semanas, de lunes a viernes.')+'<h2 class="ay27-h">Un camino por etapas</h2><p class="intro">THE WAY es un proceso continuo de transformación con Jesús, diseñado para que la verdad transforme progresivamente tu realidad: tu manera de pensar, vivir y relacionarte.</p>'+P.map(function(p,i){return'<div class="paso" style="--col:'+['var(--m)','var(--v)','var(--c)'][i]+'"><i>'+(i+1)+'</i><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div></div>'}).join('')+'<a class="oro ancho" href="../inscripcion/">Encontrar mi curso</a>'}},
   ayuda:function(){var L=[['No puedo entrar','Hola, no puedo entrar a THE WAY.'],['Ya pagué y no veo mi acceso','Hola, ya pagué y todavía no veo mi acceso.'],['Quiero inscribirme con mi pareja','Hola, quiero inscribirme con mi pareja.'],['Tengo otra pregunta','Hola, tengo una pregunta sobre THE WAY.']];
     return{fondo:'var(--v)',t:['¿En qué te','ayudamos?'],h:L.map(function(x){return'<a class="fila" target="_blank" rel="noopener" href="'+esc(wa(x[1]))+'">'+x[0]+'</a>'}).join('')+'<p class="nota">Se abre WhatsApp con el mensaje ya escrito.</p>'}},
-  cuenta:function(){return{fondo:'var(--t)',t:['Tu','cuenta.'],h:'<section class="ficha todo"><h2>'+esc(M.nombre||'Tu cuenta')+'</h2><p>'+esc(M.correo)+'</p></section>'+(M.equipo?'<a class="fila" href="../acompanar/">Acompañar</a>':'')+'<button class="salir" type="button" id="salir">Salir</button>'}}};
+  cuenta:function(){return{fondo:'var(--t)',t:['Tu','cuenta.'],h:'<section class="ficha todo"><h2>'+esc(M.nombre||'Tu cuenta')+'</h2><p>'+esc(M.correo)+'</p></section>'+(M.equipo?'<a class="fila" href="../acompanar/">Acompañar</a>':'')+'<button class="salir" type="button" id="salir">Cerrar sesión</button>'}}};
 function pintar(){
   if(!M)return;
   if(location.hash==='#rutas'){location.replace('../inscripcion/');return}/* desde el 28-dic-2026 los cursos se escogen en la señal del camino */
@@ -295,7 +295,6 @@ function abrir(){
   cargar().then(function(m){var igual=M&&JSON.stringify(M)===JSON.stringify(m);M=m;try{localStorage.setItem(GUARDADO,JSON.stringify(m))}catch(e){}if(!igual)pintar()},function(e){console.error(e);if(M)return;TWABRE.lista();$('cargaT').textContent='No pudimos cargar tu camino. Revisa tu conexión.';$('reintentar').hidden=false});
 }
 $('reintentar').addEventListener('click',function(){location.reload()});
-document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#salir')){try{localStorage.removeItem('tw_nick');localStorage.removeItem('tw_inicio_ultimo');localStorage.removeItem('tw_barra')}catch(x){}Promise.resolve(window.TW_SESION.salir()).catch(function(){}).then(function(){location.href='../index.html'})}});
 window.addEventListener('hashchange',pintar);
 /* al volver del curso (botón atrás), se lee de nuevo el avance */
 window.addEventListener('pageshow',function(e){if(e.persisted)abrir()});
