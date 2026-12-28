@@ -226,7 +226,7 @@ function estado(m){
   if(c){var vivos=m.mios.filter(function(x){return!x.a.terminado});
     if(!vivos.length)return{t:['Llegaste al','campamento.'],m:{pin:'TÚ ESTÁS AQUÍ',tipo:'libre',a:'Mi siguiente',b:'curso'}};
     var a=c.a,hoy=d0(new Date()),ini=a.inicio?fromIso(a.inicio):lunesDe(hoy),uno=vivos.length===1&&c.id==='metanoia';
-    var antes=vivos.every(function(x){return!x.a.n})&&(!uno||hoy<ini),alDia=uno&&a.n&&a.sigue>ritmo(ini,hoy);
+    var antes=vivos.every(function(x){return!x.a.n}),alDia=uno&&a.n&&a.sigue>ritmo(ini,hoy);
     return{t:antes?['Tu camino','está listo.']:alDia?['Hoy','cumpliste.']:['Sigue','caminando.'],m:{pin:antes&&uno?'AQUÍ EMPIEZAS':'TÚ ESTÁS AQUÍ',tipo:vivos.length>1?'dos':'uno',c:vivos.map(franja)}}}
   if(p){var K=CURSOS[p.curso],ins='../inscripcion/?curso='+p.curso,M_=function(ojo,b,n){return{pin:'AQUÍ EMPIEZAS',tipo:'texto',ojo:ojo,t:[K.n],b:b,h:ins,n:n}};
     if(p.tipo==='invitado')return{t:['Tu camino','está listo.'],m:M_('Tu pareja ya hizo la inscripción','Activar mi acceso')};
