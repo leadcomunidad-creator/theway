@@ -1,9 +1,10 @@
 /* 28-dic-2026 · La transición: la cremallera se abre y uno sale al camino.
    TWABRE.puerta(): deja quieto el dibujo de la portada mientras cambia de página (recién ingresa).
-   TWABRE.empieza(): en el inicio, una sola vez cada que se abre la app. Larga (2 s) si viene de la portada; corta si ya tenía su cuenta.
+   TWABRE.empieza(): en el inicio, una sola vez cada que se abre la app. El mismo ritmo de STARS y BOOKCLUB, recién ingrese o ya tenga su cuenta:
+   quieto 0,5 s, se mueve 2,2 s, descansa 0,7 s y sube como un telón.
    TWABRE.lista(): el inicio ya está pintado; se va apenas termine el movimiento. */
 (function(){
-var N='#1B2145',K='#F2EDE4',caja=null,fin=0,avisado=false,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var N='#1B2145',K='#F2EDE4',SENDA='M178 684Q134 710 131 745Q130 800 165 880Q200 960 215 1100H560Q420 900 290 815Q204 762 213 719Q222 700 243 684Z',caja=null,fin=0,avisado=false,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function lee(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
 function pon(k,v){try{v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}
 function mezcla(a,b,t){return a+(b-a)*t}
@@ -37,7 +38,14 @@ function monta(){
   var cielo=paisaje.querySelector('rect');cielo.setAttribute('y',-900);cielo.setAttribute('height',1620);
   var ns='http://www.w3.org/2000/svg',m=document.createElementNS(ns,'g'),telas=document.createElementNS(ns,'g'),suelo=document.createElementNS(ns,'g'),verde=document.createElementNS(ns,'rect'),bajo=document.createElementNS(ns,'rect');
   function caja4(e,y,c){e.setAttribute('x',-3000);e.setAttribute('y',y);e.setAttribute('width',6400);e.setAttribute('height',1600);e.setAttribute('fill',c)}
-  caja4(verde,740,'#A3CC72');caja4(bajo,684,N);paisaje.insertBefore(verde,cielo.nextSibling);suelo.appendChild(bajo);h.forEach(function(e){suelo.appendChild(e)});
+  caja4(verde,684,'#A3CC72');caja4(bajo,684,N);cielo.setAttribute('x',-3000);cielo.setAttribute('width',6400);
+  /* el prado va de lado a lado, por fuera de la abertura: es lo que queda a la vista cuando cae el piso de la carpa */
+  svg.insertBefore(verde,paisaje);
+  /* las lomas siguen hasta los bordes en pantallas anchas */
+  [[640,'#6CC0C4'],[670,'#A3CC72']].reverse().forEach(function(l){var e=document.createElementNS(ns,'path');e.setAttribute('d','M-3000 '+l[0]+'H-399V1700H-3000ZM789 '+l[0]+'H3400V1700H789Z');e.setAttribute('fill',l[1]);paisaje.insertBefore(e,cielo.nextSibling)});
+  /* el camino baja completo hasta los pies */
+  var senda=document.createElementNS(ns,'path');senda.setAttribute('d',SENDA);senda.setAttribute('fill',K);
+  var pasto=document.createElementNS(ns,'rect');pasto.setAttribute('x',60);pasto.setAttribute('y',684);pasto.setAttribute('width',330);pasto.setAttribute('height',400);pasto.setAttribute('fill','#A3CC72');paisaje.appendChild(pasto);paisaje.appendChild(senda);suelo.appendChild(bajo);h.forEach(function(e){suelo.appendChild(e)});
   while(svg.firstChild)m.appendChild(svg.firstChild);m.appendChild(telas);m.appendChild(suelo);svg.appendChild(m);
   svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('style','display:block');svg.removeAttribute('class');svg.setAttribute('aria-hidden','true');
   caja=document.createElement('div');caja.id='twabre';caja.setAttribute('role','status');caja.setAttribute('aria-label','Abriendo THE WAY');
@@ -51,14 +59,14 @@ function monta(){
     var sube='translate(0 '+(-520*suave((t-.36)/.55))+')';telas.setAttribute('transform',sube);clip.setAttribute('transform',sube);suelo.setAttribute('transform','translate(0 '+(760*suave((t-.06)/.6))+')')}}
 function sale(){if(!caja)return;var c=caja;caja=null;c.style.pointerEvents='none';
   if(quieto||!c.animate){c.remove();return}
-  c.animate([{opacity:1},{opacity:0}],{duration:280,fill:'forwards'}).onfinish=function(){c.remove()}}
+  c.animate([{transform:'none'},{transform:'translateY(-100%)'}],{duration:650,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'}).onfinish=function(){c.remove()}}
 window.TWABRE={
   puerta:function(){var a=[].slice.call(document.querySelectorAll('.e27-a>div')).filter(function(e){return e.offsetWidth})[0];if(!a)return;var r=a.getBoundingClientRect();
     pon('tw_abre',JSON.stringify({x:r.left,y:r.top,w:r.width,h:r.height,W:innerWidth,H:innerHeight}));if(!caja)monta()(0)},
   empieza:function(){
-    var larga=!!lee('tw_abre');if(lee('tw_abierta')&&!larga)return;
-    var dibuja=monta(),dur=larga?2000:900,t0=0;pon('tw_abre',null);pon('tw_abierta','1');dibuja(quieto?1:0);
+    if(lee('tw_abierta')&&!lee('tw_abre'))return;
+    var dibuja=monta(),t0=0;pon('tw_abre',null);pon('tw_abierta','1');dibuja(quieto?1:0);
     if(quieto){fin=1;setTimeout(function(){fin=2;if(avisado)sale()},300);return}
-    fin=1;requestAnimationFrame(function paso(n){if(!t0)t0=n;var t=Math.min(1,(n-t0)/dur);dibuja(t);if(t<1)requestAnimationFrame(paso);else{fin=2;if(avisado)sale()}})},
+    fin=1;requestAnimationFrame(function paso(n){if(!t0)t0=n;var m=n-t0,t=Math.max(0,Math.min(1,(m-500)/2200));if(m<2800)dibuja(t);if(m<3400)requestAnimationFrame(paso);else{fin=2;if(avisado)sale()}})},
   lista:function(){avisado=true;if(fin!==1)sale()}};
 })();
