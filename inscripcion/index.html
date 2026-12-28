@@ -215,7 +215,7 @@ function pantallaEntrar(){
     (catalogo.abierto?'':'<div class="caja aviso">Las inscripciones de este curso están cerradas. Si ya tienes acceso o te invitaron, entra con tu cuenta.</div>')+
     (CODIGO?'<div class="regalo"><b>Tienes un regalo</b><span>Tu código '+esc(CODIGO)+' ya está puesto. Entra con tu cuenta para usarlo.</span></div>':'')+
     paso(1,'Tus datos')+'<p class="nota" style="margin:0">Entra con tu cuenta de Google: con esa misma cuenta usarás el curso.</p><button class="btn oro" type="button" id="entrar">Entrar con Google</button><p class="error" id="err" role="alert"></p>'+
-    (ofertas(catalogo).some(function(o){return o.precio>0})?paso(2,'Tu grupo',true)+paso(3,'Transferencia',true)+paso(4,'Comprobante',true):''));
+    (ofertas(catalogo).some(function(o){return o.precio>0})?paso(2,'Tu grupo',true)+(CODIGO?paso(3,'Tu regalo',true):paso(3,'Transferencia',true)+paso(4,'Comprobante',true)):''));
   $('entrar').addEventListener('click',function(){TW_SESION.entrar().then(iniciar,function(e){if(e&&e.code!=='cancelado')$('err').textContent='No pudimos completar el ingreso. Inténtalo de nuevo.'})})
 }
 /* Aviso a THE WAY por WhatsApp con el mensaje ya escrito (28-nov, Juan). Sirve para cualquier curso: toma su nombre del catálogo.
@@ -372,7 +372,7 @@ function iniciar(){
   }).catch(function(e){console.error(e);fallo()})
 }
 function formularioInvitado(){
-  formulario(null);var f=$('f');
+  formulario(null);var f=$('f'),lm=document.querySelector('.lema');if(lm)lm.textContent='Déjanos tus datos y activa tu acceso.';
   var bg=$('bloqueGrupo');if(bg)bg.remove();
   var copia=f.cloneNode(true);f.parentNode.replaceChild(copia,f);var bi=copia.querySelector('#enviar');if(bi)bi.classList.remove('falta');
   var aviso=document.createElement('div');aviso.className='caja';aviso.textContent='Tu pareja ya hizo la inscripción de los dos. Deja tus datos y activa tu acceso.';copia.parentNode.insertBefore(aviso,copia);
