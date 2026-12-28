@@ -134,10 +134,10 @@
     var semanaTipo = dias.map(function (d, k) {
       return '<li class="' + (k === 4 ? 'cita' : k === 0 ? 'ens' : '') + '"><span class="lc-ti">' + IC[d[3]] + '</span><div><small>' + d[0] + '</small><b>' + d[1] + '</b><p>' + d[2] + '</p></div></li>';
     }).join('');
-    var lateral = '<aside class="lc-side" aria-label="Entrar al curso"><small class="w">Habilidad · Relacionales · Parejas</small><b class="t">Uniendo Caminos</b><span class="lc-sub">Curso prematrimonial · 4 semanas</span><hr>' + bloqueRequisitos() + B.html + '<p class="lc-nota">' + B.nota + '</p><a class="btn sec lc-back" href="../inicio/#mapa">Seguir explorando el mapa</a></aside>';
+    var lateral = '<aside class="lc-side" aria-label="Entrar al curso"><small class="w">Habilidad · Relacionales · Parejas</small><b class="t">Uniendo Caminos</b><span class="lc-sub">Curso prematrimonial · 4 semanas</span><hr>' + bloqueRequisitos() + B.html + '<p class="lc-nota">' + B.nota + '</p><a class="btn sec lc-back" href="../inicio/#rutas">Ver otras rutas</a></aside>';
     pintar('<div class="lc">' +
-      '<header class="lc-hero"><a class="lc-mm" href="../inicio/#mapa" aria-label="Volver a Mi Mapa">‹ Mapa</a>' +
-      '<div class="lc-hero-in"><div class="lc-art">' + CAMINOS + '</div>' +
+      '<header class="lc-hero"><div class="lc-top"><b>THE WAY</b><a href="../inicio/#rutas">‹ Volver</a></div>' +
+      '<div class="lc-hero-in"><div class="lc-art">' + (window.TW27 ? TW27.parche('preparados') : CAMINOS) + '</div>' +
       '<div class="lc-tit"><p class="lc-eye">The Way · Habilidad · Relacionales</p><h1><span class="t1">Uniendo</span><span class="t2">Caminos</span></h1>' +
       '<p class="lc-tag">De la boda al pacto</p><p class="lc-vers">«…se unirá a su mujer, y serán una sola carne».<span>Génesis 2:24</span></p>' +
       '<div class="lc-hcta">' + B.html + '<p class="lc-nota">' + B.nota + '</p></div></div></div></header>' +

@@ -93,7 +93,7 @@ html:not(.hl) .l-on{background:#F6DD9C;color:#1B2145;border-radius:6px}::highlig
 .con-ebook .ebook,.ebook{background:var(--n)}
 /* presentación del curso */
 .lc{--lc-bg:#F2EDE4;--lc-card:#FBF8F2;--lc-tx:#1B2145;--lc-mu:#5A5F7C;--lc-ln:#DCD4C5;--lc-t:#1B2145;--lc-td:#1B2145;--lc-g:#E6B24C;--turq:#1B2145}
-@media (prefers-color-scheme:dark){.lc{--lc-bg:#1B2145;--lc-card:#2A3263;--lc-tx:#F2EDE4;--lc-mu:#B9BEDB;--lc-ln:#3A4275;--lc-t:#F2EDE4;--lc-td:#F2EDE4}}
+.lc{background:#F2EDE4;color:#1B2145;color-scheme:light}
 .lc-hero{background:var(--t27)!important;border:0;color:var(--n)}.lc .lc-tit .t1,.lc .lc-tit .t2{color:var(--n);font:800 clamp(52px,15vw,112px)/.86 var(--serif);letter-spacing:-.03em;text-transform:none}.lc .lc-tag,.lc .lc-vers,.lc .lc-vers span,.lc .lc-eye{color:var(--n);letter-spacing:0;text-transform:none;font-style:normal}.lc .lc-tag{font:600 clamp(19px,4.8vw,25px)/1.25 var(--sans)}.lc .lc-vers{font:400 17px/1.5 var(--lit)}.lc .lc-vers span,.lc .lc-eye{font:600 15px var(--sans)}.lc-hero .lc-nota,.lc-hero .lc-nota .btn-txt{color:var(--n)}
 .lc-art .caminos{border-radius:24px;overflow:hidden}
 .lc .lc-h{font:800 27px/1.05 var(--serif);letter-spacing:-.015em;text-transform:none}.lc .lc-cta{background:var(--m)!important;color:var(--n)!important;box-shadow:none;border-radius:99px;font:600 17px var(--sans);min-height:56px}.lc .lc-back{border-radius:99px}
@@ -129,3 +129,16 @@ html:not(.hl) .l-on{background:#F6DD9C;color:#1B2145;border-radius:6px}::highlig
 .uc .bajo-bru{max-width:820px;margin:0 auto;padding:26px 16px 0}
 @media(min-width:600px) and (orientation:portrait){.uc .pg>.bru27{height:calc(100dvh - 140px)}.uc .pg>.bru27 h2{font-size:33px!important}}
 @media(min-width:900px){.uc .pg>.bru27{height:calc(100dvh - 74px)}.uc .pg>.bru27 h2{font-size:clamp(25px,2.6vw,38px)!important}.uc .pg:has(>.bru27){padding-bottom:60px}}
+/* presentación del curso: mismo molde que Protocolo Metanoia (barra, parche, botón arriba y colores por semana) */
+.lc-top{background:#1B2145;color:#F2EDE4;display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:0 16px;box-sizing:border-box}.lc-top b{font:800 19px var(--serif);letter-spacing:-.01em}.lc-top a{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:99px;background:#2A3263;color:#F2EDE4;font:600 14px var(--sans);text-decoration:none}
+.lc .lc-hero-in{padding-top:34px;padding-bottom:30px;justify-items:start;text-align:left;gap:22px}.lc .lc-art{justify-self:center}.lc .lc-art .parche{display:block;width:min(250px,64vw);height:auto;overflow:visible}.lc .lc-tit{width:100%}.lc .lc-tit h1{margin:8px 0 10px}.lc .lc-tit .t1,.lc .lc-tit .t2{letter-spacing:-.045em}.lc .lc-vers{margin-left:0}
+.lc .lc-hcta{display:block;margin-top:20px}.lc .lc-hcta .lc-nota{text-align:left}.lc .lc-cta{background:#1B2145!important;color:#F2EDE4!important}
+.lc .lc-sec{border:0;margin-top:14px}.lc .lc-h{font-size:33px;line-height:1;letter-spacing:-.03em}.lc .lc-side .lc-h{font-size:28px}
+.lc .lc-f div{background:#1B2145;color:#F2EDE4}.lc .lc-f b{color:#E6B24C}.lc .lc-f span{color:#F2EDE4;font-size:14px}
+.lc .lc-wk{background:var(--c);color:#1B2145;padding:20px;border-radius:22px}.lc .lc-wk:before{display:none}.lc .lc-wk :is(small,em,p){color:#1B2145}.lc .lc-wk b{font-size:27px;letter-spacing:-.03em}.lc .lc-ac{background:#1B2145;color:#F2EDE4}.lc .lc-ac svg{stroke:var(--c)}
+.lc .lc-i{background:#FF7F57}.lc .lc-i svg{stroke:#1B2145}.lc .lc-r.ok>span{background:#A3CC72}.lc .lc-r.ok>span svg{stroke:#1B2145}.lc .lc-how p,.lc .lc-card p{color:var(--lc-tx)}
+.lc .lc-pacto{background:#97A4E6;color:#1B2145;border-radius:22px}.lc .lc-pacto .doc{border-top:0}.lc .lc-pacto .doc i:first-child{background:#FF7F57}
+.lc .lc-bot{position:static}
+@media (min-width:640px){.lc-top{padding:0 32px}}
+@media (min-width:700px){.lc .lc-hero-in{grid-template-columns:minmax(0,1fr) 36%;align-items:center;gap:28px;padding-top:40px;padding-bottom:46px}.lc .lc-art{order:2;justify-self:stretch;display:flex;justify-content:flex-end}.lc .lc-art .parche{width:100%;max-width:370px}.lc .lc-hcta{max-width:380px}}
+@media (min-width:1024px){.lc .lc-bot{display:none}}
