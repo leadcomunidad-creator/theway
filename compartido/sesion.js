@@ -60,7 +60,10 @@
       var e0 = new Error('El ingreso se está preparando.'); e0.code = 'error';
       return Promise.reject(e0);
     }
-    var intento = auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+    auth.languageCode = 'es';
+    var google = new firebase.auth.GoogleAuthProvider();
+    google.setCustomParameters({ prompt: 'select_account' }); /* 28-dic-2026: «Elige una cuenta», igual en STARS, THE WAY y BOOKCLUB */
+    var intento = auth.signInWithPopup(google);
     return intento.then(function (u) { actual = u.user || auth.currentUser; return usuario(); }, function (e) {
       var error = new Error(e && e.message || 'No pudimos completar el ingreso.');
       error.code = e && (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request') ? 'cancelado' : 'error';

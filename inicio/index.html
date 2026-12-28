@@ -21,7 +21,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .app{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 h1,h2,h3{font-family:var(--tit);font-weight:800;letter-spacing:-.04em;line-height:.95}
 h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
-.marca{display:flex;align-items:center;gap:9px;font:800 16px var(--tit);letter-spacing:-.01em}.marca img{width:32px;height:32px;display:block}
+.marca{display:flex;align-items:center;gap:9px;font:800 16px var(--tit);letter-spacing:-.01em}.marca svg{width:32px;height:32px;display:block}.marca img{width:32px;height:32px;display:block}
 .yo{width:44px;height:44px;flex:none;border-radius:50%;background:var(--n);color:var(--k);display:grid;place-items:center}
 .volver{display:flex;align-items:center;min-height:44px;font-weight:600}
 .arriba{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(20px + env(safe-area-inset-top,0px)) 22px 0}
@@ -81,7 +81,7 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 @media(max-height:700px) and (orientation:portrait) and (max-width:599px){h1{font-size:40px}.arriba{padding-top:12px}.saludo{padding-top:6px}.saludo p{font-size:15px;margin-bottom:3px}.saludo em{display:inline}.saludo h1{font-size:30px}.barra{height:64px}.m-enc{padding-top:12px}.mod{min-height:42px}.mod.on{min-height:48px}}
 /* tableta de pie */
 @media(min-width:600px) and (orientation:portrait){
-  html{font-size:20px}.marca{font-size:22px}.marca img{width:44px;height:44px}.yo{width:56px;height:56px}.yo svg{width:28px;height:28px}.volver{font-size:21px}
+  html{font-size:20px}.marca{font-size:22px}.marca svg{width:44px;height:44px}.marca img{width:44px;height:44px}.yo{width:56px;height:56px}.yo svg{width:28px;height:28px}.volver{font-size:21px}
   .arriba{padding:34px 40px 0}.saludo{padding:24px 40px 0}.saludo p{font-size:24px}.saludo h1{font-size:min(11.2vw,92px);white-space:nowrap}.saludo h1 em{display:inline}
   #morral{padding:26px 40px 50px}#v-inicio:after{height:86px}
   .piso{display:block;position:absolute;z-index:2;bottom:52px}.piso .bota,.piso .lamp{display:block}.piso.a{left:36px;width:104px}.piso.b{right:44px;width:62px}.piso svg{width:100%;height:auto;overflow:visible}
@@ -96,7 +96,7 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 }
 /* tableta acostada y computador */
 @media(orientation:landscape) and (min-width:700px){
-  .marca{font-size:21px}.marca img{width:42px;height:42px}.yo{width:52px;height:52px}.arriba{padding:26px 40px 0}
+  .marca{font-size:21px}.marca svg{width:42px;height:42px}.marca img{width:42px;height:42px}.yo{width:52px;height:52px}.arriba{padding:26px 40px 0}
   #v-inicio{display:grid;grid-template:auto 1fr/minmax(0,46%) minmax(0,1fr)}#v-inicio .arriba{grid-column:1/-1;position:relative;z-index:2}
   .saludo{padding:clamp(6px,5vh,46px) 0 0 40px}.saludo p{font-size:22px;margin-bottom:10px}.saludo h1{font-size:clamp(44px,7.1vw,104px)}
   #morral{padding:0 40px 38px;margin-top:-56px}#v-inicio:after{height:clamp(40px,11vh,110px)}
@@ -115,11 +115,14 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 </style>
 </head>
 <body>
+<script src="../diseno/arte.js"></script>
+<script src="../diseno/2027.js"></script>
+<script src="../diseno/abre.js"></script><script>TWABRE.empieza()</script>
 <div class="app">
-  <div class="carga" id="carga" role="status"><span class="giro" aria-hidden="true"></span><p id="cargaT">Abriendo THE WAY…</p><button class="oro" type="button" id="reintentar" hidden>Intentar de nuevo</button></div>
+  <div class="carga" id="carga" role="status" hidden><span class="giro" aria-hidden="true"></span><p id="cargaT">Abriendo THE WAY…</p><button class="oro" type="button" id="reintentar" hidden>Intentar de nuevo</button></div>
 
   <main id="v-inicio" hidden>
-    <header class="arriba"><span class="marca"><img src="../diseno/marca.png" alt="">THE WAY</span><a class="yo" href="#cuenta" aria-label="Mi cuenta" data-ic="yo"></a></header>
+    <header class="arriba"><span class="marca"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 30L12 76Q10 82 16 82H27L43 42L38 30Q34 24 30 30ZM71 25Q66 18 62 26L58 36L75 82H86Q92 82 90 76Z" fill="#1B2145"/><path d="M46 19Q50 11 54 19L76 76Q78 82 72 82H28Q22 82 24 76Z" fill="#1B2145" stroke="#FF7F57" stroke-width="4"/><path d="M50 33L55 43 51 53 45 62 46 73" fill="none" stroke="#FF7F57" stroke-width="5.5" stroke-linecap="round" stroke-dasharray=".1 9.6"/></svg>THE WAY</span><a class="yo" href="#cuenta" aria-label="Mi cuenta" data-ic="yo"></a></header>
     <div class="saludo"><p id="hola"></p><h1 id="titulo"></h1></div>
     <div id="morral"></div>
     <div class="piso a" id="pisoA" aria-hidden="true"></div><div class="piso b" id="pisoB" aria-hidden="true"></div>
@@ -145,8 +148,6 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
   </nav>
 </div>
 
-<script src="../diseno/arte.js"></script>
-<script src="../diseno/2027.js"></script>
 <script src="../compartido/sesion.js"></script>
 <script>
 /* Inicio de THE WAY (diseño 2027 aprobado por Juan el 26 y 27-dic-2026: el morral, los parches y el mapa). Primera pantalla al entrar: continuar el curso o encontrar uno.
@@ -251,7 +252,7 @@ function pintar(){
   if(!M)return;
   if(location.hash==='#rutas'){location.replace('../inscripcion/');return}/* desde el 28-dic-2026 los cursos se escogen en la señal del camino */
   var v=location.hash.slice(1),V=VISTAS[v],mapa=v==='mapa';
-  $('carga').hidden=true;$('barra').hidden=false;$('v-inicio').hidden=!!V||mapa;$('v-sec').hidden=!V;verMapa(mapa);
+  TWABRE.lista();$('carga').hidden=true;$('barra').hidden=false;$('v-inicio').hidden=!!V||mapa;$('v-sec').hidden=!V;verMapa(mapa);
   if(V){var s=V();$('v-sec').classList.toggle('rayas',!!s.rayas);$('v-sec').style.setProperty('--fondo',s.fondo||'var(--k)');$('secT').innerHTML=esc(s.t[0])+' <em>'+esc(s.t[1])+'</em>';$('cuerpo').innerHTML=s.h;$('v-sec').scrollTop=0}
   else if(!mapa){var e=estado(M),nom=String(M.nombre||'').trim().split(/\s+/)[0];
     if(nom&&(nom===nom.toUpperCase()||nom===nom.toLowerCase()))nom=nom.charAt(0).toUpperCase()+nom.slice(1).toLowerCase();
@@ -289,7 +290,7 @@ $('pisoA').innerHTML=TW27.bota();$('pisoB').innerHTML=TW27.lamp();
 function abrir(){
   if(!M){M=guardado();if(M)pintar()}
   if(!M){$('carga').hidden=false;$('reintentar').hidden=true;$('cargaT').textContent='Abriendo THE WAY…'}
-  cargar().then(function(m){var igual=M&&JSON.stringify(M)===JSON.stringify(m);M=m;try{localStorage.setItem(GUARDADO,JSON.stringify(m))}catch(e){}if(!igual)pintar()},function(e){console.error(e);if(M)return;$('cargaT').textContent='No pudimos cargar tu camino. Revisa tu conexión.';$('reintentar').hidden=false});
+  cargar().then(function(m){var igual=M&&JSON.stringify(M)===JSON.stringify(m);M=m;try{localStorage.setItem(GUARDADO,JSON.stringify(m))}catch(e){}if(!igual)pintar()},function(e){console.error(e);if(M)return;TWABRE.lista();$('cargaT').textContent='No pudimos cargar tu camino. Revisa tu conexión.';$('reintentar').hidden=false});
 }
 $('reintentar').addEventListener('click',function(){location.reload()});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#salir')){try{localStorage.removeItem('tw_nick');localStorage.removeItem('tw_inicio_ultimo');localStorage.removeItem('tw_barra')}catch(x){}Promise.resolve(window.TW_SESION.salir()).catch(function(){}).then(function(){location.href='../index.html'})}});

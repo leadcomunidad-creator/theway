@@ -31,6 +31,7 @@
 <meta name="twitter:image" content="https://thewaylhscol.netlify.app/assets/tarjeta-the-way-2027.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
 <script src="diseno/arte.js"></script><script src="diseno/2027.js"></script>
+<script src="diseno/abre.js"></script>
 <script>
 /* REDISEÑO V3 · interruptor de piel (igual que en metanoia/index.html): ?piel=v3 la activa, ?piel=actual la apaga, ?piel=v2 se recuerda para el curso.
    La elección se guarda en localStorage['tw_piel'] (mismo origen: se comparte con el curso). Solo con v3 se pone data-piel="v3" en <html>. */
@@ -2246,46 +2247,13 @@ function mmCloseRoutes(id) {
     return '<path d="M'+(x-74)+' 150L'+x+' '+y+'L'+(x+74)+' 150Z" fill="'+(i===1?'#1B2145':'#2A3263')+'"/><path d="M'+x+' '+y+'l17 '+(i===1?28:21)+'-9-4-8 7-8-7-9 4z" fill="#F2EDE4"/>'}).join('')
     +'<path d="M0 146H360V190H0Z" fill="#1B2145"/>'+n.map(function(t,i){return '<text x="'+(62+118*i)+'" y="173" text-anchor="middle">'+t+'</text>'}).join('')+'</svg>'}
   var h=[];
-  h.push('<header class="v3h" id="v3Barra"><a class="v3h-brand" href="https://thewaylhscol.netlify.app/" aria-label="THE WAY · inicio"><img src="diseno/marca.png" alt="" width="40" height="40"><span class="v3h-wm" aria-hidden="true">THE WAY</span></a>'
-    +'<span class="v3h-sp"></span><nav aria-label="Secciones"><a href="#v3-invitacion">La invitación</a><a href="#v3-como">Cómo funciona</a><a href="#v3-recorrido">El recorrido</a></nav><span class="v3h-sp v3h-sp2"></span>'+boton('cab',false)+'</header>');
+  h.push('<header class="v3h" id="v3Barra"><a class="v3h-brand" href="https://thewaylhscol.netlify.app/" aria-label="THE WAY · inicio"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 30L12 76Q10 82 16 82H27L43 42L38 30Q34 24 30 30ZM71 25Q66 18 62 26L58 36L75 82H86Q92 82 90 76Z" fill="#F2EDE4"/><path d="M46 19Q50 11 54 19L76 76Q78 82 72 82H28Q22 82 24 76Z" fill="#F2EDE4" stroke="#1B2145" stroke-width="4"/><path d="M50 33L55 43 51 53 45 62 46 73" fill="none" stroke="#1B2145" stroke-width="5.5" stroke-linecap="round" stroke-dasharray=".1 9.6"/></svg><span class="v3h-wm" aria-hidden="true">THE WAY</span></a>'
+    +'<span class="v3h-sp"></span>'+boton('cab',false)+'</header>');
   h.push('<main class="v3l" id="v3Landing">');
-  /* 27-dic-2026: la entrada es «Desde la carpa» (escogida por Juan) */
+  /* 27-dic-2026: la entrada es «Desde la carpa» (escogida por Juan). 28-dic: con cremallera y en una sola pantalla, igual que STARS y BOOKCLUB; los textos están completos en /college/the-way */
   h.push('<section class="v3-hero e27"><div class="e27-t"><h1>THE WAY</h1><p class="v3-tag">Disfruta El Buen Camino</p></div><div class="e27-a" aria-hidden="true"><div class="e27-c">'+TW27.escena(false)+'</div><div class="e27-l">'+TW27.escena(true)+'</div></div>'
-    +'<div class="e27-b">'+boton('hero',false)+'<a class="v3-btn v3-btn-ghost" href="#v3-invitacion">Leer la invitación</a></div></section>');
-  h.push('<div class="v3-wrap">');
-  h.push('<section class="v3-two v3-inv" id="v3-invitacion"><div><p class="v3-lbl">La invitación</p><h2 class="v3-h2">Jesús es el camino.</h2></div>'
-    +'<div class="v3-inv-txt"><p class="v3-body">Si estás cansado de sostener por fuera una vida que por dentro se siente fragmentada, Jesús te invita a caminar con Él.</p>'
-    +'<p class="v3-body">No te llama a correr más, a demostrar más ni a construir una mejor versión de ti mismo por tus propias fuerzas. Te invita a detenerte, escuchar su voz y permitir que Él transforme lo profundo de tu interior.</p>'
-    +'<p class="v3-quote">El Buen Camino es caminar con Jesús hacia una transformación que comienza por dentro y se hace visible por fuera.</p></div></section>');
-  h.push('<div class="v3-fit"><div class="v3-fit-c v3-fit-no"><p class="v3-fit-l">THE WAY no es</p><ul>'
-    +'<li><i aria-hidden="true"></i><span><b>Desarrollo personal</b> con lenguaje cristiano.</span></li>'
-    +'<li><i aria-hidden="true"></i><span><b>Una carrera</b> para demostrar que eres mejor.</span></li>'
-    +'<li><i aria-hidden="true"></i><span><b>Una metáfora de montaña</b> sin fundamento.</span></li></ul></div>'
-    +'<div class="v3-fit-c v3-fit-es"><p class="v3-fit-l">THE WAY es</p><p class="v3-fit-def"><b>Una experiencia de formación dentro de El College:</b> un camino para caminar con Jesús, mirar con honestidad lo que ocurre dentro de ti y aprender a vivir desde la verdad, la gracia y la libertad que Él ofrece.</p></div></div>');
-  h.push('<section class="v3-how" id="v3-como"><div class="v3-two"><div><p class="v3-lbl">Cómo funciona</p><h2 class="v3-h2">No es un curso, es una expedición.</h2></div>'
-    +'<div class="v3-how-txt"><p class="v3-body">THE WAY no es un curso bíblico más. Es un proceso continuo de transformación con Jesús, diseñado para que la verdad transforme progresivamente tu realidad: tu manera de pensar, vivir y relacionarte.</p>'
-    +'<p class="v3-body">Usamos la analogía de una expedición de alta montaña porque este camino se recorre, no solo se estudia. Cada expedición te permite adentrarte en una dimensión esencial de la vida; dentro de ella encontrarás montañas para ir a fondo y rutas concretas para avanzar con claridad, paso a paso.</p></div></div><ol class="v3-lv">');
-  NIVELES.forEach(function(n,i){h.push('<li'+(i?'':' class="v3-lv-raiz"')+'><span class="v3-lv-m" aria-hidden="true"><i style="width:'+n[1]+'px;height:'+n[1]+'px"></i><b></b></span><div class="v3-lv-t"><h3>'+n[0]+'</h3><p class="v3-lv-d">'+n[2]+'</p>'+(n[3]?'<p class="v3-lv-x">'+n[3]+'</p>':'')+'</div></li>')});
-  h.push('</ol></section>');
-  h.push('<section class="v3-rec" id="v3-recorrido"><div class="v3-two"><div><p class="v3-lbl">El recorrido</p><h2 class="v3-h2">Un camino. Tres expediciones.</h2></div>'
-    +'<p class="v3-body">THE WAY es una travesía de transformación que se recorre en tres grandes expediciones: Mentalidad, Capacidad y Habilidad. Cada una trabaja una dimensión esencial de tu vida.</p></div></section>');
-  h.push('</div>');
-  h.push('<ul class="v3-exps" aria-label="Las tres expediciones">');
-  EXPS.forEach(function(e){
-    h.push('<li class="v3-exp"><div class="v3-exp-img">'+tres(e[7])+'</div>'
-      +'<div class="v3-exp-b"><p class="v3-exp-o">'+e[0]+'</p><h3>'+e[1]+'</h3><p class="v3-exp-q">'+e[2]+'</p><p class="v3-exp-d">'+e[6]+'</p></div></li>');
-  });
-  h.push('</ul>');
-  h.push('<div class="v3-wrap v3-end"><div class="v3-close"><div class="v3-phone-box" aria-hidden="true">'+TW27.escena(false)+'</div>'
-    +'<div class="v3-close-t"><p class="v3-lbl">Disfruta El Buen Camino</p><h2 class="v3-h2">Empieza desde adentro.</h2>'
-    +'<p class="v3-close-p">Es hora de dar el primer paso en una misma dirección: caminar con Jesús y permitir que su verdad transforme progresivamente tu manera de pensar, vivir y relacionarte.</p>'
-    +'<p class="v3-close-p v3-close-p2">Entra a tu mapa, conoce el Campamento Base y comienza El Buen Camino.</p>'
-    +boton('cierre',false)
-    +'<p class="v3-wa">¿Tienes preguntas sobre THE WAY? <a href="'+WA_INFO+'" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p></div></div>');
-  h.push('<figure class="v3-verse"><blockquote><span>¿Estás cansado? ¿Agotado? ¿Quemado por la religión? Ven a mí.</span><span>Camina conmigo y trabaja conmigo, observa cómo lo hago.</span><span>Aprende los ritmos no forzados de la gracia.</span><span>No pondré sobre ti nada pesado ni que no puedas llevar.</span><span>Camina conmigo y aprenderás a vivir libre y livianamente.</span></blockquote><figcaption>Mateo 11:28-30</figcaption></figure></div>');
+    +'<div class="e27-b">'+boton('hero',false)+'</div><div class="e27-p" aria-hidden="true"></div></section>');
   h.push('</main>');
-  h.push('<footer class="v3f"><div class="v3f-wrap"><p>© '+new Date().getFullYear()+' LHSCOL · Manizales, Colombia. Hecho con <svg viewBox="0 0 24 24" role="img" aria-label="amor"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.6A5 5 0 0 1 22 8c0 4-3 7.500-10 13z"/></svg> en el Eje Cafetero.</p>'
-    +'<p><a href="https://lhscolweb.netlify.app/">Un solo link</a> · <a href="https://www.instagram.com/lhscol/" target="_blank" rel="noopener">@lhscol</a> · <a href="https://lhscolweb.netlify.app/staff" aria-label="Staff"><svg class="ll" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.500"/><path d="M11.500 11.500 20 3M16 7l3 3"/></svg></a></p></div></footer>');
   document.body.insertAdjacentHTML('afterbegin',h.join(''));
 
   function conSesion(){var S=window.TW_SESION;try{return !!(S&&S.usuario&&S.usuario())}catch(e){return false}}
@@ -2343,6 +2311,7 @@ async function doLogin(){
     var u=S.usuario&&S.usuario()||await S.entrar();   /* entrar() se llama de inmediato desde el clic: así el navegador no bloquea la ventana */
     var n=String((u&&(u.nombre||u.correo))||'').split(/[ @]/)[0];
     isLoggedIn=true;try{localStorage.setItem('tw_nick',n||'caminante')}catch(e){}
+    try{TWABRE.puerta()}catch(e){}
     location.href='inicio/index.html';
   }catch(e){
     _ingresando=false;
