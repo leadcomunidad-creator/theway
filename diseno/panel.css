@@ -27,3 +27,4 @@ html body .mapa{background:#1B2145}html body .mapa .frase{text-shadow:none}html 
 
 /* entrada del panel: el título cabe completo en celular */
 body #estado h1{font-size:clamp(28px,10.5vw,64px)!important;overflow-wrap:normal}
+html body .solicitud .valor{flex-wrap:wrap}html body .solicitud .valor>div{flex:1 1 260px}html body .solicitud .valor>strong{margin-left:auto}html body .solicitud .valor s{opacity:.7;font-size:.75em}

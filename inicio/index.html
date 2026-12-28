@@ -204,7 +204,7 @@ function cargar(){
         var inv=r[0],sol=r[1],p=null;
         if(inv)p={tipo:'invitado',curso:c,orden:0};
         else if(sol&&sol.estado==='aprobada'&&sol.precio===0)p={tipo:'activar',curso:c,orden:1};
-        else if(sol&&(sol.estado==='revision'||sol.estado==='aprobada'))p={tipo:'revision',curso:c,orden:2};
+        else if(sol&&(sol.estado==='revision'||sol.estado==='aprobada'))p={tipo:'revision',curso:c,orden:2,regalo:!!sol.regalo};
         else if(sol&&sol.estado==='rechazada')p={tipo:'rechazada',curso:c,orden:3};
         if(p&&(!m.pendiente||p.orden<m.pendiente.orden))m.pendiente=p;
       }));
@@ -236,7 +236,7 @@ function estado(m){
     if(p.tipo==='invitado')return{t:['Tu camino','está listo.'],m:M_('Tu pareja ya hizo la inscripción','Activar mi acceso')};
     if(p.tipo==='activar')return{t:['Tu camino','está listo.'],m:M_('Falta un paso','Activar mi acceso')};
     if(p.tipo==='rechazada')return{t:['Falta','un detalle.'],m:M_('Revisa el motivo y envíala de nuevo','Corregir')};
-    return{t:['Ya casi','estás dentro.'],m:{pin:'AQUÍ EMPIEZAS',tipo:'texto',ojo:'Inscripción en revisión',t:['Confirmando','tu pago'],n:['Te escribiremos por WhatsApp','cuando tu acceso esté activo.']}}}
+    return{t:['Ya casi','estás dentro.'],m:{pin:'AQUÍ EMPIEZAS',tipo:'texto',ojo:'Inscripción en revisión',t:['Confirmando',p.regalo?'tu regalo':'tu pago'],n:['Te escribiremos por WhatsApp','cuando tu acceso esté activo.']}}}
   return{t:['Tu camino','empieza aquí.'],m:{pin:'TU CAMPAMENTO BASE',tipo:'libre',a:'Encontrar',b:'mi curso'}};
 }
 function wa(t){var n=M.nombre?' Soy '+M.nombre+'.':'';return'https://wa.me/'+WA+'?text='+encodeURIComponent(t+n+(M.correo?' Entré con '+M.correo+'.':''))}

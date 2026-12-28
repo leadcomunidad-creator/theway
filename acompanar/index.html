@@ -407,7 +407,7 @@ details.quitadas{margin-top:14px}details.quitadas>summary{color:var(--gold-l);mi
     <div class="panel" id="p-mensajes"></div>
   </section>
   <section id="v-inscritos" class="pant" hidden>
-    <div class="arte"><img src="../assets/ligero/montana-inscripcion.webp" alt="" style="object-position:52% 40%"><div class="frase"><div class="eye">Inscripciones</div><h1 id="insFrase">A la<br><span class="oro">puerta.</span></h1><p class="sub">Revisa el comprobante: al aprobar, el acceso se activa en ese momento.</p></div></div>
+    <div class="arte"><img src="../assets/ligero/montana-inscripcion.webp" alt="" style="object-position:52% 40%"><div class="frase"><div class="eye">Inscripciones</div><h1 id="insFrase">A la<br><span class="oro">puerta.</span></h1><p class="sub">Revisa el comprobante o el regalo: al aprobar, el acceso se activa en ese momento.</p></div></div>
     <div class="panel" id="p-inscritos"></div>
   </section>
   <section id="v-precios" class="pant" hidden>
@@ -1164,7 +1164,7 @@ async function ponerFuera(uid,fuera){
 
 /* ---------- Inscripciones y «Cursos y pagos» (solo superadministrador, 27-nov) ----------
    Aprobar = activar el curso, dejar la ficha de la persona al día e invitar a su pareja, todo en una sola escritura. */
-var I={sol:[],perfiles:{},catalogo:{},pago:{cuentas:[],nota:''},listo:false,error:false,ocupado:false};
+var I={codigos:{},sol:[],perfiles:{},catalogo:{},pago:{cuentas:[],nota:''},listo:false,error:false,ocupado:false};
 var SITIO_INS='https://thewaylhscol.netlify.app/inscripcion/';
 /* Cada curso conocido tiene su propia dirección (con su vista previa para WhatsApp). */
 var SLUG={metanoia:'metanoia',preparados:'uniendo-caminos'};
@@ -1175,7 +1175,8 @@ function pesos(n){return n>0?'$'+Number(n).toLocaleString('es-CO'):'Gratis'}
 function cursoNom(c){return(I.catalogo[c]&&I.catalogo[c].nombre)||nombreCurso(c)}
 async function cargarInscripciones(){
   try{
-    var r=await Promise.all([db.collection('solicitudes').get(),db.collection('perfiles').get(),db.collection('catalogo').get(),db.collection('ajustes').doc('pago').get(),db.collection('invitaciones').get()]);
+    var r=await Promise.all([db.collection('solicitudes').get(),db.collection('perfiles').get(),db.collection('catalogo').get(),db.collection('ajustes').doc('pago').get(),db.collection('invitaciones').get(),db.collection('codigos').get().catch(function(e){console.error(e);return null})]);
+    I.codigos={};if(r[5])r[5].forEach(function(d){I.codigos[d.id]=d.data()});
     I.sol=[];r[0].forEach(function(d){I.sol.push(Object.assign({id:d.id},d.data()))});
     I.perfiles={};r[1].forEach(function(d){I.perfiles[d.id]=d.data()});
     I.catalogo={};r[2].forEach(function(d){I.catalogo[d.id]=d.data()});
@@ -1210,11 +1211,14 @@ async function fichasDeParejas(inv){
 async function aprobar(id){
   var s=I.sol.find(function(x){return x.id===id});if(!s||I.ocupado)return;
   var p=I.perfiles[s.uid];if(!p){toast('Esa persona no tiene sus datos completos.');return}
-  if(!confirm('¿Aprobar la inscripción de '+p.nombre+' a '+cursoNom(s.curso)+'? Se activa su acceso de inmediato.'))return;
+  var cg=s.regalo?I.codigos[s.regalo]:null;
+  if(!confirm(s.regalo?'¿Confirmar el regalo de '+cursoNom(s.curso)+' para '+juntar(personasDe(s).map(function(x){return x.nombre}))+'? Paga $0 y se activa su acceso de inmediato.'+(!cg||!cg.activo?'\n\nOJO: el código '+s.regalo+' ya completó sus cupos o está cerrado.':''):'¿Aprobar la inscripción de '+p.nombre+' a '+cursoNom(s.curso)+'? Se activa su acceso de inmediato.'))return;
   I.ocupado=true;
   try{
     var otra=s.parejaCorreo?uidPorCorreo(s.parejaCorreo):null,f=await fichaDe(s.uid,s.curso,p,otra),lote=db.batch(),acc={};
-    acc[s.curso]={activo:true,desde:hoyIso(),origen:'compra'};
+    acc[s.curso]={activo:true,desde:hoyIso(),origen:s.regalo?'regalo':'compra'};
+    /* cada regalo confirmado gasta un cupo; al completarlos, el código se cierra solo */
+    if(s.regalo){var rc=db.collection('codigos').doc(s.regalo),dc=await rc.get();if(dc.exists){var n=(dc.data().usados||0)+1;lote.update(rc,{usados:n,activo:dc.data().activo===true&&n<dc.data().cupos,actualizado:ts()})}}
     lote.update(db.collection('solicitudes').doc(id),{estado:'aprobada',motivo:'',revisadaPor:S.yo.uid,actualizada:ts()});
     lote.set(db.collection('derechos').doc(s.uid),{apps:acc},{merge:true});
     if(f.crear)lote.set(f.ref,f.crear);else lote.update(f.ref,f.cambiar);
@@ -1227,7 +1231,7 @@ async function aprobar(id){
 }
 async function rechazar(id){
   var s=I.sol.find(function(x){return x.id===id});if(!s||I.ocupado)return;
-  var m=prompt('¿Por qué se rechaza? La persona verá este texto y podrá corregir.','No pudimos ver el pago en el comprobante.');if(m===null)return;
+  var m=prompt('¿Por qué se rechaza? La persona verá este texto y podrá corregir.',s.regalo?'Ese código de regalo ya no está disponible.':'No pudimos ver el pago en el comprobante.');if(m===null)return;
   I.ocupado=true;
   try{await db.collection('solicitudes').doc(id).update({estado:'rechazada',motivo:String(m).trim().slice(0,300),revisadaPor:S.yo.uid,actualizada:ts()});await cargarInscripciones();toast('Rechazada.')}
   catch(e){console.error(e);toast('No se pudo guardar. Inténtalo de nuevo.')}
@@ -1291,7 +1295,7 @@ function pasosHtml(s){
   var entraron=gente.every(function(x){var f=x.uid&&porUid(x.uid,s.curso);return f&&f.r&&f.r.entro});
   var revisar=sumarHabiles(tsMs(s.actualizada)||Date.now(),2),fecha=DIAS[revisar.getDay()]+' '+revisar.getDate()+' de '+MESES[revisar.getMonth()];
   var p5=entraron?'<div class="caja">Ya entró al curso ✓</div>':'<div class="caja"><b>Revisar el '+esc(fecha.toLowerCase())+'.</b><br>Si para entonces no ha entrado, su líder verá «Queremos saber de ti».</div>';
-  return'<ol class="pasos">'+li(1,s.precio===0?'Inscripción gratis':'Aprobar','Acceso activo','')+
+  return'<ol class="pasos">'+li(1,s.regalo?'Regalo confirmado':s.precio===0?'Inscripción gratis':'Aprobar','Acceso activo','')+
     li(2,'Asignar al grupo',paso>2?(g===SIN_GRUPO?'Pendiente de asignar':nombreGrupo(g)):(s.grupo&&S.grupos[s.grupo]?'Sugerido por lo que escogió':'No escogió grupo'),p2)+
     li(3,'Avisar al líder',paso>3?'Hecho':'Se abre WhatsApp con el mensaje listo',p3)+
     li(4,'Avisar a la persona',paso>4?'Hecho':'Bienvenida con quién acompaña',p4)+
@@ -1350,8 +1354,9 @@ function pintarInscritos(){
   $('insFrase').innerHTML=pend.length?pend.length+(pend.length===1?' persona':' personas')+'<br><span class="oro">a la puerta.</span>':'Nadie en<br><span class="oro">la puerta.</span>';
   var fila=function(s){var p=I.perfiles[s.uid]||{},gente=personasDe(s),n=esc(juntar(gente.map(function(x){return x.nombre}))),pendiente=s.estado==='revision';
     var h='<li class="solicitud" data-sol="'+esc(s.id)+'"><div class="persona"><span class="av" aria-hidden="true">'+n.charAt(0)+'</span><div><b>'+n+'</b><span class="ins">'+esc(p.correo||'')+(p.ciudad?' · '+esc(p.ciudad):'')+'</span></div></div>'+
-      '<div class="valor"><div><b>'+esc(cursoNom(s.curso))+'</b>'+(s.parejaCorreo?'<span>Pareja: '+esc(s.parejaCorreo)+'</span><br>':'')+(pendiente&&s.grupo!==undefined?'<span>Escogió: '+esc(s.grupo&&S.grupos[s.grupo]?nombreGrupo(s.grupo):'Ninguno')+'</span><br>':'')+'<span class="chip '+(s.estado==='aprobada'?'ok':s.estado==='rechazada'?'mal':'oro')+'">'+(s.estado==='aprobada'?'Aprobada':s.estado==='rechazada'?'Rechazada':'Por revisar')+'</span>'+(ms(s)?' <span>'+fechaCorta(ms(s))+'</span>':'')+'</div><strong>'+esc(pesos(s.precio))+'</strong></div>';
-    if(pendiente)h+='<button class="compro" type="button" data-comp="'+esc(s.id)+'">Ver comprobante</button><div class="acc"><button class="cta" type="button" data-aprobar="'+esc(s.id)+'">Aprobar inscripción</button><button class="enlace peligro" type="button" data-rechazar="'+esc(s.id)+'">Rechazar</button></div>';
+      '<div class="valor"><div><b>'+esc(cursoNom(s.curso))+'</b>'+(s.parejaCorreo?'<span>Pareja: '+esc(s.parejaCorreo)+'</span><br>':'')+(s.regalo?'<span>Regalo · código '+esc(s.regalo)+(I.codigos[s.regalo]&&I.codigos[s.regalo].para?' · para '+esc(I.codigos[s.regalo].para):'')+'</span><br>':'')+(pendiente&&s.grupo!==undefined?'<span>Escogió: '+esc(s.grupo&&S.grupos[s.grupo]?nombreGrupo(s.grupo):'Ninguno')+'</span><br>':'')+'<span class="chip '+(s.estado==='aprobada'?'ok':s.estado==='rechazada'?'mal':'oro')+'">'+(s.estado==='aprobada'?'Aprobada':s.estado==='rechazada'?'Rechazada':'Por revisar')+'</span>'+(ms(s)?' <span>'+fechaCorta(ms(s))+'</span>':'')+'</div><strong>'+(s.regalo?'<s>'+esc(pesos(s.precio))+'</s> $0':esc(pesos(s.precio)))+'</strong></div>';
+    if(pendiente&&s.regalo)h+='<div class="acc"><button class="cta" type="button" data-aprobar="'+esc(s.id)+'">Confirmar regalo</button><button class="enlace peligro" type="button" data-rechazar="'+esc(s.id)+'">Rechazar</button></div>';
+    else if(pendiente)h+='<button class="compro" type="button" data-comp="'+esc(s.id)+'">Ver comprobante</button><div class="acc"><button class="cta" type="button" data-aprobar="'+esc(s.id)+'">Aprobar inscripción</button><button class="enlace peligro" type="button" data-rechazar="'+esc(s.id)+'">Rechazar</button></div>';
     if(s.estado==='aprobada')h+=pasosHtml(s);
     return h+'</li>'};
   v.innerHTML='<h2 class="sec">Por revisar ('+pend.length+') <small>la más antigua primero</small></h2>'+(pend.length?'<ul>'+pend.map(fila).join('')+'</ul>':'<p class="vacio">No hay inscripciones pendientes.</p>')+
@@ -1381,10 +1386,38 @@ function pintarPrecios(){
       '<div class="oferta">'+marca('cj-'+k,par,'En pareja (una inscripción paga por los dos)')+precio('cpp-'+k,pp,'Precio en pesos por los dos')+'</div>'+
       marca('ca-'+k,c.abierto,'Inscripciones abiertas')+
       '<div class="acc"><button class="cta" type="button" data-guardar-curso="'+k+'">Guardar</button>'+(I.catalogo[id]?'<button class="enlace" type="button" data-copiar-enlace="'+k+'">Copiar enlace de inscripción</button>':'')+'</div></div></details>'}).join('');
+  h+=htmlCodigos();
   h+='<h2 class="sec">Cuentas para transferir <small>así las ve quien se inscribe</small></h2>'+((I.pago.cuentas||[]).map(function(c){return'<div class="cuenta-t"><span>'+esc(c.titulo)+'</span><b>'+esc(c.numero)+'</b></div>'}).join('')||'<p class="vacio">Todavía no hay cuentas guardadas.</p>')+
     '<details class="plegable" id="cambiarCuentas"><summary>Cambiar las cuentas</summary><div><p class="ins">Solo las ve quien entra con Google. La primera sale como «Recomendado». Máximo 6.</p><div id="ctas">'+htmlCuentas()+'</div><label class="cl" for="cuentasNota">Nota para quien paga (opcional)</label><input id="cuentasNota" type="text" maxlength="500" value="'+esc(I.pago.nota||'')+'"><div class="acc"><button class="cta" type="button" id="guardarCuentas">Guardar cuentas</button></div></div></details>';
   v.innerHTML=h;abiertos.forEach(function(i){var d=$(i);if(d)d.open=true});
 }
+/* Códigos de regalo (28-dic-2026, Juan): los crea y los cierra el superadministrador. Nadie entra solo por tener el código: él confirma cada inscripción. */
+function codigoNuevo(){var A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',n=crypto.getRandomValues(new Uint32Array(4));return'REGALO-'+[].map.call(n,function(x){return A[x%A.length]}).join('')}
+function htmlCodigos(){
+  var cursos=Object.keys(I.catalogo).filter(function(c){return I.catalogo[c].precio>0}),ks=Object.keys(I.codigos).sort(function(a,b){var x=I.codigos[a],y=I.codigos[b];return(y.activo===true)-(x.activo===true)||tsMs(y.creado)-tsMs(x.creado)});
+  if(!cursos.length)return'';
+  return'<h2 class="sec">Códigos de regalo <small>la persona ve el precio y paga $0</small></h2><p class="ins">Tener el código no basta: cada inscripción te llega a «Inscripciones» para que la confirmes.</p>'+
+    ks.map(function(k){var c=I.codigos[k],v=esc(k),es=c.activo?['ok','Abierto']:(c.usados||0)>=c.cupos?['','Usado']:['alerta','Cerrado'];return'<div class="cuenta-t codigo"><span>'+esc(cursoNom(c.curso))+(c.para?' · para '+esc(c.para):'')+'</span><b>'+v+'</b><p class="ins" style="margin:6px 0 0"><span class="chip '+es[0]+'" style="display:inline-block">'+es[1]+'</span> '+(c.usados||0)+' de '+c.cupos+(c.cupos===1?' cupo usado':' cupos usados')+'</p><div class="acc">'+(c.activo?'<button class="btn" type="button" data-mensaje-codigo="'+v+'">Copiar mensaje</button><button class="enlace peligro" type="button" data-estado-codigo="'+v+'">Cerrar código</button>':(c.usados||0)<c.cupos?'<button class="enlace" type="button" data-estado-codigo="'+v+'">Volver a abrir</button>':'')+'</div></div>'}).join('')+
+    '<details class="plegable" id="nuevoCodigo"><summary>Crear un código</summary><div><label class="cl" for="cg-curso">Curso que regalas</label><select id="cg-curso">'+cursos.map(function(c){return'<option value="'+esc(c)+'">'+esc(cursoNom(c))+' · '+esc(ofertasTxt(I.catalogo[c]))+'</option>'}).join('')+'</select>'+
+    '<label class="cl" for="cg-para">¿Para quién es? (lo verá quien use el código)</label><input id="cg-para" type="text" maxlength="60" autocomplete="off" placeholder="Opcional">'+
+    '<label class="cl" for="cg-cupos">Cupos (una pareja cuenta como uno)</label><input id="cg-cupos" type="text" inputmode="numeric" maxlength="3" value="1">'+
+    '<label class="cl" for="cg-codigo">Código (puedes cambiarlo)</label><input id="cg-codigo" type="text" maxlength="24" autocomplete="off" style="text-transform:uppercase" value="'+codigoNuevo()+'"><div class="acc"><button class="cta" type="button" id="crearCodigo">Crear código</button></div></div></details>'}
+async function crearCodigo(){
+  var c=$('cg-curso').value,k=$('cg-codigo').value.trim().toUpperCase().replace(/\s+/g,'-'),q=$('cg-cupos').value.trim(),para=$('cg-para').value.trim().replace(/\s+/g,' ');
+  if(!/^[A-Z0-9-]{4,24}$/.test(k)){toast('El código lleva entre 4 y 24 letras o números, sin tildes.');return}
+  if(!/^\d{1,3}$/.test(q)||+q<1){toast('Escribe cuántos cupos tiene, por ejemplo 1.');return}
+  if(I.codigos[k]){toast('Ese código ya existe. Escribe otro.');return}
+  var d={curso:c,para:para,cupos:+q,usados:0,activo:true};
+  try{await db.collection('codigos').doc(k).set(Object.assign({creado:ts(),actualizado:ts()},d));I.codigos[k]=Object.assign({creado:{toMillis:function(){return Date.now()}}},d);$('nuevoCodigo').open=false;pintarPrecios();toast('Código creado. Copia el mensaje y envíalo.')}
+  catch(e){console.error(e);toast('No se pudo crear. Inténtalo de nuevo.')}
+}
+async function estadoCodigo(k){
+  var c=I.codigos[k];if(!c)return;if(c.activo&&!confirm('¿Cerrar el código '+k+'? Nadie más podrá usarlo.'))return;
+  try{await db.collection('codigos').doc(k).update({activo:!c.activo,actualizado:ts()});c.activo=!c.activo;pintarPrecios();toast(c.activo?'Código abierto.':'Código cerrado.')}
+  catch(e){console.error(e);toast('No se pudo guardar. Inténtalo de nuevo.')}
+}
+function mensajeCodigo(k){var c=I.codigos[k],dos=!!(I.catalogo[c.curso]||{}).pareja,u=enlaceIns(c.curso);
+  return'*Un regalo para '+(c.para||(dos?'ustedes':'ti'))+'*\n\n'+(dos?'Les':'Te')+' regalo el curso '+cursoNom(c.curso)+', en THE WAY.\n\n'+(dos?'Uno de los dos abre este enlace, entra con su cuenta de Google y hace la inscripción de ambos. El código ya viene puesto:':'Abre este enlace, entra con tu cuenta de Google y haz tu inscripción. El código ya viene puesto:')+'\n'+u+(u.indexOf('?')<0?'?':'&')+'codigo='+k+'\n\nCódigo: '+k+'\n\n'+(dos?'Verán':'Verás')+' el precio del curso y, al final, el total en cero. Cuando confirme la inscripción, '+(dos?'les':'te')+' aviso para empezar.'}
 async function guardarCurso(id){
   var nom=$('cn-'+id).value.trim(),solo=$('cs-'+id).checked,par=$('cj-'+id).checked,abierto=$('ca-'+id).checked;
   var num=function(i){return $(i+'-'+id).value.replace(/[.$\s]/g,'')},ps=num('cp'),pp=num('cpp');
@@ -1415,6 +1448,9 @@ document.addEventListener('click',function(e){var el;
   if(e.target.closest('#otraCta')){borradorCuentas().push({t:'',b:'',n:''});$('ctas').innerHTML=htmlCuentas();return}
   if((el=e.target.closest('[data-quitar-cta]'))){var L=borradorCuentas();L.splice(+el.getAttribute('data-quitar-cta'),1);if(!L.length)L.push({t:'',b:'',n:''});$('ctas').innerHTML=htmlCuentas();return}
   if((el=e.target.closest('[data-copiar-enlace]'))){var u=enlaceIns(el.getAttribute('data-copiar-enlace'));(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('Enlace copiado.')},function(){prompt('Copia el enlace:',u)});return}
+  if(e.target.closest('#crearCodigo')){crearCodigo();return}
+  if((el=e.target.closest('[data-estado-codigo]'))){estadoCodigo(el.getAttribute('data-estado-codigo'));return}
+  if((el=e.target.closest('[data-mensaje-codigo]'))){var mc=mensajeCodigo(el.getAttribute('data-mensaje-codigo'));(navigator.clipboard?navigator.clipboard.writeText(mc):Promise.reject()).then(function(){toast('Mensaje copiado. Pégalo en WhatsApp.')},function(){prompt('Copia el mensaje:',mc)});return}
   if(e.target.closest('#guardarCuentas'))guardarCuentas();
 });
 
