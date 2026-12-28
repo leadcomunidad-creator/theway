@@ -134,3 +134,5 @@ html[data-piel=v3] #app .h27 .meta,html[data-piel=v3] #app .h27 .meta em{font-si
 @container app (min-width:700px) and (max-width:899px){html[data-piel=v3][data-v3v=hoy3] #app .hoy3w{max-width:none;padding:22px 24px 60px}}
 @container app (min-width:900px){.camp.c5 .fi .obj{width:92px;height:96px}html[data-piel=v3] #app .h27 h2{font-size:56px}html[data-piel=v3][data-v3v=hoy3] body .bar.b3 .hamb{display:none!important}}
 @media (min-width:900px) and (max-width:1279px){html[data-piel=v3][data-v3v=hoy3] body .bar.b3 .hudt{display:block!important}html[data-piel=v3][data-v3v=hoy3] body .bar.b3 .topnav .ibtn{padding-inline:9px}}
+/* celular: el botón de «Hoy» se ve completo sin bajar */
+@container app (max-width:699px){.camp:not(.n3){margin-top:14px}.camp:not(.n3) .fi{min-height:101px;padding-top:6px}.camp:not(.n3) .fi .obj{width:70px;height:59px}.camp:not(.n3) .fi::before,html[data-piel=v3] #app .camp:not(.n3) .fi b{height:34px}html[data-piel=v3] #app .h27>.btn.pri{margin-top:14px;min-height:54px}}

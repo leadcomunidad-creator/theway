@@ -427,8 +427,8 @@
     var fichas = (pal ? [ficha(1, 'La Palabra', pv ? 'ok' : 'cur', eb ? 'data-ir="ebook" data-n="' + n + '" data-en="b' + w + '"' : 'data-jornada="' + n + '" data-paso="-1"')] : []).concat(L.map(function (p, i) {
       if (p.prep || p.despues) return ''; return ficha(objDe(p.t), p.t, i < hechos ? 'ok' : !he && (!pal || pv) && L.slice(hechos, i).every(function (x) { return x.prep; }) ? 'cur' : '', ir_(i));
     })).filter(Boolean);
-    var cta = eb ? '<button class="btn gold w" data-ir="ebook" data-n="' + n + '" data-paso="' + hechos + '">' + (he ? 'Volver a abrirlo' : hechos ? 'Seguir en el eBook' : 'Abrir el día en el eBook') + '</button><button class="btn cla w" data-ir="ebook" data-n="' + n + '" data-paso="' + hechos + '" data-voz="1">Escucharlo de corrido</button>'
-      : '<button class="btn gold w" ' + (esCita(n) ? 'data-ir="cita" data-n="' + n + '"' : 'data-jornada="' + n + '"') + '>' + (he ? 'Volver a leerlo' : hechos || pv ? 'Continuar donde quedé' : esCita(n) ? 'Empezar la cita' : 'Comenzar') + '</button>';
+    /* un solo botón, igual en todos los cursos (Juan, 27-dic): abre el día en la forma escogida arriba; la voz se toca adentro */
+    var cta = '<button class="btn gold w" ' + (eb ? 'data-ir="ebook" data-n="' + n + '" data-paso="' + hechos + '"' : esCita(n) ? 'data-ir="cita" data-n="' + n + '"' : 'data-jornada="' + n + '"') + '>' + (he ? 'Volver a leerlo' : hechos || pv ? 'Continuar donde quedé' : 'Comenzar') + '</button>';
     return '<section class="hoy"><p class="hk">Semana ' + w + ' · ' + SEMS[w - 1].t + '</p><h1>' + inline(titDia(n)) + '</h1><p class="hm">Día ' + n + ' de 20 · ' + esc(f === hoyISO() ? 'Hoy, ' + DIAS_SEM[deISO(f).getDay()] : fechaLarga(f)) + ' · ' + (jj.modo === 'pareja' ? 'Los dos juntos' : jj.modo === 'individual' ? 'Cada uno por su lado' : 'Cada uno o juntos') + (mins ? ' · ' + mins[1] + ' minutos' : '') + '</p>' +
       '<div class="fichas n' + fichas.length + '">' + fichas.join('') + '</div><div class="ctas">' + cta + '</div></section>';
   }
