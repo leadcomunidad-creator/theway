@@ -139,3 +139,6 @@ html[data-piel=v3] #app .h27 .meta,html[data-piel=v3] #app .h27 .meta em{font-si
 
 /* 27-dic-2026: App / eBook, los dos como botones */
 html[data-piel=v3] body .bar.b3 .vista3>button{background:none;border:0;cursor:pointer}
+
+/* 28-12: la lectura dentro del paso, también en la App */
+.lect27{margin:1em 0 1.2em}.lect27 .aqui{font:600 15px var(--f-ui);opacity:.75}.lect27 h3,.lect27 h4{margin:1.1em 0 .4em}.lect27 .ref small{font:600 .6em var(--f-ui)}.lect27 .sub{font:600 .92em var(--f-ui);letter-spacing:0;text-transform:none}

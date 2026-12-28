@@ -176,3 +176,9 @@ html:not(.hl) .l-on{background:#F6DD9C;color:#1B2145;border-radius:6px}::highlig
 @media (min-width:640px){.lc-top{padding:0 max(16px,2.4vw)}}
 @media (min-width:431px){.uc .ub:not(:has(.forma)){min-height:65px;padding:0 16px}}
 @media (min-width:1024px) and (max-width:1239px){.lc .lc-g{grid-template-columns:minmax(0,1fr) 340px}}
+
+/* 28-12: Ayuda y los dos PIN */
+.uc .ayuda27{max-width:720px;margin:0 auto}.uc .ayuda27 h1{font:800 clamp(40px,10vw,72px)/.95 var(--serif);letter-spacing:-.03em;margin:0 0 22px}
+.uc .pines{display:grid;gap:10px;margin:0 0 22px}.uc .pines>div{padding:16px 18px;border-radius:20px;background:#97A4E6;color:#1B2145}.uc .pines>div+div{background:#FF7F57}.uc .pines b{display:block;font:800 20px/1.1 var(--serif);letter-spacing:-.02em;margin-bottom:4px}.uc .pines span{font:400 16px/1.4 var(--sans)}
+.uc .pin-h{font:800 26px/1.05 var(--serif);letter-spacing:-.03em;margin:30px 0 10px}
+@media(min-width:700px){.uc .pines{grid-template-columns:1fr 1fr}.uc .pines span{font-size:18px}.uc .pines b{font-size:23px}.uc .pin-h{font-size:34px}}

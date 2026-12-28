@@ -22,7 +22,7 @@ function suave(p,n){var q=[p[0]].concat(p,[p[p.length-1]]),o=[],i,k;n=n||10;
 function linea(p){return'M'+p.map(function(q){return r1(q[0])+' '+r1(q[1])}).join('L')}
 function rot(x,y,t,z,f,c,s){s=s||13;var w=t.length*s*.6+18;return g(x,y,z,rect(-w/2,-11,w,22,11,f)+tx(0,4.6,t,s,c))}
 
-/* ---- los parches: una puntada por jornada ---- */
+/* ---- los parches: una puntada por día ---- */
 var CUR={metanoia:{c:L,f:'#CFE8E6',a:'arteM'},preparados:{c:C,f:'#F6DDA0',a:'arteU'}};
 function parche(curso,hechos,hoy,borde){
   var q=CUR[curso]||CUR.metanoia,k,i='pq'+(++id),h='';
@@ -55,7 +55,7 @@ function morral(e){
       if(n.length<2)z.forEach(function(t,i){b+=to(3,yb+21+16*i,t,13,N,'start')});
       b+=enlace(c.h,btn(2,z.length>1&&n.length<2?290:n.length>1?276:280,118,z.length>1&&n.length<2?40:44,c.b+' →',N,K,c.b.length>8?15:17),c.b+' · '+n.join(' '))}
     else e.c.slice(0,2).forEach(function(c,i){var y=216+80*i;b+=g(-129,y-36,.36,parche(c.id,c.hechos,c.hoy,1))+tx(-49,y-3,c.largo[0],20,N,'start')+tx(-49,y+17,c.largo[1],20,N,'start')+enlace(c.h,btn(48,y-21,82,42,c.b.length>6?c.b:c.b+' →',N,K,c.b.length>8?13:14.5),c.b+' · '+c.largo.join(' '))+(i?'<path d="M-49 256H126" stroke="#C9C1B1" stroke-width="2" stroke-dasharray="7 6"/>':'')});
-    b+=bolsillo(-142,372,83,92,M,'#C58F2C','cta','Ver rutas','#rutas')+bolsillo(-54,372,108,92,L,'#7F8CD4','como','Cómo funciona','#como',12.6)+bolsillo(59,372,83,92,V,'#86B257','ay','Ayuda','#ayuda')}
+    b+=bolsillo(-142,372,83,92,M,'#C58F2C','cta','Ver cursos','#rutas')+bolsillo(-54,372,108,92,L,'#7F8CD4','como','Cómo funciona','#como',12.6)+bolsillo(59,372,83,92,V,'#86B257','ay','Ayuda','#ayuda')}
   var w=e.pin.length>14?146:118;b+='<path d="M70 98Q96 92 104 112" stroke="'+K+'" stroke-width="3" fill="none"/><g transform="rotate(8 104 112)">'+rect(160-w,110,w,30,8,C)+circ(160-w+9,125,w>120?0:3.5,N)+tx(160-w/2+(w>120?0:5),129.5,e.pin,w>120?11:11.5,N)+'</g>';
   return svg('-178 -14 356 508',b,'morral')}
 
@@ -108,7 +108,13 @@ function brujula(o){/* {semanas:[4], hechos:{}, hoy:n, abierto:fn(n), dato:fn(n)
   var r=R*.5;h+='<g class="bj-a" transform="rotate('+(hoy-.5)*18+')">'+pol([[0,-r],[30,0],[0,0]],'#E0663F')+pol([[0,-r],[-30,0],[0,0]],C)+pol([[0,r*.72],[30,0],[-30,0]],N)+'</g>'+dia(hoy)+circ(0,0,R*.25,N)+to(0,-13,'Día',14,L)+tx(0,22,hoy,38,K);
   return svg('-182 -212 364 402',h,'brujula')}
 
-window.TW27={svg:svg,ic:ic,esc:esc,parche:parcheSvg,morral:morral,mapa:mapa,montana:montana,brujula:brujula,EXP:EXP,
+/* ---- cómo se usa y a quién preguntar: igual en el Inicio y en los dos cursos (Juan, 28-dic-2026) ---- */
+var WA='573173708570',USO=[['Toca «Comenzar»','Es el botón amarillo de «Hoy». Abre el día que te toca.'],['Lee o escucha','La enseñanza, la lectura de la Biblia y el resumen del libro están ahí mismo.'],['Escribe ahí mismo','En cada ejercicio hay un espacio para tu respuesta. Tu avance se marca solo.']];
+var PREG={metanoia:['Protocolo Metanoia',['No sé cómo seguir','No me abre un día','No encuentro lo que escribí','Tengo otra pregunta']],preparados:['Uniendo Caminos',['No sé cómo seguir','No me abre un día','No puedo unirme con mi pareja','Tengo una pregunta sobre mi PIN','Tengo otra pregunta']]};
+function pasos(nota){return'<div class="uso27">'+USO.map(function(p,i){return'<div style="--col:'+[M,T,C][i]+'"><i>'+(i+1)+'</i><span><b>'+p[0]+'</b><small>'+p[1]+'</small></span></div>'}).join('')+(nota?'<p>'+nota+'</p>':'')+'</div>'}
+function ayuda(c){var q=PREG[c];return'<div class="ay27">'+q[1].map(function(t){return'<a target="_blank" rel="noopener" href="'+esc('https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, estoy en '+q[0]+'. '+t+'.'))+'">'+t+'</a>'}).join('')+'<p>Se abre WhatsApp con el mensaje ya escrito.</p></div>'}
+
+window.TW27={pasos:pasos,ayuda:ayuda,svg:svg,ic:ic,esc:esc,parche:parcheSvg,morral:morral,mapa:mapa,montana:montana,brujula:brujula,EXP:EXP,
   bota:function(){return svg('-10 -72 110 84',A.bota,'bota')},lamp:function(){return svg('-22 -76 44 80',A.lamp,'lamp')},
   escena:function(ancha){var w=ancha?236:169;return svg((195-w-22)+' 226 '+(2*w+44)+' 490',A[ancha?'tiendaA':'tienda'].replace(/(id="|url\(#)/g,'$1e'+(++nEsc)+'_'),'escena','La vista desde adentro de la carpa: el camino que sube a la montaña','xMidYMax meet')}};
 })();

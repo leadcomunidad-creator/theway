@@ -134,7 +134,7 @@
     var semanaTipo = dias.map(function (d, k) {
       return '<li class="' + (k === 4 ? 'cita' : k === 0 ? 'ens' : '') + '"><span class="lc-ti">' + IC[d[3]] + '</span><div><small>' + d[0] + '</small><b>' + d[1] + '</b><p>' + d[2] + '</p></div></li>';
     }).join('');
-    var lateral = '<aside class="lc-side" aria-label="Entrar al curso"><small class="w">Habilidad · Relacionales · Parejas</small><b class="t">Uniendo Caminos</b><span class="lc-sub">Curso prematrimonial · 4 semanas</span><hr>' + bloqueRequisitos() + B.html + '<p class="lc-nota">' + B.nota + '</p><a class="btn sec lc-back" href="../inicio/#rutas">Ver otras rutas</a></aside>';
+    var lateral = '<aside class="lc-side" aria-label="Entrar al curso"><small class="w">Habilidad · Relacionales · Parejas</small><b class="t">Uniendo Caminos</b><span class="lc-sub">Curso prematrimonial · 4 semanas</span><hr>' + bloqueRequisitos() + B.html + '<p class="lc-nota">' + B.nota + '</p><a class="btn sec lc-back" href="../inicio/#rutas">Ver otros cursos</a></aside>';
     pintar('<div class="lc">' +
       '<header class="lc-hero"><div class="lc-top"><b>THE WAY</b><a href="../inicio/' + (st.acceso ? '#cursos' : '#rutas') + '">‹ Volver</a></div>' +
       '<div class="lc-hero-in"><div class="lc-art">' + (window.TW27 ? TW27.parche('preparados') : CAMINOS) + '</div>' +
@@ -142,7 +142,7 @@
       '<p class="lc-tag">De la boda al pacto</p>' +
       '<div class="lc-hcta">' + B.html + (st.u ? '' : '<p class="lc-nota">' + B.nota + '</p>') + '</div></div></div></header>' +
       '<div class="lc-g"><main class="lc-m">' +
-      '<div class="lc-f"><div><b>4</b><span>semanas</span></div><div><b>20</b><span>jornadas</span></div><div><b>4</b><span>citas de pareja</span></div></div>' +
+      '<div class="lc-f"><div><b>4</b><span>semanas</span></div><div><b>20</b><span>días</span></div><div><b>4</b><span>citas de pareja</span></div></div>' +
       '<div class="lc-intro"><p>Una boda se prepara durante meses. El matrimonio, casi nunca. Muchas parejas llegan al altar con todo listo para la fiesta y casi nada conversado sobre lo que empieza al día siguiente.</p>' +
       '<p><b>Uniendo Caminos</b> es un curso prematrimonial de cuatro semanas para conocerse de verdad, hablar lo que no han hablado y salir con acuerdos claros. Cada uno llega completo en Cristo; juntos aprenden a caminar como uno solo.</p><p class="lc-vers">«…se unirá a su mujer, y serán una sola carne».<span>Génesis 2:24</span></p></div>' +
       '<section class="lc-sec"><h2 class="lc-h">Cuatro semanas</h2><p class="lc-s">Cada semana termina con una cita y un acuerdo escrito. Al final, los acuerdos se vuelven su Pacto.</p><div class="lc-wks">' + semanas + '</div></section>' +
@@ -176,6 +176,7 @@
      y el paso al que llegó en cada día va en sus campos cifrados ('_paso:<n>'). */
   var BOOK = 'https://bookclublhscol.netlify.app/libros/asegure-el-exito-en-su-matrimonio-antes-de-casarse-json.html';
   var I2 = {
+    ay: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>',
     sol: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>',
     camino: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21c0-6 3-7 6-9M18 21c0-6-3-7-6-9M12 12V3"/></svg>',
     cita: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg>',
@@ -323,7 +324,7 @@
       (op.sinMenu ? '' : '<nav class="ub-tabs" aria-label="Secciones del curso">' + tabs.map(function (t) { return '<button data-ir="' + t[0] + '"' + (t[0] === act ? ' aria-current="page"' : '') + '>' + I2[t[2]] + t[1] + '</button>'; }).join('') + '</nav>') +
       (op.sinMenu || !st.persona ? '' : selector(act === 'inicio' && forma() === 'ebook')) +
       (op.sinMenu || !st.persona ? '' : '<div class="duo only-dd" title="' + (o ? 'Unidos' : 'Aún sin unir') + '"><span class="av yo">' + inicial(primerNombre(st.u)) + '</span><span class="lk"></span><span class="av el"' + (o ? '' : ' style="opacity:.35"') + '>' + (o ? inicial(o.nombre) : '?') + '</span><span class="nm only-d"><b>' + esc(primerNombre(st.u)) + (o ? ' y ' + esc(o.nombre) : '') + '</b>' + (o ? 'Unidos' : 'Falta tu pareja') + '</span></div>') +
-      (op.sinMenu ? '' : '<button class="ib" data-ir="mas" aria-label="Más: pareja, inventario y PIN">' + I2.aj + '</button>') + '</header>';
+      (op.sinMenu ? '' : '<button class="ib" data-ir="ayuda" aria-label="Ayuda y cómo funciona">' + I2.ay + '</button><button class="ib" data-ir="mas" aria-label="Más: pareja, inventario y PIN">' + I2.aj + '</button>') + '</header>';
   }
   /* la forma de vivir el curso: eBook (la principal) o App; se recuerda en este aparato y el avance es uno solo */
   function forma() { try { return localStorage.getItem('uc-forma') === 'app' ? 'app' : 'ebook'; } catch (e) { return 'ebook'; } }
@@ -627,7 +628,7 @@
     var DL = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
     var c = fin ? '<p>20 de 20 días</p><h2>Terminaron el camino</h2><button data-ir="pacto">Ver el Pacto</button>'
       : '<p>Día ' + n + ' de 20 · ' + DL[(n - 1) % 5] + '</p><h2>' + esc(titDia(n)) + '</h2>' + (ab ? '<button ' + ir(n) + '>' + (pasoVisto(n) ? 'Continuar donde quedé' : 'Empezar') + '</button>' : '<p class="av">Se abre ' + esc(fechaCorta(fechaDe(n))) + '.</p>');
-    return '<section class="bru27" aria-label="El módulo completo"><div class="dl">' + TW27.brujula({ semanas: SEMS.map(function (s) { return s.t; }), hechos: h, hoy: n, abierto: function (i) { return abierta(i) || esCita(i); }, dato: ir }) + '</div><div class="cd">' + c + '</div></section>';
+    return '<section class="bru27" aria-label="El curso completo"><div class="dl">' + TW27.brujula({ semanas: SEMS.map(function (s) { return s.t; }), hechos: h, hoy: n, abierto: function (i) { return abierta(i) || esCita(i); }, dato: ir }) + '</div><div class="cd">' + c + '</div></section>';
   }
   function pantallaCamino() {
     var o = otro(), hA = misHechos(), hB = o ? o.hechos : [], k = 0; ACU.forEach(function (a) { if (acuerdoEscrito(a.p)) k++; });
@@ -673,22 +674,34 @@
     pintar(shell('', '<div class="cam-h" style="margin-bottom:16px"><span class="eye">Más</span><h1>Su espacio</h1></div><div class="mas"><div>' + tarjetaPareja() + inv + '</div><div>' + imp + soy + libro + priv + '</div></div>'));
   }
 
+  /* 28-dic-2026 (Juan): cómo se usa y a quién preguntar, igual que en Metanoia */
+  function pantallaAyuda() {
+    st.vista = 'ayuda'; document.title = 'Ayuda · Uniendo Caminos';
+    pintar(shell('', '<div class="ayuda27"><h1>Ayuda</h1>' + TW27.pasos('Cada día se abre en su fecha, de lunes a viernes. El viernes es la cita de los dos.') +
+      '<h2 class="ay27-h">¿En qué te ayudamos?</h2>' + TW27.ayuda('preparados') +
+      '<h2 class="ay27-h">Los dos PIN</h2>' + dosPin() + '<button class="btn w" data-ir="inicio">Volver a mi día</button></div>'));
+  }
+  function dosPin() {
+    return '<div class="pines"><div><b>Tu PIN personal</b><span>Lo creas tú y solo tú lo sabes. Abre lo que escribes por tu lado.</span></div><div><b>El PIN de pareja</b><span>Lo comparten los dos. Abre los acuerdos y el Pacto, que escriben juntos. Uno lo crea y se lo dice al otro.</span></div></div>';
+  }
+
   function pantallaSinAcceso() {
     pintar(marco('<section class="tarjeta estrecha"><div class="pin-art">' + (window.TW27 ? TW27.parche('preparados') : CAMINOS) + '</div><h2>Tu cuenta todavía no tiene acceso</h2><p>Entraste como <strong>' + esc(st.u.correo || st.u.nombre) + '</strong>. Si ya hicieron la inscripción, escríbeles a tus líderes para que activen el curso para esta cuenta.</p><div class="fila"><a class="btn" href="../inscripcion/?curso=preparados">Inscribirnos</a><button class="btn sec" data-act="salir">Entrar con otra cuenta</button></div></section>', { sinMenu: true }));
     congelarDibujo();
   }
+  function ayudaPin() { return '<p style="text-align:center;margin-top:16px"><a class="btn-txt" target="_blank" rel="noopener" href="https://wa.me/573173708570?text=' + encodeURIComponent('Hola, estoy en Uniendo Caminos. Tengo una pregunta sobre mi PIN.') + '">¿Necesitas ayuda? Escríbenos por WhatsApp</a></p>'; }
   function pantallaCrear() {
     var L = lunes(), porDefecto = L[0] === hoyISO() ? 0 : 1;
     var opciones = L.map(function (l, i) { return '<option value="' + l + '"' + (i === porDefecto ? ' selected' : '') + '>' + fechaLarga(l) + (l < hoyISO() ? ' (ya empezó esta semana)' : '') + '</option>'; }).join('');
     pintar(marco('<section class="tarjeta estrecha"><div class="pin-art">' + (window.TW27 ? TW27.parche('preparados') : CAMINOS) + '</div><p class="bv-o">Antes del Día 1</p><h2>Bienvenidos a Uniendo Caminos</h2>' +
-      '<p>Antes de empezar, crea tu <strong>PIN personal</strong>. Con él se cifra todo lo que escribas: ni tu pareja, ni tus líderes, ni LHS pueden leerlo.</p>' +
+      '<p>En este curso se usan dos PIN. Hoy creas el primero. El de pareja viene después, cuando los dos hayan entrado.</p>' + dosPin() + '<h3 class="pin-h">Crea tu PIN personal</h3><p>Ni tu pareja, ni tus líderes, ni LHS pueden leer lo que escribas con él.</p>' +
       '<label class="campo-l">Tu PIN (mínimo 6 letras o números)<input type="password" id="pin1" autocomplete="new-password" inputmode="text" maxlength="40"></label>' +
       '<label class="campo-l">Escríbelo otra vez<input type="password" id="pin2" autocomplete="new-password" maxlength="40"></label>' +
       '<div class="alerta"><strong>Importante:</strong> si olvidas tu PIN, lo que escribiste no se puede recuperar. Nadie puede abrirlo, ni siquiera nosotros. Anótalo en un lugar seguro.</div>' +
       '<p class="campo-l" id="q-sx">¿Quién eres en la pareja?</p><div class="radios" role="radiogroup" aria-labelledby="q-sx">' + [['el', 'Él'], ['ella', 'Ella']].map(function (x) { return '<label class="r ancho"><input type="radio" name="sexo" value="' + x[0] + '"><span>' + x[1] + '</span></label>'; }).join('') + '</div>' +
       '<label class="campo-l">¿Qué lunes empiezan?<select id="inicio">' + opciones + '</select></label>' +
       '<p class="nota">Cada día del curso se abre en su fecha, de lunes a viernes. Pónganse de acuerdo para empezar el mismo lunes.</p>' +
-      '<p class="error" id="err"></p><button class="btn w" data-act="crear">Crear mi PIN y empezar</button></section>', { sinMenu: true }));
+      '<p class="error" id="err"></p><button class="btn w" data-act="crear">Crear mi PIN y empezar</button>' + ayudaPin() + '</section>', { sinMenu: true }));
     congelarDibujo();
   }
   function pantallaPin(msg) {
@@ -696,7 +709,7 @@
       '<label class="campo-l">PIN<input type="password" id="pin" autocomplete="current-password" maxlength="40"></label>' +
       '<p class="error" id="err">' + esc(msg || '') + '</p><button class="btn w" data-act="abrir">Abrir</button>' +
       '<details class="olvido"><summary>Olvidé mi PIN</summary><p>Lo que escribiste está cifrado con tu PIN y no se puede recuperar. Si no lo recuerdas, puedes empezar de nuevo: se borra lo que escribiste (lo de pareja no se borra).</p><button class="btn peligro" data-act="reiniciar">Borrar lo mío y empezar de nuevo</button></details>' +
-      '<p style="text-align:center"><button class="btn-txt" data-act="salir">Entrar con otra cuenta</button></p></section>', { sinMenu: true }));
+      ayudaPin() + '<p style="text-align:center"><button class="btn-txt" data-act="salir">Entrar con otra cuenta</button></p></section>', { sinMenu: true }));
     congelarDibujo();
     setTimeout(function () { var e = document.getElementById('pin'); if (e) e.focus(); }, 50);
   }
@@ -892,6 +905,7 @@
 
   async function ir(vista, n, paso) {
     if (vista === 'ebook') return abrirEbook(n, paso);
+    if (vista === 'ayuda') return pantallaAyuda();
     if (vista === 'lider') { document.title = 'Cuéntale a tu líder · Uniendo Caminos'; return pantallaLider(Number(n) || semDe(siguiente())); }
     try {
       var tt = { inicio: 'Hoy', camino: 'Sus caminos', pacto: 'El Pacto', mas: 'Más', cita: 'La cita', jornada: 'Día ' + n };

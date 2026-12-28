@@ -425,7 +425,7 @@ function enfoca(s){if(s&&s!==foco&&enHoja(s)){foco=s;pinta()}}
 function irDia(n){const s=(n-1)%5===0?$('s'+Math.ceil(n/5)):$('d'+n+'-0');ir(paginaDe(s));enfoca(s)}
 /* ── índice ── */
 (function(){let h='',w=0;const b=(ir,col,l,t,n)=>'<button '+(n?'data-g="'+n+'" data-dia="'+n+'"':'data-ir="'+ir+'"')+' style="--col:'+col+'"><i>'+l+'</i><span>'+t+'</span>'+(n?'<em data-n="'+n+'"></em>':'')+'</button>';
- h+='<div class="grupo">Antes de empezar</div>'+b('como',COL[3],'1','Cómo funciona')+'<button data-bita style="--col:'+COL[4]+'"><i><svg width="20" height="20"><use href="#o4"/></svg></i><span>Mi Bitácora: lo que ya escribí</span></button>';
+ h+='<div class="grupo">Antes de empezar</div>'+b('como',COL[3],'1','Cómo funciona')+'<button data-bita style="--col:'+COL[4]+'"><i><svg width="20" height="20"><use href="#o4"/></svg></i><span>Mi Bitácora: lo que ya escribí</span></button><button data-ayuda style="--col:'+COL[2]+'"><i>?</i><span>Ayuda</span></button>';
  for(w=1;w<=4;w++){h+='<div class="grupo">Semana '+w+' · '+window._sem[w].n+'</div>';if(w*5>E.abiertas){h+='<p class="cerr2">Se abre el '+E.fechas[w*5]+'.</p>';continue}
   for(let k=0;k<5;k++){const n=(w-1)*5+k+1;h+=b('',CDIA[k],LET[k],DIAS[n].t.replace(/</g,'&lt;'),n)}}
  if(E.abiertas>=20)h+='<div class="grupo">Al terminar</div>'+(b('mapa',COL[5],'1','Mi Mapa Personal de Renovación')+b('cierre',COL[3],'2','Has completado el curso')).replace(/data-ir/g,'data-n="20" data-ir');
@@ -436,7 +436,8 @@ $('b-cierra').onclick=cierra;
 $('b-indice').onclick=()=>{velo.classList.add('show');ind.classList.add('show');const a=ind.querySelector('.aca');if(a)a.scrollIntoView({block:'center'})};
 $('b-ajustes').onclick=()=>{const v=!aj.classList.contains('show');cierra();if(v){aj.classList.add('show');velo.classList.add('show')}};
 velo.onclick=cierra;
-D.addEventListener('click',ev=>{const b=ev.target.closest('[data-ir],[data-dia],[data-bita],[data-copia]');if(!b||b.disabled)return;
+D.addEventListener('click',ev=>{const b=ev.target.closest('[data-ir],[data-dia],[data-bita],[data-copia],[data-ayuda]');if(!b||b.disabled)return;
+ if(b.dataset.ayuda!=null){para();U.ayuda();return}
  if(b.dataset.bita!=null){if(on||cola.length)para();cierra();pintaBita();velo.classList.add('show');$('bita').classList.add('show');$('bita').scrollTop=0;return}
  if(b.dataset.copia!=null){const f=U.copia();b.textContent=f?'Copia guardada en tu dispositivo ✓':'No se pudo guardar la copia';return}
  const dn=+b.dataset.dia;if(dn&&!DS.includes(dn)||b.dataset.ir&&!$(b.dataset.ir)){para();if(dn>E.abiertas)return;otra(dn||+b.dataset.n,b.dataset.ir);return}

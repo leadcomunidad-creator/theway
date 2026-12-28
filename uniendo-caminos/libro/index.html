@@ -516,7 +516,7 @@ function enfoca(s){if(s&&s!==foco&&enHoja(s)){foco=s;pinta()}}
 function irDia(n){const s=(n-1)%5===0?$('s'+Math.ceil(n/5)):$('d'+n+'-0');ir(paginaDe(s));enfoca(s)}
 /* ── índice ── */
 (function(){let h='',w=0;const b=(ir,col,l,t,n)=>'<button '+(n?'data-g="'+n+'" data-dia="'+n+'"':'data-ir="'+ir+'"')+' style="--col:'+col+'"><i>'+l+'</i><span>'+t+'</span>'+(n?'<em data-n="'+n+'"></em>':'')+'</button>';
- h+='<div class="grupo">Antes de empezar</div>'+b('como',COL[3],'1','Cómo funciona')+b('inventario',COL[4],'2','Inventario inicial');
+ h+='<div class="grupo">Antes de empezar</div>'+b('como',COL[3],'1','Cómo funciona')+b('inventario',COL[4],'2','Inventario inicial')+(U?'<button data-app="ayuda" style="--col:'+COL[2]+'"><i>?</i><span>Ayuda</span></button>':'');
  for(w=1;w<=4;w++){h+='<div class="grupo">Semana '+w+' · '+$('s'+w).querySelector('h2').textContent+'</div>'+b('b'+w,COL[1],'','La Palabra de esta semana').replace('<i></i>','<i><svg width="20" height="20"><use href="#o1"/></svg></i>');
   for(let k=0;k<5;k++){const n=(w-1)*5+k+1;h+=b('',CDIA[k],LET[k],DIAS[n].t.replace(/</g,'&lt;'),n)}h+=b('e'+w,COL[0],'','Cuéntale a tu líder').replace('<i></i>','<i><svg width="20" height="20"><use href="#o0"/></svg></i>')}
  h+='<div class="grupo">Al terminar</div>'+b('nuestro-pacto',COL[5],'1','Nuestro Pacto')+b('inventario-final',COL[4],'2','Inventario final');
