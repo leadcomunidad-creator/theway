@@ -39,3 +39,11 @@ html body .velo .ficha:has(>.g27){max-width:none;width:100%;padding-left:0;paddi
 @media(min-width:900px){html body .velo:has(.g27){overflow-y:auto}}
 @media(min-width:900px){.g-enc:not(.m)>.g-tit,.g-enc:not(.m)>.g-tr{position:relative;z-index:1}.g-enc:not(.m)>.g-camp{margin-top:-20px}.g-enc:has(.g-tr)>.g-camp{margin-top:-72px}}
 .toast{max-width:min(92vw,560px)}
+/* El valle de noche (29-dic-2026) */
+.g-enc .g-camp{overflow:visible}.g-enc>.g-tit{position:relative;z-index:1;pointer-events:none}.g-tit .g-miga{pointer-events:auto}
+.g-miga{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-weight:600;font-size:16px}.g-miga button{font:600 16px Outfit;color:#F2EDE4;background:#2A3263;border:0;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer;white-space:nowrap}.g-miga span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.g-enc>.g-tit.g-conm{padding-top:10px}
+.g-tos{display:grid;gap:12px}.g-to{background:#1B2145;color:#F2EDE4;border-radius:20px;padding:16px 18px 16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0}.g-to>div{min-width:0}html body .g27 .g-to h3{font-size:21px;line-height:1.05;overflow-wrap:anywhere}.g-to p{font-size:15.5px;margin-top:6px;overflow-wrap:anywhere}.g27 .g-to .g-b{flex:none;padding:8px 18px}
+.g-ley3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:2px solid #D8CFBF;padding-top:22px;text-align:center;font-size:14.5px;line-height:1.2;font-weight:600}.g-ley3>div{display:flex;flex-direction:column;align-items:center;gap:8px}.g-ley3 svg{height:62px;width:auto;max-width:100%}.g-ley3 span{max-width:9em}
+@media(min-width:700px){.g-tos{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.g-to{padding:22px 22px 22px 26px}html body .g27 .g-to h3{font-size:26px}.g-to p{font-size:18px}.g-ley3{font-size:18px;padding-top:30px}.g-ley3 svg{height:88px}.g-miga,.g-miga button{font-size:18px}}
+@media(min-width:900px){.g-enc:not(.m)>.g-camp{margin-top:-6px}}
