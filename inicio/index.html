@@ -123,6 +123,9 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 @media(min-width:600px) and (orientation:portrait){.sec.tres h1{font-size:76px}.tres .cuerpo{justify-content:space-between;padding:20px 40px 26px;gap:12px}.tres .parche-f{gap:40px}.tres .parche-f .parche{width:auto;max-width:none;height:min(21vh,300px)}.tres .parche-f h2{font-size:min(3.5vh,46px)}.tres .parche-f small,.tres .parche-f span{font-size:20px}.tres .acc{gap:20px;margin-top:10px}.tres .fila.todo{min-height:74px}.tres .acc .oro{min-height:62px;font-size:23px;padding:0 32px}.tres .acc .sale{font-size:19px}}
 @media(orientation:landscape) and (min-width:700px) and (min-height:600px){.tres .cuerpo{grid-template-columns:repeat(3,1fr);padding:22px 40px 24px}.tres .parche-f{flex-direction:column;align-items:flex-start;gap:18px}.tres .parche-f .parche{width:auto;max-width:100%;height:min(33vh,320px)}.tres .parche-f h2{font-size:clamp(28px,2.7vw,38px);min-height:2em}.tres .parche-f small,.tres .parche-f span{font-size:18px}.tres .acc{gap:12px;margin-top:12px}.tres .acc .oro{min-height:54px;font-size:19px;padding:0 24px}.tres .acc .sale{font-size:16px}}
 @media(orientation:landscape) and (min-width:700px) and (max-height:520px){.lado .mod.on{min-height:64px;gap:10px;padding:0 10px}.lado .mod .pq{width:46px;height:46px}.lado .mod b{font-size:17px}.lado .mod small{font-size:13px}.lado .mods{padding:8px 20px 0}.lado .m-enc{padding:8px 20px 0}.lado .vistas{margin:6px 20px 8px}.lado .vistas button{font-size:13.5px;white-space:nowrap}}
+/* Mi montaña en pantalla acostada: a todo lo ancho, con el título sobre el cielo. En celular acostado, título y botones al lado */
+@media(orientation:landscape) and (min-width:700px){#v-mapa.una{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}.una .m-enc{grid-area:1/1;background:none;position:relative;z-index:1;justify-content:flex-start}.una #lienzo{grid-area:1/1/3/2;padding:0;z-index:0}.una .pie{grid-area:3/1}}
+@media(orientation:landscape) and (min-width:700px) and (max-height:520px){#v-mapa.una{grid-template:minmax(0,1fr) auto/minmax(0,1fr) minmax(330px,40%)}.una .m-enc{grid-area:1/2;background:var(--m);justify-content:center}.una #lienzo{grid-area:1/1/3/2}.una .pie{grid-area:2/2}}
 </style>
 </head>
 <body>
@@ -150,7 +153,7 @@ mide();['resize','pageshow','orientationchange'].forEach(function(e){addEventLis
     <header class="m-enc"><div><p id="mOjo"></p><h1 id="mTitulo"></h1></div><div class="ley" id="mLey"></div></header>
     <div id="lienzo"></div>
     <div class="mods" id="mMods"></div>
-    <div class="pie"><div class="vistas" id="mVistas" role="group" aria-label="Vista del mapa"><button type="button" id="bTodo">Todo el camino</button><button type="button" id="bRuta">Mi ruta</button><button type="button" id="bMonte">Mi montaña</button></div></div>
+    <div class="pie"><div class="vistas" id="mVistas" role="group" aria-label="Vista del mapa"><button type="button" id="bTodo">Todo el camino</button><button type="button" id="bMonte">Mi montaña</button><button type="button" id="bRuta">Mi ruta</button></div></div>
   </main>
 
   <nav class="barra" id="barra" aria-label="Navegación principal" hidden>
@@ -311,30 +314,30 @@ function pintar(){
 }
 var GUARDADO='tw_inicio_ultimo';
 function guardado(){try{if(!localStorage.getItem('tw_nick'))return null;var g=JSON.parse(localStorage.getItem(GUARDADO)||'null');return g&&g.yo&&g.yo.uid&&Array.isArray(g.mios)&&g.mios.every(function(c){return CURSOS[c.id]&&c.a&&c.a.hechos})?g:null}catch(e){return null}}
-/* Mi Mapa, tres niveles (29-dic-2026, Juan): «Todo el camino» (las nueve zonas) → «Mi ruta» (una zona con sus tres montañas) → «Mi montaña» (un curso, sus 20 días).
+/* Mi Mapa, tres niveles (29-dic-2026, Juan): «Todo el camino» (3 expediciones, 9 montañas) → «Mi montaña» (una montaña con sus 3 rutas) → «Mi ruta» (un curso, sus 20 días).
    Se entra tocando el mapa o con los botones de abajo. Los nombres de los cursos por venir son los de los letreros (inscripcion/index.html, AREAS). */
 var PRONTO={'21':[null,{n:'Fortalecer el matrimonio',l:'Durante'},{n:'Matrimonios en crisis',l:'Después'}]},ANTES={preparados:'Antes de casarse'};
-var VISTA='todo',CUAL='',ZONA='';/* CUAL: el curso que se mira; ZONA: la zona que se mira (expedición y montaña, '21') */
+var VISTA='todo',CUAL='',ZONA='';/* CUAL: el curso que se mira; ZONA: la montaña que se mira (expedición y montaña, '21') */
 function zonaDe(id){return CURSOS[id].mon.join('')}
 function pintarMapa(){
   var vivos=M.mios.filter(function(x){return!x.a.terminado}),lista=vivos.length?vivos:M.mios.slice(0,1),L=$('lienzo'),E=TW27.EXP;
-  var c=M.mios.filter(function(x){return x.id===CUAL})[0]||lista[0];if(VISTA==='monte'&&!c)VISTA='todo';if(VISTA==='ruta'&&!ZONA)ZONA=c?zonaDe(c.id):'02';
-  var hor=matchMedia('(orientation:landscape) and (min-width:700px)').matches,m=hor?'hor':innerWidth>=600?'tab':'cel',monte=VISTA==='monte';
-  $('v-mapa').classList.toggle('lado',monte);$('mVistas').hidden=!c&&VISTA==='todo';$('bMonte').hidden=!c;$('mMods').hidden=!monte;$('mLey').hidden=VISTA!=='todo';
+  var c=M.mios.filter(function(x){return x.id===CUAL})[0]||lista[0];if(VISTA==='ruta'&&!c)VISTA='todo';if(VISTA==='monte'&&!ZONA)ZONA=c?zonaDe(c.id):'02';
+  var hor=matchMedia('(orientation:landscape) and (min-width:700px)').matches,m=hor?'hor':innerWidth>=600?'tab':'cel',curso=VISTA==='ruta';
+  $('v-mapa').classList.toggle('lado',VISTA!=='todo');$('v-mapa').classList.toggle('una',VISTA==='monte');$('mVistas').hidden=!c&&VISTA==='todo';$('bRuta').hidden=!c;$('mMods').hidden=!curso;$('mLey').hidden=VISTA!=='todo';
   [['bTodo','todo'],['bRuta','ruta'],['bMonte','monte']].forEach(function(b){$(b[0]).setAttribute('aria-pressed',String(VISTA===b[1]))});
   function pestanas(X){return'<span class="montes'+(X.length>2||X.map(function(x){return x[1]}).join('').length>21?' tresm':'')+'">'+X.map(function(x){return'<button type="button" '+x[0]+' aria-pressed="'+x[2]+'">'+esc(x[1])+'</button>'}).join('')+'</span>'}
-  if(monte){var C=CURSOS[c.id],a=c.a,sem=Math.max(1,Math.min(4,Math.ceil(a.sigue/5)));
+  if(curso){var C=CURSOS[c.id],a=c.a,sem=Math.max(1,Math.min(4,Math.ceil(a.sigue/5)));
     $('mOjo').textContent=E[C.mon[0]][2][C.mon[1]];
     $('mTitulo').innerHTML=lista.length>1&&lista.indexOf(c)>=0?pestanas(lista.map(function(x){return['data-monte="'+x.id+'"',lista.length>2?CURSOS[x.id].corto:CURSOS[x.id].n,x===c]})):esc(C.n);
     L.innerHTML=TW27.montana({hoy:a.sigue,fin:a.terminado});
     $('mMods').innerHTML='<a class="mod on" href="'+esc(rutaHoy(c))+'">'+TW27.parche(c.id,a.hechos,a.terminado?0:a.sigue,'pq')+'<span><b>'+C.n+'</b><small>'+(a.terminado?'Terminado':'Semana '+sem+' de 4 · Día '+a.sigue+' de 20')+'</small></span><em>'+(a.terminado?'Repasar':'Seguir')+'</em></a>'}
-  else if(VISTA==='ruta'){var e=+ZONA[0],i=+ZONA[1],mias=lista.filter(function(x){return zonaDe(x.id)===ZONA}).length,CS=[0,1,2].map(function(n){var id=Object.keys(CURSOS).filter(function(k){return zonaDe(k)===ZONA&&CURSOS[k].mod===n+1})[0],p=(PRONTO[ZONA]||[])[n];
+  else if(VISTA==='monte'){var e=+ZONA[0],i=+ZONA[1],mias=lista.filter(function(x){return zonaDe(x.id)===ZONA}).length,CS=[0,1,2].map(function(n){var id=Object.keys(CURSOS).filter(function(k){return zonaDe(k)===ZONA&&CURSOS[k].mod===n+1})[0],p=(PRONTO[ZONA]||[])[n];
       if(!id)return{n:p&&p.n,l:p&&p.l,estado:'pronto'};var x=M.mios.filter(function(q){return q.id===id})[0];
-      return{id:id,n:CURSOS[id].n,l:ANTES[id],estado:x?x.a.terminado?'fin':'aqui':'ver',dia:x&&x.a.sigue,h:'../inscripcion/?curso='+id}});
+      return{id:id,n:CURSOS[id].n,l:ANTES[id]||p&&p.l,estado:x?x.a.terminado?'fin':'aqui':'ver',dia:x&&x.a.sigue,h:'../inscripcion/?curso='+id}});
     if(e===0)CS.forEach(function(q,n){var a=CS[n-1];if(q.estado==='ver'&&a&&a.id&&a.estado!=='fin')q.estado='luego'});/* Mentalidad va en orden */
-    $('mOjo').textContent=E[e][0];
+    $('mOjo').textContent=E[e][0]+(e===0?' · Tres rutas, en orden':' · Tres rutas, escoges la tuya');
     $('mTitulo').innerHTML=mias&&lista.length>1?pestanas(lista.map(function(x){var z=zonaDe(x.id);return['data-zona="'+z+'"',E[+z[0]][2][+z[1]],z===ZONA]})):E[e][2][i];
-    L.innerHTML=TW27.ruta(m,e,i,CS,e===0)}
+    L.innerHTML=TW27.rutas(CS,e===0,E[e][2][i],E[e][1])}
   else{$('mOjo').textContent=c?'Estás en '+lista.map(function(x){var K=CURSOS[x.id];return E[K.mon[0]][2][K.mon[1]]}).join(', ').replace(/, ([^,]*)$/,' y $1'):'Nueve montañas';$('mTitulo').textContent='Tu camino';
     L.innerHTML=TW27.mapa(m,c?lista.map(function(x){return CURSOS[x.id].mon}):null,lista.map(function(x){return{id:x.id,n:CURSOS[x.id].n}}));
     $('mLey').innerHTML=E.map(function(e){return'<span><i style="background:'+e[1]+'"></i>'+e[0]+'</span>'}).join('')}
@@ -342,11 +345,11 @@ function pintarMapa(){
 function verMapa(si){$('v-mapa').classList.toggle('on',si);$('v-mapa').setAttribute('aria-hidden',String(!si))}
 function irA(v,zona,curso){VISTA=v;if(zona!==undefined)ZONA=zona;if(curso)CUAL=curso;if(curso)ZONA=zonaDe(curso);pintarMapa()}
 $('bTodo').addEventListener('click',function(){irA('todo')});
-$('bRuta').addEventListener('click',function(){irA('ruta',VISTA==='monte'?ZONA:'')});
-$('bMonte').addEventListener('click',function(){var d=M.mios.filter(function(x){return zonaDe(x.id)===ZONA})[0];irA('monte',undefined,VISTA==='ruta'&&d?d.id:'')});
+$('bMonte').addEventListener('click',function(){irA('monte',VISTA==='ruta'?ZONA:'')});
+$('bRuta').addEventListener('click',function(){var d=M.mios.filter(function(x){return zonaDe(x.id)===ZONA})[0];irA('ruta',undefined,VISTA==='monte'&&d?d.id:'')});
 $('v-mapa').addEventListener('click',function(ev){tocar(ev)});$('lienzo').addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' ')tocar(ev)});
 function tocar(ev){var b=ev.target.closest&&ev.target.closest('[data-area],[data-ver],[data-monte],[data-zona]');if(!b)return;ev.preventDefault();
-  var q=function(k){return b.getAttribute('data-'+k)};if(q('area')||q('zona'))irA('ruta',q('area')||q('zona'));else irA('monte',undefined,q('ver')||q('monte'))}
+  var q=function(k){return b.getAttribute('data-'+k)};if(q('area')||q('zona'))irA('monte',q('area')||q('zona'));else irA('ruta',undefined,q('ver')||q('monte'))}
 addEventListener('resize',function(){if(M&&$('v-mapa').classList.contains('on'))pintarMapa()});
 [].forEach.call(document.querySelectorAll('[data-ic]'),function(e){e.insertAdjacentHTML('afterbegin',TW27.ic(e.getAttribute('data-ic')))});
 $('pisoA').innerHTML=TW27.bota();$('pisoB').innerHTML=TW27.lamp();
