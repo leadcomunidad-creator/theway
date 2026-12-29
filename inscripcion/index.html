@@ -238,7 +238,7 @@ function listaDeCursos(){
       var W=document.documentElement.clientWidth,Z=$('twBarra'),H=innerHeight-(Z?Z.offsetHeight:0),k=/* el paisaje termina donde empieza la barra (29-dic-2026) */v+W+'x'+H,q;if(k===ult)return;
       if(AREAS[v]&&cursos(v).length>3){var h=W>=900&&W>H,w=h?Math.round(W*.42):W,a=h?H:Math.round(Math.min(W*.62,430));
         S.className='lista27'+(h?' ancha':'');S.innerHTML='<div class="cab27">'+TW27S.cabeza(w,a,(q=deArea(v),tabla(q.L[0].col===CORAL[0]?CORAL:q.L[0].col===TURQ[0]?TURQ:LILA,{linea:'Cursos',titulo:AREAS[v].t.join(' '),nota:'',sello:AREAS[v].s})))+'<a class="vol27" href="#'+ramaDe(v)+'">‹ Volver</a></div><div class="cur27s"><h1 class="oculto">'+esc(AREAS[v].t.join(' '))+'</h1>'+lista(v)+'<p class="ay27p">¿No sabes cuál escoger? <a href="'+esc(wa)+'" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p></div>'}
-      else{q=tres(v);S.className='';S.innerHTML='<h1 class="oculto">'+q.t.join(' ')+'</h1>'+TW27S.senal(W,Math.max(H,W>H?540:560),q)}
+      else{q=tres(v);q.e=AREAS[v]?[3,Object.keys(RAMAS).indexOf(ramaDe(v)),RAMAS[ramaDe(v)].indexOf(v)]:RAMAS[v]?[2,Object.keys(RAMAS).indexOf(v),0]:null;/* el paisaje avanza con la persona */S.className='';S.innerHTML='<h1 class="oculto">'+q.t.join(' ')+'</h1>'+TW27S.senal(W,Math.max(H,W>H?540:560),q)}
       if(ult.replace(/\d+x\d+$/,'')!==v||!ult)window.scrollTo(0,0);ult=k}
     ver();addEventListener('hashchange',ver);addEventListener('resize',ver);
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){ult='';ver()});
