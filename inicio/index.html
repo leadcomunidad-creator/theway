@@ -329,7 +329,8 @@ function pintarMapa(){
   if(curso){var C=CURSOS[c.id],a=c.a,sem=Math.max(1,Math.min(4,Math.ceil(a.sigue/5)));
     $('mOjo').textContent=E[C.mon[0]][2][C.mon[1]];
     $('mTitulo').innerHTML=lista.length>1&&lista.indexOf(c)>=0?pestanas(lista.map(function(x){return['data-monte="'+x.id+'"',lista.length>2?CURSOS[x.id].corto:CURSOS[x.id].n,x===c]})):esc(C.n);
-    L.innerHTML=TW27.montana({hoy:a.sigue,fin:a.terminado});
+    var sg=Object.keys(CURSOS).filter(function(k){return zonaDe(k)===zonaDe(c.id)&&CURSOS[k].mod===C.mod+1})[0];
+    L.innerHTML=TW27.ruta({hoy:a.sigue,fin:a.terminado,tramo:C.mon[0]===0?C.mod:0,sigue:sg&&CURSOS[sg].n});/* solo Mentalidad va por tramos */
     $('mMods').innerHTML='<a class="mod on" href="'+esc(rutaHoy(c))+'">'+TW27.parche(c.id,a.hechos,a.terminado?0:a.sigue,'pq')+'<span><b>'+C.n+'</b><small>'+(a.terminado?'Terminado':'Semana '+sem+' de 4 · Día '+a.sigue+' de 20')+'</small></span><em>'+(a.terminado?'Repasar':'Seguir')+'</em></a>'}
   else if(VISTA==='monte'){var e=+ZONA[0],i=+ZONA[1],mias=lista.filter(function(x){return zonaDe(x.id)===ZONA}).length,CS=[0,1,2].map(function(n){var id=Object.keys(CURSOS).filter(function(k){return zonaDe(k)===ZONA&&CURSOS[k].mod===n+1})[0],p=(PRONTO[ZONA]||[])[n];
       if(!id)return{n:p&&p.n,l:p&&p.l,estado:'pronto'};var x=M.mios.filter(function(q){return q.id===id})[0];
