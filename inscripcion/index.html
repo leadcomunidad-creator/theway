@@ -26,7 +26,7 @@
    Menos de 900 px: una columna con la imagen arriba. Sirve para cualquier curso del catálogo (?curso=ID). */
 :root{--night:#080C12;--text:#EAE8E0;--soft:#B9C3C9;--muted:#8FA1AC;--gold:#C8A84B;--gold-l:#DEC06A;--green:#6DC48A;--ice:#A8C4D4;--ink:#100A00;--danger:#E58E8E;--line:rgba(255,255,255,.14);--field:#0E1620}
 *{box-sizing:border-box;scrollbar-width:none}*::-webkit-scrollbar{width:0;height:0}[hidden]{display:none!important}
-body{margin:0;background:var(--night);color:var(--text);font:16px/1.5 'DM Sans',system-ui,sans-serif;min-height:100vh}
+body.senal27{background:#E6B24C}.senal27 .marco{display:none}body{margin:0;background:#F2EDE4;color:var(--text);font:16px/1.5 'DM Sans',system-ui,sans-serif;min-height:100vh}
 a{color:var(--gold-l)}button,input,select{font:inherit}
 :focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
 .marco{display:flex;flex-direction:column;min-height:100vh}
@@ -107,6 +107,7 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--text);box-shadow:0 0 0 100p
 </style>
 <style data-sin-imprimir>@media print{html body{display:none!important}}</style></head>
 <body>
+<script>/* Sin curso escogido, esta página es la señal del camino: la inscripción no se asoma mientras carga (29-dic-2026, Juan) */if(!(new URLSearchParams(location.search).get('curso')||'').replace(/[^a-z0-9-]/gi,''))document.body.classList.add('senal27')</script>
 <div id="senal" hidden></div>
 <div class="marco">
   <aside class="lado" aria-label="THE WAY">
@@ -120,7 +121,7 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--text);box-shadow:0 0 0 100p
   </div>
 </div>
 <style>#campoPareja label{margin-top:14px}#campoPareja label:first-child{margin-top:0}.escoger{max-height:250px;overflow:auto;margin-top:8px;border:1px solid var(--line);border-radius:14px}.escoger button{display:block;width:100%;text-align:left;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);font:inherit;cursor:pointer}.escoger button[aria-pressed=true]{background:rgba(200,168,75,.16);color:var(--gold-l);font-weight:700}[hidden]{display:none!important}.modos{border:0;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.modos legend{font:700 11px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-bottom:8px}.modos label{display:flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;cursor:pointer;margin:0}.modos label:has(:checked){border-color:#C8A84B;background:rgba(200,168,75,.12)}.modos input{width:20px;height:20px;flex:none;accent-color:#C8A84B}.modos b{display:block;font-size:15px;color:#EAE8E0}.modos small{display:block;font-size:13px;color:#DEC06A}.perks.ancho{display:none}@media(min-width:900px){.perks.ancho{display:grid}.perks.angosto{display:none}}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Outfit:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="../diseno/inscripcion.css">
-<script src="../diseno/arte.js"></script><script src="../diseno/2027.js"></script><script src="../diseno/senal.js"></script>
+<script src="../diseno/arte.js"></script><script src="../diseno/2027.js"></script><script src="../diseno/senal.js"></script><script src="../assets/nav/barra.js" data-donde="senal"></script>
 <script>(function(){var A=TW27A,c=/[?&]curso=preparados/i.test(location.search)?'preparados':'metanoia',MO=A.mochila+'<circle cx="0" cy="257" r="77" fill="#1B2145"/>'+TW27.parche(c,{},0,'px').replace('<svg','<svg x="-75.5" y="181.5" width="151" height="155.4"'),g=function(t,h){return'<g transform="'+t+'">'+h+'</g>'};document.getElementById("arte27").innerHTML='<svg class="an" viewBox="0 0 390 246"><rect x="-900" y="196" width="2200" height="80" fill="#D9603C"/>'+g("translate(288 12) scale(.49)",MO)+g("translate(26 226) scale(.74)",A.bota)+g("translate(136 226) scale(.86)",A.lamp)+'</svg><svg class="al" viewBox="0 0 560 560" preserveAspectRatio="xMidYMax meet"><rect x="-900" y="470" width="2400" height="300" fill="#D9603C"/>'+g("translate(300 14)",MO.replace(/(id="|url\(#)/g,"$1g_"))+g("translate(14 520) scale(1.250)",A.bota)+g("translate(520 520) scale(1.300)",A.lamp)+'</svg>'})()</script>
 <script src="../compartido/sesion.js"></script>
 <script>
@@ -160,54 +161,89 @@ function ficha(sinPrecio){var x=CURSOS_TXT[CURSO]||CURSOS_TXT.general;
   var L=ofertas(catalogo),o=elegida();
   return'<div class="ficha"><div><b>'+esc(catalogo.nombre)+'</b><small>'+esc(x.sub)+'</small></div>'+(sinPrecio?'':'<p class="precio" id="precioFicha">'+(L.length>1&&!MODO?esc(pesos(L[0].precio))+'<br><small>solo tú</small><br>'+esc(pesos(L[1].precio))+'<br><small>en pareja</small>':esc(pesos(o.precio))+(o.k==='pareja'&&o.precio>0?'<br><small>por los dos</small>':''))+'</p>')+'</div>'}
 function cabecera(a,b,lema){return'<h1>'+a+' <em>'+b+'</em></h1>'+(lema?'<p class="lema">'+lema+'</p>':'')}
-function fallo(t){pintar('<h1>Algo no <em>salió bien.</em></h1><p class="lema">'+esc(t||'Revisa tu conexión e inténtalo de nuevo.')+'</p><button class="btn" type="button" onclick="location.reload()">Intentar de nuevo</button>')}
+function fallo(t){document.body.classList.remove('senal27');$('senal').hidden=true;pintar('<h1>Algo no <em>salió bien.</em></h1><p class="lema">'+esc(t||'Revisa tu conexión e inténtalo de nuevo.')+'</p><button class="btn" type="button" onclick="location.reload()">Intentar de nuevo</button>')}
 
 /* ---- «Empezar hoy»: la señal del camino (28-dic-2026) ----
    Tres líneas y hasta tres cursos a la vez, uno de cada una, con los nombres del documento maestro: Mentalidad (en orden, salvo lo que Juan abra), Capacidad (se escoge por cuál empezar) y Habilidad (a la carta).
    Un curso nuevo del catálogo que no esté en LINEAS sale en Habilidad, bajo «Otros cursos» (o bajo su campo «tema»). Solo lee. */
-var LINEAS={'jesus-es':'discipulado',metanoia:'discipulado'},PAGINA={metanoia:'../metanoia/',preparados:'../uniendo-caminos/'};
-var TEMAS=[['Parejas',[{id:'preparados',n:'Uniendo Caminos',s:'Antes de casarse · para los dos'},{n:'Fortalecer el matrimonio'},{n:'Matrimonios en crisis'}]],['Personales',[]],['Vocacionales',[]]];
+var PAGINA={metanoia:'../metanoia/',preparados:'../uniendo-caminos/'};
+/* Las tres líneas abren igual (29-dic-2026, Juan): línea → sus tres áreas → los cursos de cada área, con los nombres del documento maestro.
+   Un área se abre cuando tiene por lo menos un curso publicado. En Mentalidad y Capacidad los cursos van en orden; Habilidad es a la carta.
+   Un curso nuevo del catálogo entra solo: si su id no está aquí, con los campos «area» (la clave del área) y «orden» (1, 2 o 3). */
+var AREAS={
+  identidad:{t:['¿Quién','soy?'],s:'casa',C:[{id:'de-regreso-a-casa',n:'De Regreso a Casa',s:'Identidad de hijo',d:'casa'},{id:'sit-walk-stand',n:'Sit Walk Stand',s:'Identidad en Jesús',d:'bota'},{id:'como-en-el-cielo',n:'Como en el Cielo',s:'Identidad de Reino',d:'cielo'}]},
+  sanidad:{t:['¿Desde dónde','vivo?'],s:'brote',C:[{id:'reset-0',n:'¿Cómo está tu Alma?',s:'Reset 0'},{id:'reset-1',n:'Reset 1',s:'Diagnóstico y primeros pasos'},{id:'reset-2',n:'Reset 2',s:'Reconstrucción y vida libre'}]},
+  renovacion:{t:['¿Cómo','interpreto?'],s:'camino',C:[{},{id:'metanoia',n:'Metanoia',s:'Vivir en la Verdad',d:'parche:metanoia'},{}]},
+  espiritual:{t:['Inteligencia','espiritual.'],s:'fuego',C:[{},{},{}]},emocional:{t:['Inteligencia','emocional.'],s:'corazon',C:[{},{},{}]},fisica:{t:['Inteligencia','física.'],s:'bota',C:[{},{},{}]},
+  personales:{t:['Habilidades','personales.'],s:'reloj',C:[{},{},{}]},
+  relacionales:{t:['Habilidades','relacionales.'],s:'dialogo',C:[{id:'preparados',n:'Uniendo Caminos',l:'Antes de casarse',s:'Precio por pareja',d:'parche:preparados'},{n:'Fortalecer el matrimonio',l:'Durante',s:'Para los dos',d:'anillos'},{n:'Matrimonios en crisis',l:'Después',s:'Para los dos',d:'curita'}]},
+  vocacionales:{t:['Habilidades','vocacionales.'],s:'cima',C:[{},{},{}]}};
+var RAMAS={mentalidad:['identidad','sanidad','renovacion'],inteligencias:['espiritual','emocional','fisica'],habilidades:['personales','relacionales','vocacionales']};
+function ramaDe(a){return Object.keys(RAMAS).filter(function(k){return RAMAS[k].indexOf(a)>=0})[0]||''}
 var LILA=['#97A4E6','#7F8CD4','#B4BEF0'],TURQ=['#6CC0C4','#4FA5A9','#93D3D6'],CORAL=['#FF7F57','#E0663F','#FF9C7C'];
 function tabla(c,x){x.col=c[0];x.osc=c[1];x.cla=c[2];return x}
 /* el catálogo todavía dice «Protocolo Metanoia»: el curso se llama «Metanoia» (Juan, 28-dic-2026) */
 function nom(c){return c&&c.nombre==='Protocolo Metanoia'?Object.assign({},c,{nombre:'Metanoia'}):c}
+/* Los letreros se dibujan de una vez; los precios y los cursos de la persona llegan después, sin cambiar de página (29-dic-2026, Juan) */
 function listaDeCursos(){
-  return Promise.all([db.collection('catalogo').get(),yo?leer(db.collection('derechos').doc(yo.uid)).catch(function(){return null}):null]).then(function(r){
-    var cat={},apps=(r[1]&&r[1].apps)||{};r[0].forEach(function(d){cat[d.id]=nom(d.data())});
+    var cat={},apps={},listo=false;
     var mio=function(id){return!!(apps[id]&&apps[id].activo===true)},abierto=function(id){return!!(cat[id]&&cat[id].abierto)};
     var valor=function(id){return textoOfertas(cat[id]).replace(/ COP/g,'')},pagina=function(id){return PAGINA[id]?PAGINA[id]+(mio(id)?'':'?conocer'):'?curso='+encodeURIComponent(id)};
     var wa='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, quiero hacer un curso de THE WAY y no sé cuál escoger.');
-    function discipulado(){var m=Object.keys(LINEAS).filter(function(id){return LINEAS[id]==='discipulado'}),s=m.filter(mio)[0];
-      if(s)return{boton:'Entrar a mi curso',h:pagina(s)};
-      if(abierto('jesus-es'))return{boton:'Empieza aquí'+(cat['jesus-es'].precio>0?'':' · gratis'),h:pagina('jesus-es')};
-      if(abierto('metanoia'))return{boton:'Metanoia · '+valor('metanoia'),h:pagina('metanoia')};
-      return{boton:'Muy pronto',h:''}}
-    function tres(v){var volver=yo?['Inicio','../inicio/']:['THE WAY','../'];
+    var fin={};function terminados(){try{var z=JSON.parse(localStorage.getItem('tw_inicio_ultimo'));if(yo&&z.yo.uid===yo.uid)z.mios.forEach(function(c){if(c.a&&c.a.terminado)fin[c.id]=1})}catch(e){}}
+    /* los cursos de un área: los del maestro más los que el catálogo ponga en ella */
+    function cursos(a){var L=AREAS[a].C.map(function(x){return Object.assign({},x)});
+      Object.keys(cat).forEach(function(id){var c=cat[id];if(c.area!==a||!(abierto(id)||mio(id)))return;var x=L.filter(function(y){return y.id===id})[0];
+        if(x){x.n=c.nombre||x.n;return}x={id:id,n:c.nombre,s:c.frase||'',d:''};var k=(c.orden|0)-1;if(L[k]&&!(L[k].id&&(abierto(L[k].id)||mio(L[k].id))))L[k]=x;else L.push(x)});
+      return L}
+    function publicado(x){return!!x.id&&(abierto(x.id)||mio(x.id))}
+    function hay(a){return cursos(a).some(publicado)}
+    /* qué dice y a dónde lleva el botón de un curso */
+    function estado(L,i,orden){var x=L[i];
+      if(!publicado(x))return{boton:'Muy pronto'};
+      if(mio(x.id))return{boton:fin[x.id]?'Terminado':'Entrar a mi curso',h:pagina(x.id)};
+      if(orden)for(var k=i-1;k>=0;k--)if(publicado(L[k])&&!(mio(L[k].id)&&fin[L[k].id]))return{boton:'Después del curso '+(k+1)};
+      return{boton:'Conocer · '+(cat[x.id].precio>0?valor(x.id).replace(' por pareja',''):'gratis'),h:pagina(x.id),oro:1}}
+    function deArea(a){var A=AREAS[a],m=ramaDe(a),col={mentalidad:LILA,inteligencias:TURQ,habilidades:CORAL}[m],L=cursos(a);
+      return{t:A.t,volver:['Volver','#'+m],ayuda:wa,L:L.map(function(x,i){var e=estado(L,i,m!=='habilidades');
+        return tabla(col,{linea:x.l||'Curso '+(i+1),titulo:x.n||'Por revelar',nota:x.n?x.s||'':'',boton:e.boton,h:e.h,oro:e.oro,sello:x.d||A.s,izq:i%2})})}}
+    function area(col,a,x,izq){var si=hay(a);x.boton=si?'Ver los cursos':'Muy pronto';if(si)x.h='#'+a;x.sello=AREAS[a].s;x.izq=izq;return tabla(col,x)}
+    /* ¿Ya tiene un curso? Antes de que lleguen los datos se usa lo último que guardó Inicio */
+    function conCurso(){if(listo)return['metanoia','preparados'].concat(Object.keys(cat)).some(mio);try{return JSON.parse(localStorage.getItem('tw_inicio_ultimo')).mios.length>0}catch(e){return false}}
+    function tres(v){var volver=yo||!listo?null:['THE WAY','../'];/* con sesión, a Inicio se va por la barra (29-dic-2026, Juan) */
       if(v==='inteligencias')return{t:['¿Cuál va','primero?'],volver:['Volver','#'],ayuda:wa,L:[
-        tabla(TURQ,{linea:'Inteligencia',titulo:'Espiritual',nota:'Tres cursos, en orden',boton:'Muy pronto',sello:'fuego'}),
-        tabla(TURQ,{linea:'Inteligencia',titulo:'Emocional',nota:'Tres cursos, en orden',boton:'Muy pronto',sello:'corazon',izq:1}),
-        tabla(TURQ,{linea:'Inteligencia',titulo:'Física',nota:'Tres cursos, en orden',boton:'Muy pronto',sello:'bota'})]};
-      var d=discipulado();
-      return{t:['¿Por dónde','empiezas?'],volver:volver,ayuda:wa,L:[
-        tabla(LILA,{linea:'Mentalidad',titulo:'Este es el camino',nota:'Identidad, sanidad y renovación',boton:d.boton,h:d.h,oro:1,sello:'camino'}),
+        area(TURQ,'espiritual',{linea:'Inteligencia',titulo:'Espiritual',nota:'Tres cursos, en orden'}),
+        area(TURQ,'emocional',{linea:'Inteligencia',titulo:'Emocional',nota:'Tres cursos, en orden'},1),
+        area(TURQ,'fisica',{linea:'Inteligencia',titulo:'Física',nota:'Tres cursos, en orden'})]};
+      if(v==='mentalidad')return{t:['Este es','el camino.'],volver:['Volver','#'],ayuda:wa,L:[
+        area(LILA,'identidad',{linea:'Montaña 1',titulo:'Identidad',nota:'¿Quién soy?'}),
+        area(LILA,'sanidad',{linea:'Montaña 2',titulo:'Sanidad',nota:'¿Desde dónde vivo?'},1),
+        area(LILA,'renovacion',{linea:'Montaña 3',titulo:'Renovación',nota:'¿Cómo interpreto?'})]};
+      if(v==='habilidades')return{t:['Un tema','puntual.'],volver:['Volver','#'],ayuda:wa,L:[
+        area(CORAL,'personales',{linea:'Habilidades',titulo:'Personales',nota:'Organización, tiempo y enfoque'}),
+        area(CORAL,'relacionales',{linea:'Habilidades',titulo:'Relacionales',nota:'Pareja, comunicación, conflicto'},1),
+        area(CORAL,'vocacionales',{linea:'Habilidades',titulo:'Vocacionales',nota:'Liderazgo, planeación y equipos'})]};
+      if(AREAS[v])return deArea(v);
+      return{t:conCurso()?['¿Qué curso','sigue?']:['¿Por dónde','empiezas?'],volver:volver,ayuda:wa,L:[
+        tabla(LILA,{linea:'Mentalidad',titulo:'Este es el camino',nota:'Identidad, sanidad y renovación',boton:'Ver las tres',h:'#mentalidad',sello:'camino'}),
         tabla(TURQ,{linea:'Capacidad',titulo:'Crecer en un área',nota:'Espiritual, emocional o física',boton:'Ver las tres',h:'#inteligencias',sello:'brujula',izq:1}),
-        tabla(CORAL,{linea:'Habilidad',titulo:'Un tema puntual',nota:'Pareja, liderazgo, trabajo',boton:'Ver los cursos',h:'#habilidades',sello:'navaja'})]}}
-    function habilidades(){
-      var T=TEMAS.map(function(t){return[t[0],t[1].slice()]}),ya={preparados:1};
-      Object.keys(cat).forEach(function(id){if(ya[id]||LINEAS[id]||!(abierto(id)||mio(id)))return;var n=cat[id].tema||'Otros cursos',g=T.filter(function(t){return t[0]===n})[0];if(!g){g=[n,[]];T.push(g)}g[1].unshift({id:id,n:cat[id].nombre,s:''})});
-      return T.map(function(t){var A=t[1].filter(function(x){return x.id&&(abierto(x.id)||mio(x.id))}),P=t[1].filter(function(x){return A.indexOf(x)<0});
-        return'<section><h2>'+esc(t[0])+'</h2>'+A.map(function(x){return'<a class="cur27" href="'+esc(pagina(x.id))+'">'+(x.id==='preparados'?TW27.parche('preparados',{},0):'')+'<span><b>'+esc(x.n)+'</b>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+(mio(x.id)?'':'<small>'+esc(valor(x.id))+'</small>')+'<em>'+(mio(x.id)?'Entrar':'Conocer')+' →</em></span></a>'}).join('')+
-          (t[1].length?P.map(function(x){return'<p class="pr27"><span>'+esc(x.n)+'</span><i>Muy pronto</i></p>'}).join(''):'<p class="pr27"><span>Los cursos de esta área</span><i>Muy pronto</i></p>')+'</section>'}).join('')}
+        tabla(CORAL,{linea:'Habilidad',titulo:'Un tema puntual',nota:'Pareja, liderazgo, trabajo',boton:'Ver las tres',h:'#habilidades',sello:'navaja'})]}}
+    /* con más de tres cursos, un área se muestra como lista */
+    function lista(a){return'<section>'+cursos(a).map(function(x){return publicado(x)?'<a class="cur27" href="'+esc(pagina(x.id))+'">'+(PAGINA[x.id]?TW27.parche(x.id,{},0):'')+'<span><b>'+esc(x.n)+'</b>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+(mio(x.id)?'':'<small>'+esc(valor(x.id))+'</small>')+'<em>'+(mio(x.id)?'Entrar':'Conocer')+' →</em></span></a>':'<p class="pr27"><span>'+esc(x.n||'Por revelar')+'</span><i>Muy pronto</i></p>'}).join('')+'</section>'}
     var ult='';
-    function ver(){var v=location.hash.slice(1),S=$('senal');if(v!=='habilidades'&&v!=='inteligencias')v='';
-      document.body.classList.add('senal27');S.hidden=false;
-      var W=document.documentElement.clientWidth,H=innerHeight,k=v+W+'x'+H,q;if(k===ult)return;
-      if(v==='habilidades'){var h=W>=900&&W>H,w=h?Math.round(W*.42):W,a=h?H:Math.round(Math.min(W*.62,430));
-        S.className='lista27'+(h?' ancha':'');S.innerHTML='<div class="cab27">'+TW27S.cabeza(w,a,tabla(CORAL,{linea:'Habilidad',titulo:'Un tema puntual',nota:'Escoge el que necesitas hoy',sello:'navaja'}))+'<a class="vol27" href="#">‹ Volver</a></div><div class="cur27s"><h1 class="oculto">Habilidad</h1>'+habilidades()+'<p class="ay27p">¿No sabes cuál escoger? <a href="'+esc(wa)+'" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p></div>'}
-      else{q=tres(v);S.className='';S.innerHTML='<h1 class="oculto">'+q.t.join(' ')+'</h1>'+TW27S.senal(W,Math.max(H,W>H?540:560),q)}
+    function ver(){var v=location.hash.slice(1),S=$('senal');if(!RAMAS[v]&&!AREAS[v])v='';
+      document.body.classList.add('senal27');
+      if(!listo&&v)return;/* esta pantalla necesita los precios: espera a que lleguen */
+      S.hidden=false;
+      var W=document.documentElement.clientWidth,Z=$('twBarra'),H=innerHeight-(Z?Z.offsetHeight:0),k=/* el paisaje termina donde empieza la barra (29-dic-2026) */v+W+'x'+H,q;if(k===ult)return;
+      if(AREAS[v]&&cursos(v).length>3){var h=W>=900&&W>H,w=h?Math.round(W*.42):W,a=h?H:Math.round(Math.min(W*.62,430));
+        S.className='lista27'+(h?' ancha':'');S.innerHTML='<div class="cab27">'+TW27S.cabeza(w,a,(q=deArea(v),tabla(q.L[0].col===CORAL[0]?CORAL:q.L[0].col===TURQ[0]?TURQ:LILA,{linea:'Cursos',titulo:AREAS[v].t.join(' '),nota:'',sello:AREAS[v].s})))+'<a class="vol27" href="#'+ramaDe(v)+'">‹ Volver</a></div><div class="cur27s"><h1 class="oculto">'+esc(AREAS[v].t.join(' '))+'</h1>'+lista(v)+'<p class="ay27p">¿No sabes cuál escoger? <a href="'+esc(wa)+'" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p></div>'}
+      else{q=tres(v);q.e=AREAS[v]?[3,Object.keys(RAMAS).indexOf(ramaDe(v)),RAMAS[ramaDe(v)].indexOf(v)]:RAMAS[v]?[2,Object.keys(RAMAS).indexOf(v),0]:null;/* el paisaje avanza con la persona */S.className='';S.innerHTML='<h1 class="oculto">'+q.t.join(' ')+'</h1>'+TW27S.senal(W,Math.max(H,W>H?540:560),q)}
       if(ult.replace(/\d+x\d+$/,'')!==v||!ult)window.scrollTo(0,0);ult=k}
     ver();addEventListener('hashchange',ver);addEventListener('resize',ver);
-    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){ult='';ver()})})
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){ult='';ver()});
+    return function(){return Promise.all([db.collection('catalogo').get(),yo?leer(db.collection('derechos').doc(yo.uid)).catch(function(){return null}):null]).then(function(r){
+      apps=(r[1]&&r[1].apps)||{};r[0].forEach(function(d){cat[d.id]=nom(d.data())});terminados();listo=true;ult='';ver()})}
 }
 function pantallaEntrar(){
   escena('inicio');
@@ -224,7 +260,28 @@ function avisoWa(tipo,enPareja,regalo){
   var t='Hola, '+(tipo==='activado'?'ya activé mi acceso a '+c+'.':'ya me inscribí en '+c+'.')+(n?'\nMi nombre es '+n+'.':'')+(enPareja?'\nNos inscribimos en pareja.':'')+(regalo?'\nTengo un código de regalo.':'')+(tipo==='activado'?'':'\nQuedo pendiente de la activación.');
   return'<a class="btn oro" id="avisar" href="https://wa.me/'+WA+'?text='+encodeURIComponent(t)+'" target="_blank" rel="noopener">'+(tipo==='activado'?'Avisar por WhatsApp que ya entré':'Avisar por WhatsApp que ya me inscribí')+'</a>'
 }
-function yaTiene(recien){escena('abierto');var entrar=esc(RUTAS[CURSO]?RUTAS[CURSO]+'?ir=hoy':'../');pintar(cabecera('Ya tienes','acceso.','Entra con esta misma cuenta de Google.')+ficha(true)+(recien===true?avisoWa('activado')+'<a class="btn" id="empezar" href="'+entrar+'">Empezar</a>':'<a class="btn oro" href="'+entrar+'">Empezar</a>'))}
+function yaTiene(recien){escena('abierto');var entrar=esc(RUTAS[CURSO]?RUTAS[CURSO]+'?ir=hoy':'../');pintar(cabecera('Ya tienes','acceso.','Entra con esta misma cuenta de Google.')+ficha(true)+(recien===true?avisoWa('activado')+'<a class="btn" id="empezar" href="'+entrar+'">Empezar</a>':'<a class="btn oro" href="'+entrar+'">Empezar</a>'));if(recien!==true)salirDelCurso()}
+/* 29-dic-2026 (Juan): el superadministrador puede salir de Uniendo Caminos y hacer su inscripción desde cero, como cualquier persona. Nadie más ve el botón. */
+var SALIDA='Salió del curso para inscribirse de nuevo.';
+function salirDelCurso(){
+  if(CURSO!=='preparados')return;
+  leer(db.collection('equipo').doc(yo.uid)).catch(function(){return null}).then(function(e){
+    if(!e||e.rol!=='admin'||$('salirCurso'))return;
+    var c=document.createElement('div');c.className='caja';c.innerHTML='<b>¿Quieres hacer tu inscripción desde cero?</b><br>Sales del curso y aquí mismo te sale el formulario, como a cualquier persona.<br><button class="btn" type="button" id="salirCurso" style="margin-top:14px">Salir del curso y volver a inscribirme</button><p class="error" id="errSalir" role="alert"></p>';
+    var a=$('main').querySelector('.ayuda');$('main').insertBefore(c,a);
+    $('salirCurso').addEventListener('click',function(){
+      if(ocupado||!confirm('Se borra lo que escribiste en '+catalogo.nombre+' y tu acceso queda cerrado hasta que confirmes la nueva inscripción. No se puede deshacer. ¿Continuar?'))return;
+      ocupado=true;$('salirCurso').disabled=true;$('errSalir').textContent='';
+      var rs=db.collection('solicitudes').doc(yo.uid+'_'+CURSO),ri=db.collection('invitaciones').doc(yo.correo+'|'+CURSO);
+      /* primero lo escrito: solo se puede borrar mientras hay acceso */
+      Promise.all([leer(rs),leer(ri)]).then(function(r){return db.collection('apps').doc(CURSO).collection('usuarios').doc(yo.uid).delete().then(function(){
+        var lote=db.batch(),x={};x['apps.'+CURSO+'.activo']=false;lote.update(db.collection('derechos').doc(yo.uid),x);
+        if(r[0])lote.update(rs,{estado:'rechazada',motivo:SALIDA,revisadaPor:yo.uid,actualizada:ts()});
+        if(r[1])lote.delete(ri);
+        return lote.commit()})}).then(function(){location.reload()},function(x){console.error(x);ocupado=false;$('salirCurso').disabled=false;$('errSalir').textContent='No se pudo completar. Inténtalo de nuevo.'})
+    })
+  })
+}
 function enRevision(s){var r=!!(s&&s.regalo);escena('espera');pintar(cabecera('Recibimos tu','inscripción.','Un último paso: avísanos para '+(r?'confirmar tu regalo.':'revisar tu pago.'))+avisoWa('inscripcion',!!(s&&s.parejaCorreo),r)+
   camino([['hecho','Recibimos tu registro y tu '+(r?'código':'comprobante'),'Quedó guardado con tu cuenta de Google.'],['ahora',r?'Confirmamos tu regalo':'Confirmamos tu pago','Lo revisamos y lo dejamos registrado.'],['','Activamos tu acceso','Se abre en esta misma cuenta.'],['','Te escribimos por WhatsApp','Con la bienvenida y cómo entrar.']])+
   '<button class="btn" type="button" onclick="location.reload()">Ver si ya está aprobado</button>')}
@@ -244,7 +301,7 @@ function pantallaReclamar(texto,origen){
 }
 
 function formulario(solicitudAnterior){
-  var p=perfil||{},rechazo=solicitudAnterior&&solicitudAnterior.estado==='rechazada',L_=ofertas(catalogo),varias=L_.length>1,algunPago=L_.some(function(o){return o.precio>0});
+  var p=perfil||{},rechazo=solicitudAnterior&&solicitudAnterior.estado==='rechazada'&&solicitudAnterior.motivo!==SALIDA,L_=ofertas(catalogo),varias=L_.length>1,algunPago=L_.some(function(o){return o.precio>0});
   MODO=solicitudAnterior&&solicitudAnterior.parejaCorreo&&L_.some(function(o){return o.k==='pareja'})?'pareja':L_[0].k;
   escena('inicio');
   var h=cabecera('Tu','registro.',algunPago?'Cuatro pasos: tus datos, tu grupo, la transferencia y el comprobante. Tu acceso queda activo cuando validemos el pago.':'Déjanos tus datos, escoge tu grupo y activa tu acceso.')+ficha(!algunPago)+
@@ -344,10 +401,12 @@ function enviar(anterior){
   function(e){console.error(e);ocupado=false;b.disabled=false;b.textContent=antes;err.textContent=e&&!e.code&&e.message?e.message:'No pudimos enviar tu inscripción. Revisa tu conexión e inténtalo de nuevo.'})
 }
 
+var traerCursos=null;
 function iniciar(){
+  if(!CURSO&&!traerCursos)traerCursos=listaDeCursos();
   return TW_SESION.listo().then(function(){yo=TW_SESION.usuario();return TW_SESION.firestore()}).then(function(d){db=d;
     $('yo').hidden=!yo;if(yo)$('yoCorreo').textContent=yo.correo;
-    if(!CURSO)return listaDeCursos();
+    if(!CURSO)return traerCursos();
     return leer(db.collection('catalogo').doc(CURSO)).then(function(c){
       if(!c){catalogo=null;pintar('<h1>Inscripción aún <em>no disponible.</em></h1><p class="lema">Todavía no abrimos la inscripción en línea de este curso. Escríbenos por WhatsApp y te ayudamos.</p><a class="btn oro" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, quiero inscribirme en un curso de THE WAY')+'" target="_blank" rel="noopener">Escribir por WhatsApp</a><p><a href="./">Ver los cursos con inscripción abierta</a></p>');return}
       catalogo=nom(c);if(!yo)return pantallaEntrar();
