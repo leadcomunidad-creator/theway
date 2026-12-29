@@ -51,6 +51,7 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 .paso b{display:block;font:800 21px/1.1 var(--tit);letter-spacing:-.02em}.paso small{font-size:15px;line-height:1.4;display:block;margin-top:3px}
 .intro{padding:0 6px 8px;font-size:17px;line-height:1.5}.nota{font-size:15px;text-align:center;padding:6px}
 .ficha{border-radius:24px;background:var(--n);color:var(--k);padding:22px}.ficha h2{font-size:29px}.ficha p{margin-top:8px;color:#C9CFF0;overflow-wrap:anywhere}
+.parche-f .sale{display:flex;align-items:center;width:max-content;min-height:44px;margin-top:4px;padding:0 6px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}@media(min-width:700px) and (min-height:600px){.parche-f .sale{min-height:52px;font-size:19px}}
 .salir.lleno{background:var(--n);color:var(--k)}a.salir{display:flex;align-items:center;justify-content:center}.salir:disabled{opacity:1}
 .salir{min-height:54px;font-weight:600;border-radius:28px;box-shadow:inset 0 0 0 2px var(--n)}
 .vacio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font-size:17px}.vacio i{width:210px;height:210px;border-radius:50%;border:4px dashed var(--l);background:#232A54}
@@ -217,7 +218,7 @@ function cargar(){
       m.mios.sort(function(a,b){return(a.a.terminado-b.a.terminado)||(b.a.ultimo-a.a.ultimo)||ids.indexOf(a.id)-ids.indexOf(b.id)});return m});
   });
 }
-/* ---- salir de un curso (29-dic-2026, Juan) ----
+/* ---- salir de un curso (29-dic-2026, Juan): en «Mis cursos», dentro de cada curso ----
    Una sola función para todos los cursos, los de hoy y los que vengan: borra avance y lo escrito, cierra el acceso y lleva a la inscripción.
    Solo el superadministrador. Curso nuevo: basta con que esté en CURSOS («guarda» y «bitacora» si deja algo más en el dispositivo). */
 var SALIDA='Salió del curso para inscribirse de nuevo.';
@@ -273,18 +274,16 @@ function wa(t){var n=M.nombre?' Soy '+M.nombre+'.':'';return'https://wa.me/'+WA+
 var VISTAS={
   cursos:function(){
     if(!M.mios.length)return{rayas:1,t:['Aún no tienes','un curso.'],h:'<div class="vacio"><i></i><p>Cuando te inscribas,<br>tu curso aparecerá aquí.</p><a class="oro" href="../inscripcion/">Encontrar mi curso</a></div>'};
-    return{rayas:1,t:['Tus cursos.',''],h:M.mios.map(function(c){var C=CURSOS[c.id],a=c.a;return'<section class="parche-f">'+TW27.parche(c.id,a.hechos,a.terminado?0:a.sigue)+'<div><small style="color:'+(c.id==='metanoia'?'var(--l)':'var(--c)')+'">'+(a.terminado?'Terminado':a.n?'En camino':'Aquí empiezas')+'</small><h2>'+C.largo.join('<br>')+'</h2><span>'+(a.terminado?'':'Día '+a.sigue+' · ')+a.n+' de 20 días</span><a class="oro" href="'+esc(a.terminado?C.ruta:rutaHoy(c))+'">'+(a.terminado?'Repasar':'Día '+a.sigue)+' →</a></div></section>'}).join('')+'<a class="fila todo" style="margin-top:auto" href="../inscripcion/">Ver otros cursos</a>'}},
+    return{rayas:1,t:['Tus cursos.',''],h:M.mios.map(function(c){var C=CURSOS[c.id],a=c.a;return'<section class="parche-f">'+TW27.parche(c.id,a.hechos,a.terminado?0:a.sigue)+'<div><small style="color:'+(c.id==='metanoia'?'var(--l)':'var(--c)')+'">'+(a.terminado?'Terminado':a.n?'En camino':'Aquí empiezas')+'</small><h2>'+C.largo.join('<br>')+'</h2><span>'+(a.terminado?'':'Día '+a.sigue+' · ')+a.n+' de 20 días</span><a class="oro" href="'+esc(a.terminado?C.ruta:rutaHoy(c))+'">'+(a.terminado?'Repasar':'Día '+a.sigue)+' →</a>'+(M.admin?'<a class="sale" href="#salir-'+c.id+'">Salir del curso</a>':'')+'</div></section>'}).join('')+'<a class="fila todo" style="margin-top:auto" href="../inscripcion/">Ver otros cursos</a>'}},
   como:function(){/* textos de la portada («Cómo funciona») */
     var P=[['Expediciones','Son los grandes procesos de transformación que propone THE WAY. Las tres son Mentalidad, Capacidad y Habilidad.'],['Montañas','Son los temas centrales que se recorren dentro de cada expedición. Cada tema es una montaña por conquistar.'],['Cursos','Son los recorridos concretos dentro de cada montaña, mediante pequeños pasos diarios y guiados.']];
     return{fondo:'var(--l)',t:['Cómo','funciona.'],h:TW27.pasos('Cada curso dura cuatro semanas, de lunes a viernes.')+'<h2 class="ay27-h">Un camino por etapas</h2><p class="intro">THE WAY es un proceso continuo de transformación con Jesús, diseñado para que la verdad transforme progresivamente tu realidad: tu manera de pensar, vivir y relacionarte.</p>'+P.map(function(p,i){return'<div class="paso" style="--col:'+['var(--m)','var(--v)','var(--c)'][i]+'"><i>'+(i+1)+'</i><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div></div>'}).join('')+'<a class="oro ancho" href="../inscripcion/">Encontrar mi curso</a>'}},
   ayuda:function(){var L=[['No puedo entrar','Hola, no puedo entrar a THE WAY.'],['Ya pagué y no veo mi acceso','Hola, ya pagué y todavía no veo mi acceso.'],['Quiero inscribirme con mi pareja','Hola, quiero inscribirme con mi pareja.'],['Tengo otra pregunta','Hola, tengo una pregunta sobre THE WAY.']];
     return{fondo:'var(--v)',t:['¿En qué te','ayudamos?'],h:L.map(function(x){return'<a class="fila" target="_blank" rel="noopener" href="'+esc(wa(x[1]))+'">'+x[0]+'</a>'}).join('')+'<p class="nota">Se abre WhatsApp con el mensaje ya escrito.</p>'}},
-  cuenta:function(){return{fondo:'var(--t)',t:['Tu','cuenta.'],h:'<section class="ficha todo"><h2>'+esc(M.nombre||'Tu cuenta')+'</h2><p>'+esc(M.correo)+'</p></section>'+(M.admin&&M.mios.length?'<a class="fila" href="#salir">Salir de un curso</a>':'')+'<button class="salir" type="button" id="salir">Cerrar sesión</button>'}},
+  cuenta:function(){return{fondo:'var(--t)',t:['Tu','cuenta.'],h:'<section class="ficha todo"><h2>'+esc(M.nombre||'Tu cuenta')+'</h2><p>'+esc(M.correo)+'</p></section>'+'<button class="salir" type="button" id="salir">Cerrar sesión</button>'}},
   salir:function(id){
-    if(!M.admin||!M.mios.length)return VISTAS.cuenta();
-    var c=M.mios.filter(function(x){return x.id===id})[0];
-    if(!c)return{fondo:'var(--t)',t:['Salir de','un curso.'],h:'<p class="intro">Escoge el curso que quieres empezar desde cero.</p>'+M.mios.map(function(x){return'<a class="fila" href="#salir-'+x.id+'">'+CURSOS[x.id].n+'</a>'}).join('')};
-    return{fondo:'var(--t)',t:['¿Salir de',CURSOS[id].n+'?'],h:'<p class="intro">Se borra tu avance y lo que escribiste en este curso. No se puede deshacer. Después te sale la inscripción, como la primera vez.</p><button class="salir lleno" type="button" data-salir-de="'+id+'">Sí, salir del curso</button><a class="salir" href="#cuenta">No, quedarme</a><p class="nota" id="errSalir" role="alert"></p>'}}};
+    if(!M.admin||!M.mios.some(function(x){return x.id===id}))return VISTAS.cursos();
+    return{fondo:'var(--t)',t:['¿Salir de',CURSOS[id].n+'?'],h:'<p class="intro">Se borra tu avance y lo que escribiste en este curso. No se puede deshacer. Después te sale la inscripción, como la primera vez.</p><button class="salir lleno" type="button" data-salir-de="'+id+'">Sí, salir del curso</button><a class="salir" href="#cursos">No, quedarme</a><p class="nota" id="errSalir" role="alert"></p>'}}};
 function pintar(){
   if(!M)return;
   if(location.hash==='#rutas'){location.replace('../inscripcion/');return}/* desde el 28-dic-2026 los cursos se escogen en la señal del camino */
@@ -294,13 +293,13 @@ function pintar(){
   else if(!mapa){var e=estado(M),nom=String(M.nombre||'').trim().split(/\s+/)[0];
     if(nom&&(nom===nom.toUpperCase()||nom===nom.toLowerCase()))nom=nom.charAt(0).toUpperCase()+nom.slice(1).toLowerCase();
     $('hola').textContent=nom?'Hola, '+nom+'.':'Hola.';$('titulo').innerHTML=esc(e.t[0])+' <em>'+esc(e.t[1])+'</em>';$('morral').innerHTML=TW27.morral(e.m)}
-  var uno=M.mios.length===1?M.mios[0]:null;
+  var uno=M.mios.length===1&&!M.admin?M.mios[0]:null;/* al superadministrador siempre le abre la lista: ahí está «Salir del curso» */
   $('nCursoT').textContent=uno?CURSOS[uno.id].corto:'Mis cursos';$('nCurso').setAttribute('href',uno?rutaHoy(uno):'#cursos');
   $('nGente').hidden=!M.equipo;
   try{localStorage.setItem('tw_barra',JSON.stringify({u:M.yo.uid,e:M.equipo?1:0,t:$('nCursoT').textContent,h:uno?rutaHoy(uno).replace('../',''):'inicio/#cursos'}))}catch(e){}
   $('barra').classList.toggle('clara',v==='cursos');
   if(mapa&&M)pintarMapa();
-  [['nInicio',!V&&!mapa],['nMapa',mapa],['nCurso',v==='cursos']].forEach(function(x){if(x[1])$(x[0]).setAttribute('aria-current','page');else $(x[0]).removeAttribute('aria-current')});
+  [['nInicio',!V&&!mapa],['nMapa',mapa],['nCurso',v==='cursos'||v.indexOf('salir-')===0]].forEach(function(x){if(x[1])$(x[0]).setAttribute('aria-current','page');else $(x[0]).removeAttribute('aria-current')});
 }
 var GUARDADO='tw_inicio_ultimo';
 function guardado(){try{if(!localStorage.getItem('tw_nick'))return null;var g=JSON.parse(localStorage.getItem(GUARDADO)||'null');return g&&g.yo&&g.yo.uid&&Array.isArray(g.mios)&&g.mios.every(function(c){return CURSOS[c.id]&&c.a&&c.a.hechos})?g:null}catch(e){return null}}
