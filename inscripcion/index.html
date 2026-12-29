@@ -177,19 +177,19 @@ function listaDeCursos(){
     var mio=function(id){return!!(apps[id]&&apps[id].activo===true)},abierto=function(id){return!!(cat[id]&&cat[id].abierto)};
     var valor=function(id){return textoOfertas(cat[id]).replace(/ COP/g,'')},pagina=function(id){return PAGINA[id]?PAGINA[id]+(mio(id)?'':'?conocer'):'?curso='+encodeURIComponent(id)};
     var wa='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, quiero hacer un curso de THE WAY y no sé cuál escoger.');
-    function discipulado(){var m=Object.keys(LINEAS).filter(function(id){return LINEAS[id]==='discipulado'}),s=m.filter(mio)[0];
-      if(s)return{boton:'Entrar a mi curso',h:pagina(s)};
-      if(abierto('jesus-es'))return{boton:'Empieza aquí'+(cat['jesus-es'].precio>0?'':' · gratis'),h:pagina('jesus-es')};
-      if(abierto('metanoia'))return{boton:'Metanoia · '+valor('metanoia'),h:pagina('metanoia')};
-      return{boton:'Muy pronto',h:''}}
+    /* Mentalidad (29-dic-2026, Juan): abre sus tres montañas, en orden, igual que Capacidad. Metanoia está en Renovación; «Jesús Es» saldrá en Identidad cuando se abra. */
+    function montana(id,n){return mio(id)?{boton:'Entrar a mi curso',h:pagina(id)}:abierto(id)?{boton:n+' · '+(cat[id].precio>0?valor(id):'gratis'),h:pagina(id)}:{boton:'Muy pronto',h:''}}
     function tres(v){var volver=yo?['Inicio','../inicio/']:['THE WAY','../'];
       if(v==='inteligencias')return{t:['¿Cuál va','primero?'],volver:['Volver','#'],ayuda:wa,L:[
         tabla(TURQ,{linea:'Inteligencia',titulo:'Espiritual',nota:'Tres cursos, en orden',boton:'Muy pronto',sello:'fuego'}),
         tabla(TURQ,{linea:'Inteligencia',titulo:'Emocional',nota:'Tres cursos, en orden',boton:'Muy pronto',sello:'corazon',izq:1}),
         tabla(TURQ,{linea:'Inteligencia',titulo:'Física',nota:'Tres cursos, en orden',boton:'Muy pronto',sello:'bota'})]};
-      var d=discipulado();
+      if(v==='mentalidad'){var a=montana('jesus-es','Jesús Es'),z=montana('metanoia','Metanoia');return{t:['Este es','el camino.'],volver:['Volver','#'],ayuda:wa,L:[
+        tabla(LILA,{linea:'Montaña 1',titulo:'Identidad',nota:'¿Quién soy?',boton:a.boton,h:a.h,oro:1,sello:'casa'}),
+        tabla(LILA,{linea:'Montaña 2',titulo:'Sanidad',nota:'¿Desde dónde vivo?',boton:'Muy pronto',sello:'brote',izq:1}),
+        tabla(LILA,{linea:'Montaña 3',titulo:'Renovación',nota:'¿Cómo interpreto?',boton:z.boton,h:z.h,oro:1,sello:'camino'})]}}
       return{t:['¿Por dónde','empiezas?'],volver:volver,ayuda:wa,L:[
-        tabla(LILA,{linea:'Mentalidad',titulo:'Este es el camino',nota:'Identidad, sanidad y renovación',boton:d.boton,h:d.h,oro:1,sello:'camino'}),
+        tabla(LILA,{linea:'Mentalidad',titulo:'Este es el camino',nota:'Identidad, sanidad y renovación',boton:'Ver las tres',h:'#mentalidad',sello:'camino'}),
         tabla(TURQ,{linea:'Capacidad',titulo:'Crecer en un área',nota:'Espiritual, emocional o física',boton:'Ver las tres',h:'#inteligencias',sello:'brujula',izq:1}),
         tabla(CORAL,{linea:'Habilidad',titulo:'Un tema puntual',nota:'Pareja, liderazgo, trabajo',boton:'Ver los cursos',h:'#habilidades',sello:'navaja'})]}}
     function habilidades(){
@@ -199,7 +199,7 @@ function listaDeCursos(){
         return'<section><h2>'+esc(t[0])+'</h2>'+A.map(function(x){return'<a class="cur27" href="'+esc(pagina(x.id))+'">'+(x.id==='preparados'?TW27.parche('preparados',{},0):'')+'<span><b>'+esc(x.n)+'</b>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+(mio(x.id)?'':'<small>'+esc(valor(x.id))+'</small>')+'<em>'+(mio(x.id)?'Entrar':'Conocer')+' →</em></span></a>'}).join('')+
           (t[1].length?P.map(function(x){return'<p class="pr27"><span>'+esc(x.n)+'</span><i>Muy pronto</i></p>'}).join(''):'<p class="pr27"><span>Los cursos de esta área</span><i>Muy pronto</i></p>')+'</section>'}).join('')}
     var ult='';
-    function ver(){var v=location.hash.slice(1),S=$('senal');if(v!=='habilidades'&&v!=='inteligencias')v='';
+    function ver(){var v=location.hash.slice(1),S=$('senal');if(v!=='habilidades'&&v!=='inteligencias'&&v!=='mentalidad')v='';
       document.body.classList.add('senal27');S.hidden=false;
       var W=document.documentElement.clientWidth,Z=$('twBarra'),H=innerHeight-(Z?Z.offsetHeight:0),k=/* el paisaje termina donde empieza la barra (29-dic-2026) */v+W+'x'+H,q;if(k===ult)return;
       if(v==='habilidades'){var h=W>=900&&W>H,w=h?Math.round(W*.42):W,a=h?H:Math.round(Math.min(W*.62,430));
