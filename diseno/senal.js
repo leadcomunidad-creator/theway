@@ -24,16 +24,26 @@ fuego:sello('#1B2145',p('M0 -24Q17 -6 14 8Q12 22 0 22Q-12 22 -14 8Q-14 -2 -7 -8Q
 corazon:sello('#F6DDA0',p('M0 21Q-24 5 -20 -9Q-15 -21 0 -10Q15 -21 20 -9Q24 5 0 21Z',C)+p('M0 21Q24 5 20 -9Q15 -21 5 -13Q18 -4 0 21Z','#E0663F')+p('M-14 -6Q-12 -12 -7 -12','none',st('#FFB79F',3)),5),
 bota:sello('#CFE8E6',g(-19,17,.62,bota.replace('F',M)),6),
 casa:sello('#1B2145',c(14,-14,5,'#F6DDA0')+p('M-34 14Q-8 6 34 12V34H-34Z',V)+r(-13,-4,26,19,1.5,K)+p('M-18 -2L0 -19L18 -2Z',C)+p('M0 -19L18 -2H8Z','#E0663F')+r(-4,4,8,11,1,M)+p('M-4 15H4Q3 20 9 23Q14 26 10 32H-6Q-1 26 -5 22Q-8 19 -4 15Z',K),7),
-brote:sello('#F6DDA0',c(0,-8,17,M)+p('M-34 13Q0 5 34 13V34H-34Z','#C58F2C')+p('M0 14Q-1 2 0 -9','none',st('#2F6B57',3.4))+p('M0 0Q-17 1 -18 -13Q-2 -13 0 0Z',V)+p('M0 -6Q2 -21 18 -20Q17 -5 0 -6Z','#86B257')+p('M-9 15Q0 9 9 15Z',N),8)};
+brote:sello('#F6DDA0',c(0,-8,17,M)+p('M-34 13Q0 5 34 13V34H-34Z','#C58F2C')+p('M0 14Q-1 2 0 -9','none',st('#2F6B57',3.4))+p('M0 0Q-17 1 -18 -13Q-2 -13 0 0Z',V)+p('M0 -6Q2 -21 18 -20Q17 -5 0 -6Z','#86B257')+p('M-9 15Q0 9 9 15Z',N),8),
+cielo:sello(T,c(8,-11,10,M)+c(-15,3,8,K)+c(-5,-2,10,K)+c(6,4,8,K)+r(-22,3,36,9,4.5,K)+p('M-34 19Q0 9 34 19V34H-34Z',V),9),
+reloj:sello('#F6DDA0',r(-4,-24,8,7,2,N)+c(0,3,20,N)+c(0,3,15,K)+p('M0 3V-7M0 3L7 7','none',st(C,3.4))+c(0,3,2.4,N),10),
+dialogo:sello('#CFE8E6',p('M-22 -17H4Q9 -17 9 -12V0Q9 5 4 5H-9L-17 12V5H-22Q-26 5 -26 0V-12Q-26 -17 -22 -17Z',N)+p('M-3 -5H20Q25 -5 25 0V11Q25 16 20 16H17V23L9 16H-3Q-8 16 -8 11V0Q-8 -5 -3 -5Z',C)+c(1,5.5,2.2,K)+c(8.5,5.5,2.2,K)+c(16,5.5,2.2,K),11),
+cima:sello('#F6DDA0',p('M-34 28L-3 -6L28 28Z',L)+p('M-3 -6L28 28H6Z','#7F8CD4')+p('M-3 -5V-24','none',st(N,3))+p('M-3 -24L15 -18L-3 -12Z',C)+p('M-34 20Q0 12 34 20V34H-34Z',V),12),
+anillos:sello('#CFE8E6','<circle cx="-8" cy="3" r="12" fill="none" '+st('#C58F2C',6)+'/><circle cx="9" cy="3" r="12" fill="none" '+st(M,6)+'/>'+p('M-8 -9A12 12 0 0 1 4 3','none',st('#C58F2C',6))+p('M9 -21L14 -16L9 -11L4 -16Z',C),13),
+curita:sello('#CFE8E6',p('M0 21Q-24 5 -20 -9Q-15 -21 0 -10Q15 -21 20 -9Q24 5 0 21Z',C)+g(0,1,1,r(-16,-5,32,11,5.5,K)+r(-5,-5,10,11,0,'#D8CFBF')+c(-10,.5,1.3,N)+c(10,.5,1.3,N),-32),14)};
+/* un curso que ya tiene parche lleva el suyo, el mismo del morral */
+function dibujo(k){var m=/^parche:(.+)$/.exec(k||'');return m&&window.TW27?c(0,4,37,S)+'<svg x="-38" y="-38" width="76" height="78" viewBox="-2 -2 204 210">'+TW27.parche(m[1],{},0,'px').replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</svg>':SE[k]||SE.camino}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
 function enlace(x,y,q,s,h,a){return'<a href="'+esc(h)+'"'+(/^https/.test(h)?' target="_blank" rel="noopener"':'')+'>'+r(a?x-q*3.4:x-8,y-30,q*(a?4:s.length*.62)+12,44,8,'transparent')+t(x,y,s,q,N,600,a?'text-anchor="end"':'')+'</a>'}
 var MED=null;
 function ancho(s){MED=MED||document.createElement('canvas').getContext('2d');MED.font='600 13.4px Outfit,sans-serif';return MED.measureText(s).width}
-function letrero(x,i){var iz=x.izq,d=iz?'M34 4L346 0L343 40L346 62L342 122L36 126L3 65Z':'M0 3L311 0L343 62L308 126L4 122L0 84L4 60Z',id='ltr'+i,z=x.boton?x.h?x.boton+' →':x.boton:'',dy=z?0:14,a=iz?122:20,e=iz?74:281,w=z?ancho(z)+28:0;
+/* el título de un curso se achica solo si no cabe en su letrero */
+function cabe(s,q,m){ancho('');MED.font='800 '+q+'px '+B;var w=MED.measureText(s).width*.965;return w>m?Math.floor(q*m/w*10)/10:q}
+function letrero(x,i){var iz=x.izq,d=iz?'M34 4L346 0L343 40L346 62L342 122L36 126L3 65Z':'M0 3L311 0L343 62L308 126L4 122L0 84L4 60Z',id='ltr'+i,z=x.boton?x.h?x.boton+' →':x.boton:'',dy=!z?14:x.nota?0:8,a=iz?122:20,e=iz?74:281,w=z?ancho(z)+28:0;
  return p(d,S,st(S,8)+' transform="translate(0 9)"')+p(d,x.col,st(x.col,8))+'<clipPath id="'+id+'"><path d="'+d+'"/></clipPath><g clip-path="url(#'+id+')">'+p('M-10 108Q90 103 180 109T360 106V140H-10Z',x.osc)+p('M-10 -10H360V7Q250 3 150 8T-10 6Z',x.cla)+
  p(iz?'M10 40H70M120 24H60M300 92Q316 84 332 92M296 98Q316 90 338 99M250 20H330M262 88H290':'M200 24H262M214 100H262M308 40H330M300 88H322M4 96Q12 90 18 97M196 92H236','none',st(x.osc,2.6))+'</g>'+
  [[173,11]].map(function(q){return c(q[0],q[1]+1.5,4.6,x.osc)+c(q[0],q[1],4,N)+c(q[0]-1,q[1]-1.2,1.2,K)}).join('')+
- t(a,30+dy,x.linea,14.5,N)+t(a,56+dy,x.titulo,24.5,N,800)+t(a,76+dy,x.nota,13.8,N,500)+(z?(x.h?r(a,84,w,27,13.5,x.oro?M:N):'<rect x="'+(a+1)+'" y="85" width="'+(w-2)+'" height="25" rx="12.5" fill="none" stroke="'+N+'" stroke-width="2" stroke-dasharray="5 4"/>')+t(a+w/2,102,z,13.4,x.h&&!x.oro?K:N,600,'text-anchor="middle"'):'')+g(e,62,1,SE[x.sello])}
+ t(a,30+dy,x.linea,14.5,N)+t(a,56+dy,x.titulo,cabe(x.titulo,24.5,iz?212:218),N,800)+t(a,76+dy,x.nota,13.8,N,500)+(z?(x.h?r(a,84,w,27,13.5,x.oro?M:N):'<rect x="'+(a+1)+'" y="85" width="'+(w-2)+'" height="25" rx="12.5" fill="none" stroke="'+N+'" stroke-width="2" stroke-dasharray="5 4"/>')+t(a+w/2,102,z,13.4,x.h&&!x.oro?K:N,600,'text-anchor="middle"'):'')+g(e,62,1,dibujo(x.sello))}
 /* o: {t:[línea, línea], volver:[texto, enlace], ayuda:enlace, L:[tres letreros]} · W y H: la pantalla */
 function senal(W,H,q0){var X=q0.L,h=W>H,tab=!h&&W>=700,s,x0,y0,o='';
  s=h?Math.min(H*.66/424,W*.44/350):tab?Math.min(H*.545,H-474)/424:Math.min((H-290)/424,(W-22)/368,1.15);if(!h&&!tab&&H<700)s=Math.min((H-232)/424,(W-14)/356);
