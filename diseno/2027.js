@@ -112,30 +112,42 @@ function paisaje(sola){var b='';
 function bandera(){return g(A.cima[0],A.cima[1]+3,1.25,'<path d="M0 0V-32" stroke="'+N+'" stroke-width="3" stroke-linecap="round"/>'+pol([[1,-32],[25,-24],[1,-16]],C))}
 function pinos(){var b='';[[30,462,1.2],[2,480,1.6],[330,462,1.05],[362,470,1.45],[398,482,1.7],[-180,476,1.5],[-140,466,1.1],[560,470,1.3],[600,484,1.7],[-420,470,1.4],[820,474,1.5]].forEach(function(p){b+=pino(p[0],p[1],p[2],'#3D8C90')});return b}
 /* ---- Mi ruta: el mapa de UN curso (29-dic-2026, Juan). No es otra montaña: es el camino, en el mismo papel de «Todo el camino».
-   20 días y cuatro campamentos, uno al terminar cada semana ---- */
-function ruta(m,o){/* o: {hoy:1..20, fin, sigue:'curso que viene' (si va en orden)} */
-  var F={cel:[364,505,1],tab:[736,804,1.6],hor:[700,440,1.02]}[m],W=F[0],H=F[1],z=F[2],hoy=Math.max(1,Math.min(20,o.hoy||1)),b='',c='',k,w;
+   20 días y cuatro campamentos, uno al terminar cada semana.
+   En orden (Mentalidad): tres hojas de un mismo mapa que se continúan; solo la tercera llega a la cima. Sueltas: tres caminos desde el Campamento Base,
+   el de la persona con sus 20 días y los otros dos apenas arrancan, con su letrero ---- */
+function ruta(m,o){/* o: {hoy:1..20, fin, tramo:1|2|3 en orden, 0 suelta, sigue, viene, otras:[dos nombres]} */
+  var TR=o.tramo||0,F=(TR?{cel:[364,520,1],tab:[736,820,1.55],hor:[700,450,.95]}:{cel:[364,565,1],tab:[736,860,1.5],hor:[700,480,.9]})[m],cima=!TR||TR===3,W=F[0],H=F[1],z=F[2],hoy=Math.max(1,Math.min(20,o.hoy||1)),b='',c='',k,w;
   function f(p){return[p[0]*W,p[1]*H]}
-  var S_=[[[.17,.9],[.33,.865],[.52,.9],[.76,.865]],[[.76,.865],[.885,.845],[.92,.77],[.83,.69],[.56,.7],[.4,.65],[.24,.67]],[[.24,.67],[.115,.65],[.08,.575],[.17,.495],[.44,.505],[.6,.455],[.76,.475]],[[.76,.475],[.885,.455],[.92,.38],[.83,.3],[.56,.31],[.4,.26],[.24,.28]]].map(function(q){return suave(q.map(f),20)});
-  [[.65,.115,2,1.1,1],[.36,.58,8,.72,0],[.62,.78,14,.7,0],[.62,.385,4,.68,0],[.2,.4,12,.5,0]].forEach(function(q){[1.12,.95,.78].forEach(function(r,l){b+=pol(forma(q[0]*W,q[1]*H,86*z*q[3],62*z*q[3],q[2],r),q[4]?CV[l]:PAPEL[l])})});
-  b+=pol(A.lago2.map(function(p){return[W*.45+p[0]*z*1.25,H*.775+p[1]*z*.8]}),T);
-  [[.93,.94],[.88,.955],[.9,.57],[.95,.585],[.06,.79],[.11,.8],[.5,.59],[.55,.575],[.42,.385],[.47,.4],[.07,.12],[.12,.1],[.93,.2]].forEach(function(p){b+=pino(p[0]*W,p[1]*H,.5*z,'#7DA79A')});
+  function v(p){return[p[0],TR?.83-(.865-p[1])*(TR===3?.93:1.085):.75-(.865-p[1])*(p[1]>.865?1:.79)]}/* reparte las cuatro vueltas en la hoja */
+  var S_=[TR?[[.17,.9],[.33,.865],[.52,.9],[.76,.865]]:[[.5,1.03],[.34,.99],[.15,.985],[.075,.925],[.17,.865],[.5,.895],[.76,.865]],[[.76,.865],[.885,.845],[.92,.77],[.83,.69],[.56,.7],[.4,.65],[.24,.67]],[[.24,.67],[.115,.65],[.08,.575],[.17,.495],[.44,.505],[.6,.455],[.76,.475]],[[.76,.475],[.885,.455],[.92,.38],[.83,.3],[.56,.31],[.4,.26],[.24,.28]]].map(function(q){return suave(q.map(v).map(f),20)});
+  (cima?[[.65,.115,2,1.1,1]]:[]).concat([[.36,.57,8,.72,TR],[.62,.77,14,.7,0],[.62,.385,4,.68,TR],[.2,.39,12,.5,0]]).forEach(function(q,n){if(n||!cima){var qv=v(q);q=[q[0],qv[1]].concat(q.slice(2))}var tin=n||!cima?q[4]?CV.slice(TR*3-3,TR*3):PAPEL:CV;[1.12,.95,.78].forEach(function(r,l){b+=pol(forma(q[0]*W,q[1]*H,86*z*q[3],62*z*q[3],q[2],r),tin[l])})});
+  b+=pol(A.lago2.map(function(p){return[W*.45+p[0]*z*1.25,v([0,.775])[1]*H+p[1]*z*.8]}),T);
+  (TR?[[.93,.93],[.88,.945]]:[]).concat([[.9,.57],[.95,.585],[.06,.79],[.11,.8],[.5,.59],[.55,.575],[.42,.385],[.47,.4],[.07,.12],[.12,.1],[.93,.2]]).forEach(function(p){p=v(p);b+=pino(p[0]*W,Math.max(.06,p[1])*H,.5*z,'#7DA79A')});
   var D=[],R=[];S_.forEach(function(P){var L=[0],n,d;for(n=1;n<P.length;n++)L.push(L[n-1]+Math.hypot(P[n][0]-P[n-1][0],P[n][1]-P[n-1][1]));
     for(d=1;d<=5;d++){n=0;while(n<P.length-1&&L[n]<L[L.length-1]*d/5-.01)n++;D.push(P[n]);R.push(n)}});
   function hilo(Q,x,g_){return'<path d="'+linea(Q)+'" stroke="'+x+'" stroke-width="'+g_*z+'" stroke-dasharray="'+7*z+' '+7*z+'" stroke-linecap="round" fill="none"/>'}
-  var mo=[.65*W,.178*H],llega=suave([D[19],f([.14,.27]),f([.12,.19]),f([.26,.165]),[mo[0]-40*z,mo[1]-4*z]],16),hechos=[],falta=[];
+  var mo=[.65*W,.178*H],llega=suave(cima?[D[19],f([.14,.27]),f([.12,.19]),f([.26,.165]),[mo[0]-40*z,mo[1]-4*z]]:[D[19],f([.115,.17]),f([.09,.09]),f([.17,.04]),f([.17,-.04])],16),hechos=[],falta=[];
+  if(TR>1)hechos=suave([f([.17,1.03]),f([.16,.94]),f(v([.17,.9]))],12);
   S_.forEach(function(P,s){var a=s*5;if(o.fin||hoy>a+5)hechos=hechos.concat(P);else if(hoy>a){var n=R[hoy-1];hechos=hechos.concat(P.slice(0,n+1));falta=falta.concat(P.slice(n))}else falta=falta.concat(P)});
   if(o.fin)hechos=hechos.concat(llega);else falta=falta.concat(llega);
   if(falta.length)c+=hilo(falta,N,3);if(hechos.length)c+=hilo(hechos,C,4.6);
-  /* al final del camino, su montaña */
-  var s=Math.min(.18*z,(mo[1]-24*z)/420);c+=g(mo[0]-200*s,mo[1]-420*s,s,A.monte)+g(mo[0],mo[1]-418*s,z*.75,'<path d="M0 0V-22" stroke="'+N+'" stroke-width="3" stroke-linecap="round"/>'+pol([[1,-22],[19,-16],[1,-10]],C));
-  c+=rot(mo[0],mo[1]+3*z,o.sigue?(o.fin?'Ahora: ':'Sigue: ')+o.sigue:o.fin?'¡Llegaste a la cima!':'La cima',.95*z,N,K);
-  c+=carpa(D0()[0],D0()[1]+3*z,.52*z)+rot(.19*W,.955*H,'Campamento Base',.82*z,N,K);
-  function D0(){return[.155*W,.905*H]}
+  function cartel(x,y,a,f_,ct){var L=[a],k_,mj=99;if(a.length>14)for(k_=1;k_<a.split(' ').length;k_++){var A1=a.split(' ').slice(0,k_).join(' '),A2=a.split(' ').slice(k_).join(' ');if(Math.max(A1.length,A2.length)<mj){mj=Math.max(A1.length,A2.length);L=[A1,A2]}}
+    var w_=(Math.max.apply(null,L.map(function(q){return q.length}))*6.9+16)*z,h_=(9+14*L.length)*z;return rect(x-w_/2,y-h_/2,w_,h_,8*z,f_)+L.map(function(q,n){return tx(x,y-h_/2+(15.5+14*n)*z,q,12.4*z,ct)}).join('')}
+  /* el letrero de ida o de venida, al borde de la hoja, con su flecha */
+  function borde(y,s_,ab_){var e_=ab_?-1:1;var w_=(s_.length*7.1+44)*z,x=.23*W;return rect(x,y-12*z,w_,24*z,12*z,N)+tx(x+34*z,y+4.6*z,s_,13*z,K,'start')+'<path d="M'+(x+18*z)+' '+(y+5*z)+'V'+(y-5*z)+'M'+(x+13.5*z)+' '+(y-e_*z)+'L'+(x+18*z)+' '+(y-e_*5.5*z)+'L'+(x+22.5*z)+' '+(y-e_*z)+'" stroke="'+M+'" stroke-width="'+2.4*z+'" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'}
+  if(cima){var s=Math.min(.18*z,(mo[1]-24*z)/420);c+=g(mo[0]-200*s,mo[1]-420*s,s,A.monte)+g(mo[0],mo[1]-418*s,z*.75,'<path d="M0 0V-22" stroke="'+N+'" stroke-width="3" stroke-linecap="round"/>'+pol([[1,-22],[19,-16],[1,-10]],C));
+    c+=rot(mo[0],mo[1]+3*z,o.fin?'¡Llegaste a la cima!':'La cima',.95*z,N,K)}
+  else c+=borde(.045*H,(o.fin?'Ahora: ':'Sigue: ')+(o.sigue||'Curso '+(TR+1)));
+  if(TR>1)c+=borde(.968*H,'Antes: '+(o.viene||'Curso '+(TR-1)),1);
+  if(TR===1)c+=carpa(.155*W,v([0,.905])[1]*H+3*z,.52*z)+rot(.19*W,.925*H,'Campamento Base',.82*z,N,K);
+  if(!TR){var by=.905*H;c+=[-1,1].map(function(l){return hilo(suave([[.5*W,by],[.5*W+l*48*z,by+1*z],[.5*W+l*90*z,.945*H],[.5*W+l*130*z,.95*H],[.5*W+l*.56*W,.95*H]],12),'#A89E88',3)}).join('');
+    c+=carpa(.5*W,by+6*z,.56*z)+rot(.505*W,by+21*z,'Campamento Base',.82*z,N,K);
+    /* las otras dos rutas: letrero de camino que apunta hacia afuera */
+    [0,1].forEach(function(n){var q=(o.otras||[])[n]||'Muy pronto',l=n?1:-1,w_=100*z,x=n?W-66*z:66*z,y=.95*H,h_=19*z;c+=pol([[x-l*w_/2,y-h_],[x+l*(w_/2-4*z),y-h_],[x+l*(w_/2+11*z),y],[x+l*(w_/2-4*z),y+h_],[x-l*w_/2,y+h_]],'#DDD3C1')+cartel(x,y,q,'none',N)})}
   for(w=0;w<4;w++){var p=D[w*5+4],ok=o.fin||hoy>w*5+5,l=w%2?1:-1;c+=carpa(p[0],p[1]-9*z,.44*z,ok?C:'#FFFFFF',ok?'#D9603C':'#D8CFBF')+rot(p[0]+l*54*z,p[1]-23*z,'Semana '+(w+1),.88*z,ok?C:K,N)}
-  D.forEach(function(p,n){var d=n+1,h=d===hoy&&!o.fin,y=o.fin||d<hoy;if(h)return;c+=circ(p[0],p[1],(y?5.4:4.4)*z,y?C:K,'stroke="'+N+'" stroke-width="'+(y?1.8:2.2)*z+'"')+(d>1&&d%5===1?tx(p[0]+(d===11?-15:15)*z,p[1]+4.5*z,String(d),12.5*z,N):tx(p[0],p[1]+18.5*z,String(d),12.5*z,N))});
-  if(!o.fin){var q=D[hoy-1],ab=[1,2,6,7,11,12,16].indexOf(hoy)<0,bw=120*z,cx=Math.max(bw/2+6*z,Math.min(W-bw/2-6*z,q[0]-(hoy===2?20*z:0))),oy=ab?q[1]+19*z:q[1]-46*z;
-    c+=circ(q[0],q[1],10*z,M,'stroke="'+N+'" stroke-width="'+3*z+'"')+circ(q[0],q[1],3.4*z,N)+rect(cx-bw/2,oy,bw,27*z,12*z,N)+(ab?pol([[q[0]-7*z,oy+1],[q[0]+7*z,oy+1],[q[0],oy-7*z]],N):pol([[q[0]-7*z,oy+26*z],[q[0]+7*z,oy+26*z],[q[0],oy+34*z]],N))+to(cx,oy+18*z,'Estás aquí · Día '+hoy,13*z,M)}
+  D.forEach(function(p,n){var d=n+1,h=d===hoy&&!o.fin,y=o.fin||d<hoy;if(h)return;c+=circ(p[0],p[1],(y?5.4:4.4)*z,y?C:K,'stroke="'+N+'" stroke-width="'+(y?1.8:2.2)*z+'"')+(Math.abs((D[n+1]||p)[1]-(D[n-1]||p)[1])>.075*H&&(p[0]<.14*W||p[0]>.85*W)?tx(p[0]+(p[0]<W/2?-15:15)*z,p[1]+4.5*z,String(d),12.5*z,N):tx(p[0],p[1]+18.5*z,String(d),12.5*z,N))});
+  if(!o.fin){var q=D[hoy-1],ab=[1,2,6,7,11,12,16].indexOf(hoy)<0,bw=120*z,cx=Math.max(bw/2+6*z,Math.min(W-bw/2-6*z,q[0]-(hoy===2?20*z:0))),lat=!TR&&hoy===2,oy=ab?q[1]+17*z:q[1]-43*z;if(lat){cx=q[0]+20*z+bw/2;oy=q[1]-6*z};
+    c+=circ(q[0],q[1],10*z,M,'stroke="'+N+'" stroke-width="'+3*z+'"')+circ(q[0],q[1],3.4*z,N)+rect(cx-bw/2,oy,bw,27*z,12*z,N)+(lat?pol([[q[0]+22*z,q[1]-2*z],[q[0]+22*z,q[1]+10*z],[q[0]+12*z,q[1]+1*z]],N):ab?pol([[q[0]-7*z,oy+1],[q[0]+7*z,oy+1],[q[0],oy-7*z]],N):pol([[q[0]-7*z,oy+26*z],[q[0]+7*z,oy+26*z],[q[0],oy+32*z]],N))+to(cx,oy+18*z,'Estás aquí · Día '+hoy,13*z,M)}
   var id_='hj'+(++id),pl='',n=m==='cel'?4:6,j;for(j=1;j<n;j+=2)pl+='<rect x="'+W/n*j+'" width="'+W/n+'" height="'+H+'" fill="'+N+'" opacity=".05"/>';
   return svg('-12 -14 '+(W+30)+' '+(H+34),'<g transform="rotate(-1.2 '+W/2+' '+H/2+')">'+rect(7*z,9*z,W,H,0,'#B98322')+rect(0,0,W,H,0,K)+'<clipPath id="'+id_+'"><rect width="'+W+'" height="'+H+'"/></clipPath><g clip-path="url(#'+id_+')">'+b+pl+c+'</g></g>','hoja','Tu ruta: vas en el día '+hoy+' de 20')}
 
@@ -152,7 +164,8 @@ function rutas(CS,orden,nombre,col){/* CS: tres {id,n,l,estado:'aqui'|'fin'|'ver
   /* el sendero va en rayitas, como en un mapa: no se cuentan. Lo caminado, en coral */
   function hilo(Q,f,w){return'<path d="'+linea(Q)+'" stroke="'+f+'" stroke-width="'+w+'" stroke-dasharray="8 8" stroke-linecap="round" fill="none"/>'}
   function tapa(p){return LB.some(function(l){return Math.abs(p[0]-l.x)<l.w/2+13&&p[1]>l.y-l.h/2-l.t-13&&p[1]<l.y+l.h/2+13})}
-  var AQ='';CS.forEach(function(q,n){var P=suave(CA[n],16),va=0;if(q.estado==='fin')va=P.length-1;if(q.estado==='aqui'){var li=P.map(function(p,k){return k}).filter(function(k){return!tapa(P[k])&&P[k][1]<P[0][1]+1&&k>4});va=li[Math.min(li.length-1,Math.round((q.dia-1)/20*(li.length-1)))];AQ+=circ(P[va][0],P[va][1],11,M,'stroke="'+N+'" stroke-width="3.2"')+circ(P[va][0],P[va][1],3.8,N)}
+  var AQ='';CS.forEach(function(q,n){var P=suave(CA[n],16),va=0;if(q.estado==='fin')va=P.length-1;if(q.estado==='aqui'){var li=P.map(function(p,k){return k}).filter(function(k){return!tapa(P[k])&&P[k][1]<P[0][1]+1&&k>4&&(orden||P[k][1]>128)});va=li[Math.min(li.length-1,Math.round((q.dia-1)/20*(li.length-1)))];for(var w=1;w<5;w++){var cp=P[li[Math.round((li.length-1)*w/4)]],sc=.2+.17*cp[1]/400,ld=orden?(cp[0]<(n===1?165:n?200:290)?-1:1):n===0?-1:1,ya=q.dia>w*5;b+=carpa(cp[0]+ld*(9+48*sc),cp[1]+7,sc,ya?C:'#FFFFFF',ya?'#D9603C':'#D8CFBF')}
+    AQ+=circ(P[va][0],P[va][1],11,M,'stroke="'+N+'" stroke-width="3.2"')+circ(P[va][0],P[va][1],3.8,N)}
     b+=hilo(P.slice(va),N,3.4)+(va?hilo(P.slice(0,va+1),C,5):'')});b+=AQ;
   b+=bandera()+pinos()+carpa(cm[0],cm[1]-3,.78,C,'#D9603C')+rot(cm[0]+2,cm[1]+10,'Campamento Base',.86,N,K);
   LB.forEach(function(l,n){var q=CS[n],y0=l.y-l.h/2,t='',k;if(l.t)t+=rect(l.x-l.w/2,y0-l.t,l.w,l.t+20,12,N)+to(l.x,y0-7.5,'Estás aquí · Día '+q.dia,12,M);

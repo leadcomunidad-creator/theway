@@ -320,6 +320,10 @@ function guardado(){try{if(!localStorage.getItem('tw_nick'))return null;var g=JS
 var PRONTO={'21':[null,{n:'Fortalecer el matrimonio',l:'Durante'},{n:'Matrimonios en crisis',l:'Después'}]},ANTES={preparados:'Antes de casarse'};
 var VISTA='todo',CUAL='',ZONA='';/* CUAL: el curso que se mira; ZONA: la montaña que se mira (expedición y montaña, '21') */
 function zonaDe(id){return CURSOS[id].mon.join('')}
+/* las tres rutas de una montaña */
+function cursosDe(ZONA){return [0,1,2].map(function(n){var id=Object.keys(CURSOS).filter(function(k){return zonaDe(k)===ZONA&&CURSOS[k].mod===n+1})[0],p=(PRONTO[ZONA]||[])[n];
+      if(!id)return{n:p&&p.n,l:p&&p.l,estado:'pronto'};var x=M.mios.filter(function(q){return q.id===id})[0];
+      return{id:id,n:CURSOS[id].n,l:ANTES[id]||p&&p.l,estado:x?x.a.terminado?'fin':'aqui':'ver',dia:x&&x.a.sigue,h:'../inscripcion/?curso='+id}})}
 function pintarMapa(){
   var vivos=M.mios.filter(function(x){return!x.a.terminado}),lista=vivos.length?vivos:M.mios.slice(0,1),L=$('lienzo'),E=TW27.EXP;
   var c=M.mios.filter(function(x){return x.id===CUAL})[0]||lista[0];if(VISTA==='ruta'&&!c)VISTA='todo';if(VISTA==='monte'&&!ZONA)ZONA=c?zonaDe(c.id):'02';
@@ -328,14 +332,12 @@ function pintarMapa(){
   [['bTodo','todo'],['bRuta','ruta'],['bMonte','monte']].forEach(function(b){$(b[0]).setAttribute('aria-pressed',String(VISTA===b[1]))});
   function pestanas(X){return'<span class="montes'+(X.length>2||X.map(function(x){return x[1]}).join('').length>21?' tresm':'')+'">'+X.map(function(x){return'<button type="button" '+x[0]+' aria-pressed="'+x[2]+'">'+esc(x[1])+'</button>'}).join('')+'</span>'}
   if(curso){var C=CURSOS[c.id],a=c.a,sem=Math.max(1,Math.min(4,Math.ceil(a.sigue/5)));
-    $('mOjo').textContent=E[C.mon[0]][2][C.mon[1]];
+    var RT=cursosDe(zonaDe(c.id)),ord=C.mon[0]===0,yo=RT[C.mod-1],nm=function(q,n){return q&&(q.n||'Curso '+n)};
+    $('mOjo').textContent=E[C.mon[0]][2][C.mon[1]]+(ord?' · Ruta '+C.mod+' de 3':yo&&yo.l?' · '+yo.l:'');
     $('mTitulo').innerHTML=lista.length>1&&lista.indexOf(c)>=0?pestanas(lista.map(function(x){return['data-monte="'+x.id+'"',lista.length>2?CURSOS[x.id].corto:CURSOS[x.id].n,x===c]})):esc(C.n);
-    var sg=Object.keys(CURSOS).filter(function(k){return zonaDe(k)===zonaDe(c.id)&&CURSOS[k].mod===C.mod+1})[0];
-    L.innerHTML=TW27.ruta(hor?innerHeight<=520?'hor':'tab':m,{hoy:a.sigue,fin:a.terminado,sigue:C.mon[0]===0&&C.mod<3?sg?CURSOS[sg].n:'Curso '+(C.mod+1):''});/* solo Mentalidad va en orden */
+    L.innerHTML=TW27.ruta(hor?innerHeight<=520?'hor':'tab':m,{hoy:a.sigue,fin:a.terminado,tramo:ord?C.mod:0,sigue:ord&&nm(RT[C.mod],C.mod+1),viene:ord&&nm(RT[C.mod-2],C.mod-1),otras:RT.filter(function(q){return q!==yo}).map(function(q){return q.n})});/* solo Mentalidad va en orden */
     $('mMods').innerHTML='<a class="mod on" href="'+esc(rutaHoy(c))+'">'+TW27.parche(c.id,a.hechos,a.terminado?0:a.sigue,'pq')+'<span><b>'+C.n+'</b><small>'+(a.terminado?'Terminado':'Semana '+sem+' de 4 · Día '+a.sigue+' de 20')+'</small></span><em>'+(a.terminado?'Repasar':'Seguir')+'</em></a>'}
-  else if(VISTA==='monte'){var e=+ZONA[0],i=+ZONA[1],mias=lista.filter(function(x){return zonaDe(x.id)===ZONA}).length,CS=[0,1,2].map(function(n){var id=Object.keys(CURSOS).filter(function(k){return zonaDe(k)===ZONA&&CURSOS[k].mod===n+1})[0],p=(PRONTO[ZONA]||[])[n];
-      if(!id)return{n:p&&p.n,l:p&&p.l,estado:'pronto'};var x=M.mios.filter(function(q){return q.id===id})[0];
-      return{id:id,n:CURSOS[id].n,l:ANTES[id]||p&&p.l,estado:x?x.a.terminado?'fin':'aqui':'ver',dia:x&&x.a.sigue,h:'../inscripcion/?curso='+id}});
+  else if(VISTA==='monte'){var e=+ZONA[0],i=+ZONA[1],mias=lista.filter(function(x){return zonaDe(x.id)===ZONA}).length,CS=cursosDe(ZONA);
     if(e===0)CS.forEach(function(q,n){var a=CS[n-1];if(q.estado==='ver'&&a&&a.id&&a.estado!=='fin')q.estado='luego'});/* Mentalidad va en orden */
     $('mOjo').textContent=E[e][0]+(e===0?' · Tres rutas, en orden':' · Tres rutas, escoges la tuya');
     $('mTitulo').innerHTML=mias&&lista.length>1?pestanas(lista.map(function(x){var z=zonaDe(x.id);return['data-zona="'+z+'"',E[+z[0]][2][+z[1]],z===ZONA]})):E[e][2][i];
