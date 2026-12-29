@@ -193,7 +193,7 @@ function cargar(){
   }).then(function(d){db=d;return leer(db.collection('derechos').doc(yo.uid))}).then(function(der){
     var apps=(der&&der.apps)||{},ids=Object.keys(CURSOS),mios=ids.filter(function(c){return apps[c]&&apps[c].activo===true}),correo=String(yo.correo||'').toLowerCase();
     var m={yo:yo,correo:correo,nombre:'',mios:[],pendiente:null,equipo:false};
-    var tareas=[quizas(db.collection('equipo').doc(yo.uid)).then(function(e){m.equipo=!!e}),
+    var tareas=[quizas(db.collection('equipo').doc(yo.uid)).then(function(e){m.equipo=!!e;m.admin=!!e&&e.rol==='admin'}),
       quizas(db.collection('perfiles').doc(yo.uid)).then(function(p){m.nombre=(p&&p.nombre)||yo.nombre||''})];
     mios.forEach(function(c){
       var ref=db.collection('apps').doc(c).collection(c==='metanoia'?'usuarios':'hitos').doc(yo.uid),local=null;
@@ -250,7 +250,7 @@ var VISTAS={
     return{fondo:'var(--l)',t:['Cómo','funciona.'],h:TW27.pasos('Cada curso dura cuatro semanas, de lunes a viernes.')+'<h2 class="ay27-h">Un camino por etapas</h2><p class="intro">THE WAY es un proceso continuo de transformación con Jesús, diseñado para que la verdad transforme progresivamente tu realidad: tu manera de pensar, vivir y relacionarte.</p>'+P.map(function(p,i){return'<div class="paso" style="--col:'+['var(--m)','var(--v)','var(--c)'][i]+'"><i>'+(i+1)+'</i><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div></div>'}).join('')+'<a class="oro ancho" href="../inscripcion/">Encontrar mi curso</a>'}},
   ayuda:function(){var L=[['No puedo entrar','Hola, no puedo entrar a THE WAY.'],['Ya pagué y no veo mi acceso','Hola, ya pagué y todavía no veo mi acceso.'],['Quiero inscribirme con mi pareja','Hola, quiero inscribirme con mi pareja.'],['Tengo otra pregunta','Hola, tengo una pregunta sobre THE WAY.']];
     return{fondo:'var(--v)',t:['¿En qué te','ayudamos?'],h:L.map(function(x){return'<a class="fila" target="_blank" rel="noopener" href="'+esc(wa(x[1]))+'">'+x[0]+'</a>'}).join('')+'<p class="nota">Se abre WhatsApp con el mensaje ya escrito.</p>'}},
-  cuenta:function(){return{fondo:'var(--t)',t:['Tu','cuenta.'],h:'<section class="ficha todo"><h2>'+esc(M.nombre||'Tu cuenta')+'</h2><p>'+esc(M.correo)+'</p></section>'+'<button class="salir" type="button" id="salir">Cerrar sesión</button>'}}};
+  cuenta:function(){return{fondo:'var(--t)',t:['Tu','cuenta.'],h:'<section class="ficha todo"><h2>'+esc(M.nombre||'Tu cuenta')+'</h2><p>'+esc(M.correo)+'</p></section>'+(M.admin&&M.mios.some(function(c){return c.id==='preparados'})?'<a class="fila" href="../inscripcion/?curso=preparados#salir">Salir de Uniendo Caminos</a>':'')/* 29-dic-2026 (Juan): solo el superadministrador, para repetir su inscripción */+'<button class="salir" type="button" id="salir">Cerrar sesión</button>'}}};
 function pintar(){
   if(!M)return;
   if(location.hash==='#rutas'){location.replace('../inscripcion/');return}/* desde el 28-dic-2026 los cursos se escogen en la señal del camino */
