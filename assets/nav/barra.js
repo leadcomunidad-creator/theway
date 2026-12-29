@@ -4,7 +4,7 @@
   var yo = document.currentScript, donde = (yo && yo.getAttribute('data-donde')) || '';
   var B = '#twBarra{position:fixed;left:0;right:0;bottom:0;z-index:200;height:calc(74px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-around;align-items:center;padding:0 0 env(safe-area-inset-bottom,0px);box-sizing:border-box;background:#1B2145;font-family:Outfit,system-ui,sans-serif}'
     + '#twBarra a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:96px;min-height:56px;font-size:13px;font-weight:600;line-height:1.2;color:#B9BEDC!important;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}'
-    + '#twBarra svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}#twBarra a[aria-current]{color:#E6B24C!important}#twBarra span{display:contents}'
+    + '#twBarra svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}#twBarra a[aria-current]{color:#E6B24C!important}#twBarra span{display:contents}#twBarra.cuatro a{min-width:min(96px,24vw)}'
     + '@media(min-width:600px){#twBarra{height:calc(86px + env(safe-area-inset-bottom,0px));justify-content:center;gap:clamp(20px,9vw,150px)}#twBarra a{font-size:16px;min-width:150px}#twBarra svg{width:28px;height:28px}}';
   var P = {
     /* Mi Mapa: las vistas son botones como los del Inicio; la barra común está siempre. */
@@ -44,11 +44,16 @@
   function poner() {
     if (dentro) return;
     document.body.appendChild(barra);
-    var S = window.TW_SESION; if (!S || typeof S.listo !== 'function') return;
+    conSesion(0);
+  }
+  /* Metanoia carga la sesión un momento después: se espera hasta 9 segundos */
+  function conSesion(n) {
+    var S = window.TW_SESION; if (!S || typeof S.listo !== 'function') { if (n < 30) setTimeout(function () { conSesion(n + 1); }, 300); return; }
     S.listo().then(function () {
       var u = S.usuario(); if (!u) return;
       var g = null; try { g = JSON.parse(localStorage.getItem('tw_barra') || 'null'); } catch (e) {}
       if (!g || g.u !== u.uid || !/^(metanoia|uniendo-caminos|inicio)\//.test(g.h || '')) return;
+      if (g.e) { barra.insertAdjacentHTML('beforeend', '<a href="../acompanar/"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-4 2.8-6.4 6.5-6.4s6.5 2.4 6.5 6.4M15.5 4.9a3.4 3.4 0 0 1 0 6.2M18 14.2c2.2.9 3.5 2.9 3.5 5.8"/></svg>Mi gente</a>'); barra.className = 'cuatro'; }
       var a = barra.querySelector('#twBarraC'); a.setAttribute('href', '../' + g.h); a.querySelector('em').textContent = String(g.t || 'Mis cursos').slice(0, 24);
     }).catch(function () {});
   }
