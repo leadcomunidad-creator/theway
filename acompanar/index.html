@@ -330,39 +330,7 @@ details.quitadas{margin-top:14px}details.quitadas>summary{color:var(--gold-l);mi
   <section id="v-cursos" class="g27"></section>
   <section id="v-grupo" class="g27" hidden></section>
   <section id="v-sinlider" class="g27" hidden></section>
-  <section id="v-curso" class="pant" hidden>
-    <div class="arte"><img id="cursoArte" src="../assets/ligero/camino-916.webp" alt=""><div class="frase"><div class="eye">Curso</div><h1 id="cursoNombre"></h1><p class="sub" id="cursoSub"></p></div></div>
-    <div class="panel">
-      <h2 class="sec">Dónde va tu gente</h2><div class="cuatro" id="campamentos"></div><div class="cifras" id="resumen"></div>
-      <h2 class="sec">Quién camina</h2>
-      <div class="filtros">
-        <label class="sr" for="buscar">Buscar por nombre</label>
-        <input id="buscar" type="search" placeholder="Buscar por nombre" autocomplete="off">
-        <label class="sr" for="filtro">Situación</label>
-        <select id="filtro">
-          <option value="">Todas las situaciones</option>
-          <option value="al_dia">Al día</option>
-          <option value="atrasado">Atrasados</option>
-          <option value="retomar">Se desconectaron</option>
-          <option value="sin_entrar">No han entrado</option>
-          <option value="ritmo">A su ritmo</option>
-          <option value="pausa">En pausa</option>
-          <option value="termino">Terminaron</option>
-          <option value="hoy">Les toca mensaje hoy</option>
-          <option value="hoy_leccion">Hoy: lección del día</option>
-          <option value="hoy_sin_entrar">Hoy: no han entrado</option>
-          <option value="hoy_atrasado">Hoy: ánimo (atrasados y más)</option>
-          <option value="hoy_desconectado">Hoy: desconectados y en pausa</option>
-          <option value="hoy_final">Hoy: mensajes finales</option>
-          <option value="respondio">Te respondieron</option>
-        </select>
-      </div>
-      <p class="cuenta" id="cuenta"></p>
-      <div class="leyenda"><span><i class="l-cerro"></i>Cerró el día</span><span><i class="l-va"></i>Aquí va</span><span><i class="l-debe"></i>Lo debe</span><span><i class="l-falta"></i>Aún no le toca</span><span><i class="l-env"></i>Se le mandó el mensaje</span><span>Toca un día para ver las fechas</span></div>
-      <ul id="tabla"></ul>
-      <details class="quitadas" id="quitadas" hidden><summary></summary><ul id="listaQuitadas"></ul></details>
-    </div>
-  </section>
+  <section id="v-curso" class="g27" hidden></section>
   <section id="v-personas" class="pant" hidden>
     <div class="arte"><img src="../assets/v3/mimapa/general-1600.webp" alt="" style="object-position:50% 55%"><div class="frase"><div class="eye">Buscar una persona</div><h1>¿A quién<br><span class="oro">buscas?</span></h1><p class="sub">Cada persona una sola vez, con el curso en que está.</p></div></div>
     <div class="panel">
@@ -822,22 +790,13 @@ function mini(r){
     if(r.enviado[d])h+='<circle cx="'+(X(d)+4)+'" cy="'+(Y(d)-6).toFixed(1)+'" r="2.4" fill="#FFD56B"/>'}
   return h+'</svg>';
 }
-/* 4-dic (Juan): la fila grande de la expedición. Un cuadro por día, en 4 semanas:
-   color de la semana = cerró · dorado = aquí va · naranja punteado = lo debe (su calendario ya pasó) · apagado = aún no le toca · punto dorado = se le mandó el mensaje.
-   Tocar un día muestra las fechas debajo. */
 function estadoDia(r,d){if(r.cierre[d])return'cerro';if(!r.entro)return'falta';if(!r.terminado&&d===r.va)return'va';if(d<r.va||d<=r.calDia)return'debe';return'falta'}
 function detalleDia(r,d){var e=estadoDia(r,d),t=['Día '+d];
   t.push(e==='cerro'?'cerró'+(typeof r.cierre[d]==='number'?' el '+fechaCorta(r.cierre[d]):''):e==='va'?'aquí va':e==='debe'?'lo debe':'aún no le toca');
   t.push(r.enviado[d]?(d===NDIAS&&r.cierreEnDia?'mensaje de cierre enviado el ':'mensaje enviado el ')+fechaCorta(r.enviado[d]):'sin mensaje enviado');return t.join(' · ')}
-function fila(p){var r=p.r,h='<div class="fila" role="group" aria-label="Días de '+esc(nombreDe(p))+'">';
-  for(var w=0;w<4;w++){h+='<span class="sem" style="--c:'+SEMC[w]+'">';
-    for(var d=w*5+1;d<=w*5+5;d++){var x=detalleDia(r,d);h+='<button type="button" class="d '+estadoDia(r,d)+'" data-celda="'+d+'" title="'+esc(x)+'" aria-label="'+esc(x)+'">'+d+(r.enviado[d]?'<i aria-hidden="true"></i>':'')+'</button>'}
-    h+='</span>'}
-  return h+'</div><p class="det" hidden></p>'}
 var TIENDA=function(c){return'<svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><polygon points="1,21 12,2 23,21" fill="'+c+'"/><polygon points="12,2 23,21 14,21" fill="#000" opacity=".35"/><polygon points="8,21 12,12 16,21" fill="#0C1520"/></svg>'};
 
 /* ---------- El campamento (inicio): quién te espera hoy ---------- */
-function cursoDe(p){return p.curso||CURSO}
 function sinProt(n){return String(n).replace(/^Protocolo /,'')}
 function nombreCurso(id){return CURSOS[id]?sinProt((S.guiones[id]&&S.guiones[id].nombre)||CURSOS[id].nombre):id}
 function espera(p){return!!(p.r.tocaHoy||p.r.esperaRespuesta)}
@@ -846,34 +805,39 @@ function motivo(p){var r=p.r;if(r.esperaRespuesta)return'Te respondió';if(r.rec
 function cuantasPersonas(L){var u={};L.forEach(function(p){u[p.uid]=1});return Object.keys(u).length}
 function primeroDe(p){return primerNombre(p)||'la primera persona'}
 
-/* ---------- La expedición: dónde va cada persona del curso ---------- */
-function filtrar(){var q=($('buscar').value||'').trim().toLowerCase(),f=$('filtro').value;
-  return S.personas.filter(function(p){if(cursoDe(p)!==S.curso||(S.solo&&S.solo.indexOf(p.uid)<0))return false;
-    if(q&&nombreDe(p).toLowerCase().indexOf(q)<0)return false;
-    return coincide(p,f)})}
-function hoyTxt(r){
-  if(r.cierreMs)return'<span class="chip ok">Mensaje de cierre enviado el '+fechaCorta(r.cierreMs)+'</span>';
-  if(r.hoyEnviado||r.accionHoy)return'<span class="chip ok">Enviado hoy</span>';
-  if(r.tocaHoy)return'<span class="chip oro">Le toca: '+esc(tituloMsg(r.tocaHoy).replace(/ \(.*\)$/,''))+'</span>';
-  if(r.situacion==='retomar'&&(r.ultimoMs||r.avisoMs))return'<span class="chip">'+(r.ultimoMs?'Último mensaje enviado el '+fechaCorta(r.ultimoMs):'«Queremos saber de ti» enviado el '+fechaCorta(r.avisoMs))+'</span>';
-  if(r.hoyYa)return'<span class="chip">Su mensaje ya se le envió el '+fechaCorta(r.hoyYa)+'</span>';
-  return''}
 function listaQuitadas(det,ul){var q=$(det);q.hidden=!esAdmin()||!S.quitadas.length;
   if(!q.hidden){q.querySelector('summary').textContent='Quitadas del panel ('+S.quitadas.length+')';
     $(ul).innerHTML=S.quitadas.map(function(p){return'<li class="quita"><span>'+esc(nombreDe(p))+'</span><button class="btn" type="button" data-volver="'+esc(p.uid)+'">Volver a mostrar</button></li>'}).join('')}}
+/* ---- EL PANEL (29-dic-2026, Juan): al tocar una fogata ya no hay otro valle, se abre un panel. Sirve igual para 4 personas o para 300 ---- */
+var PN=12,SITP={al_dia:['Al día','Al día'],atrasado:['Atrasados','Se atrasó'],retomar:['Se detuvieron','Se detuvo'],sin_entrar:['No han entrado','No ha entrado'],ritmo:['A su ritmo','A su ritmo'],pausa:['En pausa','En pausa'],termino:['Terminaron','Terminó']};
+function colSit(k){return k==='sin_entrar'?'#D8CFBF':G27.col[k]}
+function tintaSit(k){return k==='termino'?';color:#F2EDE4':''}
+function deQuien(p){if(Q.equipo[p.uid]||Object.keys(S.grupos).some(function(g){return g!==SIN_GRUPO&&esLiderDe(p,g)}))return'Lidera su grupo';var g=p.grupo;if(!g||g===SIN_GRUPO||!S.grupos[g])return'Sin grupo';if(misDirectos().indexOf(g)>=0)return'De tu grupo';var n=nomGrupo(g);return n===nombreGrupo(g)&&!lideresDe(g).length?n:'Grupo de '+n}
+function primeroLoUrgente(L){return L.slice().sort(function(a,b){var x=esMio(a)&&necesita(a),y=esMio(b)&&necesita(b);return!!y-!!x||(x&&y?orden(a)-orden(b):0)})}
+function filasPn(L,que){return'<div class="pn-li">'+L.map(function(p){var r=p.r,k=sit(p),resp=r.esperaRespuesta&&esMio(p),b='';for(var w=0;w<4;w++){for(var n=0,d=w*5+1;d<=w*5+5;d++)if(r.cierre[d]||r.terminado)n++;b+='<i><s style="width:'+n*20+'%"></s></i>'}
+  return'<button type="button" '+datos(p)+'><span><b>'+esc(nombreDe(p))+'</b><small>'+esc((r.entro?'Día '+r.va+' · ':'')+que(p))+'</small></span><em style="background:'+(resp?G27.C:colSit(k)+tintaSit(k))+'">'+(resp?'Te respondió':SITP[k][1])+'</em><u role="img" aria-label="'+r.cerrados+' de 20 días">'+b+'</u></button>'}).join('')+'</div>'}
+function dirigidos(c){var m=misDirectos();return S.personas.filter(function(p){return p.curso===c&&p.uid!==S.yo.uid&&m.indexOf(dirige(p))>=0})}
+function cursosQueDirijo(){return Object.keys(CURSOS).map(function(c){return{c:c,L:dirigidos(c)}}).filter(function(x){return x.L.length})}
+function genteCurso(){return S.dir?dirigidos(S.curso):S.personas.filter(function(p){return p.curso===S.curso&&p.uid!==S.yo.uid&&(!S.solo||S.solo.indexOf(p.uid)>=0)})}
+/* qué le pasa a varias personas, en una frase */
+function frenteVarias(L){var F={'Se detuvo':'se detuvieron','Se atrasó':'se atrasaron','No ha entrado':'no han entrado','Terminó':'terminaron','Volvió':'volvieron'},V=[];L.forEach(function(p){var t=F[razon(p)[0]];if(t&&V.indexOf(t)<0)V.push(t)});V=V.slice(0,3);if(!V.length)return'Mira cómo van.';var t=V.length>1?V.slice(0,-1).join(', ')+' o '+V[V.length-1]:V[0];return t.charAt(0).toUpperCase()+t.slice(1)+'.'}
 function pintarCurso(){
-  var todos=S.personas.filter(function(p){return cursoDe(p)===S.curso&&(!S.solo||S.solo.indexOf(p.uid)>=0)}),L=filtrar(),a=arteDe(S.curso);
-  $('cursoNombre').textContent=nombreCurso(S.curso);$('cursoSub').textContent=todos.length+(todos.length===1?' persona caminando.':' personas caminando.');
-  $('cursoArte').src='../assets/acompanar/'+a.alto;$('cursoArte').style.objectPosition=a.pos;
-  $('campamentos').innerHTML=semanas(S.curso).map(function(n,i){var c=todos.filter(function(p){return p.r.entro&&!p.r.terminado&&Math.ceil(p.r.va/5)===i+1}).length;
-    return'<div style="--c:'+SEMC[i]+'"><span class="tienda">'+TIENDA(SEMC[i])+'</span><b>'+esc(n)+'</b><small>'+c+' aquí</small></div>'}).join('');
-  var n=function(f){return todos.filter(function(p){return coincide(p,f)}).length};
-  $('resumen').innerHTML=[['Al día','al_dia'],['Atrasados','atrasado'],['Desconectados','retomar'],['No han entrado','sin_entrar'],['A su ritmo','ritmo'],['En pausa','pausa'],['Terminaron','termino'],['Mensaje hoy','hoy']].map(function(c){return'<span class="cifra"><b>'+n(c[1])+'</b>'+c[0]+'</span>'}).join('');
-  $('cuenta').textContent=L.length===todos.length?todos.length+' personas':'Mostrando '+L.length+' de '+todos.length;
-  $('tabla').innerHTML=L.map(function(p){var r=p.r,s=situacionTxt(r),ht=hoyTxt(r);
-    return'<li class="avance" data-fila="'+esc(p.uid)+'"><button type="button" class="ren" data-uid="'+esc(p.uid)+'" data-c="'+esc(p.curso)+'">'+avatar(p)+'<span class="t"><span class="cab-f"><b>'+esc(nombreDe(p))+'</b><span class="chip '+s[1]+'">'+esc(s[0])+'</span></span><span class="cri">'+(r.entro?(r.terminado?'Cerró los 20':'Va en el Día '+r.va+' · '+r.cerrados+'/20'):'Sin empezar')+'</span></span><span class="go" aria-hidden="true">›</span></button>'+fila(p)+(ht?'<p class="hoy-f">'+ht+'</p>':'')+'</li>'}).join('')||'<li class="vacio">Nadie con ese nombre o situación.</li>';
-  listaQuitadas('quitadas','listaQuitadas');
-}
+  var v=$('v-curso'),L=genteCurso(),n=cuantasPersonas(L),h='',T=[],b=function(p,t){return'<button type="button" class="g-b m" '+datos(p)+'>'+t+'</button>'},hechos={};for(var d=1;d<=NDIAS;d++)hechos[d]=1;
+  h='<header class="g-enc m"><div class="pn-h"><div class="g-tit g-conm"><nav class="g-miga"><button type="button" data-v="cursos">‹ Tu gente</button></nav><h1>'+esc(nombreCurso(S.curso))+'</h1><p>'+cuentaTxt(n,0)+(S.dir?', contigo':'')+'</p></div>'+TW27.parche(S.curso,hechos,0)+'</div></header><div class="g-cu">';
+  if(S.dir){var N=primeroLoUrgente(L).filter(necesita),R=N.filter(function(p){return p.r.esperaRespuesta}),P=N.filter(function(p){return!p.r.esperaRespuesta}),H=L.filter(deHoyMsg);
+    if(esAdmin())L.filter(function(p){return p.r.caso}).forEach(function(p){T.push(toca3(esc(nombreDe(p)),'Te pasaron este caso.',b(p,'Ver')))});
+    if(R.length===1)T.push(tarjeta(R[0]));else if(R.length)T.push(toca3(R.length+' te respondieron','Contéstales tú.',b(R[0],'Ver')));
+    if(P.length===1)T.push(tarjeta(P[0]));else if(P.length)T.push(toca3(P.length+' necesitan una palabra',esc(frenteVarias(P)),b(P[0],'Escribirles')));
+    if(H.length)T.push(toca3(H.length+(H.length===1?' mensaje de hoy':' mensajes de hoy'),H.length===1?'Ya está escrito.':'Ya están escritos.',b(H[0],H.length===1?'Enviarlo':'Enviarlos')));
+    h+='<section><h2>Te toca a ti</h2>'+(T.length?'<div class="g-tos pn-tr">'+T.join('')+'</div>':'<p>Por hoy no te toca nada.</p>')+'</section>'}
+  h+='<section><h2>Cómo van</h2><div class="pn-es">'+Object.keys(SITP).map(function(k){var c=L.filter(function(p){return sit(p)===k}).length;return k==='pausa'&&!c?'':'<button type="button" data-sit="'+k+'" aria-pressed="'+(S.sit===k)+'" style="background:'+colSit(k)+tintaSit(k)+'"><b>'+c+'</b>'+SITP[k][0]+'</button>'}).join('')+'</div></section>'+
+    '<section id="pn-gente"><h2 id="pn-t"></h2><input class="g-bu" id="buscar" type="search" placeholder="Buscar por nombre" aria-label="Buscar por nombre" autocomplete="off" value="'+esc(S.busca||'')+'"><div id="pn-lista"></div></section>';
+  if(S.dir&&esAdmin())h+='<section class="g-ac"><button type="button" data-elegir="'+esc(S.curso)+'">Cambiar quién hace '+esc(nombreCurso(S.curso))+' contigo</button></section>';
+  v.innerHTML=h+'</div>';listaPn()}
+function sinTilde(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function listaPn(){if(!$('pn-lista'))return;var q=sinTilde(S.busca||'').trim(),L=primeroLoUrgente(genteCurso()).filter(function(p){return(!S.sit||sit(p)===S.sit)&&(!q||sinTilde(nombreDe(p)).indexOf(q)>=0)}),m=S.pn||PN;
+  $('pn-t').textContent=S.sit?SITP[S.sit][0]:'Toda la gente';
+  $('pn-lista').innerHTML=(L.length?filasPn(L.slice(0,m),deQuien):'<p>'+(q?'Nadie con ese nombre.':'Nadie por ahora.')+'</p>')+(L.length>m||S.sit?'<div class="g-bo" style="margin-top:18px">'+(L.length>m?'<button type="button" class="g-b s" id="pnMas">Ver más</button>':'')+(S.sit?'<button type="button" class="g-b s" id="pnTodos">Ver a todos</button>':'')+'</div>':'')}
 
 /* ---------- La ficha: pantalla completa (acompañar, su camino u hoja de vida) ---------- */
 function mostrarFicha(h,nueva){
@@ -897,7 +861,7 @@ function historia(cs,conCurso){return'<ul class="historia">'+cs.map(function(c){
 /* ---------- MI GENTE (28-dic-2026, diseño aprobado por Juan): el campamento ----------
    Regla de Juan: quien tiene líder lo acompaña su líder. A Juan solo le llegan las inscripciones, quien no tiene líder, los líderes que llevan
    una semana sin escribirle a quien lo necesita y los casos que un líder le pasa. Las marcas nuevas se guardan como notas con etiqueta (las reglas de la base no cambian). */
-var MARCA={pausa:'en-pausa',sigue:'sin-pausa',caso:'pasado-a-juan',listoCaso:'juan-ya',hablo:'hable-con-lider'},SEMANA=7*864e5;
+var MARCA={pausa:'en-pausa',sigue:'sin-pausa',caso:'pasado-a-juan',listoCaso:'juan-ya',hablo:'hable-con-lider',dirige:'dirige:'},SEMANA=7*864e5;
 var SIT=[['al_dia','Al día'],['atrasado','Atrasado'],['retomar','Desconectado'],['ritmo','A su ritmo'],['pausa','En pausa'],['sin_entrar','No ha entrado'],['termino','Terminó']];
 function cs_(p){return p.r.contactos||[]}
 function ultima(p,ids){return cs_(p).find(function(c){return c.tipo==='nota'&&ids.indexOf(c.mensaje)>=0})||null}
@@ -909,6 +873,10 @@ function analizar(p){
   var k=ultima(q,[MARCA.caso,MARCA.listoCaso]);r.caso=k&&k.mensaje===MARCA.caso?k:null;
   var h=cs_(q).find(function(c){return c.tipo==='atendido'});r.hablado=!!(h&&Date.now()-h.ms<SEMANA);
   return r}
+/* 29-dic-2026 (Juan): un curso que abre y dirige él (Metanoia) lo acompaña él, aunque la persona sea de otro grupo o de ninguno. Queda como una nota «dirige:<su grupo>»
+   en esa persona y ese curso: el grupo de cada quien no cambia y los permisos de la base tampoco. */
+function dirige(p){var c=((p.r||{}).contactos||[]).find(function(x){return x.tipo==='nota'&&String(x.mensaje).indexOf(MARCA.dirige)===0}),g=c?c.mensaje.slice(MARCA.dirige.length):'';return S.grupos[g]?g:''}
+function aviso(p){return!dirige(p)&&necesita(p)}
 function sit(p){return(SIT.find(function(s){return coincide(p,s[0])})||SIT[0])[0]}
 function faltaPoco(p){var r=p.r,c=cs_(p).find(function(x){return x.tipo==='enviado'||x.tipo==='atendido'});return!r.terminado&&!r.pausada&&r.cerrados>=17&&r.atraso>0&&(!c||Date.now()-c.ms>SEMANA)}
 function necesita(p){var r=p.r;if(r.caso)return false;if(r.esperaRespuesta)return true;if(r.pausada||r.hablado)return false;return!!(r.tocaHoy&&grupoHoy(r)!=='leccion')||faltaPoco(p)}
@@ -916,7 +884,7 @@ function deHoyMsg(p){return!!(p.r.tocaHoy&&grupoHoy(p.r)==='leccion'&&!p.r.caso&
 /* [qué pasa, qué hacer] en palabras sencillas */
 function razon(p){var r=p.r,id=(r.tocaHoy||{}).id||'',c;
   if(r.esperaRespuesta){c=cs_(p).find(function(x){return x.tipo==='respondio'});return['Te respondió',c&&c.nota?'«'+c.nota+'».':'Contéstale con tus palabras.']}
-  if(r.recien)return['Nuevo en tu grupo','Dale la bienvenida. El mensaje ya está escrito.'];
+  if(r.recien)return[dirige(p)?'Nuevo en tu curso':'Nuevo en tu grupo','Dale la bienvenida. El mensaje ya está escrito.'];
   if(id==='alerta-volvio')return['Volvió','Había parado y retomó el curso. Dile que te alegra.'];
   if(id==='alerta-ano')return['Le queda un mes','Su año de acceso está por cumplirse y no ha terminado.'];
   if(r.situacion==='termino')return['Terminó','Cerró los 20 días. Mándale la felicitación.'];
@@ -927,13 +895,13 @@ function razon(p){var r=p.r,id=(r.tocaHoy||{}).id||'',c;
   if(r.atraso>0)return['Se atrasó','Lleva '+dias(r.atraso)+' de atraso. Una palabra tuya ayuda.'];
   return['Su mensaje de hoy','Ya está escrito.']}
 /* Desde cuándo necesita una palabra y nadie se la da (para avisarle a Juan a la semana) */
-function descuido(p){if(!necesita(p))return 0;var r=p.r,x=cs_(p).find(function(c){return c.tipo==='enviado'||c.tipo==='atendido'||c.mensaje===MARCA.hablo}),resp=r.esperaRespuesta?cs_(p).find(function(c){return c.tipo==='respondio'}):null;
+function descuido(p){if(!aviso(p))return 0;var r=p.r,x=cs_(p).find(function(c){return c.tipo==='enviado'||c.tipo==='atendido'||c.mensaje===MARCA.hablo}),resp=r.esperaRespuesta?cs_(p).find(function(c){return c.tipo==='respondio'}):null;
   var desde=resp?resp.ms:r.entro?(r.actividad||fromIso(p.avance.inicio).getTime())+(r.terminado?0:SEMANA):p.ingreso?fromIso(p.ingreso).getTime():0;
   if(x&&x.ms>desde)desde=x.ms;return desde&&Date.now()-desde>=SEMANA?Math.floor((Date.now()-desde)/864e5):0}
 
 /* ---- qué parte del campamento se está mirando ---- */
 /* Los de su grupo. En la pantalla de una persona sin grupo, Juan sí puede escribirle: todavía no tiene quién */
-function esMio(p){var g=p.grupo&&S.grupos[p.grupo]?p.grupo:SIN_GRUPO;return misDirectos().indexOf(g)>=0||(esAdmin()&&g===SIN_GRUPO)}
+function esMio(p){var g=dirige(p)||(p.grupo&&S.grupos[p.grupo]?p.grupo:SIN_GRUPO);return misDirectos().indexOf(g)>=0||(esAdmin()&&g===SIN_GRUPO)}
 /* ¿Esta persona es líder de ese grupo? El superadministrador lo sabe por el equipo; un líder, por el nombre del grupo («Ana Ruiz & Luis Paz») */
 function esLiderDe(p,g){if(p.uid===S.yo.uid&&misDirectos().indexOf(g)>=0)return true;if(esAdmin()&&Q.listo&&!Q.error)return uidsLideres(g).indexOf(p.uid)>=0;
   var b=bonito(p.nombre).toLowerCase().split(' ');return b.length>1&&nombreGrupo(g).toLowerCase().split(/ & | y /).some(function(x){x=x.trim().split(/\s+/);return x.length>1&&x[0]===b[0]&&x.indexOf(b[1])>0})}
@@ -945,7 +913,8 @@ function gruposBajo(gs,raiz){return Object.keys(S.grupos).filter(function(g){if(
   if(p?gs.indexOf(p)<0:!raiz)return false;return deGrupo(g).length||gruposBajo([g]).length||(Q.listo&&uidsLideres(g).length)||(!esAdmin()&&!!p)})}
 function misGrupos(){return gruposBajo(misDirectos(),esAdmin())}
 function deGrupo(g){return S.personas.filter(function(p){return(p.grupo||SIN_GRUPO)===g})}
-function cola(){var L=misPersonas();return L.filter(necesita).sort(function(a,b){return orden(a)-orden(b)}).concat(L.filter(deHoyMsg))}
+/* a quién sigue: si es de un curso que dirijo, los de ese curso; si no, los de mi grupo */
+function cola(p){var L=p&&dirige(p)?dirigidos(p.curso):misPersonas().filter(function(x){return!dirige(x)});return L.filter(necesita).sort(function(a,b){return orden(a)-orden(b)}).concat(L.filter(deHoyMsg))}
 function lider1(g){return lideresDe(g).map(function(l){return l.nombre.split(' ')[0]})}
 /* «Ana Ruiz & Luis Paz» se dice «Ana y Luis» */
 function nomGrupo(g){var L=esAdmin()?lider1(g):[],n=nombreGrupo(g);return / & /.test(n)?juntar(n.split(' & ').map(function(x){return x.trim().split(' ')[0]})):L.length?juntar(L.slice(0,2)):n}
@@ -956,18 +925,18 @@ function unidades(L){var P={},ids=[],ya={},n={},U=[];L.forEach(function(p){if(!P
   ids.forEach(function(u){var a=primerNombre(P[u][0]);n[a]=(n[a]||0)+1});
   var nom=function(p){var a=primerNombre(p)||'Sin nombre',b=bonito(p.nombre).split(' ');return n[a]>1&&b[1]?a+' '+b[1].charAt(0)+'.':a};
   ids.forEach(function(u){if(ya[u])return;ya[u]=1;var T=P[u],c=T.find(function(p){return p.pareja&&P[p.pareja]&&!ya[p.pareja]}),q=c?P[c.pareja]:null;if(q){ya[c.pareja]=1;T=T.concat(q)}
-    var e=T.find(necesita)||T.find(function(p){return p.r.entro&&!p.r.terminado})||T.find(function(p){return p.r.entro})||T[0],r=e.r,av=necesita(e);
-    U.push({n:nom(P[u][0])+(q?' y '+nom(q[0]):''),t:nombreDe(P[u][0])+(q?' y '+nombreDe(q[0]):''),s:!r.entro?'No ha entrado':r.terminado?'Terminó':r.pausada?'En pausa':'Día '+r.va,av:av,luz:!!r.entro,dato:datos(e)})});
+    var e=T.find(aviso)||T.find(function(p){return p.r.entro&&!p.r.terminado})||T.find(function(p){return p.r.entro})||T[0],r=e.r,av=aviso(e),dg=!esMio(e)&&dirige(e),con=dg?'Con '+nomGrupo(dg).split(/,? y |, /)[0]:'';
+    U.push({n:nom(P[u][0])+(q?' y '+nom(q[0]):''),t:nombreDe(P[u][0])+(q?' y '+nombreDe(q[0]):''),s:con?(r.entro&&!r.terminado?'Día '+r.va+' · ':'')+con:!r.entro?'No ha entrado':r.terminado?'Terminó':r.pausada?'En pausa':'Día '+r.va,av:av,luz:!!r.entro,dato:datos(e)})});
   return U}
 function cuentaTxt(p,g){return p+(p===1?' persona':' personas')+(g?' · '+g+(g===1?' grupo':' grupos'):'')}
-/* Lo que se ve desde una fogata: su gente y, de cada líder, cuántas personas y cuántos grupos tiene. Al entrar donde un líder, los grupos de él quedan cerrados. */
-function vistaDe(gs,G,cerrado){
-  var L=genteDe(gs),solas=L.filter(function(p){return!G.some(function(g){return esLiderDe(p,g)})}),lomas=G.map(function(g){
-    var H=gruposBajo([g]),P=genteDe([g]).filter(function(p){return!H.some(function(h){return esLiderDe(p,h)})}),n=cuantasPersonas(P),x={g:g,n:nomGrupo(g),t:nombreGrupo(g)};
-    if(cerrado){x.s='Ya tiene su grupo';return x}
-    x.per=unidades(P).length;x.gru=H.length;x.s=n||H.length?cuentaTxt(n,H.length):'Todavía sin gente';x.dato='data-grupo-g="'+esc(g)+'"';
-    x.av=!!(deGrupo(g).some(descuido)||L.some(function(p){return necesita(p)&&esLiderDe(p,g)})||(esAdmin()&&deGrupo(g).some(function(p){return p.r.caso})));return x});
-  return{lomas:lomas.sort(function(a,b){return!!b.av-!!a.av||(b.per||0)-(a.per||0)}),gente:unidades(solas),L:L,cuenta:cuentaTxt(cuantasPersonas(solas),G.length),vacio:!solas.length&&!G.length}}
+/* El valle es UN solo nivel (29-dic-2026, Juan): su gente, sus líderes (con el día en que van y cuánta gente tienen) y los cursos que dirige. Lo de adentro se ve en el panel. */
+function vistaDe(gs,G){
+  var L=genteDe(gs),D=cursosQueDirijo(),solas=L.filter(function(p){return!G.some(function(g){return esLiderDe(p,g)})}),lomas=G.map(function(g){
+    var H=gruposBajo([g]),P=genteDe([g]).filter(function(p){return!H.some(function(h){return esLiderDe(p,h)})}),n=cuantasPersonas(P),va=S.personas.find(function(p){return p.uid!==S.yo.uid&&p.r.entro&&!p.r.terminado&&esLiderDe(p,g)});
+    return{g:g,n:nomGrupo(g),t:nombreGrupo(g),per:unidades(P).length,gru:H.length,s:(va?'Día '+va.r.va+' · ':'')+(n||H.length?cuentaTxt(n,H.length):va?'sin gente':'Todavía sin gente'),dato:'data-grupo-g="'+esc(g)+'"',
+      av:!!(deGrupo(g).some(descuido)||L.some(function(p){return aviso(p)&&esLiderDe(p,g)})||(esAdmin()&&deGrupo(g).some(function(p){return p.r.caso&&!dirige(p)})))}}).sort(function(a,b){return!!b.av-!!a.av||(b.per||0)-(a.per||0)});
+  D.forEach(function(x,i){var n=cuantasPersonas(x.L);lomas.splice(i,0,{curso:x.c,n:nombreCurso(x.c),t:nombreCurso(x.c)+', contigo',s:cuentaTxt(n,0),per:n,av:x.L.some(necesita),dato:'data-dirijo="'+esc(x.c)+'"'})});
+  return{lomas:lomas,gente:unidades(solas),L:L,D:D,cuenta:cuentaTxt(cuantasPersonas(solas),G.length)+(D.length?' · '+D.length+(D.length===1?' curso':' cursos'):''),vacio:!solas.length&&!G.length&&!D.length}}
 function pintarValle(q){var x=G27.valle(medida(),document.documentElement.clientWidth,q);return x.svg+(x.mas?'<p class="g-mas">Y '+x.mas+' más. Están en Menú, «Buscar una persona».</p>':'')}
 function leyenda(){return'<section class="g-ley3" aria-label="Qué es cada dibujo">'+G27.leyenda()+'</section>'}
 /* a quién le toca una palabra: qué pasa y un solo botón */
@@ -976,21 +945,23 @@ function tocaA(L){return L.length?'<section><h2>Te toca a ti</h2><div class="g-t
 function porCurso(L){return Object.keys(CURSOS).map(function(id){return[id,L.filter(function(p){return p.curso===id})]}).filter(function(x){return x[1].length})}
 function tarjeta(p){var r=p.r,z=razon(p);return toca3(esc(nombreDe(p)),esc(z[0]==='Se atrasó'?'Se atrasó '+dias(r.atraso)+'.':z[0]==='Te respondió'&&z[1].charAt(0)==='«'?'Te respondió: '+corta(z[1],70):z[0]+'.')+(inscDe(p.uid).length>1?' '+esc(nombreCurso(p.curso))+'.':''),'<button type="button" class="g-b m" '+datos(p)+'>Escribirle</button>')}
 function corta(t,n){return t.length<=n?t:t.slice(0,n-2).trim()+'…»'}
-function diasDeCada(L){var C=porCurso(L);return C.length?'<section class="g-ac">'+C.map(function(x){return'<button type="button" data-curso="'+esc(x[0])+'" data-solo="'+esc(x[1].map(function(p){return p.uid}).join(' '))+'">'+esc(nombreCurso(x[0]))+': los 20 días de cada persona</button>'}).join('')+'</section>':''}
+function diasDeCada(L){var C=porCurso(L);return C.length?'<section class="g-ac">'+C.map(function(x){return'<button type="button" data-curso="'+esc(x[0])+'" data-solo="'+esc(x[1].map(function(p){return p.uid}).join(' '))+'">'+esc(nombreCurso(x[0]))+': cómo va cada persona</button>'}).join('')+'</section>':''}
 function pintarCursos(){
-  var mios=misDirectos(),G=misGrupos(),x=vistaDe(mios,G),T=[],L=x.L,H=L.filter(deHoyMsg),b=function(a,t){return'<button type="button" class="g-b m" '+a+'>'+t+'</button>'};
+  var mios=misDirectos(),G=misGrupos(),x=vistaDe(mios,G),T=[],L=x.L.filter(function(p){return!dirige(p)}),H=L.filter(deHoyMsg),b=function(a,t){return'<button type="button" class="g-b m" '+a+'>'+t+'</button>'};
   L.filter(necesita).sort(function(a,b){return orden(a)-orden(b)}).forEach(function(p){T.push(tarjeta(p))});
+  /* de cada curso que dirige, un solo aviso: adentro está el resto */
+  x.D.slice().reverse().forEach(function(d){var n=d.L.filter(function(p){return necesita(p)||(esAdmin()&&p.r.caso)}).length,m=d.L.filter(deHoyMsg).length;if(n||m)T.unshift(toca3(esc(nombreCurso(d.c)),n?n+(n===1?' persona necesita':' personas necesitan')+' tu palabra.':m+(m===1?' mensaje de hoy, ya escrito.':' mensajes de hoy, ya escritos.'),b('data-dirijo="'+esc(d.c)+'"','Ver')))});
   if(esAdmin()){
-    S.personas.filter(function(p){return p.r.caso}).forEach(function(p){T.unshift(toca3(esc(nombreDe(p)),'Te pasaron este caso'+(p.r.caso.nota?': «'+esc(p.r.caso.nota)+'».':'.'),b(datos(p),'Ver')))});
+    S.personas.filter(function(p){return p.r.caso&&!dirige(p)}).forEach(function(p){T.unshift(toca3(esc(nombreDe(p)),'Te pasaron este caso'+(p.r.caso.nota?': «'+esc(p.r.caso.nota)+'».':'.'),b(datos(p),'Ver')))});
     var pe=pendInsc().length,sl=sinLider().length;
     if(pe)T.push(toca3(pe+(pe===1?' inscripción':' inscripciones'),'Por confirmar.',b('data-v="inscritos"','Revisar')));
-    if(sl)T.push(toca3(sl+(sl===1?' persona sin grupo':' personas sin grupo'),'Escógeles un grupo.',b('data-v="sinlider"','Asignar')));
+    if(sl)T.push(toca3(sl+(sl===1?' persona sin grupo':' personas sin grupo'),sl===1?'Falta decir quién le acompaña.':'Falta decir quiénes les acompañan.',b('data-v="sinlider"','Ver')));
     if(Q.listo&&!Q.error)Object.keys(S.grupos).filter(function(g){return g!==SIN_GRUPO&&deGrupo(g).length&&!uidsLideres(g).length}).forEach(function(g){T.push(toca3(esc(nombreGrupo(g)),'Tiene gente y todavía no tiene líder.',b('data-equipo-g="'+esc(g)+'"','Asignar')))})}
   descuidados(G).forEach(function(d){T.push(toca3('Grupo de '+esc(nomGrupo(d.g)),esc(frenteA(d)),b('data-grupo-g="'+esc(d.g)+'"','Ver')))});
   if(H.length)T.push(toca3(H.length+(H.length===1?' mensaje de hoy':' mensajes de hoy'),H.length===1?'Ya está escrito.':'Ya están escritos.',b(datos(H[0]),H.length===1?'Enviarlo':'Enviarlos')));
   var yo=mios.length?juntar(mios.slice(0,1).map(nomGrupo)):primerNombre(S.miFicha||S.yo)||primerNombre(S.yo);
   $('v-cursos').innerHTML='<header class="g-enc"><div class="g-tit"><h1>Tu gente</h1><p>'+(x.vacio?'Todavía no hay nadie en tu grupo.':x.cuenta)+'</p></div>'+pintarValle({yo:yo,lomas:x.lomas,gente:x.gente,al:'Tu gente: '+x.cuenta})+'</header><div class="g-cu">'+(esAdmin()&&!I.listo?'<section><h2>Te toca a ti</h2><p>Cargando…</p></section>':tocaA(T))+leyenda()+diasDeCada(L)+'</div>'}
-function sinLider(){return personasUnicas().filter(function(x){return((x.p.grupo||SIN_GRUPO)===SIN_GRUPO||!S.grupos[x.p.grupo])&&x.p.uid!==S.yo.uid&&!Q.equipo[x.p.uid]})}
+function sinLider(){return personasUnicas().filter(function(x){return((x.p.grupo||SIN_GRUPO)===SIN_GRUPO||!S.grupos[x.p.grupo])&&x.p.uid!==S.yo.uid&&!Q.equipo[x.p.uid]&&x.ins.some(function(i){return!dirige(i)})})}
 /* Los grupos de sus líderes con alguien que lleva una semana o más esperando una palabra */
 function descuidados(G){return G.map(function(g){return{g:g,L:deGrupo(g).filter(descuido)}}).filter(function(x){return x.L.length}).sort(function(a,b){return b.L.length-a.L.length})}
 function frenteA(x){var d=Math.min.apply(null,x.L.map(descuido)),n=x.L.slice(0,2).map(primeroDe),mas=x.L.length-n.length;return'Hace '+dias(d)+(x.L.length>1?' o más':'')+' nadie le'+(x.L.length>1?'s':'')+' escribe a '+(mas?n.join(', ')+' y '+mas+' más':juntar(n))+'.'}
@@ -1000,53 +971,68 @@ function waLider(g,L,cl){var l=lideresDe(g).find(function(x){return x.whatsapp})
   return'<a class="g-b'+(cl||'')+'" href="'+esc(enlaceWa(l.whatsapp,t.trim()))+'" data-hablo="'+esc(g)+'">Escribirle a '+esc(l.nombre.split(' ')[0])+'</a>'}
 
 /* ---- un grupo abierto: Juan habla con el líder, no con cada persona ---- */
-function abrirGrupo(g){S.grupo=g;pintarGrupo();ver('grupo')}
+function abrirGrupo(g){S.grupo=g;S.gn=PN;pintarGrupo();ver('grupo')}
 function pintarGrupo(){
   var g=S.grupo,v=$('v-grupo');if(!g||!S.grupos[g]){v.innerHTML='';return}
-  var ls=esAdmin()?lideresDe(g):[],ns=ls.map(function(l){return l.nombre.split(' ')[0]}),D=deGrupo(g).filter(descuido),mio=misDirectos().indexOf(g)>=0,x=vistaDe([g],gruposBajo([g]),!mio),nom=nomGrupo(g),mios=misDirectos(),de=mios.length?nomGrupo(mios[0]):'Tu gente';
+  var ls=esAdmin()?lideresDe(g):[],ns=ls.map(function(l){return l.nombre.split(' ')[0]}),D=deGrupo(g).filter(descuido),mio=misDirectos().indexOf(g)>=0,nom=nomGrupo(g),L=genteDe([g]),n=cuantasPersonas(L),B9=gruposBajo([g]),n9=cuantasPersonas(L.filter(function(p){return!B9.some(function(k){return esLiderDe(p,k)})})),K=B9.filter(function(k){return!L.some(function(p){return esLiderDe(p,k)})});
   /* el curso que está haciendo el propio líder, si está en uno */
   var suyo=S.personas.filter(function(p){return p.uid!==S.yo.uid&&esLiderDe(p,g)}),va=suyo.find(function(p){return p.r.entro&&!p.r.terminado});
-  var h='<header class="g-enc"><div class="g-tit g-conm"><nav class="g-miga" aria-label="Dónde estás"><button type="button" data-v="cursos">‹ '+esc(de)+'</button><span aria-current="page">› '+esc(nom)+'</span></nav><h1>'+esc(nom)+'</h1><p>'+(va?(suyo.length>1&&cuantasPersonas(suyo)>1?esc(primerNombre(va))+' va':'Va')+' en el día '+va.r.va+' · ':'')+(x.vacio?'Todavía sin gente':x.cuenta)+'</p></div>'+pintarValle({yo:nom,lomas:x.lomas,gente:x.gente,al:'La gente de '+nom+': '+x.cuenta})+'</header><div class="g-cu">';
+  var h='<header class="g-enc m"><div class="g-tit g-conm"><nav class="g-miga"><button type="button" data-v="cursos">‹ Tu gente</button></nav><h1>'+esc(nom)+'</h1><p>'+(n||B9.length?cuentaTxt(n9,B9.length):'Todavía sin gente')+(va?' · '+(ns.length>1||/ y /.test(nom)?esc(primerNombre(va))+' va':'va')+' en el día '+va.r.va+' de '+esc(nombreCurso(va.curso)):'')+'</p></div></header><div class="g-cu">';
   if(D.length&&!mio)h+='<section class="g-ho c"><h2>'+(ns.length?'Habla con '+esc(juntar(ns)):'Necesitan una palabra')+'</h2><p>'+esc(frenteA({L:D}))+(ns.length?' Pregunta cómo '+(D.length>1?'van':'va')+'.':'')+'</p>'+(ns.length?'<div class="g-bo">'+waLider(g,D)+'<button type="button" class="g-b s" data-hablo="'+esc(g)+'">Ya hablamos</button></div>':'')+'</section>';
-  else if(!mio&&waLider(g,[]))h+='<section class="g-ho l d"><div><h2>Van bien</h2><p style="margin-top:8px">Aquí no te toca nada: '+esc(juntar(ns))+(ns.length>1?' están':' está')+' con ellos.</p></div>'+waLider(g,[])+'</section>';
-  var us=ls.map(function(l){return l.uid}),A=S.contactos.filter(function(c){return c.grupo===g&&us.indexOf(c.de)>=0&&c.mensaje!==MARCA.hablo}).sort(function(a,b){return b.ms-a.ms}).slice(0,6);
+  else if(!mio&&n&&waLider(g,[]))h+='<section class="g-ho l d"><div><h2>Van bien</h2><p style="margin-top:8px">Aquí no te toca nada: '+esc(juntar(ns))+(ns.length>1?' están':' está')+' con ellos.</p></div>'+waLider(g,[])+'</section>';
+  var us=ls.map(function(l){return l.uid}),A=S.contactos.filter(function(c){return c.grupo===g&&us.indexOf(c.de)>=0&&c.mensaje!==MARCA.hablo&&String(c.mensaje).indexOf(MARCA.dirige)!==0}).sort(function(a,b){return b.ms-a.ms}).slice(0,6);
+  if(n||K.length)h+='<section><h2>Su gente</h2>'+filasPn(primeroLoUrgente(L).slice(0,S.gn||PN),function(p){var d=dirige(p),k=Object.keys(S.grupos).some(function(k){return k!==g&&k!==SIN_GRUPO&&esLiderDe(p,k)});return nombreCurso(p.curso)+(d?esMio(p)?', contigo':', con '+nomGrupo(d):'')+(k?' · lidera su grupo':'')})+(L.length>(S.gn||PN)?'<div class="g-bo" style="margin-top:18px"><button type="button" class="g-b s" id="gnMas">Ver más</button></div>':'')+(K.length?'<p style="margin-top:18px">'+esc(juntar(K.map(nomGrupo)))+(K.length>1||/ y /.test(nomGrupo(K[0]))?' ya tienen su grupo.':' ya tiene su grupo.')+'</p>':'')+'</section>';
   if(A.length&&!mio)h+='<section><h2>Lo que '+(ls.length>1?'han':'ha')+' hecho '+esc(juntar(ns))+'</h2><ul class="g-hi">'+A.map(function(c){var p=porUid(c.persona)||{};return'<li><div>'+esc(primeroDe(p))+': '+esc(tituloC(c).toLowerCase())+'</div><span>'+fechaCorta(c.ms)+'</span></li>'}).join('')+'</ul></section>';
   var su='';suyo.forEach(function(p){su+='<button type="button" '+datos(p)+'>Cómo va '+esc(primeroDe(p))+' en '+esc(nombreCurso(p.curso))+'</button>'});
   if(su)h+='<section class="g-ac">'+su+'</section>';
-  h+=diasDeCada(x.L);
   if(esAdmin())h+='<section class="g-ac"><button type="button" data-equipo-g="'+esc(g)+'">'+(ls.length?'Cambiar de líder o editar el grupo':'Asignar líder o editar el grupo')+'</button><button type="button" data-equipo-g="'+esc(g)+'" data-mover>Pasar a alguien a otro grupo</button></section>';
   v.innerHTML=h.replace(/<\/section><section class="g-ac">/g,function(m,i){return h.lastIndexOf('<section',i)===h.lastIndexOf('<section class="g-ac">',i)?'':m})+'</div>'}
 async function hableConLider(g){var L=deGrupo(g).filter(descuido);if(!L.length)return;for(var i=0;i<L.length;i++)await marcar(L[i],MARCA.hablo,'',true);repintar();toast('Quedó anotado. Si en una semana sigue igual, vuelve a salir.')}
 function tituloC(c){var x={};x[MARCA.pausa]='Quedó en pausa';x[MARCA.sigue]='Volvió a caminar';x[MARCA.caso]='Caso pasado a Juan';x[MARCA.listoCaso]='Juan ya lo habló';x[MARCA.hablo]='Juan habló con su líder';
+  if(c.tipo==='nota'&&String(c.mensaje).indexOf(MARCA.dirige)===0){var dq=c.mensaje.slice(MARCA.dirige.length);return S.grupos[dq]?'Hace este curso con '+nomGrupo(dq):'Le acompaña su líder en este curso'}
   if(c.tipo==='nota')return x[c.mensaje]||'Nota';if(c.tipo==='enviado'){var t=queSeMando(c);return c.mensaje===PALABRAS?'Le escribieron':t?'Mensaje «'+t+'»':'Mensaje enviado'}return c.tipo==='respondio'?'Respondió':'Hablaron'}
 async function marcar(p,que,nota,callado){
   var c={de:S.yo.uid,persona:p.uid,grupo:p.grupo||SIN_GRUPO,curso:p.curso,tipo:'nota',mensaje:que,nota:String(nota||'').trim().slice(0,500),t:firebase.firestore.FieldValue.serverTimestamp()};
   try{var ref=await db.collection('contactos').add(c);S.contactos.push(Object.assign({},c,{id:ref.id,ms:Date.now()}));p.r=analizar(p);if(!callado)repintar();return true}
   catch(e){console.error(e);toast('No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.');return false}}
 
+/* ---- quién hace con él un curso que él dirige: Juan ve la lista, la confirma y quedan todos de una vez ---- */
+function candidatos(c){var m=misDirectos();return S.personas.filter(function(p){var d=dirige(p);return p.curso===c&&p.uid!==S.yo.uid&&!m.some(function(g){return esLiderDe(p,g)})&&(!d||m.indexOf(d)>=0)})}
+function pintarElegir(){var c=S.elegir,L=candidatos(c),ya=L.some(dirige),n=nombreCurso(c),M=L.filter(function(p){return!ya||dirige(p)}).length;
+  $('v-sinlider').innerHTML='<header class="g-enc m"><div class="g-tit g-conm"><nav class="g-miga"><button type="button" data-v="cursos">‹ Tu gente</button></nav><h1>'+esc(n)+' contigo</h1><p>Deja marcadas las personas que hacen '+esc(n)+' contigo. Cada una conserva su grupo.</p></div></header><div class="g-cu"><section><div class="pn-el">'+L.map(function(p){return'<label><input type="checkbox" value="'+esc(p.uid)+'"'+(!ya||dirige(p)?' checked':'')+'><span><b>'+esc(nombreDe(p))+'</b><small>'+esc(deQuien(p))+'</small></span></label>'}).join('')+'</div></section><section class="pn-ok"><p>Las que quites las acompaña el líder de su grupo.</p><button type="button" class="g-b" id="okElegir">'+textoOk(M)+'</button></section></div>'}
+function textoOk(n){return n?'Confirmar '+n+(n===1?' persona':' personas'):'Quitar a todos'}
+async function confirmarElegir(){var c=S.elegir,g=misDirectos()[0],b=$('okElegir');if(!g){toast('Primero necesitas tener un grupo tuyo.');return}if(b.disabled)return;
+  var si={};[].forEach.call(document.querySelectorAll('.pn-el input'),function(x){si[x.value]=x.checked});
+  var K=candidatos(c).filter(function(p){return p.uid in si&&!!dirige(p)!==si[p.uid]}),mal=0;b.disabled=true;b.textContent='Guardando…';
+  for(var i=0;i<K.length;i+=10)(await Promise.all(K.slice(i,i+10).map(function(p){return marcar(p,MARCA.dirige+(si[p.uid]?g:''),'',true)}))).forEach(function(ok){if(!ok)mal++});
+  S.elegir='';if(dirigidos(c).length)abrirDirijo(c);else ver('cursos');repintar();toast(mal?mal+' no se pudieron guardar. Inténtalo de nuevo.':'Listo. Quedó guardado.')}
+/* La nota que dice quién dirige la lee el líder por el grupo de la persona: si cambia de grupo, se vuelve a escribir para el líder nuevo */
+async function llevarDirige(uids){for(var i=0;i<uids.length;i++){var I9=inscDe(uids[i]);for(var j=0;j<I9.length;j++){var d=dirige(I9[j]);if(d)await marcar(I9[j],MARCA.dirige+d,'',true)}}}
+
 /* ---- personas sin grupo ---- */
-function pintarSinLider(){var L=sinLider(),G=Object.keys(S.grupos).filter(function(g){return g!==SIN_GRUPO}).sort(function(a,b){return nombreGrupo(a).localeCompare(nombreGrupo(b),'es')});
-  $('v-sinlider').innerHTML='<header class="g-enc m"><div class="g-tit"><h1>Sin grupo</h1><p>'+(L.length?L.length+(L.length===1?' persona':' personas')+'. Escoge el grupo y desde ahí les acompaña su líder.':'Todos tienen grupo.')+'</p></div></header><div class="g-cu">'+(L.length>3?'<section class="g-ac"><button type="button" data-equipo-g="'+SIN_GRUPO+'" data-mover>Pasar a varios al tiempo</button></section>':'')+'<section><div class="g-fl">'+L.map(function(x){var p=x.p;return'<article class="g-fi"><div><h3>'+esc(nombreDe(p))+'</h3><small>'+esc(x.ins.map(function(i){return nombreCurso(i.curso)}).join(', '))+'</small></div><select id="sl-'+esc(p.uid)+'" aria-label="Grupo para '+esc(nombreDe(p))+'"><option value="">Escoge el grupo…</option>'+G.map(function(g){var l=lider1(g);return'<option value="'+esc(g)+'">'+esc(nombreGrupo(g)+(l.length?' · '+juntar(l):''))+'</option>'}).join('')+'</select><div class="g-bo"><button type="button" class="g-b" data-poner-grupo="'+esc(p.uid)+'">Asignar</button><button type="button" class="g-b s" data-acompanar="'+esc(p.uid)+'" data-c="'+esc(p.curso)+'">Ver cómo va</button></div></article>'}).join('')+'</div></section></div>'}
+function pintarSinLider(){if(S.elegir)return pintarElegir();var L=sinLider(),CD=misDirectos().length?Object.keys(CURSOS).map(function(c){return[c,L.filter(function(x){return x.ins.some(function(i){return i.curso===c&&!dirige(i)})}).length]}).filter(function(x){return x[1]}):[],G=Object.keys(S.grupos).filter(function(g){return g!==SIN_GRUPO}).sort(function(a,b){return nombreGrupo(a).localeCompare(nombreGrupo(b),'es')});
+  $('v-sinlider').innerHTML='<header class="g-enc m"><div class="g-tit"><h1>Sin grupo</h1><p>'+(L.length?L.length+(L.length===1?' persona':' personas')+'. Escoge el grupo y desde ahí les acompaña su líder.':'Todos tienen quién les acompañe.')+'</p></div></header><div class="g-cu">'+CD.map(function(x){return'<section class="g-ho l d"><div><h2>¿'+esc(nombreCurso(x[0]))+' lo diriges tú?</h2><p style="margin-top:8px">'+(x[1]===1?'1 de estas personas lo hace':x[1]+' de estas personas lo hacen')+'. Si es contigo, no tienes que cambiarles el grupo.</p></div><button type="button" class="g-b" data-elegir="'+esc(x[0])+'">Sí, ver la lista</button></section>'}).join('')+(L.length>3?'<section class="g-ac"><button type="button" data-equipo-g="'+SIN_GRUPO+'" data-mover>Pasar a varios al tiempo</button></section>':'')+'<section><div class="g-fl">'+L.map(function(x){var p=x.p;return'<article class="g-fi"><div><h3>'+esc(nombreDe(p))+'</h3><small>'+esc(x.ins.map(function(i){return nombreCurso(i.curso)}).join(', '))+'</small></div><select id="sl-'+esc(p.uid)+'" aria-label="Grupo para '+esc(nombreDe(p))+'"><option value="">Escoge el grupo…</option>'+G.map(function(g){var l=lider1(g);return'<option value="'+esc(g)+'">'+esc(nombreGrupo(g)+(l.length?' · '+juntar(l):''))+'</option>'}).join('')+'</select><div class="g-bo"><button type="button" class="g-b" data-poner-grupo="'+esc(p.uid)+'">Asignar</button><button type="button" class="g-b s" data-acompanar="'+esc(p.uid)+'" data-c="'+esc(p.curso)+'">Ver cómo va</button></div></article>'}).join('')+'</div></section></div>'}
 async function ponerGrupo(uid){var g=$('sl-'+uid).value;if(!g){toast('Escoge el grupo.');return}
-  try{await db.collection('personas').doc(uid).update({grupo:g,editadoPanel:true});S.personas.concat(S.quitadas).forEach(function(x){if(x.uid===uid)x.grupo=g});llenarFiltros();repintar();toast('Listo. Ya le aparece a su líder.')}catch(e){console.error(e);toast('No se pudo guardar. Inténtalo de nuevo.')}}
+  try{await db.collection('personas').doc(uid).update({grupo:g,editadoPanel:true});S.personas.concat(S.quitadas).forEach(function(x){if(x.uid===uid)x.grupo=g});await llevarDirige([uid]);llenarFiltros();repintar();toast('Listo. Ya le aparece a su líder.')}catch(e){console.error(e);toast('No se pudo guardar. Inténtalo de nuevo.')}}
 
 /* ---- UNA persona en UN curso: su brújula y lo que le toca a quien la acompaña ---- */
 function abrirFicha(uid,curso){
   var p=porUid(uid,curso||(S.abierta===uid?S.abiertaC:null)||S.curso);if(!p)return;
   var nueva=!(S.abierta===uid&&S.abiertaC===p.curso&&S.modo==='acompanar');
   S.abierta=uid;S.abiertaC=p.curso;S.modo='acompanar';GC=p.curso;var r=p.r,q=pareja(p),nom=primeroDe(p);if(nueva)S.dia=0;
-  var m=r.pausada?null:r.tocaHoy||(r.hoyEnviado?r.hoy:null)||(r.accionHoy?r.accion:null),enviado=!r.tocaHoy&&!!(r.hoyEnviado||r.accionHoy),env=m&&tieneWa(p),mio=esMio(p),ls=esAdmin()&&!mio?lideresDe(p.grupo):[];
+  var m=r.pausada?null:r.tocaHoy||(r.hoyEnviado?r.hoy:null)||(r.accionHoy?r.accion:null),enviado=!r.tocaHoy&&!!(r.hoyEnviado||r.accionHoy),env=m&&tieneWa(p),mio=esMio(p),dg=dirige(p),ajeno=!!dg&&!mio,ls=esAdmin()&&!mio&&!dg?lideresDe(p.grupo):[];
   var hechos={},k;for(k in r.cierre)hechos[k]=1;
   var h='<div class="g27"><header class="g-enc m"><div class="g-per"><div class="g-tit"><h1 id="fNombre">'+esc(nombreDe(p))+'</h1><p>'+esc(nombreCurso(p.curso))+(r.entro?(r.terminado?' · terminó los 20 días':' · va en el Día '+r.va):' · no ha entrado')+'</p></div><div>'+TW27.brujula({semanas:semanas(p.curso),hechos:hechos,hoy:r.entro?r.va:1,abierto:function(){return true},dato:function(n){return'data-piedra="'+n+'"'}})+'</div></div><p class="g-dia" id="diaSel" aria-live="polite"></p></header><div class="g-cu">';
-  var caso=r.caso&&esAdmin(),z=razon(p),pend=cola().filter(function(x){return!(x.uid===p.uid&&x.curso===p.curso)}),sig=pend[0];
+  var caso=r.caso&&esAdmin(),z=razon(p),pend=cola(p).filter(function(x){return!(x.uid===p.uid&&x.curso===p.curso)}),sig=pend[0];
   var libre=tieneWa(p)?'<a class="g-b" href="'+esc(enlaceWa(p.whatsapp,saludo(p)))+'" data-enviar="'+PALABRAS+'" data-persona="'+esc(p.uid)+'">Escribirle por WhatsApp</a>':'';
   var sinNumero='<button class="g-b" type="button" data-hoja="'+esc(p.uid)+'" data-editar="1">Agregar su WhatsApp</button>',ya='<button class="g-b s" type="button" data-registrar="atendido" data-persona="'+esc(p.uid)+'" data-c="'+esc(p.curso)+'">Ya hablamos</button>';
   if(caso)h+='<section class="g-ho c"><h2>Te pasaron este caso</h2><p>'+(r.caso.nota?'«'+esc(r.caso.nota)+'»':'Su líder prefiere que hables tú.')+'</p><div class="g-bo">'+(libre||sinNumero)+'<button class="g-b s" type="button" data-marca27="listoCaso">Ya lo hablé</button></div></section>';
+  else if(ajeno)h+='<section class="g-ho l"><h2>Con '+esc(nomGrupo(dg))+'</h2><p>'+esc(situacionTxt(r)[0])+'. En '+esc(nombreCurso(p.curso))+(/ y /.test(nomGrupo(dg))?' le acompañan ellos':' le acompaña '+esc(nomGrupo(dg)))+': aquí no te toca nada.</p></section>';
   else if(ls.length)h+='<section class="g-ho l d"><div><h2>Con '+esc(juntar(ls.map(function(l){return l.nombre.split(' ')[0]})))+'</h2><p style="margin-top:8px">'+esc(situacionTxt(r)[0])+'. '+(ls.length>1?'Sus líderes le acompañan':'Su líder le acompaña')+': aquí no te toca nada.</p></div>'+waLider(p.grupo,[])+'</section>';
   else if(r.caso)h+='<section class="g-ho l"><h2>Lo tiene Juan</h2><p>Le pasaste este caso el '+fechaCorta(r.caso.ms)+'.'+(r.caso.nota?' «'+esc(r.caso.nota)+'»':'')+'</p></section>';
   else if(r.pausada)h+='<section class="g-ho l d"><div><h2>En pausa</h2><p style="margin-top:8px">No le salen mensajes. Si vuelve a entrar al curso, la pausa se quita sola.</p></div><button class="g-b" type="button" data-marca27="sigue">Quitar la pausa</button></section>';
   else if(r.esperaRespuesta)h+='<section class="g-ho c"><h2>Te respondió</h2><p>'+esc(z[1])+'</p><div class="g-bo">'+(libre||sinNumero)+ya+'</div></section>';
-  else if(enviado)h+='<section class="g-ho"><h2>Enviado hoy</h2><p>'+(sig?'Sigue '+esc(primeroDe(sig))+': '+esc(razon(sig)[0].toLowerCase())+'.':'Ya no queda nadie más por hoy.')+'</p><div class="g-bo">'+(sig?'<button type="button" class="g-b" '+datos(sig)+'>Seguir con '+esc(primeroDe(sig))+'</button>':'<button type="button" class="g-b" id="aMiGente">Volver a mi gente</button>')+(env?botonEnviar(p,m,'Enviar de nuevo',null,null,'g-b s'):'')+'</div></section>';
+  else if(enviado)h+='<section class="g-ho"><h2>Enviado hoy</h2><p>'+(sig?'Sigue '+esc(primeroDe(sig))+': '+esc(razon(sig)[0].toLowerCase())+'.':'Ya no queda nadie más por hoy.')+'</p><div class="g-bo">'+(sig?'<button type="button" class="g-b" '+datos(sig)+'>Seguir con '+esc(primeroDe(sig))+'</button>':'<button type="button" class="g-b" id="aMiGente">Volver a '+(S.vista==='curso'?esc(nombreCurso(S.curso)):'mi gente')+'</button>')+(env?botonEnviar(p,m,'Enviar de nuevo',null,null,'g-b s'):'')+'</div></section>';
   else if(m)h+='<section class="g-ho'+(necesita(p)?' c':'')+'"><h2>'+(necesita(p)?esc(z[0]):'Su mensaje de hoy')+'</h2><p>'+(necesita(p)?esc(z[1])+' ':'')+'Este es el mensaje que le llega:</p><div class="burbuja">'+waHtml(textoWa(m,p))+'</div><div class="g-bo">'+(env?botonEnviar(p,m,'Enviar por WhatsApp',null,null,'g-b'):sinNumero)+ya+'</div></section>';
   else if(necesita(p))h+='<section class="g-ho c"><h2>'+esc(z[0])+'</h2><p>'+esc(z[1])+'</p><div class="g-bo">'+(libre||sinNumero)+ya+'</div></section>';
   else{var yaA=r.plan?r.reenviar:(r.situacion==='retomar'&&(r.ultimoMs||r.avisoMs)?r.accion:null),re=yaA||(r.hoyYa?r.hoy:null);
@@ -1058,10 +1044,10 @@ function abrirFicha(uid,curso){
   var logro={metanoia:['logro-metanoia','Metanoia'],preparados:['logro-uniendo','Uniendo-Caminos']}[p.curso];
   if(r.terminado&&logro)h+='<div class="g-ac"><a href="../assets/acompanar/'+logro[0]+'.jpg" download="Llegaste-'+logro[1]+'.jpg">Descargar la imagen para adjuntar</a></div>';
   if(q||inscDe(p.uid).length>1)h+='<div class="g-ac">'+(q?'<button type="button" data-ir="'+esc(q.uid)+'" data-c="'+esc(q.curso)+'">Ver a '+esc(primerNombre(q))+', con quien se inscribió</button>':'')+inscDe(p.uid).filter(function(x){return x.curso!==p.curso}).map(function(x){return'<button type="button" data-ir="'+esc(x.uid)+'" data-c="'+esc(x.curso)+'">Ver su curso '+esc(nombreCurso(x.curso))+'</button>'}).join('')+'</div>';
-  h+='<div class="g-ac"><button type="button" data-registrar="respondio" data-persona="'+esc(p.uid)+'" data-c="'+esc(p.curso)+'">Me respondió</button></div>'+
-    '<details class="g-de" id="g-nota"><summary>Dejar una nota</summary><div><label for="nota">Algo corto que te contó: la app, el tiempo… Lo que te dijo en confianza no se escribe aquí.</label><textarea id="nota" maxlength="500"></textarea><div><button class="g-b" type="button" data-registrar="nota" data-persona="'+esc(p.uid)+'" data-c="'+esc(p.curso)+'">Guardar nota</button></div></div></details>'+
-    (r.terminado||r.pausada?'':'<div class="g-ac"><button type="button" data-marca27="pausa">Poner en pausa</button></div>')+
-    (esAdmin()||r.caso?'':'<details class="g-de" id="g-caso"><summary>Pasárselo a Juan</summary><div><label for="casoT">Cuéntale a Juan en una línea qué necesita '+esc(nom)+'.</label><textarea id="casoT" maxlength="300"></textarea><div><button class="g-b" type="button" data-marca27="caso">Pasárselo a Juan</button></div></div></details>')+
+  if(!ajeno)h+='<div class="g-ac"><button type="button" data-registrar="respondio" data-persona="'+esc(p.uid)+'" data-c="'+esc(p.curso)+'">Me respondió</button></div>';
+  h+='<details class="g-de" id="g-nota"><summary>Dejar una nota</summary><div><label for="nota">Algo corto que te contó: la app, el tiempo… Lo que te dijo en confianza no se escribe aquí.</label><textarea id="nota" maxlength="500"></textarea><div><button class="g-b" type="button" data-registrar="nota" data-persona="'+esc(p.uid)+'" data-c="'+esc(p.curso)+'">Guardar nota</button></div></div></details>'+
+    (ajeno||r.terminado||r.pausada?'':'<div class="g-ac"><button type="button" data-marca27="pausa">Poner en pausa</button></div>')+
+    (ajeno||esAdmin()||r.caso?'':'<details class="g-de" id="g-caso"><summary>Pasárselo a Juan</summary><div><label for="casoT">Cuéntale a Juan en una línea qué necesita '+esc(nom)+'.</label><textarea id="casoT" maxlength="300"></textarea><div><button class="g-b" type="button" data-marca27="caso">Pasárselo a Juan</button></div></div></details>')+
     '<div class="g-ac"><button type="button" data-hoja="'+esc(p.uid)+'">Ver su hoja de vida</button></div></section></div></div></div>';
   mostrarFicha(h,nueva);pintarDia(p)}
 function abrirCamino(uid,curso){abrirFicha(uid,curso||S.curso)}
@@ -1072,15 +1058,22 @@ function repintar(){pintarCursos();if(S.curso)pintarCurso();if(S.vista==='grupo'
 document.addEventListener('click',function(e){var el;
   if((el=e.target.closest('[data-hablo]'))){hableConLider(el.getAttribute('data-hablo'));return}
   if((el=e.target.closest('[data-grupo-g]'))){abrirGrupo(el.getAttribute('data-grupo-g'));return}
+  if((el=e.target.closest('[data-dirijo]'))){abrirDirijo(el.getAttribute('data-dirijo'));return}
+  if((el=e.target.closest('[data-elegir]'))){S.elegir=el.getAttribute('data-elegir');ver('sinlider');return}
+  if(e.target.closest('#okElegir')){confirmarElegir();return}
+  if((el=e.target.closest('[data-sit]'))){var ks=el.getAttribute('data-sit');S.sit=S.sit===ks?'':ks;S.pn=PN;[].forEach.call(document.querySelectorAll('[data-sit]'),function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-sit')===S.sit))});listaPn();if(S.sit)$('pn-gente').scrollIntoView({block:'start'});return}
+  if(e.target.closest('#pnMas')){S.pn=(S.pn||PN)+30;listaPn();return}
+  if(e.target.closest('#pnTodos')){S.sit='';S.pn=PN;pintarCurso();return}
+  if(e.target.closest('#gnMas')){S.gn=(S.gn||PN)+30;pintarGrupo();return}
   if((el=e.target.closest('[data-equipo-g]'))){var g=el.getAttribute('data-equipo-g'),mv=el.hasAttribute('data-mover');ver('equipo');pintarEquipo();var d=$(mv?'o-mover':uidsLideres(g).length?'gr-'+g:'o-lider');if(d){d.open=true;if(!mv&&$('l-grupo'))$('l-grupo').value=g;d.scrollIntoView({block:'center'})}return}
   if((el=e.target.closest('[data-marca27]'))){marca27(el.getAttribute('data-marca27'));return}
   if((el=e.target.closest('[data-poner-grupo]'))){ponerGrupo(el.getAttribute('data-poner-grupo'));return}
   if(e.target.closest('#tocaMas')){S.toca=999;pintarCursos();return}
-  if(e.target.closest('#aMiGente')){cerrarFicha();S.curso=null;ver('cursos');return}
+  if(e.target.closest('#aMiGente')){cerrarFicha();if(S.vista==='curso')return;S.curso=null;ver('cursos');return}
   if((el=e.target.closest('.g27 [data-v]'))){S.curso=null;ver(el.getAttribute('data-v'));return}
 });
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches&&e.target.matches('.g-carpa,.bj-d')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
-var medAntes=medida()+(innerWidth<700?'':document.documentElement.clientWidth);window.addEventListener('resize',function(){var m=medida()+(innerWidth<700?'':document.documentElement.clientWidth);if(m!==medAntes){medAntes=m;if(S.yo&&!$('app').hidden){pintarCursos();if(S.vista==='grupo')pintarGrupo()}}});
+var medAntes=medida()+(innerWidth<700?'':document.documentElement.clientWidth);window.addEventListener('resize',function(){var m=medida()+(innerWidth<700?'':document.documentElement.clientWidth);if(m!==medAntes){medAntes=m;if(S.yo&&!$('app').hidden)pintarCursos()}});
 
 /* ---------- Hoja de vida: la PERSONA (datos que se pueden corregir, todos sus cursos y todo lo que se le ha acompañado) ---------- */
 function fechaIso(t){if(!t)return'—';var d=fromIso(t);return d.getDate()+' '+MESES[d.getMonth()]}
@@ -1103,7 +1096,7 @@ function abrirHoja(uid,editando){
      '<label class="eti" for="e-correo">Correo de contacto</label><input id="e-correo" type="email" maxlength="120" autocomplete="off" value="'+esc(p.correo||'')+'"><p class="ins">Es solo para contactarla: no cambia con qué cuenta de Google entra a la app.</p>'+
      '<label class="eti" for="e-grupo">Grupo (quién la acompaña)</label><select id="e-grupo">'+Object.keys(S.grupos).sort().map(function(g){return'<option value="'+esc(g)+'"'+(g===(p.grupo||SIN_GRUPO)?' selected':'')+'>'+esc((S.grupos[g]&&S.grupos[g].nombre)||g)+'</option>'}).join('')+'</select><p class="ins">Al cambiarla de grupo, la acompaña el líder de ese grupo y deja de verla el anterior.</p>':'')+
      '<div class="acc"><button class="cta" type="button" data-guardar-datos="'+esc(p.uid)+'">Guardar cambios</button></div></div></details>';
-  var cs=S.contactos.filter(function(c){return c.persona===p.uid}).sort(function(a,b){return b.ms-a.ms});
+  var cs=S.contactos.filter(function(c){return c.persona===p.uid&&String(c.mensaje).indexOf(MARCA.dirige)!==0}).sort(function(a,b){return b.ms-a.ms});
   var env=cs.filter(function(c){return c.tipo==='enviado'}).length,res=cs.filter(function(c){return c.tipo==='respondio'}).length;
   h+='<h2 class="sec">Lo caminado juntos</h2><p class="ins">Últimos 60 días, en todos los cursos: '+env+' mensajes enviados · '+res+' respuestas.</p>'+(cs.length?historia(cs,true):'<p class="ins">Todavía no hay mensajes, respuestas ni notas.</p>');
   if(admin)h+='<details class="plegable" id="quitarBox"><summary>Quitar del panel</summary><div><p class="ins">Por ejemplo, una cuenta de prueba. No le quita el acceso al curso ni borra nada; se puede volver a mostrar.</p><div class="acc"><button class="enlace peligro" type="button" data-quitar="'+esc(p.uid)+'">Quitar del panel</button></div></div></details>';
@@ -1111,7 +1104,7 @@ function abrirHoja(uid,editando){
   mostrarFicha(h,nueva);
 }
 /* «‹ Volver» sale solo dentro de una persona o de la lista de un grupo. A «Mi gente» se vuelve por el menú (29-dic-2026, Juan). */
-function volverArriba(){$('aCursos').hidden=$('velo').hidden&&S.vista!=='curso'}
+function volverArriba(){$('aCursos').hidden=$('velo').hidden}
 function cerrarFicha(){$('velo').hidden=true;document.body.style.overflow='';S.abierta=null;S.abiertaC=null;S.modo=null;$('cabecera').classList.toggle('solida',window.scrollY>24);volverArriba()}
 
 /* ---------- Vista «Personas»: cada persona una vez, con el curso (o los cursos) en que está ---------- */
@@ -1219,7 +1212,7 @@ async function guardarDatos(uid){
   if(!hayCambio&&!n){toast('No cambiaste nada.');return}
   try{
     var todos=S.personas.concat(S.quitadas).filter(function(x){return x.uid===uid});
-    if(hayCambio){cambio.editadoPanel=true;await db.collection('personas').doc(uid).update(cambio);todos.forEach(function(x){Object.assign(x,cambio)})}
+    if(hayCambio){cambio.editadoPanel=true;await db.collection('personas').doc(uid).update(cambio);todos.forEach(function(x){Object.assign(x,cambio)});if(cambio.grupo)await llevarDirige([uid])}
     if(n){await db.collection('personas').doc(uid).update({whatsapp:n,whatsappPanel:true});todos.forEach(function(x){x.whatsapp=n;x.whatsappPanel=true})}
     ordenar(S.personas);llenarFiltros();repintar();toast('Datos guardados.');
   }catch(e){console.error(e);toast('No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.')}
@@ -1306,7 +1299,7 @@ function uidsLideres(g){return Object.keys(Q.equipo).filter(function(u){var e=Q.
 function lideresDe(g){if(!g||g===SIN_GRUPO)return[];return uidsLideres(g).map(function(u){var f=fichaDeUid(u),p=I.perfiles[u];
   return{uid:u,nombre:bonito((f&&f.nombre)||(p&&p.nombre)||(u===S.yo.uid&&S.yo.nombre))||'Sin nombre',whatsapp:(f&&f.whatsapp)||(p&&p.whatsapp)||'',sexo:(Q.sexo||{})[u]||''}})}
 function misDirectos(){var e=S.equipo||{},L=(e.grupos||[]).filter(function(g){return S.grupos[g]});return e.rol==='admin'?L:directos(L,S.grupos)}
-function quienAcompana(p){var g=p.grupo||SIN_GRUPO;if(g===SIN_GRUPO)return[];
+function quienAcompana(p){var g=dirige(p)||p.grupo||SIN_GRUPO;if(g===SIN_GRUPO)return[];
   if(esAdmin())return lideresDe(g).map(function(l){return l.nombre});
   var yo=(S.miFicha&&S.miFicha.nombre)||S.yo.nombre;if(misDirectos().indexOf(g)<0||!yo)return[];var n=nombreGrupo(g),b=bonito(yo);return/ & | y /.test(n)&&n.toLowerCase().indexOf(b.split(' ')[0].toLowerCase())>=0?[n.replace(' & ',' y ')]:[b]}
 function textoBienvenida(curso,nombre,correo,lideres){
@@ -1591,7 +1584,7 @@ function moverPersonas(){
   var g=$('m-grupo').value,ids=[].slice.call(document.querySelectorAll('#m-lista input:checked')).map(function(x){return x.value});
   if(!ids.length){toast('Marca al menos una persona.');return}
   var mal=0;
-  hacer(async function(){for(var i=0;i<ids.length;i++){try{await db.collection('personas').doc(ids[i]).update({grupo:g,editadoPanel:true})}catch(e){console.error(e);mal++}}await anotar('movió '+(ids.length-mal)+' personas a '+nombreGrupo(g),g);if(mal===ids.length)throw new Error('ninguna')},'Personas movidas.').then(function(){if(mal)toast(mal+' no se pudieron mover: revisa que tengan nombre en su hoja de vida.')});
+  hacer(async function(){for(var i=0;i<ids.length;i++){try{await db.collection('personas').doc(ids[i]).update({grupo:g,editadoPanel:true});S.personas.forEach(function(x){if(x.uid===ids[i])x.grupo=g});await llevarDirige([ids[i]])}catch(e){console.error(e);mal++}}await anotar('movió '+(ids.length-mal)+' personas a '+nombreGrupo(g),g);if(mal===ids.length)throw new Error('ninguna')},'Personas movidas.').then(function(){if(mal)toast(mal+' no se pudieron mover: revisa que tengan nombre en su hoja de vida.')});
 }
 function pintarEquipo(){
   var v=$('p-equipo');if(!Q.listo||Q.error){v.innerHTML='<p class="vacio">'+(Q.error?'No pudimos cargar el equipo. Recarga la página.':'Cargando…')+'</p>';return}
@@ -1636,26 +1629,24 @@ document.addEventListener('input',function(e){if(e.target&&e.target.id==='m-busc
 function barra(el){var y=el&&el!==document&&el.scrollTop!=null?el.scrollTop:window.scrollY;$('cabecera').classList.toggle('solida',y>24)}
 document.addEventListener('scroll',function(e){var t=e.target;if(t!==document&&!(t.id==='velo'||(t.classList&&t.classList.contains('panel'))))return;barra(t)},true);
 function ver(v){S.vista=v;$('cabecera').classList.remove('solida');['cursos','curso','grupo','sinlider','personas','mensajes','inscritos','precios','equipo'].forEach(function(x){$('v-'+x).hidden=x!==v;var t=$('t-'+x);if(t){if(x===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}});
-  if(v==='cursos'){S.grupo=S.desde='';pintarCursos()}if(v==='sinlider')pintarSinLider();if(v==='equipo'&&Q.listo)pintarEquipo();$('menu').hidden=true;$('abrirMenu').setAttribute('aria-expanded','false');volverArriba();
+  if(v!=='sinlider')S.elegir='';if(v==='cursos'){S.grupo='';pintarCursos()}if(v==='sinlider')pintarSinLider();if(v==='equipo'&&Q.listo)pintarEquipo();$('menu').hidden=true;$('abrirMenu').setAttribute('aria-expanded','false');volverArriba();
   window.scrollTo(0,0);var p=$('v-'+v).querySelector('.panel');if(p)p.scrollTop=0}
 function llenarFiltros(){
   $('pcurso').innerHTML='<option value="">Todos los cursos</option>'+Object.keys(CURSOS).filter(function(id){return esAdmin()||S.personas.some(function(p){return p.curso===id})}).map(function(id){return'<option value="'+esc(id)+'">'+esc(nombreCurso(id))+'</option>'}).join('');
   var gs={};S.personas.forEach(function(p){gs[p.grupo||SIN_GRUPO]=1});
   $('pgrupo').innerHTML='<option value="">Todos los grupos</option>'+Object.keys(gs).sort().map(function(g){return'<option value="'+esc(g)+'">'+esc((S.grupos[g]&&S.grupos[g].nombre)||'Sin grupo')+'</option>'}).join('');
   $('pgrupo').hidden=Object.keys(gs).length<2;$('pcurso').hidden=$('pcurso').options.length<3}
-function abrirCurso(id){S.desde=S.vista==='grupo'?S.grupo:'';S.curso=id;$('buscar').value='';$('filtro').value='';pintarCurso();ver('curso')}
+function abrirCurso(id,dir){S.curso=id;S.dir=!!dir;S.sit=S.busca='';S.pn=PN;pintarCurso();ver('curso')}
+function abrirDirijo(c){S.solo=null;abrirCurso(c,true)}
 document.addEventListener('click',function(e){
   var el;
   if(e.target.closest('#abrirMenu')){$('menu').hidden=!$('menu').hidden;$('abrirMenu').setAttribute('aria-expanded',String(!$('menu').hidden));return}
   if(!e.target.closest('#menu'))$('menu').hidden=true;
   if((el=e.target.closest('#menu [data-v]'))){if(!$('velo').hidden)cerrarFicha();S.curso=null;ver(el.getAttribute('data-v'));return}
-  if(e.target.closest('#aCursos')){if(!$('velo').hidden){cerrarFicha();return}var dg=S.vista==='curso'&&S.desde;S.curso=null;if(dg){S.desde='';abrirGrupo(dg);return}ver('cursos');return}
+  if(e.target.closest('#aCursos')){if(!$('velo').hidden){cerrarFicha();return}S.curso=null;ver('cursos');return}
   if(e.target.closest('#colaMas')){S.colaMas+=PAGINA;pintarCursos();return}
   if((el=e.target.closest('[data-acompanar]'))){abrirFicha(el.getAttribute('data-acompanar'),el.getAttribute('data-c'));return}
   if((el=e.target.closest('[data-camino]'))){abrirCamino(el.getAttribute('data-camino'),el.getAttribute('data-c'));return}
-  if((el=e.target.closest('[data-celda]'))){var li=el.closest('li'),pr=porUid(li.getAttribute('data-fila'),S.curso),dt=li.querySelector('.det'),on=el.getAttribute('aria-pressed')==='true';
-    [].forEach.call(li.querySelectorAll('[data-celda]'),function(b){b.removeAttribute('aria-pressed')});
-    if(on||!pr){dt.hidden=true;return}el.setAttribute('aria-pressed','true');dt.textContent=detalleDia(pr.r,+el.getAttribute('data-celda'));dt.hidden=false;return}
   if((el=e.target.closest('[data-piedra]'))){S.dia=+el.getAttribute('data-piedra');var pm=porUid(S.abierta,S.abiertaC);if(pm)pintarDia(pm);return}
   if((el=e.target.closest('[data-enviar]'))){registrar(el.getAttribute('data-persona'),'enviado',el.getAttribute('data-enviar'));return}  /* abre WhatsApp y queda como enviado */
   if((el=e.target.closest('[data-curso]'))){S.solo=el.getAttribute('data-solo')?el.getAttribute('data-solo').split(' '):null;abrirCurso(el.getAttribute('data-curso'));return}
@@ -1672,8 +1663,8 @@ document.addEventListener('click',function(e){
     $('pv-'+id).innerHTML='<p class="ins">Así le llega, por ejemplo, a '+esc(primerNombre(ej))+':</p><div class="burbuja">'+waHtml(textoWa(m,ej,{pareja:'Andrés'}))+'</div>';return}
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('menu').hidden)$('menu').hidden=true;else if(!$('velo').hidden)cerrarFicha()}if(e.key==='Enter'&&e.target&&/^(wa-|e-)/.test(e.target.id)&&S.abierta)guardarDatos(S.abierta)});
-$('buscar').addEventListener('input',pintarCurso);
-$('filtro').addEventListener('change',pintarCurso);
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='buscar'){S.busca=e.target.value;S.pn=PN;listaPn()}});
+document.addEventListener('change',function(e){if(e.target&&e.target.matches&&e.target.matches('.pn-el input'))$('okElegir').textContent=textoOk(document.querySelectorAll('.pn-el input:checked').length)});
 ['pbuscar','pcurso','pfiltro','pgrupo'].forEach(function(id){$(id).addEventListener(id==='pbuscar'?'input':'change',function(){S.mas=PAGINA;pintarPersonas()})});
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='mcurso'){S.msgCurso=e.target.value;pintarMensajes()}});
 

@@ -23,7 +23,7 @@ function cielo(w,h,suelo,es){var b=rect(0,0,w,h,0,N)+es.map(function(e){var x=e[
 function corto(n,max){n=String(n);return n.length<=max?n:n.slice(0,max-1).trim()+'…'}
 /* EL VALLE DE NOCHE (29-dic-2026, escogido por Juan): abajo la fogata de quien mira, con su gente alrededor; en las lomas, cada líder de su grupo
    con sus personas (amarillas) y sus grupos (azules). La gente de esos grupos no se muestra: solo se sabe que existen.
-   m: cel, tab o pc · w: ancho real · q: {yo, lomas:[{n,s,t,per,gru,av,dato}], gente:[{n,s,t,av,luz,dato}], al}. Sin «dato», no se puede abrir. */
+   m: cel, tab o pc · w: ancho real · q: {yo, lomas:[{n,s,t,per,gru,av,dato,curso}], gente:[{n,s,t,av,luz,dato}], al}. Sin «dato», no se puede abrir. */
 function txt(x,y,s,z,f){return'<text x="'+r1(x)+'" y="'+r1(y)+'" text-anchor="middle" fill="'+(f||K)+'" style="font:600 '+z+'px Outfit,sans-serif">'+esc(s)+'</text>'}
 function lineas(n,max){n=String(n);var i=n.indexOf(' y ');return n.length<=max?[n]:i>0?[corto(n.slice(0,i),max),corto(n.slice(i+1),max)]:[corto(n,max)]}
 function elip(x,y,a,b,f){return'<ellipse cx="'+r1(x)+'" cy="'+r1(y)+'" rx="'+r1(a)+'" ry="'+r1(b)+'" fill="'+f+'"/>'}
@@ -60,6 +60,7 @@ function adornos(z,O,ch,n){
   var h=L9.map(function(v){return v[1]}).join('');
   for(var k=0,g=0;k<Math.round(area/(ch?2.4:7))&&g<900;g++){var x=z[0]+az()*an,y=z[1]+az()*al*.96;if(!cabe(x-7,y-7,x+7,y+7))continue;h+=elip(x,y,ch?1.7:2.6,ch?1.7:2.6,'#F6DDA0');k++}
   return h}
+var H20={},C9=C;for(var h9=1;h9<21;h9++)H20[h9]=1;
 function valle(m,w,q){
   var cel=m==='cel',tab=m==='tab';w=cel?390:tab?Math.max(700,Math.min(w,1000)):Math.max(1000,w);
   var A=Math.min(w,1640),X=w/2,LO=q.lomas||[],n=LO.length,t=cel?15:20,z=cel?13.5:18,LUZ='#4A5388',COL=['#262E5C','#2C3568','#323C74'],b='',i;
@@ -112,10 +113,14 @@ function valle(m,w,q){
   b+=adornos([0,base+(cel?4:14),w,H],O,cel,n)+(filas?cam+claros:claros+cam);
   /* cada líder: su carpa azul, su fogata, sus personas y sus grupos */
   D.forEach(function(d,k){var u=LO[k],chica=filas&&cel,G=chica?0:Math.min(u.gru||0,3),P=chica?0:Math.min(u.per||0,(cel?10:8)-G),T0=P+G,co=T0>3?Math.ceil(T0/2):T0,pw=46*e,x0=chica?d[0]-24:d[0]-(170*e+co*pw)/2+30*e,o='',j,f;
-    o+=fogata(x0+94*e,d[1]+2,.56*e)+carpa(x0,d[1],.84*e,{c:T,av:u.av},0);
-    for(j=0;j<T0;j++){f=Math.floor(j/co);o+=carpa(x0+152*e+(j%co)*pw+(f?pw*.4:0),d[1]-(T0>co?(f?-2:34)*e:16*e),.4*e,{c:j>=P?T:M},0)}
+    if(u.curso){var TT=chica?0:Math.min(u.per||0,8),c2=Math.max(1,Math.ceil(TT/2)),p2=36*e,x1=d[0]-((chica?100:158)*e+(chica?0:c2*p2))/2;
+      o+=rect(r1(x1+34*e),r1(d[1]-50*e),r1(5*e),r1(54*e),2,K)+g(x1-1*e,d[1]-74*e,.375*e,window.TW27.dib.parche(u.curso,H20,0,1))+fogata(x1+(chica?118:112)*e,d[1]+2,.56*e);
+      if(u.av)o+=pth('M'+r1(x1+36.5*e)+' '+r1(d[1]-70*e)+'v'+r1(-34*e),'none','stroke="'+K+'" stroke-width="'+r1(3.4*e)+'" stroke-linecap="round"')+pol([[x1+37*e,d[1]-105*e],[x1+68*e,d[1]-94*e],[x1+37*e,d[1]-83*e]],C9);
+      for(j=0;j<TT;j++){f=Math.floor(j/c2);o+=carpa(x1+160*e+(j%c2)*p2+(f?p2*.42:0),d[1]-(f?-4:36)*e,.34*e,{c:M},0)}}
+    else{o+=fogata(x0+94*e,d[1]+2,.56*e)+carpa(x0,d[1],.84*e,{c:T,av:u.av},0);
+    for(j=0;j<T0;j++){f=Math.floor(j/co);o+=carpa(x0+152*e+(j%co)*pw+(f?pw*.4:0),d[1]-(T0>co?(f?-2:34)*e:16*e),.4*e,{c:j>=P?T:M},0)}}
     var Ls=lineas(u.n,chica?16:cel?26:n>3?20:22);Ls.forEach(function(l,r){o+=txt(d[0],d[1]+t*1.6+r*t*1.1,l,t)});
-    o+=txt(d[0],d[1]+t*2.75+(Ls.length-1)*t*1.1,u.s,z,'#E3E5F4');b+=toca(u,d[0],d[1]-(cel?48:66),rx*1.8,cel?108:146,o)});
+    var s9=chica&&u.s.length>21&&u.s.indexOf(' · ')>0?[u.s.slice(0,u.s.indexOf(' · ')),u.s.slice(u.s.indexOf(' · ')+3)]:[u.s];if(s9.length>1&&Ls.length>1)s9=[s9[1]];s9.forEach(function(l,r){o+=txt(d[0],d[1]+t*2.75+(Ls.length-1+r)*t*1.1,l,z,'#E3E5F4')});b+=toca(u,d[0],d[1]-(cel?48:66),rx*1.8,cel?108:146,o)});
   /* la fogata y su gente */
   b+=fogata(X,c+(cel?28:40),cel?.76:1.12);
   var yo=corto(q.yo||'',28),zc=Math.min(cel?17:25,(cel?200:330)/(Math.max(yo.length,4)*.56)),an=yo.length*zc*.55+zc*2,al=zc*1.75,yc=c+(cel?72:86);
