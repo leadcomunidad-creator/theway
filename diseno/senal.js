@@ -34,8 +34,8 @@ function letrero(x,i){var iz=x.izq,d=iz?'M34 4L346 0L343 40L346 62L342 122L36 12
  t(a,30+dy,x.linea,14.5,N)+t(a,56+dy,x.titulo,24.5,N,800)+t(a,76+dy,x.nota,13.8,N,500)+(z?(x.h?r(a,84,w,27,13.5,x.oro?M:N):'<rect x="'+(a+1)+'" y="85" width="'+(w-2)+'" height="25" rx="12.5" fill="none" stroke="'+N+'" stroke-width="2" stroke-dasharray="5 4"/>')+t(a+w/2,102,z,13.4,x.h&&!x.oro?K:N,600,'text-anchor="middle"'):'')+g(e,62,1,SE[x.sello])}
 /* o: {t:[línea, línea], volver:[texto, enlace], ayuda:enlace, L:[tres letreros]} · W y H: la pantalla */
 function senal(W,H,q0){var X=q0.L,h=W>H,tab=!h&&W>=700,s,x0,y0,o='';
- s=h?Math.min(H*.66/424,W*.44/350):tab?H*.545/424:Math.min((H-290)/424,(W-22)/368,1.15);if(!h&&!tab&&H<700)s=Math.min((H-232)/424,(W-14)/356);
- x0=h?W*.735-173*s:W/2-173*s;y0=h?H*.115:tab?H*.262:H<700?136:196;
+ s=h?Math.min(H*.66/424,W*.44/350):tab?Math.min(H*.545,H-474)/424:Math.min((H-290)/424,(W-22)/368,1.15);if(!h&&!tab&&H<700)s=Math.min((H-232)/424,(W-14)/356);
+ x0=h?W*.735-173*s:W/2-173*s;y0=h?H*.115:tab?Math.max(H*.262,268+30*s):H<700?136:196;
  var pie=y0+424*s,hz=h?H*.60:pie-150*s,ch=!h&&!tab&&H<700,mx=h?W*.36:ch?W*.84:W*.72,ms=h?H*.00104:tab?1.75:ch?.95:1.2,mt=h?hz+6:tab?H*.53:ch?hz+6:H*.50,px=x0+173*s;
  /* cielo, sol y montañas (los de la puerta de la carpa) */
  o+=r(0,0,W,H,0,M)+(h?c(W*.475,H*.25,H*.085,'#F6DDA0'):ch?c(W*.83,64,42,'#F6DDA0'):tab?c(W*.80,H*.14,88,'#F6DDA0'):c(W*.86,92,46,'#F6DDA0'));

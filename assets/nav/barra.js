@@ -26,6 +26,8 @@
       + '@media(min-width:900px) and (orientation:portrait){html[data-piel=v3] body nav .scales.scales{bottom:calc(92px + env(safe-area-inset-bottom,0px))}}',
     /* Presentación de Metanoia: sin «Mi Mapa», con la barra. Dentro de una jornada no aparece. */
     metanoia: '#twBarra{display:none}html:has(.cl3) #twBarra{display:flex}html body .cl3 .cl3-mm{display:none!important}html body .cl3{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}',
+    /* La señal del camino y la lista de cursos (29-dic-2026, Juan). En la inscripción de un curso no sale. */
+    senal: '#twBarra{display:none}html:has(.senal27) #twBarra{display:flex}html body.senal27{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}@media(min-width:600px){html body.senal27{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}}',
     uniendo: '#twBarra{display:none}html:has(.lc) #twBarra{display:flex}html body .lc .lc-mm{display:none!important}html body .lc{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}'
       + 'html body .lc .lc-bot{bottom:calc(78px + env(safe-area-inset-bottom,0px))}'
   };
@@ -40,7 +42,7 @@
   var barra = document.createElement('div'); barra.id = 'twBarra'; barra.setAttribute('role', 'navigation'); barra.setAttribute('aria-label', 'Navegación principal');
   barra.innerHTML = '<a href="../inicio/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20l6-12 6 12M10 20l2-4 2 4M12 8V4l3 1.5-3 1.5"/></svg>Inicio</a>'
     + '<a class="centro" href="../inicio/#mapa"' + (donde === 'mapa' ? ' aria-current="page"' : '') + '><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5zM9 4v13M15 6.5v13"/></svg></span>Mapa</a>'
-    + '<a id="twBarraC" href="../inicio/#cursos"' + (donde !== 'mapa' ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a1 1 0 0 1 1-1h5l2 2h7a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM8 12h8M8 16h5"/></svg><em style="font-style:normal">Mis cursos</em></a>';
+    + '<a id="twBarraC" href="../inicio/#cursos"' + (donde !== 'mapa' && donde !== 'senal' ? ' aria-current="page"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a1 1 0 0 1 1-1h5l2 2h7a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM8 12h8M8 16h5"/></svg><em style="font-style:normal">Mis cursos</em></a>';
   function poner() {
     if (dentro) return;
     document.body.appendChild(barra);
