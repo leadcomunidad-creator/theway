@@ -59,5 +59,5 @@
       var a = barra.querySelector('#twBarraC'); a.setAttribute('href', '../' + g.h); a.querySelector('em').textContent = String(g.t || 'Mis cursos').slice(0, 24);
     }).catch(function () {});
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', poner); else poner();
+  if (document.readyState === 'loading' && donde !== 'senal') document.addEventListener('DOMContentLoaded', poner); else poner();
 })();
