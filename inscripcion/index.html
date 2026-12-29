@@ -260,32 +260,9 @@ function avisoWa(tipo,enPareja,regalo){
   var t='Hola, '+(tipo==='activado'?'ya activé mi acceso a '+c+'.':'ya me inscribí en '+c+'.')+(n?'\nMi nombre es '+n+'.':'')+(enPareja?'\nNos inscribimos en pareja.':'')+(regalo?'\nTengo un código de regalo.':'')+(tipo==='activado'?'':'\nQuedo pendiente de la activación.');
   return'<a class="btn oro" id="avisar" href="https://wa.me/'+WA+'?text='+encodeURIComponent(t)+'" target="_blank" rel="noopener">'+(tipo==='activado'?'Avisar por WhatsApp que ya entré':'Avisar por WhatsApp que ya me inscribí')+'</a>'
 }
-function yaTiene(recien){escena('abierto');var entrar=esc(RUTAS[CURSO]?RUTAS[CURSO]+'?ir=hoy':'../');pintar(cabecera('Ya tienes','acceso.','Entra con esta misma cuenta de Google.')+ficha(true)+(recien===true?avisoWa('activado')+'<a class="btn" id="empezar" href="'+entrar+'">Empezar</a>':'<a class="btn oro" href="'+entrar+'">Empezar</a>'));if(recien!==true)salirDelCurso()}
-/* 29-dic-2026 (Juan): el superadministrador puede salir de Uniendo Caminos y hacer su inscripción desde cero, como cualquier persona. Nadie más ve el botón. */
+function yaTiene(recien){escena('abierto');var entrar=esc(RUTAS[CURSO]?RUTAS[CURSO]+'?ir=hoy':'../');pintar(cabecera('Ya tienes','acceso.','Entra con esta misma cuenta de Google.')+ficha(true)+(recien===true?avisoWa('activado')+'<a class="btn" id="empezar" href="'+entrar+'">Empezar</a>':'<a class="btn oro" href="'+entrar+'">Empezar</a>'))}
+/* Motivo que deja «Salir de un curso» (Tu cuenta, en Inicio): con él se muestra el formulario limpio, no el aviso de rechazo. */
 var SALIDA='Salió del curso para inscribirse de nuevo.';
-function salirDelCurso(){
-  if(CURSO!=='preparados')return;
-  leer(db.collection('equipo').doc(yo.uid)).catch(function(){return null}).then(function(e){
-    if(!e||e.rol!=='admin'||$('salirCurso'))return;
-    /* desde «Tu cuenta» llega directo a la pregunta */
-    if(location.hash==='#salir'){pintar(cabecera('¿Salir de',esc(catalogo.nombre)+'?','Se borra lo que escribiste en el curso y no se puede deshacer. Después te sale el formulario de inscripción.')+'<button class="btn oro" type="button" id="salirCurso">Sí, salir y volver a inscribirme</button><a class="btn" style="width:100%;box-sizing:border-box;margin-top:12px" href="../inicio/#cuenta">No, quedarme en el curso</a><p class="error" id="errSalir" role="alert"></p>');$('salirCurso').addEventListener('click',function(){salirYa()});return}
-    var c=document.createElement('div');c.className='caja';c.innerHTML='<b>¿Quieres hacer tu inscripción desde cero?</b><br>Sales del curso y aquí mismo te sale el formulario, como a cualquier persona.<br><button class="btn" type="button" id="salirCurso" style="margin-top:14px">Salir del curso y volver a inscribirme</button><p class="error" id="errSalir" role="alert"></p>';
-    var a=$('main').querySelector('.ayuda');$('main').insertBefore(c,a);
-    $('salirCurso').addEventListener('click',function(){
-      if(ocupado||!confirm('Se borra lo que escribiste en '+catalogo.nombre+' y tu acceso queda cerrado hasta que confirmes la nueva inscripción. No se puede deshacer. ¿Continuar?'))return;
-      salirYa()});
-    function salirYa(){if(ocupado)return;
-      ocupado=true;$('salirCurso').disabled=true;$('errSalir').textContent='';
-      var rs=db.collection('solicitudes').doc(yo.uid+'_'+CURSO),ri=db.collection('invitaciones').doc(yo.correo+'|'+CURSO);
-      /* primero lo escrito: solo se puede borrar mientras hay acceso */
-      Promise.all([leer(rs),leer(ri)]).then(function(r){return db.collection('apps').doc(CURSO).collection('usuarios').doc(yo.uid).delete().then(function(){
-        var lote=db.batch(),x={};x['apps.'+CURSO+'.activo']=false;lote.update(db.collection('derechos').doc(yo.uid),x);
-        if(r[0])lote.update(rs,{estado:'rechazada',motivo:SALIDA,revisadaPor:yo.uid,actualizada:ts()});
-        if(r[1])lote.delete(ri);
-        return lote.commit()})}).then(function(){history.replaceState(null,'',location.pathname+location.search);location.reload()},function(x){console.error(x);ocupado=false;$('salirCurso').disabled=false;$('errSalir').textContent='No se pudo completar. Inténtalo de nuevo.'})
-    }
-  })
-}
 function enRevision(s){var r=!!(s&&s.regalo);escena('espera');pintar(cabecera('Recibimos tu','inscripción.','Un último paso: avísanos para '+(r?'confirmar tu regalo.':'revisar tu pago.'))+avisoWa('inscripcion',!!(s&&s.parejaCorreo),r)+
   camino([['hecho','Recibimos tu registro y tu '+(r?'código':'comprobante'),'Quedó guardado con tu cuenta de Google.'],['ahora',r?'Confirmamos tu regalo':'Confirmamos tu pago','Lo revisamos y lo dejamos registrado.'],['','Activamos tu acceso','Se abre en esta misma cuenta.'],['','Te escribimos por WhatsApp','Con la bienvenida y cómo entrar.']])+
   '<button class="btn" type="button" onclick="location.reload()">Ver si ya está aprobado</button>')}
