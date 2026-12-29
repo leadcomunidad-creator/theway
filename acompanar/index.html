@@ -305,13 +305,14 @@ details.quitadas{margin-top:14px}details.quitadas>summary{color:var(--gold-l);mi
 .tramo [aria-pressed=true]{background:var(--gold);color:var(--ink-on-gold)}
 .editar-g{border:1px solid var(--line2);border-radius:16px;padding:4px 16px 16px;margin-top:12px}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Outfit:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="../diseno/panel.css"><link rel="stylesheet" href="../diseno/gente27.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Outfit:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="../diseno/marco27.css"><link rel="stylesheet" href="../diseno/panel.css"><link rel="stylesheet" href="../diseno/gente27.css">
 <style data-sin-imprimir>@media print{html body{display:none!important}}</style></head>
 <body>
-<header class="top" hidden id="cabecera">
-  <a class="logo" href="../inicio/" aria-label="Volver a THE WAY"><img src="../diseno/marca.png" alt="" width="36" height="36"><b>THE <span class="oro">WAY</span></b></a>
+<header class="cab27 noche fija" id="cabecera">
+  <a class="marca27" href="../inicio/" aria-label="THE WAY, Inicio"><img src="/assets/icono-2027-192.png" alt="" width="192" height="192">THE WAY</a>
   <button class="pill" id="aCursos" type="button" hidden>‹ Volver</button>
-  <button class="pill" id="abrirMenu" type="button" aria-expanded="false" aria-controls="menu"><span class="punto" id="pendiente" hidden></span>Menú</button>
+  <button class="pill" id="abrirMenu" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="punto" id="pendiente" hidden></span>Menú</button>
+  <a class="yo27" href="../inicio/#cuenta" aria-label="Mi cuenta" id="miCuenta"></a>
 </header>
 <nav class="menu" id="menu" hidden aria-label="Menú de Acompañar">
   <div class="yo"><b id="yoNombre"></b><span id="yoRol"></span></div>
@@ -321,11 +322,9 @@ details.quitadas{margin-top:14px}details.quitadas>summary{color:var(--gold-l);mi
   <button type="button" id="t-mensajes" data-v="mensajes" hidden>Mensajes</button>
   <button type="button" id="t-precios" data-v="precios" hidden>Cursos y pagos</button>
   <button type="button" id="t-equipo" data-v="equipo" hidden>Equipo</button>
-  <hr>
-  <button type="button" id="salir">Cerrar sesión</button>
 </nav>
 
-<div id="estado" class="estado" role="status" aria-live="polite"><span class="cargando" aria-hidden="true"></span><p>Cargando…</p></div>
+<div id="estado" class="estado abre" role="status" aria-live="polite"><p>Abriendo Mi gente…</p><div id="abreCampo" aria-hidden="true"></div></div>
 
 <main id="app" hidden>
   <section id="v-cursos" class="g27"></section>
@@ -761,14 +760,14 @@ function situacionTxt(r){
 /* ---------- Datos ---------- */
 var db=null;
 function tsMs(t){return t&&t.toMillis?t.toMillis():0}
-async function cargarTodo(){
-  var gs=await db.collection('grupos').get();S.grupos={};gs.forEach(function(d){S.grupos[d.id]=d.data()});
-  var personas=[];
-  if(esAdmin()){(await db.collection('personas').get()).forEach(function(d){personas.push(Object.assign({uid:d.id},d.data()))})}
-  else for(var i=0;i<(S.equipo.grupos||[]).length;i++){(await db.collection('personas').where('grupo','==',S.equipo.grupos[i]).get()).forEach(function(d){personas.push(Object.assign({uid:d.id},d.data()))})}
-  var desde=Date.now()-400*864e5,cs=[];
-  if(esAdmin()){(await db.collection('contactos').where('t','>=',new Date(desde)).get()).forEach(function(d){cs.push(Object.assign({id:d.id},d.data()))})}
-  else for(var j=0;j<(S.equipo.grupos||[]).length;j++){(await db.collection('contactos').where('grupo','==',S.equipo.grupos[j]).get()).forEach(function(d){cs.push(Object.assign({id:d.id},d.data()))})}
+/* grupos, personas y contactos, a la vez */
+function leerPanel(){
+  var ficha=function(d){return Object.assign({uid:d.id},d.data())},cont=function(d){return Object.assign({id:d.id},d.data())},desde=new Date(Date.now()-400*864e5);
+  var junta=function(c,f,todo){return(esAdmin()?todo.get().then(function(q){return[q]}):Promise.all((S.equipo.grupos||[]).map(function(g){return db.collection(c).where('grupo','==',g).get()}))).then(function(Q){var L=[];Q.forEach(function(q){q.forEach(function(d){L.push(f(d))})});return L})};
+  return Promise.all([db.collection('grupos').get(),junta('personas',ficha,db.collection('personas')),junta('contactos',cont,db.collection('contactos').where('t','>=',desde))]);
+}
+async function cargarTodo(D){
+  D=D||await leerPanel();var gs=D[0],personas=D[1],cs=D[2],desde=Date.now()-400*864e5;S.grupos={};gs.forEach(function(d){S.grupos[d.id]=d.data()});
   S.contactos=cs.map(function(c){c.ms=tsMs(c.t)||Date.now();return c}).filter(function(c){return c.ms>=desde});
   S.quitadas=personas.filter(function(p){return p.fuera===true});
   personas=personas.filter(function(p){return p.fuera!==true});
@@ -1687,10 +1686,10 @@ $('filtro').addEventListener('change',pintarCurso);
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='mcurso'){S.msgCurso=e.target.value;pintarMensajes()}});
 
 /* La misma barra de THE WAY, con «Mi gente» de cuarta */
-function pintarBarra(){var g=null;try{g=JSON.parse(localStorage.getItem('tw_barra')||'null')}catch(e){}if(!g||g.u!==S.yo.uid||!/^(metanoia|uniendo-caminos|inicio)\//.test(g.h||''))g={t:'Mis cursos',h:'inicio/#cursos'};
+function pintarBarra(){var g=null;try{g=JSON.parse(localStorage.getItem('tw_barra')||'null')}catch(e){}if(!g||(S.yo&&g.u!==S.yo.uid)||!/^(metanoia|uniendo-caminos|inicio)\//.test(g.h||''))g={t:'Mis cursos',h:'inicio/#cursos'};
   $('g-barra').innerHTML='<a href="../inicio/">'+TW27.ic('ini')+'Inicio</a><a href="../inicio/#mapa">'+TW27.ic('map')+'Mapa</a><a href="../'+esc(g.h)+'">'+TW27.ic('cur')+esc(String(g.t).slice(0,24))+'</a><button type="button" id="aMiGenteB" aria-current="page">'+G27.ic+'Mi gente</button>';$('g-barra').hidden=false;
-  $('aMiGenteB').addEventListener('click',function(){if(!$('velo').hidden)cerrarFicha();S.curso=null;ver('cursos')})}
-function estado(html){$('estado').innerHTML=html;$('estado').hidden=false;$('app').hidden=true}
+  $('aMiGenteB').addEventListener('click',function(){if($('app').hidden)return;if(!$('velo').hidden)cerrarFicha();S.curso=null;ver('cursos')})}
+function estado(html){$('estado').className='estado';$('estado').innerHTML=html;$('estado').hidden=false;$('app').hidden=true}
 function pedirEntrada(){estado('<h1>Acompañamiento</h1><p>Entra con tu cuenta de Google del equipo de THE WAY.</p><button class="cta" type="button" id="entrar">Entrar con Google</button><p id="errEntrar" role="alert"></p>');
   $('entrar').addEventListener('click',function(){TW_SESION.entrar().then(iniciar,function(e){if(e&&e.code!=='cancelado')$('errEntrar').textContent='No pudimos completar el ingreso. Inténtalo de nuevo.'})})}
 async function iniciar(){
@@ -1698,21 +1697,24 @@ async function iniciar(){
     var u=await TW_SESION.listo();u=TW_SESION.usuario()||u;
     if(!u)return pedirEntrada();
     S.yo=u;db=await TW_SESION.firestore();
+    /* todo lo que no depende de otra cosa se pide al mismo tiempo (29-dic-2026): antes iba uno detrás de otro y la página se quedaba cargando */
+    var quizas=function(c,i){return db.collection(c).doc(i).get().then(function(s){return s.exists?s.data():null},function(){return null})};
+    var ficha=quizas('personas',u.uid),guiones=Promise.all(Object.keys(CURSOS).map(function(c){return quizas('guiones',c).then(function(g){S.guiones[c]=g})}));
     var eq=await db.collection('equipo').doc(u.uid).get();
     if(!eq.exists){estado('<h1>No tienes acceso</h1><p>Esta página es para el equipo que acompaña los cursos de THE WAY. Si crees que es un error, escríbele a Juan.</p><button class="btn" type="button" id="otra">Entrar con otra cuenta</button>');$('otra').addEventListener('click',function(){TW_SESION.salir().then(pedirEntrada)});return}
     S.equipo=eq.data();
-    try{var mf=await db.collection('personas').doc(u.uid).get();S.miFicha=mf.exists?mf.data():null}catch(e){S.miFicha=null}
-    await Promise.all(Object.keys(CURSOS).map(async function(cid){
-      try{var g=await db.collection('guiones').doc(cid).get();S.guiones[cid]=g.exists?g.data():null}catch(e){S.guiones[cid]=null}}));
+    var datos=leerPanel();datos.catch(function(){});S.miFicha=await ficha;await guiones;
     if(!S.guiones[CURSO])S.guiones[CURSO]={saludo:'Hola, [nombre] 👋',mensajes:[]};
-    conNuevos(S.guiones[CURSO]);await guardarTextosNuevos(S.guiones[CURSO]);
-    await cargarTodo();
-    $('cabecera').hidden=false;pintarBarra();$('yoNombre').textContent=u.nombre||'';$('yoRol').textContent=esAdmin()?'Todos':((S.equipo.grupos||[]).map(function(g){return(S.grupos[g]&&S.grupos[g].nombre)||g}).join(', '));
+    conNuevos(S.guiones[CURSO]);guardarTextosNuevos(S.guiones[CURSO]);
+    await cargarTodo(await datos);
+    $('abrirMenu').hidden=false;pintarBarra();$('yoNombre').textContent=u.nombre||'';$('yoRol').textContent=esAdmin()?'Todos':((S.equipo.grupos||[]).map(function(g){return(S.grupos[g]&&S.grupos[g].nombre)||g}).join(', '));
     $('t-mensajes').hidden=!esAdmin();$('t-inscritos').hidden=$('t-precios').hidden=$('t-equipo').hidden=!esAdmin();
     if(esAdmin()){cargarInscripciones();cargarEquipo()}
     llenarFiltros();pintarCursos();pintarPersonas();pintarMensajes();ver('cursos');$('estado').hidden=true;$('app').hidden=false;
   }catch(e){console.error(e);estado('<h1>Algo no salió bien</h1><p>No pudimos cargar el panel. Revisa tu conexión.</p><button class="btn" type="button" onclick="location.reload()">Intentar de nuevo</button>')}
 }
+$('miCuenta').innerHTML=TW27.ic('yo');$('abreCampo').innerHTML=campo([],'');
+if(localStorage.getItem('tw_barra'))pintarBarra();/* el marco sale de una vez, igual al de Inicio; la gente llega enseguida */
 iniciar();
 })();
 </script>
