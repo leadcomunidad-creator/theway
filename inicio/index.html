@@ -331,6 +331,7 @@ function pintarMapa(){
   else if(VISTA==='ruta'){var e=+ZONA[0],i=+ZONA[1],mias=lista.filter(function(x){return zonaDe(x.id)===ZONA}).length,CS=[0,1,2].map(function(n){var id=Object.keys(CURSOS).filter(function(k){return zonaDe(k)===ZONA&&CURSOS[k].mod===n+1})[0],p=(PRONTO[ZONA]||[])[n];
       if(!id)return{n:p&&p.n,l:p&&p.l,estado:'pronto'};var x=M.mios.filter(function(q){return q.id===id})[0];
       return{id:id,n:CURSOS[id].n,l:ANTES[id],estado:x?x.a.terminado?'fin':'aqui':'ver',dia:x&&x.a.sigue,h:'../inscripcion/?curso='+id}});
+    if(e===0)CS.forEach(function(q,n){var a=CS[n-1];if(q.estado==='ver'&&a&&a.id&&a.estado!=='fin')q.estado='luego'});/* Mentalidad va en orden */
     $('mOjo').textContent=E[e][0];
     $('mTitulo').innerHTML=mias&&lista.length>1?pestanas(lista.map(function(x){var z=zonaDe(x.id);return['data-zona="'+z+'"',E[+z[0]][2][+z[1]],z===ZONA]})):E[e][2][i];
     L.innerHTML=TW27.ruta(m,e,i,CS,e===0)}
