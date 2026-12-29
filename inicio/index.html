@@ -72,7 +72,7 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 /* barra */
 .barra{flex:none;height:calc(74px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:flex;justify-content:space-around;align-items:center;background:var(--n);color:#B9BEDC;position:relative;z-index:3}
 .barra a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:96px;min-height:56px;font-size:13px;font-weight:600}.barra a[aria-current]{color:var(--m)}
-.barra em{font-style:normal}.barra svg{width:24px;height:24px}
+.barra a[hidden]{display:none}.barra:has(#nGente:not([hidden])) a{min-width:min(96px,24vw)}.barra em{font-style:normal}.barra svg{width:24px;height:24px}
 .barra.clara{background:var(--k);color:#6A6F90}.barra.clara a[aria-current]{color:var(--n)}
 .carga{flex:1;display:grid;place-content:center;gap:16px;text-align:center;padding:24px;color:var(--k)}.carga .oro{justify-self:center}
 .giro{width:30px;height:30px;margin:0 auto;border:4px solid var(--n3);border-top-color:var(--m);border-radius:50%;animation:g 1s linear infinite}
@@ -82,7 +82,7 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 /* tableta de pie */
 @media(min-width:600px) and (orientation:portrait){
   html{font-size:20px}.marca{font-size:22px}.marca svg{width:44px;height:44px}.marca img{width:44px;height:44px}.yo{width:56px;height:56px}.yo svg{width:28px;height:28px}.volver{font-size:21px}
-  .arriba{padding:34px 40px 0}.saludo{padding:24px 40px 0}.saludo p{font-size:24px}.saludo h1{font-size:min(11.2vw,92px);white-space:nowrap}.saludo h1 em{display:inline}
+  .arriba{padding:34px 40px 0}.saludo{padding:24px 40px 0}.saludo p{font-size:24px}.saludo h1{font-size:min(8.5vw,92px);white-space:nowrap}.saludo h1 em{display:inline}
   #morral{padding:26px 40px 50px}#v-inicio:after{height:86px}
   .piso{display:block;position:absolute;z-index:2;bottom:52px}.piso .bota,.piso .lamp{display:block}.piso.a{left:36px;width:104px}.piso.b{right:44px;width:62px}.piso svg{width:100%;height:auto;overflow:visible}
   .sec>h1{padding:22px 40px 0;font-size:84px}.cuerpo{padding:34px 40px 40px;gap:18px}
@@ -147,6 +147,7 @@ mide();['resize','pageshow','orientationchange'].forEach(function(e){addEventLis
     <a href="#inicio" id="nInicio" data-ic="ini"><em>Inicio</em></a>
     <a href="#mapa" id="nMapa" data-ic="map"><em>Mapa</em></a>
     <a href="#cursos" id="nCurso" data-ic="cur"><em id="nCursoT">Mis cursos</em></a>
+    <a href="../acompanar/" id="nGente" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-4 2.8-6.4 6.5-6.4s6.5 2.4 6.5 6.4M15.5 4.9a3.4 3.4 0 0 1 0 6.2M18 14.2c2.2.9 3.5 2.9 3.5 5.8"/></svg><em>Mi gente</em></a>
   </nav>
 </div>
 
@@ -249,7 +250,7 @@ var VISTAS={
     return{fondo:'var(--l)',t:['Cómo','funciona.'],h:TW27.pasos('Cada curso dura cuatro semanas, de lunes a viernes.')+'<h2 class="ay27-h">Un camino por etapas</h2><p class="intro">THE WAY es un proceso continuo de transformación con Jesús, diseñado para que la verdad transforme progresivamente tu realidad: tu manera de pensar, vivir y relacionarte.</p>'+P.map(function(p,i){return'<div class="paso" style="--col:'+['var(--m)','var(--v)','var(--c)'][i]+'"><i>'+(i+1)+'</i><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div></div>'}).join('')+'<a class="oro ancho" href="../inscripcion/">Encontrar mi curso</a>'}},
   ayuda:function(){var L=[['No puedo entrar','Hola, no puedo entrar a THE WAY.'],['Ya pagué y no veo mi acceso','Hola, ya pagué y todavía no veo mi acceso.'],['Quiero inscribirme con mi pareja','Hola, quiero inscribirme con mi pareja.'],['Tengo otra pregunta','Hola, tengo una pregunta sobre THE WAY.']];
     return{fondo:'var(--v)',t:['¿En qué te','ayudamos?'],h:L.map(function(x){return'<a class="fila" target="_blank" rel="noopener" href="'+esc(wa(x[1]))+'">'+x[0]+'</a>'}).join('')+'<p class="nota">Se abre WhatsApp con el mensaje ya escrito.</p>'}},
-  cuenta:function(){return{fondo:'var(--t)',t:['Tu','cuenta.'],h:'<section class="ficha todo"><h2>'+esc(M.nombre||'Tu cuenta')+'</h2><p>'+esc(M.correo)+'</p></section>'+(M.equipo?'<a class="fila" href="../acompanar/">Acompañar</a>':'')+'<button class="salir" type="button" id="salir">Cerrar sesión</button>'}}};
+  cuenta:function(){return{fondo:'var(--t)',t:['Tu','cuenta.'],h:'<section class="ficha todo"><h2>'+esc(M.nombre||'Tu cuenta')+'</h2><p>'+esc(M.correo)+'</p></section>'+'<button class="salir" type="button" id="salir">Cerrar sesión</button>'}}};
 function pintar(){
   if(!M)return;
   if(location.hash==='#rutas'){location.replace('../inscripcion/');return}/* desde el 28-dic-2026 los cursos se escogen en la señal del camino */
@@ -261,7 +262,8 @@ function pintar(){
     $('hola').textContent=nom?'Hola, '+nom+'.':'Hola.';$('titulo').innerHTML=esc(e.t[0])+' <em>'+esc(e.t[1])+'</em>';$('morral').innerHTML=TW27.morral(e.m)}
   var uno=M.mios.length===1?M.mios[0]:null;
   $('nCursoT').textContent=uno?CURSOS[uno.id].corto:'Mis cursos';$('nCurso').setAttribute('href',uno?rutaHoy(uno):'#cursos');
-  try{localStorage.setItem('tw_barra',JSON.stringify({u:M.yo.uid,t:$('nCursoT').textContent,h:uno?rutaHoy(uno).replace('../',''):'inicio/#cursos'}))}catch(e){}
+  $('nGente').hidden=!M.equipo;
+  try{localStorage.setItem('tw_barra',JSON.stringify({u:M.yo.uid,e:M.equipo?1:0,t:$('nCursoT').textContent,h:uno?rutaHoy(uno).replace('../',''):'inicio/#cursos'}))}catch(e){}
   $('barra').classList.toggle('clara',v==='cursos');
   if(mapa&&M)pintarMapa();
   [['nInicio',!V&&!mapa],['nMapa',mapa],['nCurso',v==='cursos']].forEach(function(x){if(x[1])$(x[0]).setAttribute('aria-current','page');else $(x[0]).removeAttribute('aria-current')});
