@@ -310,7 +310,7 @@ details.quitadas{margin-top:14px}details.quitadas>summary{color:var(--gold-l);mi
 <body>
 <header class="top" hidden id="cabecera">
   <a class="logo" href="../inicio/" aria-label="Volver a THE WAY"><img src="../diseno/marca.png" alt="" width="36" height="36"><b>THE <span class="oro">WAY</span></b></a>
-  <button class="pill" id="aCursos" type="button" hidden>‹ Mi gente</button>
+  <button class="pill" id="aCursos" type="button" hidden>‹ Volver</button>
   <button class="pill" id="abrirMenu" type="button" aria-expanded="false" aria-controls="menu"><span class="punto" id="pendiente" hidden></span>Menú</button>
 </header>
 <nav class="menu" id="menu" hidden aria-label="Menú de Acompañar">
@@ -879,7 +879,7 @@ function pintarCurso(){
 /* ---------- La ficha: pantalla completa (acompañar, su camino u hoja de vida) ---------- */
 function mostrarFicha(h,nueva){
   var v=$('velo'),panel=$('ficha').querySelector('.panel'),y=v.scrollTop,py=panel?panel.scrollTop:0,abiertos=[].map.call($('ficha').querySelectorAll('details[open]'),function(d){return d.id}).filter(function(i){return i!=='editar'});
-  $('ficha').innerHTML=h;v.hidden=false;document.body.style.overflow='hidden';$('menu').hidden=true;$('aCursos').hidden=false;$('aCursos').textContent='‹ Volver';
+  $('ficha').innerHTML=h;v.hidden=false;document.body.style.overflow='hidden';$('menu').hidden=true;volverArriba();
   if(nueva){v.scrollTop=0;$('cabecera').classList.remove('solida');$('ficha').focus({preventScroll:true})}
   else{abiertos.forEach(function(i){var d=i&&$(i);if(d)d.open=true});v.scrollTop=y;var p2=$('ficha').querySelector('.panel');if(p2)p2.scrollTop=py}
 }
@@ -1119,7 +1119,9 @@ function abrirHoja(uid,editando){
   h+='<p class="aviso">Aquí no está la Bitácora de nadie. Anota solo lo necesario para acompañar.</p></div></div>';
   mostrarFicha(h,nueva);
 }
-function cerrarFicha(){$('velo').hidden=true;document.body.style.overflow='';S.abierta=null;S.abiertaC=null;S.modo=null;$('cabecera').classList.toggle('solida',window.scrollY>24);$('aCursos').textContent='‹ Mi gente';$('aCursos').hidden=S.vista==='cursos'}
+/* «‹ Volver» sale solo dentro de una persona o de la lista de un grupo. A «Mi gente» se vuelve por el menú (29-dic-2026, Juan). */
+function volverArriba(){$('aCursos').hidden=$('velo').hidden&&!(S.vista==='personas'&&S.desde)}
+function cerrarFicha(){$('velo').hidden=true;document.body.style.overflow='';S.abierta=null;S.abiertaC=null;S.modo=null;$('cabecera').classList.toggle('solida',window.scrollY>24);volverArriba()}
 
 /* ---------- Vista «Personas»: cada persona una vez, con el curso (o los cursos) en que está ---------- */
 function personasUnicas(){var m={},L=[];S.personas.forEach(function(p){if(!m[p.uid]){m[p.uid]={p:p,ins:[]};L.push(m[p.uid])}m[p.uid].ins.push(p)});return L}
@@ -1302,7 +1304,7 @@ async function verComprobante(id){
     S.modo=null;$('ficha').innerHTML='<div class="simple"><h2 id="fNombre">'+esc(p?p.nombre:'Comprobante')+'</h2><p class="ins">'+esc(s?cursoNom(s.curso)+' · '+pesos(s.precio):'')+'</p>'+
       (c.tipo==='application/pdf'?'<div class="acc"><a class="btn" download="comprobante.pdf" href="'+src+'">Descargar el PDF</a></div>':'<img alt="Comprobante de pago" src="'+src+'">')+
       (s&&s.estado==='revision'?'<div class="acc"><button class="cta" type="button" data-aprobar="'+esc(id)+'">Aprobar</button><button class="enlace peligro" type="button" data-rechazar="'+esc(id)+'">Rechazar</button></div>':'')+'</div>';
-    $('velo').hidden=false;$('velo').scrollTop=0;$('ficha').focus();document.body.style.overflow='hidden';$('aCursos').hidden=false;$('aCursos').textContent='‹ Volver';
+    $('velo').hidden=false;$('velo').scrollTop=0;$('ficha').focus();document.body.style.overflow='hidden';volverArriba();
   }catch(e){console.error(e);toast('No se pudo abrir el comprobante.')}
 }
 var URL_SITIO='https://thewaylhscol.netlify.app/';
@@ -1641,7 +1643,7 @@ document.addEventListener('input',function(e){if(e.target&&e.target.id==='m-busc
 function barra(el){var y=el&&el!==document&&el.scrollTop!=null?el.scrollTop:window.scrollY;$('cabecera').classList.toggle('solida',y>24)}
 document.addEventListener('scroll',function(e){var t=e.target;if(t!==document&&!(t.id==='velo'||(t.classList&&t.classList.contains('panel'))))return;barra(t)},true);
 function ver(v){S.vista=v;$('cabecera').classList.remove('solida');['cursos','curso','grupo','sinlider','personas','mensajes','inscritos','precios','equipo'].forEach(function(x){$('v-'+x).hidden=x!==v;var t=$('t-'+x);if(t){if(x===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}});
-  if(v==='cursos'){S.grupo=S.desde='';pintarCursos()}if(v==='sinlider')pintarSinLider();if(v==='equipo'&&Q.listo)pintarEquipo();$('menu').hidden=true;$('abrirMenu').setAttribute('aria-expanded','false');$('aCursos').hidden=v==='cursos';$('aCursos').textContent='‹ Mi gente';
+  if(v==='cursos'){S.grupo=S.desde='';pintarCursos()}if(v==='sinlider')pintarSinLider();if(v==='equipo'&&Q.listo)pintarEquipo();$('menu').hidden=true;$('abrirMenu').setAttribute('aria-expanded','false');volverArriba();
   window.scrollTo(0,0);var p=$('v-'+v).querySelector('.panel');if(p)p.scrollTop=0}
 function llenarFiltros(){
   $('pcurso').innerHTML='<option value="">Todos los cursos</option>'+Object.keys(CURSOS).filter(function(id){return esAdmin()||S.personas.some(function(p){return p.curso===id})}).map(function(id){return'<option value="'+esc(id)+'">'+esc(nombreCurso(id))+'</option>'}).join('');
