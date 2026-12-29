@@ -3,9 +3,12 @@
 (function () { 'use strict';
   var yo = document.currentScript, donde = (yo && yo.getAttribute('data-donde')) || '';
   var B = '#twBarra{position:fixed;left:0;right:0;bottom:0;z-index:200;height:calc(74px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-around;align-items:center;padding:0 0 env(safe-area-inset-bottom,0px);box-sizing:border-box;background:#1B2145;font-family:Outfit,system-ui,sans-serif}'
-    + '#twBarra a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:96px;min-height:56px;font-size:13px;font-weight:600;line-height:1.2;color:#B9BEDC!important;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}'
+    + '#twBarra a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:96px;min-height:56px;font-size:13px;font-weight:600;line-height:1.45;color:#B9BEDC!important;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}'
     + '#twBarra svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}#twBarra a[aria-current]{color:#E6B24C!important}#twBarra span{display:contents}#twBarra.cuatro a{min-width:min(96px,24vw)}'
-    + '@media(min-width:600px){#twBarra{height:calc(86px + env(safe-area-inset-bottom,0px));justify-content:center;gap:clamp(20px,9vw,150px)}#twBarra a{font-size:16px;min-width:150px}#twBarra svg{width:28px;height:28px}}';
+    + '@media(min-width:600px){#twBarra{height:calc(86px + env(safe-area-inset-bottom,0px));justify-content:center;gap:clamp(20px,9vw,150px)}#twBarra a,#twBarra.cuatro a{font-size:16px;min-width:150px}#twBarra svg{width:28px;height:28px}}'
+    /* mismas medidas que diseno/marco27.css */
+    + '@media(min-width:600px) and (orientation:portrait){#twBarra{height:calc(100px + env(safe-area-inset-bottom,0px));justify-content:space-around;gap:0;padding-left:60px;padding-right:60px}#twBarra a,#twBarra.cuatro a{font-size:17px;gap:6px}#twBarra svg{width:31px;height:31px}}'
+    + '@media(max-height:700px) and (orientation:portrait) and (max-width:599px){#twBarra{height:calc(64px + env(safe-area-inset-bottom,0px))}}@media(orientation:landscape) and (min-width:700px) and (max-height:520px){#twBarra{height:56px}#twBarra a,#twBarra.cuatro a{flex-direction:row;min-height:44px;font-size:14px}#twBarra svg{width:20px;height:20px}}';
   var P = {
     /* Mi Mapa: las vistas son botones como los del Inicio; la barra común está siempre. */
     mapa: '#twBarra{display:grid}html body #twIni,html body #lec#lec,html body .dock .lec,html body .vsw.vsw,html body #hudP{display:none!important}'

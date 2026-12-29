@@ -19,7 +19,7 @@ const agr=(Q,k,dy)=>{const cx=1700,cy=1700;return Q.map(p=>[cx+(p[0]-cx)*(1+k),c
 const via=(Q,c,w,d)=>`<path d="${linea(Q)}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${d?`stroke-dasharray="${d}"`:''}/>`;
 /* cinta de pergamino con las puntas dobladas */
 const cinta=(cx,cy,w,h,f,os,gr)=>`<g transform="rotate(${gr||0} ${cx} ${cy})">`+[-1,1].map(s=>pol([[cx+s*(w/2-10),cy-h/2+7],[cx+s*(w/2+16),cy-h/2+7],[cx+s*(w/2+8),cy+7],[cx+s*(w/2+16),cy+h/2+7],[cx+s*(w/2-10),cy+h/2+7]],os)).join('')+rect(cx-w/2,cy-h/2,w,h,3,f)+'</g>';
-let b=rect(-200,0,3800,H,0,N);
+let b='';/* el fondo lo pone la página: el mapa flota sobre el agua */
 /* ---- pergamino: bordes gastados ---- */
 const izq=[],der=[];for(let i=0;i<=30;i++){const t=i/30,y=190+t*2700,a=150-t*200+[0,16,-8,22,4,-14,10,26,-4,12][i%10],c=3250+t*200-[8,-10,18,2,24,-6,14,0,20,-12][i%10];izq.push([a,y]);der.unshift([c,y])}
 const papel=izq.concat(der);

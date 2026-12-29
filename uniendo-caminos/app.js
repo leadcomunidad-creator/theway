@@ -155,7 +155,7 @@
       '<div class="lc-dots" aria-hidden="true">' + puntos + '</div><p class="lc-s lc-c">Cada punto es un día. El último de cada semana es la cita de los dos.</p></section>' +
       '<section class="lc-sec"><h2 class="lc-h">Lo que se llevarán</h2><div class="lc-pacto"><div class="doc" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><em></em><em></em></div>' +
       '<div><b>Su Pacto de pareja</b><p>Una página escrita entre los dos: por qué se casan, sus familias, el afecto, el conflicto, el dinero, los hijos, la casa, el trabajo y su fe. Lo firman y lo revisan durante el primer año.</p></div></div></section>' +
-      '<section class="lc-sec lc-duo"><div class="lc-card"><span class="lc-i">' + IC.mentor + '</span><b>Acompañados</b><p>Un matrimonio que lidera una Mesa o un grupo en casa los acompaña en tres encuentros: al inicio, a mitad del camino y al cierre. Lo ideal es que ustedes asistan a ese grupo.</p></div>' +
+      '<section class="lc-sec lc-duo"><div class="lc-card"><span class="lc-i">' + IC.mentor + '</span><b>Acompañados</b><p>Un matrimonio que lidera una Mesa los acompaña en tres encuentros: al inicio, a mitad del camino y al cierre. Lo ideal es que ustedes asistan a esa Mesa.</p></div>' +
       '<div class="lc-card"><span class="lc-i">' + IC.candado + '</span><b>Solo para ustedes</b><p>Lo que escriben se cifra en su celular con su PIN. Ni sus líderes ni LHS pueden leerlo: solo cada uno y, en los acuerdos, los dos.</p></div></section>' +
       '<section class="lc-sec lc-rq">' + bloqueRequisitos() + '</section>' +
       '</main>' + lateral + '</div>' +

@@ -4,10 +4,10 @@ html body{font-family:Outfit,system-ui,sans-serif;font-size:16px}html body :is(h
 html body :is(.eye,.semana,.sello,.valor b,.cuenta-f legend){font:600 15px Outfit,sans-serif!important;letter-spacing:0!important;text-transform:none!important}html body :is(.cri,.sub,.vacio,.editor>summary .cuando,.arbol .gr>summary small,.historia p,.estado p){font-family:Outfit,sans-serif!important;font-style:normal!important;font-size:16px}
 html body :is(.vacio,.ren .cri,.pc,.det,.hoy-f,.porque,.dia p,.historia p,.arbol .gr>summary small,.editor>summary .cuando){color:#1B2145}html body :is(.chip,.chip.oro){font:600 14px Outfit}
 html body .btn{border:0;background:#6CC0C4;color:#1B2145;font:600 16px Outfit;border-radius:26px;min-height:48px}html body .cta{background:#1B2145;color:#F2EDE4;font:600 17px Outfit;letter-spacing:0;border-radius:30px;box-shadow:none}html body .enlace{font:600 16px Outfit}
-header.top,header.top.solida{background:#1B2145!important;box-shadow:none!important;padding:12px 18px!important;pointer-events:auto}.logo img{border-radius:9px}html body .logo b{font:800 18px 'Bricolage Grotesque';letter-spacing:-.01em;color:#F2EDE4}.logo b *{color:inherit!important}html body .pill{border:0;background:#2A3263;color:#F2EDE4;font:600 15px Outfit;backdrop-filter:none}.punto{box-shadow:none!important;background:#FF7F57}
-html body .menu{background:#FBF8F2;border:2px solid #1B2145;box-shadow:none;top:74px}
+.cab27.fija{position:fixed;z-index:30;background:#1B2145}html body .pill{border:0;background:#2A3263;color:#F2EDE4;font:600 15px Outfit;backdrop-filter:none}.punto{box-shadow:none!important;background:#FF7F57}
+html body .menu{background:#FBF8F2;border:2px solid #1B2145;box-shadow:none;top:calc(var(--cab) - 4px);right:var(--mar)}
 /* cabecera de cada pantalla: mostaza */
-html body .arte{height:auto;background:#E6B24C;padding:98px 20px 24px}html body .arte::after,html body .arte>img{display:none}html body .arte .frase{position:static;text-shadow:none}html body .arte .frase :is(h1,.oro,.eye,.sub){color:#1B2145}html body .arte .frase h1{font-size:clamp(38px,10vw,58px);line-height:.96}html body .arte .frase .sub{font-size:16.500px;line-height:1.4}
+html body .arte{height:auto;background:#E6B24C;padding:calc(var(--cab) + 22px) var(--mar) 24px}html body .arte::after,html body .arte>img{display:none}html body .arte .frase{position:static;text-shadow:none}html body .arte .frase :is(h1,.oro,.eye,.sub){color:#1B2145}html body .arte .frase h1{font-size:clamp(38px,10vw,58px);line-height:.96}html body .arte .frase .sub{font-size:16.500px;line-height:1.4}
 html body .inicio .arte{height:max(700px,150vw);max-height:760px;background:#1B2145;overflow:hidden}html body .inicio .arte .frase{position:relative;z-index:2;top:0}html body .inicio .arte .frase :is(h1,.oro,.sub,.eye){color:#F2EDE4}html body .inicio .arte .frase h1{font-size:clamp(44px,12vw,60px)}html body .inicio .frase .cta{background:#E6B24C;color:#1B2145}#carpa27{position:absolute;left:0;right:0;bottom:0;height:52%}#carpa27 svg{display:block;width:100%;height:100%;overflow:visible}
 html body .panel{padding-top:22px;border:0}html body .sec{font-size:28px;line-height:1.05}html body .sec small{font:500 14px Outfit}
 html body :is(input[type=text],input[type=search],input[type=email],input[type=tel],select,textarea){border:2px solid #1B2145;border-radius:16px;background:#FFFDF8;color:#1B2145}
@@ -23,8 +23,12 @@ html body .pasos .t>b{font:800 19px/1.15 'Bricolage Grotesque';letter-spacing:-.
 html body .escoger{border:2px solid #1B2145;border-radius:18px;background:#FFFDF8}html body .escoger button[aria-pressed=true]{background:#6CC0C4;color:#1B2145}html body .sx [aria-pressed=true]{background:#1B2145;color:#F2EDE4}html body .sx button{border:2px solid #1B2145}
 html body .toast{background:#1B2145;color:#F2EDE4;border:0}html body .estado{background:#1B2145;color:#F2EDE4}html body .estado :is(h1,p){color:#F2EDE4;text-shadow:none}html body .estado .cta{background:#E6B24C;color:#1B2145}html body .estado .btn{background:#2A3263;color:#F2EDE4}
 html body .mapa{background:#1B2145}html body .mapa .frase{text-shadow:none}html body .mapa .frase :is(h1,.oro,.sub,.eye){color:#F2EDE4}
-@media(min-width:900px){html body .panel{padding-top:98px}html body .arte{height:100vh;padding:120px 36px 40px}html body .inicio .arte{height:100vh;max-height:none}html body .arte .frase h1{font-size:clamp(46px,4.600vw,74px)}#carpa27{height:58%}}
+@media(min-width:900px){html body .panel{padding-top:calc(var(--cab) + 12px)}html body .arte{height:100vh;padding:calc(var(--cab) + var(--sube)) 36px 40px var(--mar)}html body .inicio .arte{height:100vh;max-height:none}html body .arte .frase h1{font-size:clamp(46px,4.600vw,74px)}#carpa27{height:58%}}
 
 /* entrada del panel: el título cabe completo en celular */
 body #estado h1{font-size:clamp(28px,10.5vw,64px)!important;overflow-wrap:normal}
 html body .solicitud .valor{flex-wrap:wrap}html body .solicitud .valor>div{flex:1 1 260px}html body .solicitud .valor>strong{margin-left:auto}html body .solicitud .valor s{opacity:.7;font-size:.75em}
+
+/* mientras llega la gente: el mismo marco y el campamento vacío */
+html body .estado.abre{top:var(--cab);margin:0;padding:0;align-items:stretch;gap:0;text-align:left;background:#2A3263;overflow:hidden}html body .estado.abre p{max-width:none;margin:0;padding:var(--sube) var(--mar) 18px;background:#1B2145;font-size:var(--ojo);font-weight:600}
+html body .estado:not(.abre){background:#1B2145}

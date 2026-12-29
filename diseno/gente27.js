@@ -1,4 +1,4 @@
-/* Mi gente (28-dic-2026, diseño aprobado por Juan): el campamento. Una carpa por persona o por grupo; las de la bandera necesitan una palabra. Solo dibuja: no lee ni guarda datos. */
+/* Mi gente (28-dic-2026, diseño aprobado por Juan): el campamento. Amarilla, una persona; azul, quien ya tiene su grupo; la de la bandera necesita una palabra. Solo dibuja: no lee ni guarda datos. */
 (function(){'use strict';
 var N='#1B2145',K='#F2EDE4',L='#97A4E6',T='#6CC0C4',V='#A3CC72',M='#E6B24C',C='#FF7F57',N2='#2A3263',N3='#3A4275',OSC={};
 OSC[V]='#86B257';OSC[M]='#C58F2C';OSC[C]='#D9603C';OSC[T]='#4FA5A9';OSC[L]='#7F8CD4';OSC[K]='#D8CFBF';OSC[N]='#0F1430';
@@ -21,21 +21,65 @@ function cielo(w,h,suelo,es){var b=rect(0,0,w,h,0,N)+es.map(function(e){var x=e[
   while(x<w+30){b+=pino(x,suelo+22,.62+.22*((q*7)%4)/3,N3);x+=25+6*((q*5)%3);q++}
   return b+pth('M0 '+suelo+'Q'+w*.25+' '+(suelo-26)+' '+w*.5+' '+(suelo-6)+'T'+w+' '+(suelo-14)+'V'+h+'H0Z',N2)}
 function corto(n,max){n=String(n);return n.length<=max?n:n.slice(0,max-1).trim()+'…'}
-/* m: cel, tab o pc. U: [{n:nombre, t:nombre completo, c:color, av:necesita, luz, dato:atributos}]. Las que necesitan van adelante, junto al fuego. */
-function camp(m,U,al){
-  var cel=m==='cel',w=cel?390:m==='tab'?820:1180,k=w/820,av=U.filter(function(u){return u.av}),fr=av.slice(0,cel?3:4),at=av.slice(fr.length).concat(U.filter(function(u){return!u.av})),tope=cel?20:m==='tab'?24:33,mas=Math.max(0,at.length-tope);at=at.slice(0,tope);
-  var por=cel?5:m==='tab'?8:11;if(at.length<=por-1)por=Math.max(at.length,1);else if(at.length<=2*(por-1)&&at.length>por)por=Math.ceil(at.length/2);
-  var s=cel?(por<5?.6:.46):(por<8?.86:.7),alto=cel?(por<5?90:82):112,y0=cel?166:214,filas=Math.ceil(at.length/por),ult=filas?y0+(filas-1)*alto:cel?96:130,tam=cel?(por<5?14:13):16.5;
-  var fy=ult+(cel?128:166),h=cel?(fr.length===3?fy+196:fr.length?fy+96:fy+34):fy+(fr.length?74:44);
-  var b=cielo(w,h,cel?88:118,cel?[[40,22,5],[330,28,6],[210,14,4],[120,38,3.5]]:[[60*k,30,6],[690*k,40,7],[430*k,22,5],[250*k,54,4],[560*k,64,4]]);
-  b+=cel?pino(12,126,.6)+pino(380,128,.62):pino(22,166,.9)+pino(w-22,170,.9);
-  at.forEach(function(u,i){var f=Math.floor(i/por),n=f===filas-1?at.length-f*por:por,j=i-f*por,p=w/(por+(cel?0:.4));
-    b+=carpa(w/2+(j-(n-1)/2)*p-(cel?4:6),y0+f*alto,s,Object.assign({},u,{n:corto(u.n,cel?(por<5?12:10):13)}),tam)});
-  var P=cel?[[68,fy+56],[316,fy+56],[190,fy+154]]:({1:[.27],2:[.25,.75],3:[.15,.33,.74],4:[.13,.31,.69,.87]}[fr.length]||[]).map(function(x){return[w*x,fy+26]}),fs=cel?.86:fr.length>2&&m==='tab'?.98:1.2;
-  b+=fogata(cel?195:w/2,fy,cel?.74:.98);
-  fr.forEach(function(u,i){b+=carpa(P[i][0],P[i][1],fs,Object.assign({},u,{n:corto(u.n,cel?17:18)}),cel?16:19)});
-  return{svg:'<svg class="g-camp" viewBox="0 0 '+w+' '+r1(h)+'" role="group" aria-label="'+esc(al)+'">'+b+'</svg>',mas:mas}}
+/* EL VALLE DE NOCHE (29-dic-2026, escogido por Juan): abajo la fogata de quien mira, con su gente alrededor; en las lomas, cada líder de su grupo
+   con sus personas (amarillas) y sus grupos (azules). La gente de esos grupos no se muestra: solo se sabe que existen.
+   m: cel, tab o pc · w: ancho real · q: {yo, lomas:[{n,s,t,per,gru,av,dato}], gente:[{n,s,t,av,luz,dato}], al}. Sin «dato», no se puede abrir. */
+function txt(x,y,s,z,f){return'<text x="'+r1(x)+'" y="'+r1(y)+'" text-anchor="middle" fill="'+(f||K)+'" style="font:600 '+z+'px Outfit,sans-serif">'+esc(s)+'</text>'}
+function lineas(n,max){n=String(n);var i=n.indexOf(' y ');return n.length<=max?[n]:i>0?[corto(n.slice(0,i),max),corto(n.slice(i+1),max)]:[corto(n,max)]}
+function elip(x,y,a,b,f){return'<ellipse cx="'+r1(x)+'" cy="'+r1(y)+'" rx="'+r1(a)+'" ry="'+r1(b)+'" fill="'+f+'"/>'}
+function suave(P){var d='M'+r1(P[0][0])+' '+r1(P[0][1]),i,a,b,c,e;for(i=0;i<P.length-1;i++){a=P[i-1]||P[i];b=P[i];c=P[i+1];e=P[i+2]||c;d+='C'+r1(b[0]+(c[0]-a[0])/6)+' '+r1(b[1]+(c[1]-a[1])/6)+' '+r1(c[0]-(e[0]-b[0])/6)+' '+r1(c[1]-(e[1]-b[1])/6)+' '+r1(c[0])+' '+r1(c[1])}return d}
+function toca(u,x,y,w,h,b){return u.dato?'<g class="g-carpa" role="button" tabindex="0" aria-label="'+esc((u.t||u.n)+'. '+u.s)+(u.av?'. Necesita tu palabra':'')+'" '+u.dato+'><rect x="'+r1(x-w/2)+'" y="'+r1(y)+'" width="'+r1(w)+'" height="'+r1(h)+'" rx="16" fill="transparent"/>'+b+'</g>':'<g role="img" aria-label="'+esc((u.t||u.n)+'. '+u.s)+'">'+b+'</g>'}
+function valle(m,w,q){
+  var cel=m==='cel',tab=m==='tab';w=cel?390:tab?Math.max(700,Math.min(w,1000)):Math.max(1000,w);
+  var A=Math.min(w,1440),X=w/2,LO=q.lomas||[],n=LO.length,t=cel?15:20,z=cel?13.5:18,LUZ='#4A5388',COL=['#262E5C','#2C3568','#323C74'],b='',i;
+  /* dónde va cada loma: hasta tres (cuatro en celular), como el dibujo aprobado; si son más, en filas con el camino por el centro */
+  var filas=n>(cel?4:3),col=filas?(cel||tab?2:4):1,base=cel?118:150,D,rx,e,paso=cel?(filas?140:150):196;
+  if(filas){rx=cel?88:tab?Math.min(170,A*.2):A*.118;e=cel?.6:rx/(tab?190:200);var cx=cel?[-95,95]:tab?[-A*.25,A*.25]:[-A*.37,-A*.128,A*.128,A*.37];D=LO.map(function(u,k){return[X+cx[k%col],base+Math.floor(k/col)*paso]})}
+  else{rx=cel?142:tab?146:Math.min(215,A*.155);e=cel?.65:rx/(tab?203:215);D=LO.map(function(u,k){return cel?[150,base+k*paso]:n===1?[X,base+10]:n===2?[X+(k?1:-1)*A*.24,base+20]:[X+(k-1)*A*.32,base+(k===1?0:tab?84:50)]})}
+  var fin=D.reduce(function(a,d){return Math.max(a,d[1])},0),c=n?fin+(cel?168:225):base+(cel?52:90);
+  /* su gente: las que necesitan una palabra van de primeras, delante del fuego */
+  var U=(q.gente||[]).slice().sort(function(a,b){return!!b.av-!!a.av}),por=cel?3:tab?4:A<1200?5:6,tope=cel?15:tab?16:24,nf=U.length>1?2:0,mas=Math.max(0,U.length-nf-tope),lad=nf?U.slice(tope,tope+nf):[],ab;
+  if(nf&&lad.length<2)lad=U.slice(-2);ab=U.slice(0,Math.min(tope,U.length-nf));
+  var s=cel?.6:.92,larga=ab.some(function(u){return lineas(u.n,cel?14:16).length>1}),alto=(cel?112:150)+(larga?t:0),nfi=Math.ceil(ab.length/por),y1=c+(cel?168:226),fx=cel?126:tab?Math.min(300,A*.33):Math.min(480,A*.37);
+  var H=nfi?y1+(nfi-1)*alto+(cel?74:118)+(larga?t:0):c+(cel?124:178);
+  var es=function(x,y,k){return pol([[x,y-k],[x+k*.25,y-k*.25],[x+k,y],[x+k*.25,y+k*.25],[x,y+k],[x-k*.25,y+k*.25],[x-k,y],[x-k*.25,y-k*.25]],K)};
+  var lx=X+A*(cel?.34:.36),ly=cel?8:-14,lr=cel?21:38;
+  b=elip(lx,ly,lr,lr,'#F6DDA0')+elip(lx-lr*.45,ly-lr*.2,lr*.86,lr*.86,N)+(cel?[[236,-6,4],[374,-10,4],[47,26,4],[164,20,4]]:[[X,-36,7],[X+A*.14,-84,5],[X+A*.24,-10,6],[X-A*.1,-90,4],[X+A*.45,34,5]]).map(function(v){return es(v[0],v[1],v[2])}).join('');
+  /* montañas al fondo y suelo */
+  b+=pth('M0 '+(base-30)+[[.16,78],[.3,44],[.5,92],[.7,46],[.86,84],[1,40]].map(function(v){return'L'+r1(w*v[0])+' '+(base-v[1])}).join('')+'V'+r1(H)+'H0Z',N3)+rect(0,base-14,w,r1(H-base+14),0,'#232B56');
+  var loma=function(x,y,a,h,f){return pth('M'+r1(x-a)+' '+r1(y+h)+'Q'+r1(x-a*.5)+' '+r1(y)+' '+r1(x)+' '+r1(y)+'Q'+r1(x+a*.5)+' '+r1(y)+' '+r1(x+a)+' '+r1(y+h)+'V'+r1(H)+'H'+r1(x-a)+'Z',f)};
+  if(filas)for(i=0;i<Math.ceil(n/col);i++)b+=loma(X,base+i*paso-(cel?66:96),w*.85,cel?60:90,COL[i%3]);
+  else D.map(function(d,k){return[d,k]}).sort(function(a,b){return a[0][1]-b[0][1]}).forEach(function(v){var d=v[0];b+=loma(d[0],d[1]-(cel?66:96),cel?300:w*.44,cel?84:230,COL[v[1]%3])});
+  if(!cel&&!filas)b+=pino(X-A*.455,base+26,.95,'#2F6B57')+pino(X+A*.455,base+18,.95,'#2F6B57');
+  b+=loma(X,c-(cel?92:120),w*.85,cel?90:130,'#3A4580')+pino(cel?8:X-A*.455,c+(cel?84:108),cel?.62:1.15,'#2F6B57')+pino(cel?384:X+A*.455,c+(cel?88:116),cel?.62:1.15,'#2F6B57');
+  b+=elip(X,c+(cel?44:60),cel?92:tab?190:Math.min(300,A*.21),cel?68:104,LUZ);
+  /* caminos */
+  var C=[],ult=D[n-1];
+  if(filas){for(i=0;i<Math.ceil(n/col);i++){var fi=D.slice(i*col,(i+1)*col),yy=fi[0][1]+(cel?22:46);if(!cel)C.push([[Math.min(X,fi[0][0]),yy],[Math.max(X,fi[fi.length-1][0]),yy]])}C.push([[X,c-20],[X,D[0][1]+(cel?-14:46)]])}
+  else if(cel&&n===1)C.push([[X,c-20],[250,c-62],[322,c-92],[318,ult[1]+44],[ult[0]+72,ult[1]+30]]);
+  else if(cel&&n){D.forEach(function(d){C.push([[348,d[1]+34],[300,d[1]+28],[d[0]+72,d[1]+30]])});C.push([[X,c-20],[262,c-66],[326,c-98],[348,c-134],[348,c-160],[348,D[0][1]+34]])}
+  else D.forEach(function(d){C.push([[X,c-30],[X+(d[0]-X)*.5,c-96+(n===2?20:0)],[d[0],d[1]+82]])});
+  var via=C.map(function(P){return suave(P)}),g1=cel?11:17,g2=cel?3.4:5,cam=via.map(function(d){return pth(d,'none','stroke="#D9B871" stroke-width="'+g1+'" stroke-linecap="round" stroke-linejoin="round"')}).join('')+via.map(function(d){return pth(d,'none','stroke="'+N+'" stroke-width="'+g2+'" stroke-linecap="round" stroke-dasharray=".6 '+g2*2.3+'"')}).join('');
+  var claros=D.map(function(d){return elip(d[0],d[1]+(filas&&cel?12:10),rx,cel?(filas?62:56):76,LUZ)}).join('');
+  b+=filas?cam+claros:claros+cam;
+  /* cada líder: su carpa azul, su fogata, sus personas y sus grupos */
+  D.forEach(function(d,k){var u=LO[k],chica=filas&&cel,G=chica?0:Math.min(u.gru||0,3),P=chica?0:Math.min(u.per||0,(cel?10:8)-G),T0=P+G,co=T0>3?Math.ceil(T0/2):T0,pw=46*e,x0=chica?d[0]-24:d[0]-(170*e+co*pw)/2+50*e,o='',j,f;
+    o+=fogata(x0+94*e,d[1]+2,.56*e)+carpa(x0,d[1],.84*e,{c:T,av:u.av},0);
+    for(j=0;j<T0;j++){f=Math.floor(j/co);o+=carpa(x0+152*e+(j%co)*pw+(f?pw*.4:0),d[1]-(T0>co?(f?-2:34)*e:16*e),.4*e,{c:j>=P?T:M},0)}
+    var Ls=lineas(u.n,chica?16:cel?26:filas?20:22);Ls.forEach(function(l,r){o+=txt(d[0],d[1]+t*1.6+r*t*1.1,l,t)});
+    o+=txt(d[0],d[1]+t*2.75+(Ls.length-1)*t*1.1,u.s,z,'#E3E5F4');b+=toca(u,d[0],d[1]-(cel?48:66),rx*1.8,cel?108:146,o)});
+  /* la fogata y su gente */
+  b+=fogata(X,c+(cel?28:40),cel?.76:1.12);
+  var yo=corto(q.yo||'',28),zc=Math.min(cel?17:25,(cel?200:330)/(Math.max(yo.length,4)*.56)),an=yo.length*zc*.55+zc*2,al=zc*1.75,yc=c+(cel?72:86);
+  if(yo){[-1,1].forEach(function(v){b+=pol([[X+v*(an/2-8),yc-al/2+6],[X+v*(an/2+15),yc-al/2+6],[X+v*(an/2+7),yc+6],[X+v*(an/2+15),yc+al/2+6],[X+v*(an/2-8),yc+al/2+6]],'#C58F2C')});
+    b+=rect(r1(X-an/2),r1(yc-al/2),r1(an),r1(al),4,M)+'<text x="'+r1(X)+'" y="'+r1(yc+zc*.35)+'" text-anchor="middle" fill="'+N+'" style="font:800 '+r1(zc)+"px 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em\">"+esc(yo)+'</text>'}
+  var una=function(u,x,y){var o=carpa(x-4*s,y,s,{c:M,av:u.av,luz:u.luz},0),Ls=lineas(u.n,cel?14:16);Ls.forEach(function(l,r){o+=txt(x,y+t*1.3+4+r*t*1.1,l,t)});o+=txt(x,y+t*2.45+4+(Ls.length-1)*t*1.1,u.s,z,'#D5D8EE');b+=toca(u,x,y-(cel?44:66),cel?118:150,(cel?92:128)+(Ls.length-1)*t,o)};
+  lad.forEach(function(u,k){una(u,X+(k?1:-1)*fx,c+(cel?6:26))});
+  var q0=Math.floor(ab.length/nfi),q1=ab.length%nfi;ab.forEach(function(u,k){var g0=(q0+1)*q1,f=k<g0?Math.floor(k/(q0+1)):q1+Math.floor((k-g0)/q0),nn=q0+(f<q1?1:0),j=(k<g0?k-f*(q0+1):(k-g0)%q0)-(nn-1)/2,p=cel?126:Math.min(tab?186:205,A/(por+.3));una(u,X+j*p,y1+f*alto+(!cel&&nfi===1&&nn>1&&nn%2&&!j?28:0))});
+  return{svg:'<svg class="g-camp" viewBox="0 0 '+w+' '+r1(H)+'" role="group" aria-label="'+esc(q.al||'Tu gente')+'">'+b+'</svg>',mas:mas}}
+/* qué es cada dibujo */
+function leyenda(){return[['Una persona',{c:M}],['Ya tiene su grupo',{c:T},1],['Necesita tu palabra',{c:M,av:1}]].map(function(k){return'<div><svg viewBox="-72 -118 '+(k[2]?204:150)+' 132" aria-hidden="true">'+(k[2]?fogata(96,4,.46):'')+carpa(0,0,1,k[1],0).replace(/(M0 -68V-112" fill="none" stroke=")#F2EDE4/,'$1'+N)+'</svg><span>'+k[0]+'</span></div>'}).join('')}
 function mini(c,av){return'<svg viewBox="-70 -118 150 126" width="92" aria-hidden="true">'+carpa(0,0,1,{c:c,av:av},0)+'</svg>'}
-window.G27={camp:camp,mini:mini,col:{al_dia:V,atrasado:M,retomar:C,ritmo:T,pausa:L,sin_entrar:K,termino:N},N:N,K:K,V:V,M:M,C:C,T:T,L:L,
+window.G27={valle:valle,leyenda:leyenda,mini:mini,col:{al_dia:V,atrasado:M,retomar:C,ritmo:T,pausa:L,sin_entrar:K,termino:N},N:N,K:K,V:V,M:M,C:C,T:T,L:L,
   ic:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-4 2.8-6.4 6.5-6.4s6.5 2.4 6.5 6.4M15.5 4.9a3.4 3.4 0 0 1 0 6.2M18 14.2c2.2.9 3.5 2.9 3.5 5.8"/></svg>'};
 })();

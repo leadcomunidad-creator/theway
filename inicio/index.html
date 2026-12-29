@@ -17,118 +17,125 @@
 [hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;background:var(--n);color:var(--n);font:400 16px/1.45 var(--ui);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:3px solid var(--n);outline-offset:3px}.rayas :focus-visible,.barra :focus-visible{outline-color:var(--m)}
-.app{height:100vh;height:100svh;max-height:var(--cabe,none);display:flex;flex-direction:column;overflow:hidden}
+:focus-visible{outline:3px solid var(--n);outline-offset:3px}.barra :focus-visible{outline-color:var(--m)}
+.app{position:relative;height:100vh;height:100svh;max-height:var(--cabe,none);display:flex;flex-direction:column;overflow:hidden}
 h1,h2,h3{font-family:var(--tit);font-weight:800;letter-spacing:-.04em;line-height:.95}
 h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
-.marca{display:flex;align-items:center;gap:9px;font:800 16px var(--tit);letter-spacing:-.01em}.marca svg{width:32px;height:32px;display:block}.marca img{width:32px;height:32px;display:block}
-.yo{width:44px;height:44px;flex:none;border-radius:50%;background:var(--n);color:var(--k);display:grid;place-items:center}
-.arriba{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(20px + env(safe-area-inset-top,0px)) 22px 0}
 /* Inicio: el morral */
-#v-inicio{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:var(--c);overflow:hidden}
+#v-inicio{position:relative;flex:1;padding-top:var(--cab);min-height:0;display:flex;flex-direction:column;background:var(--c);overflow:hidden}
 #v-inicio:after{content:'';position:absolute;left:0;right:0;bottom:0;height:34px;background:var(--piso)}
-.saludo{flex:none;padding:14px 22px 0}.saludo p{font-size:17px;font-weight:600;margin-bottom:6px}
+.saludo{flex:none;padding:var(--sube) var(--mar) 0}.saludo p{font-size:var(--ojo);line-height:1.4;font-weight:600;margin-bottom:6px}.saludo h1,.sec h1{font-size:var(--h1)}
 #morral{position:relative;z-index:1;flex:1;min-height:0;padding:12px 12px 22px;display:flex;justify-content:center}
 .morral{width:100%;height:100%;display:block;overflow:visible}.morral a{cursor:pointer}.morral text{pointer-events:none}
 .piso{display:none}
 /* secciones */
-.sec{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;background:var(--fondo,var(--k))}.sec::-webkit-scrollbar{display:none}
-/* sin «‹ Inicio» arriba: ya está en la barra de abajo (29-dic-2026, Juan) */
-.sec .arriba{align-items:flex-start}.sec h1{min-width:0}
-.cuerpo{flex:1 0 auto;display:flex;flex-direction:column;gap:12px;padding:22px 16px 24px}
-.rayas{background:repeating-linear-gradient(90deg,var(--n) 0 18px,#232A54 18px 26px);color:var(--k)}.rayas .yo{background:var(--m);color:var(--n)}
+.sec{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:var(--cab);overflow-y:auto;scrollbar-width:none}.sec::-webkit-scrollbar{display:none}
+.sec h1{flex:none;padding:calc(var(--sube) + var(--ojo)*1.4 + 6px) var(--mar) 0}
+.cuerpo{flex:1 0 auto;display:flex;flex-direction:column;gap:12px;padding:22px var(--mar) 24px}
+/* cada vista con su color (29-dic-2026, Juan): Inicio coral, Mapa turquesa, Mis cursos mostaza, Mi gente azul noche; Cómo funciona lila, Ayuda verde, Cuenta crema */
+.rayas{background:repeating-linear-gradient(90deg,var(--m) 0 18px,#DDA943 18px 26px)}.rayas .oro{background:var(--n);color:var(--k)}
 .parche-f{display:flex;align-items:center;gap:18px;margin:0 0 14px -4px}.parche-f .parche{flex:none;width:54%;max-width:216px;height:auto;display:block}
 .parche-f small,.parche-f span{display:block;font-size:14.5px;font-weight:600;line-height:1.3}.parche-f h2{font-size:29px;margin:5px 0 8px}
 .oro{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:12px;padding:0 22px;border-radius:26px;background:var(--m);color:var(--n);font-weight:600;font-size:16.5px;white-space:nowrap}
-.ancho{display:flex;min-height:54px;border-radius:28px;font-size:17px;margin-top:auto;background:var(--n);color:var(--k)}.rayas .ancho{background:var(--m);color:var(--n)}
+.ancho{display:flex;min-height:54px;border-radius:28px;font-size:17px;margin-top:auto;background:var(--n);color:var(--k)}
 .eje{font:800 21px var(--tit);letter-spacing:-.02em;padding:10px 6px 0}
 .pronto{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:62px;padding:8px 18px;border-radius:20px;background:var(--n2)}
 .pronto small{display:block;font-size:13px;color:#B9BEDC}.pronto span:first-child{font-weight:600}.pronto span:last-child{flex:none;font-size:14px;color:#B9BEDC}
 .fila{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding:0 20px;border-radius:22px;background:var(--k);font-weight:600;font-size:17px}
-.fila:after{content:'→';font-size:19px}.rayas .fila{background:var(--n2)}
+.fila:after{content:'→';font-size:19px}
 .paso{display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:22px;background:var(--k)}
 .paso i{flex:none;width:44px;height:44px;border-radius:14px;background:var(--col);display:grid;place-items:center;font:normal 800 21px var(--tit)}
 .paso b{display:block;font:800 21px/1.1 var(--tit);letter-spacing:-.02em}.paso small{font-size:15px;line-height:1.4;display:block;margin-top:3px}
-.intro{padding:0 6px 8px;font-size:17px;line-height:1.5}.nota{font-size:15px;text-align:center;padding:6px}
-.ficha{border-radius:24px;background:var(--n);color:var(--k);padding:22px}.ficha h2{font-size:29px}.ficha p{margin-top:8px;color:#C9CFF0;overflow-wrap:anywhere}
-.parche-f .sale{display:flex;align-items:center;width:max-content;min-height:44px;margin-top:4px;padding:0 6px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}@media(min-width:700px) and (min-height:600px){.parche-f .sale{min-height:52px;font-size:19px}}
+.intro{padding:0 0 8px;font-size:17px;line-height:1.5}.nota{font-size:15px;padding:6px 0}
+:is(.carne,.cierra){flex:none;display:flex;align-items:center;gap:18px;width:100%;min-height:124px;padding:20px 22px;border-radius:24px;text-align:left}.carne{background:var(--t)}.cierra{background:var(--n);color:var(--k)}
+:is(.carne,.cierra)>i{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:var(--n);font:normal 800 32px/1 var(--tit)}.cierra>i{background:var(--c)}:is(.carne,.cierra)>:last-child{min-width:0}
+.carne small{display:block;font-size:14.5px;font-weight:600}.carne h2,.cierra b{display:block;margin:5px 0 4px;font:800 27px/1.02 var(--tit);letter-spacing:-.03em;overflow-wrap:anywhere}.carne p,.cierra small{display:block;font-size:15.5px;line-height:1.4;overflow-wrap:anywhere}
+.parche-f .sale{display:flex;align-items:center;width:max-content;min-height:44px;margin-top:4px;padding:0;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}@media(min-width:700px) and (min-height:600px){.parche-f .sale{min-height:52px;font-size:19px}}
 .salir.lleno{background:var(--n);color:var(--k)}a.salir{display:flex;align-items:center;justify-content:center}.salir:disabled{opacity:1}
 .salir{min-height:54px;font-weight:600;border-radius:28px;box-shadow:inset 0 0 0 2px var(--n)}
-.vacio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font-size:17px}.vacio i{width:210px;height:210px;border-radius:50%;border:4px dashed var(--l);background:#232A54}
+.vacio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font-size:17px}.vacio i{width:210px;height:210px;border-radius:50%;border:4px dashed var(--n);background:var(--k)}
 /* Mi Mapa: un solo mapa y el punto que alumbra donde va la persona (29-dic-2026, Juan) */
-#v-mapa{flex:1;min-height:0;display:none;background:var(--n);padding-top:env(safe-area-inset-top,0px)}#v-mapa.on{display:flex}
+#v-mapa{color:var(--n);flex:1;min-height:0;display:none;margin-top:var(--cab)}@media(min-aspect-ratio:3/2) and (min-height:600px){#v-mapa{margin-top:0}}#v-mapa.on{display:flex}
 #lienzo{flex:1;min-width:0;min-height:0;overflow:hidden;touch-action:none;cursor:grab}.isla{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none}.isla .aqui{cursor:pointer;outline:none}.isla .aqui:focus-visible circle:nth-of-type(4){stroke:#fff}
 .luz{animation:luz 2.4s ease-out infinite}.luz.dos{animation-delay:1.2s}@keyframes luz{from{transform:scale(1);opacity:1}to{transform:scale(1.65);opacity:0}}@media(prefers-reduced-motion:reduce){.luz{animation:none;transform:scale(1.25)}.luz.dos{transform:scale(1.5)}}
 /* barra */
-.barra{flex:none;height:calc(74px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:flex;justify-content:space-around;align-items:center;background:var(--n);color:#B9BEDC;position:relative;z-index:3}
-.barra a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:96px;min-height:56px;font-size:13px;font-weight:600}.barra a[aria-current]{color:var(--m)}
-.barra a[hidden]{display:none}.barra:has(#nGente:not([hidden])) a{min-width:min(96px,24vw)}.barra em{font-style:normal}.barra svg{width:24px;height:24px}
-.barra.clara{background:var(--k);color:#6A6F90}.barra.clara a[aria-current]{color:var(--n)}
+.barra{flex:none;position:relative;z-index:3}
+.barra a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}.barra a[hidden]{display:none}.barra em{font-style:normal}
 .carga{flex:1;display:grid;place-content:center;gap:16px;text-align:center;padding:24px;color:var(--k)}.carga .oro{justify-self:center}
 .giro{width:30px;height:30px;margin:0 auto;border:4px solid var(--n3);border-top-color:var(--m);border-radius:50%;animation:g 1s linear infinite}
 @keyframes g{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-@media(max-height:700px) and (orientation:portrait) and (max-width:599px){h1{font-size:40px}.arriba{padding-top:12px}.saludo{padding-top:6px}.saludo p{font-size:15px;margin-bottom:3px}.saludo em{display:inline}.saludo h1{font-size:30px}.barra{height:64px}}
+@media(max-height:700px) and (orientation:portrait) and (max-width:599px){h1{font-size:40px}.saludo p{margin-bottom:3px}.saludo em{display:inline}.saludo h1{font-size:30px}}
 /* tableta de pie */
 @media(min-width:600px) and (orientation:portrait){
-  html{font-size:20px}.marca{font-size:22px}.marca svg{width:44px;height:44px}.marca img{width:44px;height:44px}.yo{width:56px;height:56px}.yo svg{width:28px;height:28px}
-  .arriba{padding:34px 40px 0}.saludo{padding:24px 40px 0}.saludo p{font-size:24px}.saludo h1{font-size:min(8.5vw,92px);white-space:nowrap}.saludo h1 em{display:inline}
+  html{font-size:20px}
+  .sec h1 em{display:inline}.saludo h1{white-space:nowrap}.saludo h1 em{display:inline}
   #morral{padding:26px 40px 50px}#v-inicio:after{height:86px}
   .piso{display:block;position:absolute;z-index:2;bottom:52px}.piso .bota,.piso .lamp{display:block}.piso.a{left:36px;width:104px}.piso.b{right:44px;width:62px}.piso svg{width:100%;height:auto;overflow:visible}
-  .sec h1{font-size:84px}.cuerpo{padding:34px 40px 40px;gap:18px}
-  .parche-f{gap:40px;margin-bottom:26px}.parche-f .parche{width:44%;max-width:326px}.parche-f h2{font-size:52px}.parche-f small,.parche-f span{font-size:24px}.oro{min-height:70px;font-size:26px;border-radius:36px;padding:0 36px;margin-top:20px}.ancho{min-height:74px;font-size:23px;margin-top:auto}
+  .cuerpo{padding:34px 40px 40px;gap:18px}
+  .parche-f{gap:40px;margin-bottom:26px}.parche-f .parche{width:auto;max-width:44%;height:min(25vh,326px)}.parche-f h2{font-size:52px}.parche-f small,.parche-f span{font-size:24px}.oro{min-height:70px;font-size:26px;border-radius:36px;padding:0 36px;margin-top:20px}.ancho{min-height:74px;font-size:23px;margin-top:auto}
   .fila,.pronto{min-height:88px;font-size:22px;padding:10px 28px;border-radius:26px}.pronto small{font-size:17px}.pronto span:last-child{font-size:18px}.eje{font-size:29px}
-  .paso{padding:26px;gap:24px}.paso i{width:66px;height:66px;font-size:32px;border-radius:20px}.paso b{font-size:31px}.paso small{font-size:21px}.intro{font-size:23px}.nota{font-size:19px}.ficha{padding:32px}.ficha h2{font-size:44px}.ficha p{font-size:21px}.salir{min-height:74px;font-size:22px;border-radius:38px}.vacio{font-size:23px}.vacio i{width:320px;height:320px}
-
-
-  .barra{height:100px;padding-left:60px;padding-right:60px}.barra a{font-size:17px;min-width:150px;gap:6px}.barra svg{width:31px;height:31px}
+  .paso{padding:26px;gap:24px}.paso i{width:66px;height:66px;font-size:32px;border-radius:20px}.paso b{font-size:31px}.paso small{font-size:21px}.intro{font-size:23px}.nota{font-size:19px}:is(.carne,.cierra){padding:32px;gap:28px;min-height:176px}:is(.carne,.cierra)>i{width:92px;height:92px;font-size:46px}.carne h2,.cierra b{font-size:40px}.carne small,.carne p,.cierra small{font-size:20px}.salir{min-height:74px;font-size:22px;border-radius:38px}.vacio{font-size:23px}.vacio i{width:320px;height:320px}
 }
 /* tableta acostada y computador */
 @media(orientation:landscape) and (min-width:700px){
-  .marca{font-size:21px}.marca svg{width:42px;height:42px}.marca img{width:42px;height:42px}.yo{width:52px;height:52px}.arriba{padding:26px 40px 0}
-  #v-inicio{display:grid;grid-template:auto 1fr/minmax(0,46%) minmax(0,1fr)}#v-inicio .arriba{grid-column:1/-1;position:relative;z-index:2}
-  .saludo{padding:clamp(6px,5vh,46px) 0 0 40px}.saludo p{font-size:22px;margin-bottom:10px}.saludo h1{font-size:clamp(44px,7.1vw,104px)}
-  #morral{padding:0 40px 38px;margin-top:-56px}#v-inicio:after{height:clamp(40px,11vh,110px)}
+  #v-inicio{display:grid;grid-template:1fr/minmax(0,46%) minmax(0,1fr)}
+  .saludo{padding-right:0}.saludo p{margin-bottom:10px}
+  #morral{padding:0 40px 38px;margin-top:-74px}#v-inicio:after{height:clamp(40px,11vh,110px)}
   .piso{display:block;position:absolute;z-index:1;bottom:clamp(20px,6vh,60px)}.piso svg{display:block;height:clamp(56px,17vh,150px);width:auto;overflow:visible}.piso.a{left:60px}.piso.b{left:31%}
-  .sec h1{font-size:clamp(42px,5.4vw,72px)}.sec h1 em{display:inline}
-  .sec>*{width:100%;max-width:1240px;margin-left:auto;margin-right:auto}.cuerpo{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;align-content:start;padding:32px 40px 40px}.cuerpo>.todo,.cuerpo>.eje,.cuerpo>.ancho,.cuerpo>.intro,.cuerpo>.nota,.cuerpo>.vacio{grid-column:1/-1}
+  .sec h1 em{display:inline}.sec h1{padding-top:calc(var(--sube) + var(--ojo)*1.4 + 10px)}
+  :is(.carne,.cierra){min-height:156px;padding:26px 30px;gap:24px}:is(.carne,.cierra)>i{width:80px;height:80px;font-size:40px}.carne h2,.cierra b{font-size:32px}.carne small,.carne p,.cierra small{font-size:18px}
+  .cuerpo{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;align-content:start;padding:32px 40px 40px}.cuerpo>.todo,.cuerpo>.eje,.cuerpo>.ancho,.cuerpo>.intro,.cuerpo>.nota,.cuerpo>.vacio{grid-column:1/-1}
   .parche-f{gap:30px}.parche-f .parche{width:52%;max-width:320px}.parche-f h2{font-size:clamp(30px,3.3vw,44px)}.parche-f small,.parche-f span{font-size:18px}.oro{min-height:56px;font-size:20px;border-radius:30px;padding:0 28px}.ancho{justify-self:center;min-width:min(440px,100%);font-size:19px}.eje{font-size:25px}
   .fila,.pronto{min-height:74px}.fila{font-size:19px}.paso{padding:22px;align-items:flex-start}.cuerpo>.paso{grid-column:1/-1}.intro{font-size:20px;max-width:880px}
-
-
-
-  .barra{height:86px}.barra a{font-size:16px;min-width:150px}.barra svg{width:28px;height:28px}.barra{justify-content:center;gap:clamp(20px,9vw,150px)}
 }
-@media(orientation:landscape) and (min-width:700px) and (max-height:520px){.barra{height:56px}.barra a{flex-direction:row;font-size:14px;min-height:44px}.barra svg{width:20px;height:20px}.arriba{padding-top:10px}.saludo h1{font-size:44px}.saludo p{font-size:16px;margin-bottom:4px}#morral{padding-bottom:14px;margin-top:-50px}.yo{width:44px;height:44px}.marca img{width:30px;height:30px}}
+@media(orientation:landscape) and (min-width:700px) and (max-height:520px){.saludo p{margin-bottom:4px}#morral{padding-bottom:14px;margin-top:-50px}}
 
 /* Mis cursos con tres cursos a la vez: caben completos, sin cortar el último (29-dic-2026, Juan) */
 .tres .fila.todo{margin-top:0!important}.tres .parche-f{gap:16px;margin:0}.tres .parche-f .parche{width:38%;max-width:140px}.tres .parche-f>div{min-width:0}.tres .parche-f h2{font-size:24px;margin:3px 0 5px}
 .tres .acc{display:flex;align-items:center;gap:8px;margin-top:8px}.tres .acc .oro{min-height:44px;margin:0;padding:0 16px;font-size:15.5px}.tres .acc .sale{margin:0;font-size:14px;white-space:nowrap}
 @media(max-width:599px) and (orientation:portrait){.tres .cuerpo{justify-content:space-between;padding-top:22px}}
 @media(max-width:599px) and (max-height:700px) and (orientation:portrait){.tres .cuerpo{gap:8px;padding:8px 14px 12px}.tres .parche-f{gap:12px}.tres .parche-f .parche{width:32%}.tres .parche-f h2{font-size:21px;margin:1px 0 2px}.tres .parche-f small,.tres .parche-f span{font-size:13px}.tres .acc{margin-top:3px}.tres .fila.todo{min-height:52px;margin-top:0!important}}
-@media(min-width:600px) and (orientation:portrait){.sec.tres h1{font-size:76px}.tres .cuerpo{justify-content:space-between;padding:20px 40px 26px;gap:12px}.tres .parche-f{gap:40px}.tres .parche-f .parche{width:auto;max-width:none;height:min(21vh,300px)}.tres .parche-f h2{font-size:min(3.5vh,46px)}.tres .parche-f small,.tres .parche-f span{font-size:20px}.tres .acc{gap:20px;margin-top:10px}.tres .fila.todo{min-height:74px}.tres .acc .oro{min-height:62px;font-size:23px;padding:0 32px}.tres .acc .sale{font-size:19px}}
-@media(orientation:landscape) and (min-width:700px) and (min-height:600px){.tres .cuerpo{grid-template-columns:repeat(3,1fr);padding:22px 40px 24px}.tres .parche-f{flex-direction:column;align-items:flex-start;gap:18px}.tres .parche-f .parche{width:auto;max-width:100%;height:min(33vh,320px)}.tres .parche-f h2{font-size:clamp(28px,2.7vw,38px);min-height:2em}.tres .parche-f small,.tres .parche-f span{font-size:18px}.tres .acc{gap:12px;margin-top:12px}.tres .acc .oro{min-height:54px;font-size:19px;padding:0 24px}.tres .acc .sale{font-size:16px}}
+@media(min-width:600px) and (orientation:portrait){.tres .cuerpo{justify-content:space-between;padding:20px 40px 26px;gap:12px}.tres .parche-f{gap:40px}.tres .parche-f .parche{width:auto;max-width:none;height:min(21vh,300px)}.tres .parche-f h2{font-size:min(3.5vh,46px)}.tres .parche-f small,.tres .parche-f span{font-size:20px}.tres .acc{gap:20px;margin-top:10px}.tres .fila.todo{min-height:74px}.tres .acc .oro{min-height:62px;font-size:23px;padding:0 32px}.tres .acc .sale{font-size:19px}}
+@media(orientation:landscape) and (min-width:700px) and (min-height:600px){.tres .cuerpo{grid-template-columns:repeat(3,1fr);padding:22px 40px 24px}.tres .parche-f{flex-direction:column;align-items:flex-start;gap:18px}.tres .parche-f .parche{width:auto;max-width:100%;height:min(24vh,300px)}.tres .parche-f h2{font-size:clamp(28px,2.7vw,38px);min-height:2em}.tres .parche-f small,.tres .parche-f span{font-size:18px}.tres .acc{gap:12px;margin-top:12px}.tres .acc .oro{min-height:54px;font-size:19px;padding:0 24px}.tres .acc .sale{font-size:16px}}
+#cuerpo .uso27>div{background:var(--k)}
+/* las botas y la lámpara, en el piso, como en Inicio */
+.suelo{flex:none;display:flex;align-items:flex-end;gap:34px;padding:10px var(--mar) 18px;background:linear-gradient(transparent calc(100% - 44px),var(--sl) 0)}.suelo svg{display:block;height:92px;width:auto;overflow:visible}
+@media(min-width:600px) and (orientation:portrait){.suelo{gap:70px;padding-bottom:34px;background:linear-gradient(transparent calc(100% - 86px),var(--sl) 0)}.suelo svg{height:170px}}
+@media(orientation:landscape) and (min-width:700px){.suelo{gap:90px;padding-bottom:clamp(14px,4vh,40px);background:linear-gradient(transparent calc(100% - clamp(36px,10vh,96px)),var(--sl) 0)}.suelo svg{height:clamp(60px,17vh,160px)}
+  .uno .cuerpo{grid-template-columns:1fr;align-content:space-between}.uno .parche-f{gap:56px}.uno .parche-f .parche{width:auto;max-width:none;height:min(38vh,480px)}.uno .parche-f h2{font-size:clamp(38px,4.4vw,72px)}.uno .parche-f small,.uno .parche-f span{font-size:22px}}
+@media(orientation:landscape) and (max-height:520px){.suelo{display:none}.sec h1{padding-top:0!important}.cuerpo{padding-top:14px!important}.uno .parche-f{gap:28px}.uno .parche-f .parche{height:44vh}.uno .parche-f h2{font-size:28px}.uno .parche-f :is(small,span){font-size:15px}.uno .oro{min-height:44px;font-size:16px;margin-top:6px}}
+/* Tus parches: la manta del campamento, debajo de los cursos activos */
+#parches{flex:none;position:relative;padding-top:16px}#parches[hidden]{display:none}#v-sec:has(#parches:not([hidden])) .cuerpo{flex:none;padding-bottom:22px}
+#parches>h2{font-size:calc(var(--h1)*.82);padding:0 var(--mar)}#cuantos{padding:8px var(--mar) 0;font-size:var(--ojo);font-weight:600;line-height:1.35}
+#manta{position:relative}.manta{display:block;width:100%;height:auto}.pq{cursor:pointer;outline:none}.pq:focus-visible>circle:first-child{stroke:var(--k);stroke-width:8}
+#puesto{position:absolute;z-index:2;box-sizing:border-box;width:max-content;max-width:min(290px,calc(100% - 20px));padding:14px 18px 16px;border-radius:18px;background:var(--k);box-shadow:0 5px 0 #141936;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#puesto:after{content:'';position:absolute;left:calc(var(--pico) - 9px);bottom:-8px;width:18px;height:18px;background:var(--k);transform:rotate(45deg)}
+#puesto b{font:800 22px/1.05 var(--tit);letter-spacing:-.03em}#puesto small{font-size:15px;font-weight:600}#puesto .oro{min-height:46px;margin-top:8px;padding:0 20px;font-size:16.5px;background:var(--n);color:var(--k)}#puesto .sale{display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 </style>
+<link rel="stylesheet" href="../diseno/marco27.css">
 </head>
 <body>
 <script src="../diseno/arte.js"></script>
-<script src="../diseno/2027.js"></script><script src="../diseno/isla.js"></script>
+<script src="../diseno/2027.js"></script><script src="../diseno/isla.js"></script><script src="../diseno/manta.js"></script>
 <script>/* La barra de abajo siempre cabe: al abrir la app instalada, Android a veces reporta 56 puntos de más (la barra de direcciones que ahí no existe) */
 (function(){var r=document.documentElement,v=window.visualViewport;function mide(){var h=innerHeight;if(v&&v.scale<1.01)h=Math.min(h,Math.ceil(v.height));if(h>240)r.style.setProperty('--cabe',h+'px')}
 mide();['resize','pageshow','orientationchange'].forEach(function(e){addEventListener(e,mide)});if(v)v.addEventListener('resize',mide);document.addEventListener('visibilitychange',mide);[300,1000,2500,5000].forEach(function(t){setTimeout(mide,t)})})()</script><script src="../diseno/abre.js"></script><script>TWABRE.empieza()</script>
-<div class="app">
+<div class="app" id="app">
+  <header class="cab27" id="cab" hidden><a class="marca27" href="#inicio" aria-label="THE WAY, Inicio"><img src="/assets/icono-2027-192.png" alt="" width="192" height="192">THE WAY</a><a class="yo27" href="#cuenta" aria-label="Mi cuenta" data-ic="yo"></a></header>
   <div class="carga" id="carga" role="status" hidden><span class="giro" aria-hidden="true"></span><p id="cargaT">Abriendo THE WAY…</p><button class="oro" type="button" id="reintentar" hidden>Intentar de nuevo</button></div>
 
   <main id="v-inicio" hidden>
-    <header class="arriba"><span class="marca"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 30L12 76Q10 82 16 82H27L43 42L38 30Q34 24 30 30ZM71 25Q66 18 62 26L58 36L75 82H86Q92 82 90 76Z" fill="#1B2145"/><path d="M46 19Q50 11 54 19L76 76Q78 82 72 82H28Q22 82 24 76Z" fill="#1B2145" stroke="#FF7F57" stroke-width="4"/><path d="M50 33L55 43 51 53 45 62 46 73" fill="none" stroke="#FF7F57" stroke-width="5.5" stroke-linecap="round" stroke-dasharray=".1 9.6"/></svg>THE WAY</span><a class="yo" href="#cuenta" aria-label="Mi cuenta" data-ic="yo"></a></header>
     <div class="saludo"><p id="hola"></p><h1 id="titulo"></h1></div>
     <div id="morral"></div>
     <div class="piso a" id="pisoA" aria-hidden="true"></div><div class="piso b" id="pisoB" aria-hidden="true"></div>
   </main>
 
   <main class="sec" id="v-sec" hidden>
-    <header class="arriba"><h1 id="secT"></h1><a class="yo" href="#cuenta" aria-label="Mi cuenta" data-ic="yo"></a></header>
-        <div class="cuerpo" id="cuerpo"></div>
+    <h1 id="secT"></h1>
+    <div class="cuerpo" id="cuerpo"></div>
+    <section id="parches" hidden><h2>Tus parches.</h2><p id="cuantos"></p><div id="manta"></div></section>
+    <div class="suelo" id="suelo" aria-hidden="true" hidden></div>
   </main>
 
   <main id="v-mapa" aria-label="Mi Mapa">
@@ -261,34 +268,57 @@ function estado(m){
   return{t:['Tu camino','empieza aquí.'],m:{pin:'TU CAMPAMENTO BASE',tipo:'libre',a:'Encontrar',b:'mi curso'}};
 }
 function wa(t){var n=M.nombre?' Soy '+M.nombre+'.':'';return'https://wa.me/'+WA+'?text='+encodeURIComponent(t+n+(M.correo?' Entré con '+M.correo+'.':''))}
+function vivos(){return M.mios.filter(function(x){return!x.a.terminado})}
+/* Tus parches (29-dic-2026, Juan): cada curso terminado deja su parche cosido en la manta del campamento (diseno/manta.js).
+   Los que van en camino quedan prendidos con un gancho. Al tocar un puesto sale su nombre y, si el curso existe, por dónde se abre. */
+var PUESTOS=[],ANCHO='';
+function pintarParches(si){
+  var P=$('parches');P.hidden=!si;if(!si)return;
+  var W=$('v-sec').clientWidth,ancha=W>=700&&innerWidth>innerHeight,mios={},fin=0,van=0,todo={};for(var i=1;i<=20;i++)todo[i]=1;
+  M.mios.forEach(function(c){var f=c.a.terminado;if(f)fin++;else van++;mios[c.id]={hechos:f?todo:c.a.hechos,hoy:f?0:c.a.sigue,fin:f}});
+  $('cuantos').textContent=!fin?(van>1?'Tus primeros parches van en camino':'Tu primer parche va en camino'):(fin>1?fin+' parches cosidos':'1 parche cosido')+(van?' y '+van+' en camino':'');
+  var r=TW27.manta(W,ancha,mios);PUESTOS=r.puestos;ANCHO=W+'x'+ancha;$('manta').innerHTML=r.svg}
+function cierraPuesto(){var e=$('puesto');if(e)e.remove()}
+function abrePuesto(k){
+  cierraPuesto();var p=PUESTOS[k],C=CURSOS[p.id],c=M.mios.filter(function(x){return x.id===p.id})[0],b='';
+  if(c)b=(c.a.terminado?'<small>Terminado</small>':'<small>'+c.a.n+' de 20 días</small>')+'<a class="oro" href="'+esc(rutaHoy(c))+'">'+(c.a.terminado?'Repasar':'Día '+c.a.sigue+' →')+'</a>'+(c.a.terminado&&M.admin?'<a class="sale" href="#salir-'+c.id+'">Salir del curso</a>':'');
+  else if(C)b='<a class="oro" href="'+C.ruta+'?conocer">Conocer el curso</a>';else if(p.n)b='<small>Muy pronto</small>';
+  var e=document.createElement('div');e.id='puesto';e.setAttribute('role','status');e.innerHTML='<b>'+esc(p.n||'Muy pronto')+'</b>'+b;$('manta').appendChild(e);
+  var W=$('manta').clientWidth,w=e.offsetWidth,x=Math.max(10,Math.min(W-w-10,p.x-w/2));e.style.left=x+'px';e.style.top=(p.y-e.offsetHeight-12)+'px';e.style.setProperty('--pico',(p.x-x)+'px');
+  var s=$('v-sec').getBoundingClientRect(),q=e.getBoundingClientRect();if(q.top<s.top+8)$('v-sec').scrollBy({top:q.top-s.top-8})}
+document.addEventListener('click',function(ev){var q=ev.target.closest('[data-pq]');if(q){var k=q.getAttribute('data-pq'),e=$('puesto'),ya=e&&e.getAttribute('data-de')===k;if(ya)cierraPuesto();else{abrePuesto(+k);$('puesto').setAttribute('data-de',k)}}else if(!ev.target.closest('#puesto'))cierraPuesto()});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')cierraPuesto();else if((ev.key==='Enter'||ev.key===' ')&&ev.target.closest&&ev.target.closest('[data-pq]')){ev.preventDefault();ev.target.closest('[data-pq]').dispatchEvent(new MouseEvent('click',{bubbles:true}));var a=document.querySelector('#puesto a');if(a)a.focus()}});
+addEventListener('resize',function(){if(M&&!$('parches').hidden&&ANCHO!==$('v-sec').clientWidth+'x'+($('v-sec').clientWidth>=700&&innerWidth>innerHeight))pintarParches(true)});
 var VISTAS={
   cursos:function(){
     if(!M.mios.length)return{rayas:1,t:['Aún no tienes','un curso.'],h:'<div class="vacio"><i></i><p>Cuando te inscribas,<br>tu curso aparecerá aquí.</p><a class="oro" href="../inscripcion/">Encontrar mi curso</a></div>'};
-    return{rayas:1,t:['Tus cursos.',''],h:M.mios.map(function(c){var C=CURSOS[c.id],a=c.a;return'<section class="parche-f">'+TW27.parche(c.id,a.hechos,a.terminado?0:a.sigue)+'<div><small style="color:'+(c.id==='metanoia'?'var(--l)':'var(--c)')+'">'+(a.terminado?'Terminado':a.n?'En camino':'Aquí empiezas')+'</small><h2>'+C.largo.join('<br>')+'</h2><span>'+(a.terminado?'':'Día '+a.sigue+' · ')+a.n+' de 20 días</span><div class="acc"><a class="oro" href="'+esc(a.terminado?C.ruta:rutaHoy(c))+'">'+(a.terminado?'Repasar':'Día '+a.sigue)+' →</a>'+(M.admin?'<a class="sale" href="#salir-'+c.id+'">Salir del curso</a>':'')+'</div></div></section>'}).join('')+'<a class="fila todo" style="margin-top:auto" href="../inscripcion/">Ver otros cursos</a>'}},
+    return{rayas:1,t:['Tus cursos.',''],h:vivos().map(function(c){var C=CURSOS[c.id],a=c.a;return'<section class="parche-f">'+TW27.parche(c.id,a.hechos,a.sigue)+'<div><small>'+(a.n?'En camino':'Aquí empiezas')+'</small><h2>'+C.largo.join('<br>')+'</h2><span>'+'Día '+a.sigue+' · '+a.n+' de 20 días</span><div class="acc"><a class="oro" href="'+esc(rutaHoy(c))+'">Día '+a.sigue+' →</a>'+(M.admin?'<a class="sale" href="#salir-'+c.id+'">Salir del curso</a>':'')+'</div></div></section>'}).join('')+'<a class="fila todo" href="../inscripcion/">Ver otros cursos</a>'}},
   como:function(){/* textos de la portada («Cómo funciona») */
     var P=[['Expediciones','Son los grandes procesos de transformación que propone THE WAY. Las tres son Mentalidad, Capacidad y Habilidad.'],['Montañas','Son los temas centrales que se recorren dentro de cada expedición. Cada tema es una montaña por conquistar.'],['Cursos','Son los recorridos concretos dentro de cada montaña, mediante pequeños pasos diarios y guiados.']];
-    return{fondo:'var(--l)',t:['Cómo','funciona.'],h:TW27.pasos('Cada curso dura cuatro semanas, de lunes a viernes.')+'<h2 class="ay27-h">Un camino por etapas</h2><p class="intro">THE WAY es un proceso continuo de transformación con Jesús, diseñado para que la verdad transforme progresivamente tu realidad: tu manera de pensar, vivir y relacionarte.</p>'+P.map(function(p,i){return'<div class="paso" style="--col:'+['var(--m)','var(--v)','var(--c)'][i]+'"><i>'+(i+1)+'</i><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div></div>'}).join('')+'<a class="oro ancho" href="../inscripcion/">Encontrar mi curso</a>'}},
+    return{fondo:'var(--l)',t:['Cómo','funciona.'],h:TW27.pasos('Cada curso dura cuatro semanas, de lunes a viernes.')+'<h2 class="ay27-h">Un camino por etapas</h2><p class="intro">THE WAY es un proceso continuo de transformación con Jesús, diseñado para que la verdad transforme progresivamente tu realidad: tu manera de pensar, vivir y relacionarte.</p>'+'<div class="uso27">'+P.map(function(p,i){return'<div style="--col:'+['var(--m)','var(--v)','var(--c)'][i]+'"><i>'+(i+1)+'</i><span><b>'+p[0]+'</b><small>'+p[1]+'</small></span></div>'}).join('')+'</div>'+'<a class="oro ancho" href="../inscripcion/">Encontrar mi curso</a>'}},
   ayuda:function(){var L=[['No puedo entrar','Hola, no puedo entrar a THE WAY.'],['Ya pagué y no veo mi acceso','Hola, ya pagué y todavía no veo mi acceso.'],['Quiero inscribirme con mi pareja','Hola, quiero inscribirme con mi pareja.'],['Tengo otra pregunta','Hola, tengo una pregunta sobre THE WAY.']];
     return{fondo:'var(--v)',t:['¿En qué te','ayudamos?'],h:L.map(function(x){return'<a class="fila" target="_blank" rel="noopener" href="'+esc(wa(x[1]))+'">'+x[0]+'</a>'}).join('')+'<p class="nota">Se abre WhatsApp con el mensaje ya escrito.</p>'}},
-  cuenta:function(){return{fondo:'var(--t)',t:['Tu','cuenta.'],h:'<section class="ficha todo"><h2>'+esc(M.nombre||'Tu cuenta')+'</h2><p>'+esc(M.correo)+'</p></section>'+'<button class="salir" type="button" id="salir">Cerrar sesión</button>'}},
+  cuenta:function(){var n=M.nombre||'Tu cuenta';return{fondo:'var(--k)',t:['Tu','cuenta.'],h:'<section class="carne"><i aria-hidden="true">'+esc(n.trim().charAt(0).toUpperCase())+'</i><div><small>Entras con esta cuenta de Google</small><h2>'+esc(n)+'</h2><p>'+esc(M.correo)+'</p></div></section>'+
+    '<button class="cierra" type="button" id="salir"><i aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H10"/></svg></i><span><b>Cerrar sesión</b><small>Sales de THE WAY en este dispositivo. Tu avance queda guardado.</small></span></button>'}},
   salir:function(id){
     if(!M.admin||!M.mios.some(function(x){return x.id===id}))return VISTAS.cursos();
-    return{fondo:'var(--t)',t:['¿Salir de',CURSOS[id].n+'?'],h:'<p class="intro">Se borra tu avance y lo que escribiste en este curso. No se puede deshacer. Después te sale la inscripción, como la primera vez.</p><button class="salir lleno" type="button" data-salir-de="'+id+'">Sí, salir del curso</button><a class="salir" href="#cursos">No, quedarme</a><p class="nota" id="errSalir" role="alert"></p>'}}};
+    return{fondo:'var(--m)',t:['¿Salir de',CURSOS[id].n+'?'],h:'<p class="intro">Se borra tu avance y lo que escribiste en este curso. No se puede deshacer. Después te sale la inscripción, como la primera vez.</p><button class="salir lleno" type="button" data-salir-de="'+id+'">Sí, salir del curso</button><a class="salir" href="#cursos">No, quedarme</a><p class="nota" id="errSalir" role="alert"></p>'}}};
 function pintar(){
   if(!M)return;
   if(location.hash==='#rutas'){location.replace('../inscripcion/');return}/* desde el 28-dic-2026 los cursos se escogen en la señal del camino */
   var v=location.hash.slice(1),V=v.indexOf('salir-')===0?function(){return VISTAS.salir(v.slice(6))}:VISTAS[v],mapa=v==='mapa';
   TWABRE.lista();$('carga').hidden=true;$('barra').hidden=false;$('v-inicio').hidden=!!V||mapa;$('v-sec').hidden=!V;verMapa(mapa);
-  if(V){var s=V();$('v-sec').classList.toggle('rayas',!!s.rayas);$('v-sec').classList.toggle('tres',v==='cursos'&&M.mios.length>2);$('v-sec').style.setProperty('--fondo',s.fondo||'var(--k)');$('secT').innerHTML=esc(s.t[0])+' <em>'+esc(s.t[1])+'</em>';$('cuerpo').innerHTML=s.h;$('v-sec').scrollTop=0}
+  $('cab').hidden=false;$('app').style.background=mapa?'var(--t)':'';$('app').classList.toggle('rayas',v==='cursos');
+  if(V){var s=V();$('v-sec').classList.toggle('tres',v==='cursos'&&vivos().length>2);$('app').style.background=s.rayas?'':s.fondo||'var(--k)';$('secT').innerHTML=esc(s.t[0])+' <em>'+esc(s.t[1])+'</em>';$('cuerpo').innerHTML=s.h;$('v-sec').scrollTop=0}
   else if(!mapa){var e=estado(M),nom=String(M.nombre||'').trim().split(/\s+/)[0];
     if(nom&&(nom===nom.toUpperCase()||nom===nom.toLowerCase()))nom=nom.charAt(0).toUpperCase()+nom.slice(1).toLowerCase();
     $('hola').textContent=nom?'Hola, '+nom+'.':'Hola.';$('titulo').innerHTML=esc(e.t[0])+' <em>'+esc(e.t[1])+'</em>';$('morral').innerHTML=TW27.morral(e.m)}
-  var uno=M.mios.length===1&&!M.admin?M.mios[0]:null;/* al superadministrador siempre le abre la lista: ahí está «Salir del curso» */
-  $('nCursoT').textContent=uno?CURSOS[uno.id].corto:'Mis cursos';$('nCurso').setAttribute('href',uno?rutaHoy(uno):'#cursos');
+  /* siempre abre Mis cursos, también con un solo curso: ahí están los parches (29-dic-2026) */
   $('nGente').hidden=!M.equipo;
-  try{localStorage.setItem('tw_barra',JSON.stringify({u:M.yo.uid,e:M.equipo?1:0,t:$('nCursoT').textContent,h:uno?rutaHoy(uno).replace('../',''):'inicio/#cursos'}))}catch(e){}
-  $('barra').classList.toggle('clara',v==='cursos');
+  try{localStorage.setItem('tw_barra',JSON.stringify({u:M.yo.uid,e:M.equipo?1:0,t:'Mis cursos',h:'inicio/#cursos'}))}catch(e){}
   if(mapa&&M)pintarMapa();
+  var yo=document.querySelector('.yo27');if(v==='cuenta')yo.setAttribute('aria-current','page');else yo.removeAttribute('aria-current');
+  $('v-sec').classList.toggle('uno',v==='cursos'&&vivos().length===1);pintarParches(v==='cursos'&&M.mios.length>0);var su=$('suelo');su.innerHTML=(TW27.bota()+TW27.lamp()).replace(/#F2EDE4/g,v==='cuenta'?'#97A4E6':'#F2EDE4');su.hidden=!(v==='cuenta'||v==='ayuda');if(!su.hidden&&$('v-sec').scrollHeight>$('v-sec').clientHeight)su.hidden=true;/* si no cabe completo, no sale */$('suelo').style.setProperty('--sl',v==='ayuda'?'#86B257':'var(--lin)');
   [['nInicio',!V&&!mapa],['nMapa',mapa],['nCurso',v==='cursos'||v.indexOf('salir-')===0]].forEach(function(x){if(x[1])$(x[0]).setAttribute('aria-current','page');else $(x[0]).removeAttribute('aria-current')});
 }
 var GUARDADO='tw_inicio_ultimo';
