@@ -134,11 +134,11 @@ function montana(o){/* o: {hoy:1..20, fin} */
   b+='<path d="M96 116q7-8 14 0q7-8 14 0M70 138q5-6 10 0q5-6 10 0" stroke="'+N+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
   b+=sierra([[-1200,300],[-1000,210],[-820,320],[-640,190],[-470,310],[-300,220],[-130,330],[-30,236],[70,330],[190,280],[330,320],[420,226],[540,322],[700,200],[880,316],[1050,210],[1250,320],[1500,220]],'#CDE7E4');
   b+=sierra([[-1250,390],[-1040,300],[-880,380],[-700,290],[-520,385],[-360,300],[-200,392],[-70,322],[40,392],[200,380],[350,392],[462,312],[590,390],[760,296],[930,388],[1100,300],[1300,390]],'#93D3D6');
-  b+='<path d="M-1400 402Q-700 340 -260 388T60 392T360 388T760 380T1800 396V1200H-1400Z" fill="#BBD98F"/>';
+  b+='<path d="M-1400 402Q-700 340 -260 388T60 392T360 388T760 380T1800 396V1200H-1400Z" fill="#B4D888"/>';
   [[-330,392,.7],[-296,396,.95],[-262,393,.7],[-34,399,.72],[-8,404,.95],[396,398,.7],[424,404,1],[640,392,.8],[676,396,1.05],[-560,384,.9],[980,390,.9]].forEach(function(p){b+=pino(p[0],p[1],p[2])});
   b+=A.monte;
   /* el pie se funde con el prado: sin línea que lo separe */
-  b+='<path d="M-1400 420Q-600 384 -120 412Q40 392 200 402T520 408T1000 398T1800 416V1200H-1400Z" fill="#7FAE4E"/><path d="M-1400 500Q-500 462 -40 478T440 474T1000 482T1800 470V1200H-1400Z" fill="#6E9F45"/>';
+  b+='<path d="M-1400 420Q-600 384 -140 410Q30 416 200 406T540 406T1000 398T1800 416V1200H-1400Z" fill="#C6E0A0"/><path d="M-1400 500Q-500 462 -40 478T440 474T1000 482T1800 470V1200H-1400Z" fill="#A3CC72"/>';
   /* la entrada: el sendero sale del campamento y sube sin cortes */
   var E0=suave([[166,560],[172,512],[190,470],[222,438],[R.P[10][0]-10,R.P[10][1]+7],R.P[16],R.P[22]],12);function entrada(f,w){return'<path d="'+linea(E0)+'" stroke="'+f+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'}
   function tramo(a,z_,f,g_){var h='',s;for(s=a;s<z_;s+=6){var e=Math.min(z_,s+6),w=(12.5-7.2*(s/480))+(g_||0);h+='<path d="'+linea(R.P.slice(s,e+1))+'" stroke="'+f+'" stroke-width="'+r1(w)+'" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'}return h}
