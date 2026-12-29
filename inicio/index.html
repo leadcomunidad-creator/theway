@@ -62,7 +62,7 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 .ley{display:flex;gap:16px;margin-top:9px;font-size:13.5px;font-weight:600}.ley span{display:flex;align-items:center;gap:6px}.ley i{width:12px;height:12px;border-radius:50%;border:2px solid var(--n)}
 #lienzo{position:relative;flex:1;min-height:0;padding:8px 6px 4px}
 .hoja,.monte{position:relative;z-index:1;width:100%;height:100%;display:block;overflow:visible}
-.lado #lienzo{padding:0 0 18px;overflow:hidden}.lado #lienzo:after{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:#6E9F45}
+.lado #lienzo{padding:0;overflow:hidden}.montes button[aria-pressed=false]{color:#5C5A6E}.mod .pq{flex:none;width:46px;height:46px;display:block}
 .mods{flex:none;display:grid;gap:6px;padding:12px 16px 0;background:var(--m)}
 .mod{display:flex;align-items:center;gap:11px;min-height:48px;padding:0 14px 0 8px;border-radius:16px;background:#EFCF8E}
 .mod i{flex:none;width:34px;height:34px;border-radius:11px;background:var(--col);display:grid;place-items:center;font:normal 800 18px var(--tit)}
@@ -109,7 +109,7 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
   .fila,.pronto{min-height:74px}.fila{font-size:19px}.paso{padding:22px;align-items:flex-start}.cuerpo>.paso{grid-column:1/-1}.intro{font-size:20px;max-width:880px}
   #v-mapa.on{display:grid;grid-template:auto 1fr auto/1fr}.m-enc{display:flex;align-items:flex-end;justify-content:space-between;padding:22px 40px 0}.m-enc p{font-size:17px}.m-enc h1{font-size:clamp(34px,4.2vw,52px)}.ley{font-size:17px;gap:24px}#lienzo{padding:6px 24px}
   .vistas{width:min(520px,100%);margin:8px auto 14px}
-  #v-mapa.lado{grid-template:auto 1fr auto/minmax(0,1fr) minmax(360px,42%)}.lado .m-enc{grid-column:2;display:block;background:var(--m);padding-top:clamp(20px,9vh,90px)}.lado #lienzo{grid-column:1;grid-row:1/-1;padding:16px 0 18px}.lado .mods{grid-column:2;align-content:start;padding:26px 40px 0;gap:10px;overflow-y:auto}.lado .pie{grid-column:2}.lado .vistas{width:auto;margin:10px 40px 20px}
+  #v-mapa.lado{grid-template:minmax(0,1fr) auto minmax(0,1fr) auto/minmax(0,1fr) minmax(360px,42%)}.lado .m-enc{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;background:var(--m)}.lado #lienzo{grid-column:1;grid-row:1/-1;padding:16px 0 0}.lado .mod.on{min-height:104px}.lado .mod .pq{width:76px;height:76px}.lado .mod b{font-size:24px}.lado .mod small{font-size:17px}.lado .mods{grid-column:2;grid-row:2/4;align-content:start;padding:26px 40px 0;gap:10px;overflow-y:auto}.lado .pie{grid-column:2;grid-row:4}.lado .vistas{width:auto;margin:10px 40px 20px}
   .mod{min-height:62px;padding:0 18px 0 12px}.mod.on{min-height:78px}.mod i{width:42px;height:42px;font-size:22px}.mod b{font-size:20px}.mod small{font-size:15px}
   .barra{height:86px}.barra a{font-size:16px;min-width:150px}.barra svg{width:28px;height:28px}.barra{justify-content:center;gap:clamp(20px,9vw,150px)}
 }
@@ -122,6 +122,7 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 @media(max-width:599px) and (max-height:700px) and (orientation:portrait){.tres .cuerpo{gap:8px;padding:8px 14px 12px}.tres .parche-f{gap:12px}.tres .parche-f .parche{width:32%}.tres .parche-f h2{font-size:21px;margin:1px 0 2px}.tres .parche-f small,.tres .parche-f span{font-size:13px}.tres .acc{margin-top:3px}.tres .fila.todo{min-height:52px;margin-top:0!important}}
 @media(min-width:600px) and (orientation:portrait){.sec.tres h1{font-size:76px}.tres .cuerpo{justify-content:space-between;padding:20px 40px 26px;gap:12px}.tres .parche-f{gap:40px}.tres .parche-f .parche{width:auto;max-width:none;height:min(21vh,300px)}.tres .parche-f h2{font-size:min(3.5vh,46px)}.tres .parche-f small,.tres .parche-f span{font-size:20px}.tres .acc{gap:20px;margin-top:10px}.tres .fila.todo{min-height:74px}.tres .acc .oro{min-height:62px;font-size:23px;padding:0 32px}.tres .acc .sale{font-size:19px}}
 @media(orientation:landscape) and (min-width:700px) and (min-height:600px){.tres .cuerpo{grid-template-columns:repeat(3,1fr);padding:22px 40px 24px}.tres .parche-f{flex-direction:column;align-items:flex-start;gap:18px}.tres .parche-f .parche{width:auto;max-width:100%;height:min(33vh,320px)}.tres .parche-f h2{font-size:clamp(28px,2.7vw,38px);min-height:2em}.tres .parche-f small,.tres .parche-f span{font-size:18px}.tres .acc{gap:12px;margin-top:12px}.tres .acc .oro{min-height:54px;font-size:19px;padding:0 24px}.tres .acc .sale{font-size:16px}}
+@media(orientation:landscape) and (min-width:700px) and (max-height:520px){.lado .mod.on{min-height:64px;gap:10px;padding:0 10px}.lado .mod .pq{width:46px;height:46px}.lado .mod b{font-size:17px}.lado .mod small{font-size:13px}.lado .mods{padding:8px 20px 0}.lado .m-enc{padding:8px 20px 0}.lado .vistas{margin:6px 20px 8px}.lado .vistas button{font-size:13.5px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -149,7 +150,7 @@ mide();['resize','pageshow','orientationchange'].forEach(function(e){addEventLis
     <header class="m-enc"><div><p id="mOjo"></p><h1 id="mTitulo"></h1></div><div class="ley" id="mLey"></div></header>
     <div id="lienzo"></div>
     <div class="mods" id="mMods"></div>
-    <div class="pie"><div class="vistas" id="mVistas" role="group" aria-label="Vista del mapa"><button type="button" id="bTodo">Todo el camino</button><button type="button" id="bDonde">Mi montaña</button></div></div>
+    <div class="pie"><div class="vistas" id="mVistas" role="group" aria-label="Vista del mapa"><button type="button" id="bTodo">Todo el camino</button><button type="button" id="bRuta">Mi ruta</button><button type="button" id="bMonte">Mi montaña</button></div></div>
   </main>
 
   <nav class="barra" id="barra" aria-label="Navegación principal" hidden>
@@ -310,24 +311,41 @@ function pintar(){
 }
 var GUARDADO='tw_inicio_ultimo';
 function guardado(){try{if(!localStorage.getItem('tw_nick'))return null;var g=JSON.parse(localStorage.getItem(GUARDADO)||'null');return g&&g.yo&&g.yo.uid&&Array.isArray(g.mios)&&g.mios.every(function(c){return CURSOS[c.id]&&c.a&&c.a.hechos})?g:null}catch(e){return null}}
-/* Mi Mapa: «Mi montaña» de lado, con sus tres módulos, y «Todo el camino», el mapa de papel con las nueve montañas */
-var VISTA='todo',CUAL='';/* al abrir Mapa siempre sale primero «Todo el camino» (29-dic-2026, Juan) *//* CUAL: la montaña que se mira cuando hay más de un curso */
+/* Mi Mapa, tres niveles (29-dic-2026, Juan): «Todo el camino» (las nueve zonas) → «Mi ruta» (una zona con sus tres montañas) → «Mi montaña» (un curso, sus 20 días).
+   Se entra tocando el mapa o con los botones de abajo. Los nombres de los cursos por venir son los de los letreros (inscripcion/index.html, AREAS). */
+var PRONTO={'21':[null,{n:'Fortalecer el matrimonio',l:'Durante'},{n:'Matrimonios en crisis',l:'Después'}]},ANTES={preparados:'Antes de casarse'};
+var VISTA='todo',CUAL='',ZONA='';/* CUAL: el curso que se mira; ZONA: la zona que se mira (expedición y montaña, '21') */
+function zonaDe(id){return CURSOS[id].mon.join('')}
 function pintarMapa(){
-  var vivos=M.mios.filter(function(x){return!x.a.terminado}),lista=vivos.length?vivos:M.mios.slice(0,1),c=lista.filter(function(x){return x.id===CUAL})[0]||lista[0],C=c&&CURSOS[c.id],donde=!!c&&VISTA==='donde',L=$('lienzo');
-  var hor=matchMedia('(orientation:landscape) and (min-width:700px)').matches,tab=innerWidth>=600;
-  $('v-mapa').classList.toggle('lado',donde);$('mVistas').hidden=!c;$('mMods').hidden=!donde;$('mLey').hidden=donde;
-  $('bDonde').setAttribute('aria-pressed',String(donde));$('bTodo').setAttribute('aria-pressed',String(!donde));
-  if(donde){var E=TW27.EXP[C.mon[0]],sem=c.a.terminado?5:Math.max(1,Math.min(4,Math.ceil(c.a.sigue/5)));
-    $('mOjo').textContent=E[0];$('mTitulo').innerHTML=lista.length>1?'<span class="montes'+(lista.length>2?' tresm':'')+'">'+lista.map(function(x){var K=CURSOS[x.id];return'<button type="button" data-monte="'+x.id+'" aria-pressed="'+(x===c)+'">'+TW27.EXP[K.mon[0]][2][K.mon[1]]+'</button>'}).join('')+'</span>':E[2][C.mon[1]];L.innerHTML=TW27.montana(C.mod,sem);
-    $('mMods').innerHTML=[3,2,1].map(function(n){var col=['','var(--v)','var(--l)','#fff'][n],on=n===C.mod;
-      return(on?'<a class="mod on" href="'+esc(rutaHoy(c))+'"':'<div class="mod"')+' style="--col:'+col+'"><i>'+n+'</i><span><b>'+(on?C.n:'Por revelar')+'</b><small>'+(on?(c.a.terminado?'Terminado':'Semana '+sem+' de 4 · Día '+c.a.sigue+' de 20'):'Curso '+n)+'</small></span>'+(on?'<em>'+(c.a.terminado?'Repasar':'Seguir')+'</em></a>':'</div>')}).join('')}
-  else{$('mOjo').textContent=c?'Estás en '+lista.map(function(x){var K=CURSOS[x.id];return TW27.EXP[K.mon[0]][2][K.mon[1]]}).join(', ').replace(/, ([^,]*)$/,' y $1'):'Nueve montañas';$('mTitulo').textContent='Tu camino';L.innerHTML=TW27.mapa(hor?'hor':tab?'tab':'cel',C?lista.map(function(x){return CURSOS[x.id].mon}):null,lista.map(function(x){return{id:x.id,n:CURSOS[x.id].n}}));
-    $('mLey').innerHTML=TW27.EXP.map(function(e){return'<span><i style="background:'+e[1]+'"></i>'+e[0]+'</span>'}).join('')}
+  var vivos=M.mios.filter(function(x){return!x.a.terminado}),lista=vivos.length?vivos:M.mios.slice(0,1),L=$('lienzo'),E=TW27.EXP;
+  var c=M.mios.filter(function(x){return x.id===CUAL})[0]||lista[0];if(VISTA==='monte'&&!c)VISTA='todo';if(VISTA==='ruta'&&!ZONA)ZONA=c?zonaDe(c.id):'02';
+  var hor=matchMedia('(orientation:landscape) and (min-width:700px)').matches,m=hor?'hor':innerWidth>=600?'tab':'cel',monte=VISTA==='monte';
+  $('v-mapa').classList.toggle('lado',monte);$('mVistas').hidden=!c&&VISTA==='todo';$('bMonte').hidden=!c;$('mMods').hidden=!monte;$('mLey').hidden=VISTA!=='todo';
+  [['bTodo','todo'],['bRuta','ruta'],['bMonte','monte']].forEach(function(b){$(b[0]).setAttribute('aria-pressed',String(VISTA===b[1]))});
+  function pestanas(X){return'<span class="montes'+(X.length>2||X.map(function(x){return x[1]}).join('').length>21?' tresm':'')+'">'+X.map(function(x){return'<button type="button" '+x[0]+' aria-pressed="'+x[2]+'">'+esc(x[1])+'</button>'}).join('')+'</span>'}
+  if(monte){var C=CURSOS[c.id],a=c.a,sem=Math.max(1,Math.min(4,Math.ceil(a.sigue/5)));
+    $('mOjo').textContent=E[C.mon[0]][2][C.mon[1]];
+    $('mTitulo').innerHTML=lista.length>1&&lista.indexOf(c)>=0?pestanas(lista.map(function(x){return['data-monte="'+x.id+'"',lista.length>2?CURSOS[x.id].corto:CURSOS[x.id].n,x===c]})):esc(C.n);
+    L.innerHTML=TW27.montana({hoy:a.sigue,fin:a.terminado});
+    $('mMods').innerHTML='<a class="mod on" href="'+esc(rutaHoy(c))+'">'+TW27.parche(c.id,a.hechos,a.terminado?0:a.sigue,'pq')+'<span><b>'+C.n+'</b><small>'+(a.terminado?'Terminado':'Semana '+sem+' de 4 · Día '+a.sigue+' de 20')+'</small></span><em>'+(a.terminado?'Repasar':'Seguir')+'</em></a>'}
+  else if(VISTA==='ruta'){var e=+ZONA[0],i=+ZONA[1],mias=lista.filter(function(x){return zonaDe(x.id)===ZONA}).length,CS=[0,1,2].map(function(n){var id=Object.keys(CURSOS).filter(function(k){return zonaDe(k)===ZONA&&CURSOS[k].mod===n+1})[0],p=(PRONTO[ZONA]||[])[n];
+      if(!id)return{n:p&&p.n,l:p&&p.l,estado:'pronto'};var x=M.mios.filter(function(q){return q.id===id})[0];
+      return{id:id,n:CURSOS[id].n,l:ANTES[id],estado:x?x.a.terminado?'fin':'aqui':'ver',dia:x&&x.a.sigue,h:'../inscripcion/?curso='+id}});
+    $('mOjo').textContent=E[e][0];
+    $('mTitulo').innerHTML=mias&&lista.length>1?pestanas(lista.map(function(x){var z=zonaDe(x.id);return['data-zona="'+z+'"',E[+z[0]][2][+z[1]],z===ZONA]})):E[e][2][i];
+    L.innerHTML=TW27.ruta(m,e,i,CS,e===0)}
+  else{$('mOjo').textContent=c?'Estás en '+lista.map(function(x){var K=CURSOS[x.id];return E[K.mon[0]][2][K.mon[1]]}).join(', ').replace(/, ([^,]*)$/,' y $1'):'Nueve montañas';$('mTitulo').textContent='Tu camino';
+    L.innerHTML=TW27.mapa(m,c?lista.map(function(x){return CURSOS[x.id].mon}):null,lista.map(function(x){return{id:x.id,n:CURSOS[x.id].n}}));
+    $('mLey').innerHTML=E.map(function(e){return'<span><i style="background:'+e[1]+'"></i>'+e[0]+'</span>'}).join('')}
 }
 function verMapa(si){$('v-mapa').classList.toggle('on',si);$('v-mapa').setAttribute('aria-hidden',String(!si))}
-$('bDonde').addEventListener('click',function(){VISTA='donde';pintarMapa()});
-$('mTitulo').addEventListener('click',function(e){var b=e.target.closest('[data-monte]');if(b){CUAL=b.getAttribute('data-monte');pintarMapa()}});
-$('bTodo').addEventListener('click',function(){VISTA='todo';pintarMapa()});
+function irA(v,zona,curso){VISTA=v;if(zona!==undefined)ZONA=zona;if(curso)CUAL=curso;if(curso)ZONA=zonaDe(curso);pintarMapa()}
+$('bTodo').addEventListener('click',function(){irA('todo')});
+$('bRuta').addEventListener('click',function(){irA('ruta',VISTA==='monte'?ZONA:'')});
+$('bMonte').addEventListener('click',function(){var d=M.mios.filter(function(x){return zonaDe(x.id)===ZONA})[0];irA('monte',undefined,VISTA==='ruta'&&d?d.id:'')});
+$('v-mapa').addEventListener('click',function(ev){tocar(ev)});$('lienzo').addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' ')tocar(ev)});
+function tocar(ev){var b=ev.target.closest&&ev.target.closest('[data-area],[data-ver],[data-monte],[data-zona]');if(!b)return;ev.preventDefault();
+  var q=function(k){return b.getAttribute('data-'+k)};if(q('area')||q('zona'))irA('ruta',q('area')||q('zona'));else irA('monte',undefined,q('ver')||q('monte'))}
 addEventListener('resize',function(){if(M&&$('v-mapa').classList.contains('on'))pintarMapa()});
 [].forEach.call(document.querySelectorAll('[data-ic]'),function(e){e.insertAdjacentHTML('afterbegin',TW27.ic(e.getAttribute('data-ic')))});
 $('pisoA').innerHTML=TW27.bota();$('pisoB').innerHTML=TW27.lamp();
@@ -337,9 +355,7 @@ function abrir(){
   cargar().then(function(m){var igual=M&&JSON.stringify(M)===JSON.stringify(m);M=m;try{localStorage.setItem(GUARDADO,JSON.stringify(m))}catch(e){}if(!igual)pintar()},function(e){console.error(e);if(M)return;TWABRE.lista();$('cargaT').textContent='No pudimos cargar tu camino. Revisa tu conexión.';$('reintentar').hidden=false});
 }
 $('reintentar').addEventListener('click',function(){location.reload()});
-function verMonte(e){var b=e.target.closest&&e.target.closest('[data-ver]');if(!b)return;e.preventDefault();CUAL=b.getAttribute('data-ver');VISTA='donde';pintarMapa()}
-$('lienzo').addEventListener('click',verMonte);$('lienzo').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')verMonte(e)});
-$('nMapa').addEventListener('click',function(){VISTA='todo';if(location.hash==='#mapa')pintarMapa()});
+$('nMapa').addEventListener('click',function(){VISTA='todo';ZONA='';CUAL='';if(location.hash==='#mapa')pintarMapa()});
 window.addEventListener('hashchange',pintar);
 /* al volver del curso (botón atrás), se lee de nuevo el avance */
 window.addEventListener('pageshow',function(e){if(e.persisted)abrir()});
