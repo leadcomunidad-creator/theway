@@ -64,7 +64,7 @@ function senal(W,H,q0){var X=q0.L,h=W>H,tab=!h&&W>=700,s,x0,y0,o='';
  o+=h?g(W*.055,gy,z,botas)+g(W*.055+158*z,gy+4,z,lamp)+g(W*.385,gy-4,z*1.15,morral):g(px-168*s,gy,z*(ch?.68:.86),botas)+g(px-(ch?82:62)*s,gy+3*s,z*(ch?.68:.86),lamp)+g(px+(ch?104:100)*s,gy,z*(ch?.7:.92),morral);
  /* título */
  var ts=h?Math.min(W*.069,H*.115):tab?88:H<700?36:46,tx=h?W*.045:tab?56:22,ty=h?H*.215:tab?168:H<700?72:98;
- var fy=h?H*.075:tab?62:H<700?30:42,fs=h||tab?20:16;o+=enlace(tx,fy,fs,'‹ '+q0.volver[0],q0.volver[1])+(q0.ayuda?enlace(h?W*.40:W-tx,fy,fs,'Ayuda',q0.ayuda,'end'):'')+'<g aria-hidden="true">'+t(tx,ty,q0.t[0],ts,N,800)+t(tx,ty+ts*.93,q0.t[1],ts,N,800)+'</g>';
+ var fy=h?H*.075:tab?62:H<700?30:42,fs=h||tab?20:16;o+=(q0.volver?enlace(tx,fy,fs,'‹ '+q0.volver[0],q0.volver[1]):'')+(q0.ayuda?enlace(h?(q0.volver?W*.40:tx):W-tx,fy,fs,'Ayuda',q0.ayuda,h&&!q0.volver?'':'end'):'')+'<g aria-hidden="true">'+t(tx,ty,q0.t[0],ts,N,800)+t(tx,ty+ts*.93,q0.t[1],ts,N,800)+'</g>';
  return'<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+o+'</svg>'}
 
 /* cabecera de una lista de cursos: el mismo paisaje con un solo letrero */

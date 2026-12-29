@@ -179,7 +179,7 @@ function listaDeCursos(){
     var wa='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, quiero hacer un curso de THE WAY y no sé cuál escoger.');
     /* Mentalidad (29-dic-2026, Juan): abre sus tres montañas, en orden, igual que Capacidad. Metanoia está en Renovación; «Jesús Es» saldrá en Identidad cuando se abra. */
     function montana(id,n){return mio(id)?{boton:'Entrar a mi curso',h:pagina(id)}:abierto(id)?{boton:n+' · '+(cat[id].precio>0?valor(id):'gratis'),h:pagina(id)}:{boton:'Muy pronto',h:''}}
-    function tres(v){var volver=yo?['Inicio','../inicio/']:['THE WAY','../'];
+    function tres(v){var volver=yo?null:['THE WAY','../'];/* con sesión, a Inicio se va por la barra (29-dic-2026, Juan) */
       if(v==='inteligencias')return{t:['¿Cuál va','primero?'],volver:['Volver','#'],ayuda:wa,L:[
         tabla(TURQ,{linea:'Inteligencia',titulo:'Espiritual',nota:'Tres cursos, en orden',boton:'Muy pronto',sello:'fuego'}),
         tabla(TURQ,{linea:'Inteligencia',titulo:'Emocional',nota:'Tres cursos, en orden',boton:'Muy pronto',sello:'corazon',izq:1}),
