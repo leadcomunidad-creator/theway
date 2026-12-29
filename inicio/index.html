@@ -105,12 +105,19 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 @media(orientation:landscape) and (min-width:700px){.suelo{gap:90px;padding-bottom:clamp(14px,4vh,40px);background:linear-gradient(transparent calc(100% - clamp(36px,10vh,96px)),var(--sl) 0)}.suelo svg{height:clamp(60px,17vh,160px)}
   .uno .cuerpo{grid-template-columns:1fr;align-content:space-between}.uno .parche-f{gap:56px}.uno .parche-f .parche{width:auto;max-width:none;height:min(38vh,480px)}.uno .parche-f h2{font-size:clamp(38px,4.4vw,72px)}.uno .parche-f small,.uno .parche-f span{font-size:22px}}
 @media(orientation:landscape) and (max-height:520px){.suelo{display:none}.sec h1{padding-top:0!important}.cuerpo{padding-top:14px!important}.uno .parche-f{gap:28px}.uno .parche-f .parche{height:44vh}.uno .parche-f h2{font-size:28px}.uno .parche-f :is(small,span){font-size:15px}.uno .oro{min-height:44px;font-size:16px;margin-top:6px}}
+/* Tus parches: la manta del campamento, debajo de los cursos activos */
+#parches{flex:none;position:relative;padding-top:16px}#parches[hidden]{display:none}#v-sec:has(#parches:not([hidden])) .cuerpo{flex:none;padding-bottom:22px}
+#parches>h2{font-size:calc(var(--h1)*.82);padding:0 var(--mar)}#cuantos{padding:8px var(--mar) 0;font-size:var(--ojo);font-weight:600;line-height:1.35}
+#manta{position:relative}.manta{display:block;width:100%;height:auto}.pq{cursor:pointer;outline:none}.pq:focus-visible>circle:first-child{stroke:var(--k);stroke-width:8}
+#puesto{position:absolute;z-index:2;box-sizing:border-box;width:max-content;max-width:min(290px,calc(100% - 20px));padding:14px 18px 16px;border-radius:18px;background:var(--k);box-shadow:0 5px 0 #141936;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#puesto:after{content:'';position:absolute;left:calc(var(--pico) - 9px);bottom:-8px;width:18px;height:18px;background:var(--k);transform:rotate(45deg)}
+#puesto b{font:800 22px/1.05 var(--tit);letter-spacing:-.03em}#puesto small{font-size:15px;font-weight:600}#puesto .oro{min-height:46px;margin-top:8px;padding:0 20px;font-size:16.5px;background:var(--n);color:var(--k)}#puesto .sale{display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 </style>
 <link rel="stylesheet" href="../diseno/marco27.css">
 </head>
 <body>
 <script src="../diseno/arte.js"></script>
-<script src="../diseno/2027.js"></script><script src="../diseno/isla.js"></script>
+<script src="../diseno/2027.js"></script><script src="../diseno/isla.js"></script><script src="../diseno/manta.js"></script>
 <script>/* La barra de abajo siempre cabe: al abrir la app instalada, Android a veces reporta 56 puntos de más (la barra de direcciones que ahí no existe) */
 (function(){var r=document.documentElement,v=window.visualViewport;function mide(){var h=innerHeight;if(v&&v.scale<1.01)h=Math.min(h,Math.ceil(v.height));if(h>240)r.style.setProperty('--cabe',h+'px')}
 mide();['resize','pageshow','orientationchange'].forEach(function(e){addEventListener(e,mide)});if(v)v.addEventListener('resize',mide);document.addEventListener('visibilitychange',mide);[300,1000,2500,5000].forEach(function(t){setTimeout(mide,t)})})()</script><script src="../diseno/abre.js"></script><script>TWABRE.empieza()</script>
@@ -127,6 +134,7 @@ mide();['resize','pageshow','orientationchange'].forEach(function(e){addEventLis
   <main class="sec" id="v-sec" hidden>
     <h1 id="secT"></h1>
     <div class="cuerpo" id="cuerpo"></div>
+    <section id="parches" hidden><h2>Tus parches.</h2><p id="cuantos"></p><div id="manta"></div></section>
     <div class="suelo" id="suelo" aria-hidden="true" hidden></div>
   </main>
 
@@ -260,10 +268,31 @@ function estado(m){
   return{t:['Tu camino','empieza aquí.'],m:{pin:'TU CAMPAMENTO BASE',tipo:'libre',a:'Encontrar',b:'mi curso'}};
 }
 function wa(t){var n=M.nombre?' Soy '+M.nombre+'.':'';return'https://wa.me/'+WA+'?text='+encodeURIComponent(t+n+(M.correo?' Entré con '+M.correo+'.':''))}
+function vivos(){return M.mios.filter(function(x){return!x.a.terminado})}
+/* Tus parches (29-dic-2026, Juan): cada curso terminado deja su parche cosido en la manta del campamento (diseno/manta.js).
+   Los que van en camino quedan prendidos con un gancho. Al tocar un puesto sale su nombre y, si el curso existe, por dónde se abre. */
+var PUESTOS=[],ANCHO='';
+function pintarParches(si){
+  var P=$('parches');P.hidden=!si;if(!si)return;
+  var W=$('v-sec').clientWidth,ancha=W>=700&&innerWidth>innerHeight,mios={},fin=0,van=0,todo={};for(var i=1;i<=20;i++)todo[i]=1;
+  M.mios.forEach(function(c){var f=c.a.terminado;if(f)fin++;else van++;mios[c.id]={hechos:f?todo:c.a.hechos,hoy:f?0:c.a.sigue,fin:f}});
+  $('cuantos').textContent=!fin?(van>1?'Tus primeros parches van en camino':'Tu primer parche va en camino'):(fin>1?fin+' parches cosidos':'1 parche cosido')+(van?' y '+van+' en camino':'');
+  var r=TW27.manta(W,ancha,mios);PUESTOS=r.puestos;ANCHO=W+'x'+ancha;$('manta').innerHTML=r.svg}
+function cierraPuesto(){var e=$('puesto');if(e)e.remove()}
+function abrePuesto(k){
+  cierraPuesto();var p=PUESTOS[k],C=CURSOS[p.id],c=M.mios.filter(function(x){return x.id===p.id})[0],b='';
+  if(c)b=(c.a.terminado?'<small>Terminado</small>':'<small>'+c.a.n+' de 20 días</small>')+'<a class="oro" href="'+esc(rutaHoy(c))+'">'+(c.a.terminado?'Repasar':'Día '+c.a.sigue+' →')+'</a>'+(c.a.terminado&&M.admin?'<a class="sale" href="#salir-'+c.id+'">Salir del curso</a>':'');
+  else if(C)b='<a class="oro" href="'+C.ruta+'?conocer">Conocer el curso</a>';else if(p.n)b='<small>Muy pronto</small>';
+  var e=document.createElement('div');e.id='puesto';e.setAttribute('role','status');e.innerHTML='<b>'+esc(p.n||'Muy pronto')+'</b>'+b;$('manta').appendChild(e);
+  var W=$('manta').clientWidth,w=e.offsetWidth,x=Math.max(10,Math.min(W-w-10,p.x-w/2));e.style.left=x+'px';e.style.top=(p.y-e.offsetHeight-12)+'px';e.style.setProperty('--pico',(p.x-x)+'px');
+  var s=$('v-sec').getBoundingClientRect(),q=e.getBoundingClientRect();if(q.top<s.top+8)$('v-sec').scrollBy({top:q.top-s.top-8})}
+document.addEventListener('click',function(ev){var q=ev.target.closest('[data-pq]');if(q){var k=q.getAttribute('data-pq'),e=$('puesto'),ya=e&&e.getAttribute('data-de')===k;if(ya)cierraPuesto();else{abrePuesto(+k);$('puesto').setAttribute('data-de',k)}}else if(!ev.target.closest('#puesto'))cierraPuesto()});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')cierraPuesto();else if((ev.key==='Enter'||ev.key===' ')&&ev.target.closest&&ev.target.closest('[data-pq]')){ev.preventDefault();ev.target.closest('[data-pq]').dispatchEvent(new MouseEvent('click',{bubbles:true}));var a=document.querySelector('#puesto a');if(a)a.focus()}});
+addEventListener('resize',function(){if(M&&!$('parches').hidden&&ANCHO!==$('v-sec').clientWidth+'x'+($('v-sec').clientWidth>=700&&innerWidth>innerHeight))pintarParches(true)});
 var VISTAS={
   cursos:function(){
     if(!M.mios.length)return{rayas:1,t:['Aún no tienes','un curso.'],h:'<div class="vacio"><i></i><p>Cuando te inscribas,<br>tu curso aparecerá aquí.</p><a class="oro" href="../inscripcion/">Encontrar mi curso</a></div>'};
-    return{rayas:1,t:['Tus cursos.',''],h:M.mios.map(function(c){var C=CURSOS[c.id],a=c.a;return'<section class="parche-f">'+TW27.parche(c.id,a.hechos,a.terminado?0:a.sigue)+'<div><small>'+(a.terminado?'Terminado':a.n?'En camino':'Aquí empiezas')+'</small><h2>'+C.largo.join('<br>')+'</h2><span>'+(a.terminado?'':'Día '+a.sigue+' · ')+a.n+' de 20 días</span><div class="acc"><a class="oro" href="'+esc(a.terminado?C.ruta:rutaHoy(c))+'">'+(a.terminado?'Repasar':'Día '+a.sigue)+' →</a>'+(M.admin?'<a class="sale" href="#salir-'+c.id+'">Salir del curso</a>':'')+'</div></div></section>'}).join('')+'<a class="fila todo" style="margin-top:auto" href="../inscripcion/">Ver otros cursos</a>'}},
+    return{rayas:1,t:['Tus cursos.',''],h:vivos().map(function(c){var C=CURSOS[c.id],a=c.a;return'<section class="parche-f">'+TW27.parche(c.id,a.hechos,a.sigue)+'<div><small>'+(a.n?'En camino':'Aquí empiezas')+'</small><h2>'+C.largo.join('<br>')+'</h2><span>'+'Día '+a.sigue+' · '+a.n+' de 20 días</span><div class="acc"><a class="oro" href="'+esc(rutaHoy(c))+'">Día '+a.sigue+' →</a>'+(M.admin?'<a class="sale" href="#salir-'+c.id+'">Salir del curso</a>':'')+'</div></div></section>'}).join('')+'<a class="fila todo" href="../inscripcion/">Ver otros cursos</a>'}},
   como:function(){/* textos de la portada («Cómo funciona») */
     var P=[['Expediciones','Son los grandes procesos de transformación que propone THE WAY. Las tres son Mentalidad, Capacidad y Habilidad.'],['Montañas','Son los temas centrales que se recorren dentro de cada expedición. Cada tema es una montaña por conquistar.'],['Cursos','Son los recorridos concretos dentro de cada montaña, mediante pequeños pasos diarios y guiados.']];
     return{fondo:'var(--l)',t:['Cómo','funciona.'],h:TW27.pasos('Cada curso dura cuatro semanas, de lunes a viernes.')+'<h2 class="ay27-h">Un camino por etapas</h2><p class="intro">THE WAY es un proceso continuo de transformación con Jesús, diseñado para que la verdad transforme progresivamente tu realidad: tu manera de pensar, vivir y relacionarte.</p>'+'<div class="uso27">'+P.map(function(p,i){return'<div style="--col:'+['var(--m)','var(--v)','var(--c)'][i]+'"><i>'+(i+1)+'</i><span><b>'+p[0]+'</b><small>'+p[1]+'</small></span></div>'}).join('')+'</div>'+'<a class="oro ancho" href="../inscripcion/">Encontrar mi curso</a>'}},
@@ -280,17 +309,16 @@ function pintar(){
   var v=location.hash.slice(1),V=v.indexOf('salir-')===0?function(){return VISTAS.salir(v.slice(6))}:VISTAS[v],mapa=v==='mapa';
   TWABRE.lista();$('carga').hidden=true;$('barra').hidden=false;$('v-inicio').hidden=!!V||mapa;$('v-sec').hidden=!V;verMapa(mapa);
   $('cab').hidden=false;$('app').style.background=mapa?'var(--t)':'';$('app').classList.toggle('rayas',v==='cursos');
-  if(V){var s=V();$('v-sec').classList.toggle('tres',v==='cursos'&&M.mios.length>2);$('app').style.background=s.rayas?'':s.fondo||'var(--k)';$('secT').innerHTML=esc(s.t[0])+' <em>'+esc(s.t[1])+'</em>';$('cuerpo').innerHTML=s.h;$('v-sec').scrollTop=0}
+  if(V){var s=V();$('v-sec').classList.toggle('tres',v==='cursos'&&vivos().length>2);$('app').style.background=s.rayas?'':s.fondo||'var(--k)';$('secT').innerHTML=esc(s.t[0])+' <em>'+esc(s.t[1])+'</em>';$('cuerpo').innerHTML=s.h;$('v-sec').scrollTop=0}
   else if(!mapa){var e=estado(M),nom=String(M.nombre||'').trim().split(/\s+/)[0];
     if(nom&&(nom===nom.toUpperCase()||nom===nom.toLowerCase()))nom=nom.charAt(0).toUpperCase()+nom.slice(1).toLowerCase();
     $('hola').textContent=nom?'Hola, '+nom+'.':'Hola.';$('titulo').innerHTML=esc(e.t[0])+' <em>'+esc(e.t[1])+'</em>';$('morral').innerHTML=TW27.morral(e.m)}
-  var uno=M.mios.length===1&&!M.admin?M.mios[0]:null;/* al superadministrador siempre le abre la lista: ahí está «Salir del curso» */
-  $('nCursoT').textContent=uno?CURSOS[uno.id].corto:'Mis cursos';$('nCurso').setAttribute('href',uno?rutaHoy(uno):'#cursos');
+  /* siempre abre Mis cursos, también con un solo curso: ahí están los parches (29-dic-2026) */
   $('nGente').hidden=!M.equipo;
-  try{localStorage.setItem('tw_barra',JSON.stringify({u:M.yo.uid,e:M.equipo?1:0,t:$('nCursoT').textContent,h:uno?rutaHoy(uno).replace('../',''):'inicio/#cursos'}))}catch(e){}
+  try{localStorage.setItem('tw_barra',JSON.stringify({u:M.yo.uid,e:M.equipo?1:0,t:'Mis cursos',h:'inicio/#cursos'}))}catch(e){}
   if(mapa&&M)pintarMapa();
   var yo=document.querySelector('.yo27');if(v==='cuenta')yo.setAttribute('aria-current','page');else yo.removeAttribute('aria-current');
-  $('v-sec').classList.toggle('uno',v==='cursos'&&M.mios.length===1);var su=$('suelo');su.innerHTML=(TW27.bota()+TW27.lamp()).replace(/#F2EDE4/g,v==='cuenta'?'#97A4E6':'#F2EDE4');su.hidden=!(v==='cuenta'||v==='ayuda');if(!su.hidden&&$('v-sec').scrollHeight>$('v-sec').clientHeight)su.hidden=true;/* si no cabe completo, no sale */$('suelo').style.setProperty('--sl',v==='ayuda'?'#86B257':'var(--lin)');
+  $('v-sec').classList.toggle('uno',v==='cursos'&&vivos().length===1);pintarParches(v==='cursos'&&M.mios.length>0);var su=$('suelo');su.innerHTML=(TW27.bota()+TW27.lamp()).replace(/#F2EDE4/g,v==='cuenta'?'#97A4E6':'#F2EDE4');su.hidden=!(v==='cuenta'||v==='ayuda');if(!su.hidden&&$('v-sec').scrollHeight>$('v-sec').clientHeight)su.hidden=true;/* si no cabe completo, no sale */$('suelo').style.setProperty('--sl',v==='ayuda'?'#86B257':'var(--lin)');
   [['nInicio',!V&&!mapa],['nMapa',mapa],['nCurso',v==='cursos'||v.indexOf('salir-')===0]].forEach(function(x){if(x[1])$(x[0]).setAttribute('aria-current','page');else $(x[0]).removeAttribute('aria-current')});
 }
 var GUARDADO='tw_inicio_ultimo';

@@ -88,7 +88,7 @@ var PREG={metanoia:['Metanoia',['No sé cómo seguir','No me abre un día','No e
 function pasos(nota){return'<div class="uso27">'+USO.map(function(p,i){return'<div style="--col:'+[M,T,C][i]+'"><i>'+(i+1)+'</i><span><b>'+p[0]+'</b><small>'+p[1]+'</small></span></div>'}).join('')+(nota?'<p>'+nota+'</p>':'')+'</div>'}
 function ayuda(c){var q=PREG[c];return'<div class="ay27">'+q[1].map(function(t){return'<a target="_blank" rel="noopener" href="'+esc('https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, estoy en '+q[0]+'. '+t+'.'))+'">'+t+'</a>'}).join('')+'<p>Se abre WhatsApp con el mensaje ya escrito.</p></div>'}
 
-window.TW27={pasos:pasos,ayuda:ayuda,svg:svg,ic:ic,esc:esc,parche:parcheSvg,morral:morral,dib:{A:A,g:g,pol:pol,tx:tx,to:to,rect:rect,circ:circ,carpa:carpa,suave:suave,linea:linea,pino:pino,enlace:enlace,bandera:bandera},icono:icono,brujula:brujula,EXP:EXP,
+window.TW27={pasos:pasos,ayuda:ayuda,svg:svg,ic:ic,esc:esc,parche:parcheSvg,morral:morral,dib:{parche:parche,A:A,g:g,pol:pol,tx:tx,to:to,rect:rect,circ:circ,carpa:carpa,suave:suave,linea:linea,pino:pino,enlace:enlace,bandera:bandera},icono:icono,brujula:brujula,EXP:EXP,
   bota:function(){return svg('-10 -72 110 84',A.bota,'bota')},lamp:function(){return svg('-22 -76 44 80',A.lamp,'lamp')},
   escena:function(ancha){var w=ancha?236:169;return svg((195-w-22)+' 226 '+(2*w+44)+' 490',A[ancha?'tiendaA':'tienda'].replace(/(id="|url\(#)/g,'$1e'+(++nEsc)+'_'),'escena','La vista desde adentro de la carpa: el camino que sube a la montaña','xMidYMax meet')}};
 })();
