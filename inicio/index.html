@@ -126,6 +126,7 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 /* Mi montaña en pantalla acostada: a todo lo ancho, con el título sobre el cielo. En celular acostado, título y botones al lado */
 @media(orientation:landscape) and (min-width:700px){#v-mapa.una{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}.una .m-enc{grid-area:1/1;background:none;position:relative;z-index:1;justify-content:flex-start}.una #lienzo{grid-area:1/1/3/2;padding:0;z-index:0}.una .pie{grid-area:3/1}}
 @media(orientation:landscape) and (min-width:700px) and (max-height:520px){#v-mapa.una{grid-template:minmax(0,1fr) auto/minmax(0,1fr) minmax(330px,40%)}.una .m-enc{grid-area:1/2;background:var(--m);justify-content:center}.una #lienzo{grid-area:1/1/3/2}.una .pie{grid-area:2/2}}
+#v-mapa.papel{background:var(--m)}#v-mapa.papel #lienzo{padding:10px 14px}
 </style>
 </head>
 <body>
@@ -323,14 +324,14 @@ function pintarMapa(){
   var vivos=M.mios.filter(function(x){return!x.a.terminado}),lista=vivos.length?vivos:M.mios.slice(0,1),L=$('lienzo'),E=TW27.EXP;
   var c=M.mios.filter(function(x){return x.id===CUAL})[0]||lista[0];if(VISTA==='ruta'&&!c)VISTA='todo';if(VISTA==='monte'&&!ZONA)ZONA=c?zonaDe(c.id):'02';
   var hor=matchMedia('(orientation:landscape) and (min-width:700px)').matches,m=hor?'hor':innerWidth>=600?'tab':'cel',curso=VISTA==='ruta';
-  $('v-mapa').classList.toggle('lado',VISTA!=='todo');$('v-mapa').classList.toggle('una',VISTA==='monte');$('mVistas').hidden=!c&&VISTA==='todo';$('bRuta').hidden=!c;$('mMods').hidden=!curso;$('mLey').hidden=VISTA!=='todo';
+  $('v-mapa').classList.toggle('lado',VISTA!=='todo');$('v-mapa').classList.toggle('una',VISTA==='monte');$('v-mapa').classList.toggle('papel',curso);$('mVistas').hidden=!c&&VISTA==='todo';$('bRuta').hidden=!c;$('mMods').hidden=!curso;$('mLey').hidden=VISTA!=='todo';
   [['bTodo','todo'],['bRuta','ruta'],['bMonte','monte']].forEach(function(b){$(b[0]).setAttribute('aria-pressed',String(VISTA===b[1]))});
   function pestanas(X){return'<span class="montes'+(X.length>2||X.map(function(x){return x[1]}).join('').length>21?' tresm':'')+'">'+X.map(function(x){return'<button type="button" '+x[0]+' aria-pressed="'+x[2]+'">'+esc(x[1])+'</button>'}).join('')+'</span>'}
   if(curso){var C=CURSOS[c.id],a=c.a,sem=Math.max(1,Math.min(4,Math.ceil(a.sigue/5)));
     $('mOjo').textContent=E[C.mon[0]][2][C.mon[1]];
     $('mTitulo').innerHTML=lista.length>1&&lista.indexOf(c)>=0?pestanas(lista.map(function(x){return['data-monte="'+x.id+'"',lista.length>2?CURSOS[x.id].corto:CURSOS[x.id].n,x===c]})):esc(C.n);
     var sg=Object.keys(CURSOS).filter(function(k){return zonaDe(k)===zonaDe(c.id)&&CURSOS[k].mod===C.mod+1})[0];
-    L.innerHTML=TW27.ruta({hoy:a.sigue,fin:a.terminado,tramo:C.mon[0]===0?C.mod:0,sigue:sg&&CURSOS[sg].n});/* solo Mentalidad va por tramos */
+    L.innerHTML=TW27.ruta(hor?innerHeight<=520?'hor':'tab':m,{hoy:a.sigue,fin:a.terminado,sigue:C.mon[0]===0&&C.mod<3?sg?CURSOS[sg].n:'Curso '+(C.mod+1):''});/* solo Mentalidad va en orden */
     $('mMods').innerHTML='<a class="mod on" href="'+esc(rutaHoy(c))+'">'+TW27.parche(c.id,a.hechos,a.terminado?0:a.sigue,'pq')+'<span><b>'+C.n+'</b><small>'+(a.terminado?'Terminado':'Semana '+sem+' de 4 · Día '+a.sigue+' de 20')+'</small></span><em>'+(a.terminado?'Repasar':'Seguir')+'</em></a>'}
   else if(VISTA==='monte'){var e=+ZONA[0],i=+ZONA[1],mias=lista.filter(function(x){return zonaDe(x.id)===ZONA}).length,CS=[0,1,2].map(function(n){var id=Object.keys(CURSOS).filter(function(k){return zonaDe(k)===ZONA&&CURSOS[k].mod===n+1})[0],p=(PRONTO[ZONA]||[])[n];
       if(!id)return{n:p&&p.n,l:p&&p.l,estado:'pronto'};var x=M.mios.filter(function(q){return q.id===id})[0];
