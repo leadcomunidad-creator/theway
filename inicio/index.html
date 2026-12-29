@@ -55,22 +55,10 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 .salir.lleno{background:var(--n);color:var(--k)}a.salir{display:flex;align-items:center;justify-content:center}.salir:disabled{opacity:1}
 .salir{min-height:54px;font-weight:600;border-radius:28px;box-shadow:inset 0 0 0 2px var(--n)}
 .vacio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font-size:17px}.vacio i{width:210px;height:210px;border-radius:50%;border:4px dashed var(--l);background:#232A54}
-/* Mi Mapa: un solo mapa que se acerca (29-dic-2026, Juan) */
-.montes{display:flex;gap:2px 20px;flex-wrap:wrap}.montes button{all:unset;cursor:pointer;font:800 clamp(25px,6.9vw,34px)/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;color:#1B2145;padding:4px 0 5px;border-bottom:5px solid transparent}.montes button[aria-pressed=true]{border-color:#FF7F57}.montes button[aria-pressed=false]{color:#5C5A6E}.montes button:focus-visible{outline:3px solid #1B2145;outline-offset:4px}
-#v-mapa{flex:1;min-height:0;display:none;flex-direction:column;position:relative;background:var(--m)}#v-mapa.on{display:flex}
-.m-enc{flex:none;padding:calc(18px + env(safe-area-inset-top,0px)) 22px 8px}.m-enc p{font-size:14px;font-weight:600}.m-enc h1{font-size:36px;line-height:1.2;min-height:1.2em;margin-top:2px;display:flex;align-items:flex-end}.m-enc h1.larga{line-height:0}.m-enc h1.larga{font-size:26px;line-height:1.2;min-height:43px}
-#lienzo{flex:1;min-height:0;overflow:hidden;touch-action:none}.isla{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none}.isla text{pointer-events:none}
-.isla .i0,.isla .i1,.isla .i2{opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
-[data-n="0"] .i0,[data-n="1"] .i1.i2,[data-n="1"] .i0.i1,[data-n="1"] .si .i1,[data-n="2"] .i2:not(.i-dias),[data-n="2"] .i-dias.si{opacity:1;visibility:visible}
-.i-send{transition:opacity .35s}[data-n="2"] .si .i-send{opacity:.4}.i-monte{cursor:pointer;outline:none}[data-n="1"] .i-monte.si,.i-dias{cursor:default}.i-monte:focus-visible>g:first-of-type,.isla [data-ver]:focus-visible{outline:4px solid var(--n);outline-offset:3px}
-.mod .pq{flex:none;width:46px;height:46px;display:block}
-.pie{position:absolute;left:0;right:0;bottom:0;background:var(--m);display:flex;flex-direction:column;gap:8px;padding:10px 16px}.pie[hidden]{display:none}.mods:empty{display:none}
-.lejos{min-height:48px;border-radius:24px;font-weight:600;font-size:16px;color:var(--n);box-shadow:inset 0 0 0 2px var(--n)}
-.mods{display:grid}
-.mod{display:flex;align-items:center;gap:11px;min-height:48px;padding:0 14px 0 8px;border-radius:16px;background:#EFCF8E}
-.mod i{flex:none;width:34px;height:34px;border-radius:11px;background:var(--col);display:grid;place-items:center;font:normal 800 18px var(--tit)}
-.mod b{display:block;font:800 17px/1.1 var(--tit);letter-spacing:-.02em}.mod small{display:block;margin-top:2px;font-size:13px;line-height:1.2;font-weight:600}.mod span{flex:1;min-width:0}
-.mod.on{min-height:56px;background:var(--n);color:var(--k)}.mod.on i{color:var(--n)}.mod em{font-style:normal;font-weight:600;font-size:15px;background:var(--m);color:var(--n);border-radius:18px;padding:9px 16px}
+/* Mi Mapa: un solo mapa y el punto que alumbra donde va la persona (29-dic-2026, Juan) */
+#v-mapa{flex:1;min-height:0;display:none;background:var(--n);padding-top:env(safe-area-inset-top,0px)}#v-mapa.on{display:flex}
+#lienzo{flex:1;min-width:0;min-height:0;overflow:hidden;touch-action:none;cursor:grab}.isla{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none}.isla .aqui{cursor:pointer;outline:none}.isla .aqui:focus-visible circle:nth-of-type(4){stroke:#fff}
+.luz{animation:luz 2.4s ease-out infinite}.luz.dos{animation-delay:1.2s}@keyframes luz{from{transform:scale(1);opacity:1}to{transform:scale(1.65);opacity:0}}@media(prefers-reduced-motion:reduce){.luz{animation:none;transform:scale(1.25)}.luz.dos{transform:scale(1.5)}}
 /* barra */
 .barra{flex:none;height:calc(74px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:flex;justify-content:space-around;align-items:center;background:var(--n);color:#B9BEDC;position:relative;z-index:3}
 .barra a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:96px;min-height:56px;font-size:13px;font-weight:600}.barra a[aria-current]{color:var(--m)}
@@ -80,7 +68,7 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 .giro{width:30px;height:30px;margin:0 auto;border:4px solid var(--n3);border-top-color:var(--m);border-radius:50%;animation:g 1s linear infinite}
 @keyframes g{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-@media(max-height:700px) and (orientation:portrait) and (max-width:599px){h1{font-size:40px}.arriba{padding-top:12px}.saludo{padding-top:6px}.saludo p{font-size:15px;margin-bottom:3px}.saludo em{display:inline}.saludo h1{font-size:30px}.barra{height:64px}.m-enc{padding-top:12px}.mod{min-height:42px}.mod.on{min-height:48px}}
+@media(max-height:700px) and (orientation:portrait) and (max-width:599px){h1{font-size:40px}.arriba{padding-top:12px}.saludo{padding-top:6px}.saludo p{font-size:15px;margin-bottom:3px}.saludo em{display:inline}.saludo h1{font-size:30px}.barra{height:64px}}
 /* tableta de pie */
 @media(min-width:600px) and (orientation:portrait){
   html{font-size:20px}.marca{font-size:22px}.marca svg{width:44px;height:44px}.marca img{width:44px;height:44px}.yo{width:56px;height:56px}.yo svg{width:28px;height:28px}
@@ -91,9 +79,8 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
   .parche-f{gap:40px;margin-bottom:26px}.parche-f .parche{width:44%;max-width:326px}.parche-f h2{font-size:52px}.parche-f small,.parche-f span{font-size:24px}.oro{min-height:70px;font-size:26px;border-radius:36px;padding:0 36px;margin-top:20px}.ancho{min-height:74px;font-size:23px;margin-top:auto}
   .fila,.pronto{min-height:88px;font-size:22px;padding:10px 28px;border-radius:26px}.pronto small{font-size:17px}.pronto span:last-child{font-size:18px}.eje{font-size:29px}
   .paso{padding:26px;gap:24px}.paso i{width:66px;height:66px;font-size:32px;border-radius:20px}.paso b{font-size:31px}.paso small{font-size:21px}.intro{font-size:23px}.nota{font-size:19px}.ficha{padding:32px}.ficha h2{font-size:44px}.ficha p{font-size:21px}.salir{min-height:74px;font-size:22px;border-radius:38px}.vacio{font-size:23px}.vacio i{width:320px;height:320px}
-  .m-enc{padding:36px 40px 0}.m-enc p{font-size:23px}.m-enc h1{font-size:62px}.m-enc h1.larga{font-size:50px;min-height:74px}.m-enc{padding-bottom:12px}
-  .mod{min-height:62px;border-radius:20px;gap:16px;padding:0 20px 0 12px}.mod i{width:44px;height:44px;font-size:24px}.mod b{font-size:23px}.mod small{font-size:16.5px}.mod.on{min-height:78px}.mod em{font-size:20px;padding:12px 26px;border-radius:26px}
-  .montes button{font-size:42px}.montes.tresm button{font-size:30px}.pie{padding:16px 40px 18px;gap:12px}.lejos{min-height:60px;font-size:21px;border-radius:30px}
+
+
   .barra{height:100px;padding-left:60px;padding-right:60px}.barra a{font-size:17px;min-width:150px;gap:6px}.barra svg{width:31px;height:31px}
 }
 /* tableta acostada y computador */
@@ -107,13 +94,13 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
   .sec>*{width:100%;max-width:1240px;margin-left:auto;margin-right:auto}.cuerpo{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;align-content:start;padding:32px 40px 40px}.cuerpo>.todo,.cuerpo>.eje,.cuerpo>.ancho,.cuerpo>.intro,.cuerpo>.nota,.cuerpo>.vacio{grid-column:1/-1}
   .parche-f{gap:30px}.parche-f .parche{width:52%;max-width:320px}.parche-f h2{font-size:clamp(30px,3.3vw,44px)}.parche-f small,.parche-f span{font-size:18px}.oro{min-height:56px;font-size:20px;border-radius:30px;padding:0 28px}.ancho{justify-self:center;min-width:min(440px,100%);font-size:19px}.eje{font-size:25px}
   .fila,.pronto{min-height:74px}.fila{font-size:19px}.paso{padding:22px;align-items:flex-start}.cuerpo>.paso{grid-column:1/-1}.intro{font-size:20px;max-width:880px}
-  .m-enc{padding:20px 40px 10px}.m-enc p{font-size:17px}.m-enc h1,.m-enc h1.larga{font-size:clamp(34px,4vw,48px);min-height:1.2em}
-  .pie{flex-direction:row;justify-content:center;align-items:center;gap:16px;padding:10px 40px}.pie .mods{flex:0 1 560px}.lejos{min-height:62px;font-size:18px;border-radius:31px;padding:0 34px}
-  .mod{min-height:62px;padding:0 18px 0 12px}.mod.on{min-height:78px}.mod i{width:42px;height:42px;font-size:22px}.mod b{font-size:20px}.mod small{font-size:15px}
+
+
+
   .barra{height:86px}.barra a{font-size:16px;min-width:150px}.barra svg{width:28px;height:28px}.barra{justify-content:center;gap:clamp(20px,9vw,150px)}
 }
-@media(orientation:landscape) and (min-width:700px) and (max-height:520px){.barra{height:56px}.barra a{flex-direction:row;font-size:14px;min-height:44px}.barra svg{width:20px;height:20px}.arriba{padding-top:10px}.saludo h1{font-size:44px}.saludo p{font-size:16px;margin-bottom:4px}#morral{padding-bottom:14px;margin-top:-50px}.yo{width:44px;height:44px}.marca img{width:30px;height:30px}.mod{min-height:40px}.mod.on{min-height:48px}.m-enc{padding:6px 24px 4px}.m-enc>div{display:flex;align-items:baseline;gap:14px;flex-direction:row-reverse;justify-content:flex-end}.m-enc p{font-size:14px}.m-enc h1,.m-enc h1.larga{font-size:24px;margin:0}.m-enc .montes button{font-size:20px;border-width:3px}.pie{padding:5px 24px}.lejos{min-height:44px;font-size:15px;padding:0 22px}.mod .pq{width:36px;height:36px}}
-.montes.tresm{gap:6px 14px}.montes.tresm button{font-size:clamp(16.5px,4.75vw,30px)}@media(orientation:landscape) and (min-width:700px){.montes.tresm button{font-size:clamp(17px,1.95vw,28px)}}
+@media(orientation:landscape) and (min-width:700px) and (max-height:520px){.barra{height:56px}.barra a{flex-direction:row;font-size:14px;min-height:44px}.barra svg{width:20px;height:20px}.arriba{padding-top:10px}.saludo h1{font-size:44px}.saludo p{font-size:16px;margin-bottom:4px}#morral{padding-bottom:14px;margin-top:-50px}.yo{width:44px;height:44px}.marca img{width:30px;height:30px}}
+
 /* Mis cursos con tres cursos a la vez: caben completos, sin cortar el último (29-dic-2026, Juan) */
 .tres .fila.todo{margin-top:0!important}.tres .parche-f{gap:16px;margin:0}.tres .parche-f .parche{width:38%;max-width:140px}.tres .parche-f>div{min-width:0}.tres .parche-f h2{font-size:24px;margin:3px 0 5px}
 .tres .acc{display:flex;align-items:center;gap:8px;margin-top:8px}.tres .acc .oro{min-height:44px;margin:0;padding:0 16px;font-size:15.5px}.tres .acc .sale{margin:0;font-size:14px;white-space:nowrap}
@@ -145,9 +132,7 @@ mide();['resize','pageshow','orientationchange'].forEach(function(e){addEventLis
   </main>
 
   <main id="v-mapa" aria-label="Mi Mapa">
-    <header class="m-enc"><div><p id="mOjo"></p><h1 id="mTitulo"></h1></div></header>
     <div id="lienzo"></div>
-    <div class="pie" id="mPie" hidden><div class="mods" id="mMods"></div><button type="button" class="lejos" id="bTodo">Ver todo el mapa</button></div>
   </main>
 
   <nav class="barra" id="barra" aria-label="Navegación principal" hidden>
@@ -308,63 +293,32 @@ function pintar(){
 }
 var GUARDADO='tw_inicio_ultimo';
 function guardado(){try{if(!localStorage.getItem('tw_nick'))return null;var g=JSON.parse(localStorage.getItem(GUARDADO)||'null');return g&&g.yo&&g.yo.uid&&Array.isArray(g.mios)&&g.mios.every(function(c){return CURSOS[c.id]&&c.a&&c.a.hechos})?g:null}catch(e){return null}}
-/* Mi Mapa (29-dic-2026, Juan): UN solo mapa, el del tesoro (diseno/isla.js). Se toca una montaña y se acerca; se toca la ruta y aparecen sus 20 días. «Ver todo el mapa» lo aleja.
-   Los nombres de los cursos por venir son los de los letreros (inscripcion/index.html, AREAS). */
-var PRONTO={'00':[{n:'De Regreso a Casa'},{n:'Sit Walk Stand'},{n:'Como en el Cielo'}],'01':[{n:'¿Cómo está tu Alma?'},{n:'Reset 1'},{n:'Reset 2'}],'21':[null,{n:'Fortalecer el matrimonio',l:'Durante'},{n:'Matrimonios en crisis',l:'Después'}]},ANTES={preparados:'Antes de casarse'};
-var VISTA='todo',CUAL='',ZONA='';/* CUAL: el curso que se mira; ZONA: la montaña que se mira (expedición y montaña, '21') */
-function zonaDe(id){return CURSOS[id].mon.join('')}
-/* las tres rutas de una montaña */
-function cursosDe(ZONA){return [0,1,2].map(function(n){var id=Object.keys(CURSOS).filter(function(k){return zonaDe(k)===ZONA&&CURSOS[k].mod===n+1})[0],p=(PRONTO[ZONA]||[])[n];
-      if(!id)return{n:p&&p.n,l:p&&p.l,estado:'pronto'};var x=M.mios.filter(function(q){return q.id===id})[0];
-      return{id:id,n:CURSOS[id].n,l:ANTES[id]||p&&p.l,estado:x?x.a.terminado?'fin':'aqui':'ver',dia:x&&x.a.sigue,h:'../inscripcion/?curso='+id}})}
-var ISLA=null,VB=null,giro=0;
-function pintarMapa(quieto){
-  var vivos=M.mios.filter(function(x){return!x.a.terminado}),lista=vivos.length?vivos:M.mios.slice(0,1),L=$('lienzo'),E=TW27.EXP,c=M.mios.filter(function(x){return x.id===CUAL})[0]||lista[0];
-  if(VISTA==='ruta'&&!c)VISTA='todo';if(VISTA==='monte'&&!ZONA)VISTA='todo';
-  function pestanas(X){return'<span class="montes'+(X.length>2||X.map(function(x){return x[1]}).join('').length>21?' tresm':'')+'">'+X.map(function(x){return'<button type="button" '+x[0]+' aria-pressed="'+x[2]+'">'+esc(x[1])+'</button>'}).join('')+'</span>'}
-  var ojo,tit,n=['todo','monte','ruta'].indexOf(VISTA);
-  if(VISTA==='ruta'){var C=CURSOS[c.id],a=c.a,sem=Math.max(1,Math.min(4,Math.ceil(a.sigue/5))),yo=cursosDe(zonaDe(c.id))[C.mod-1];
-    ojo=E[C.mon[0]][2][C.mon[1]]+(C.mon[0]===0?' · Ruta '+C.mod+' de 3':yo&&yo.l?' · '+yo.l:'');
-    tit=lista.length>1&&lista.indexOf(c)>=0?pestanas(lista.map(function(x){return['data-monte="'+x.id+'"',lista.length>2?CURSOS[x.id].corto:CURSOS[x.id].n,x===c]})):esc(C.n);
-    $('mMods').innerHTML='<a class="mod on" href="'+esc(rutaHoy(c))+'">'+TW27.parche(c.id,a.hechos,a.terminado?0:a.sigue,'pq')+'<span><b>'+C.n+'</b><small>'+(a.terminado?'Terminado':'Semana '+sem+' de 4 · Día '+a.sigue+' de 20')+'</small></span><em>'+(a.terminado?'Repasar':'Seguir')+'</em></a>'}
-  else if(VISTA==='monte'){var e=+ZONA[0];$('mMods').innerHTML='';ojo=E[e][0]+(e===0?' · Tres rutas, en orden':' · Tres rutas, escoges la tuya');
-    tit=lista.length>1&&lista.some(function(x){return zonaDe(x.id)===ZONA})?pestanas(lista.map(function(x){var z=zonaDe(x.id);return['data-zona="'+z+'"',E[+z[0]][2][+z[1]],z===ZONA]})):E[e][2][+ZONA[1]]}
-  else{ojo=c?'Estás en '+lista.map(function(x){var K=CURSOS[x.id];return E[K.mon[0]][2][K.mon[1]]}).join(', ').replace(/, ([^,]*)$/,' y $1'):'Nueve montañas';tit='Tu camino'}
-  $('mOjo').textContent=ojo;$('mTitulo').innerHTML=tit;$('mTitulo').classList.toggle('larga',tit.length>17&&tit[0]!=='<');$('mPie').hidden=!n;
-  /* las rutas de las nueve montañas */
-  var D={};E.forEach(function(x,e){x[2].forEach(function(y,i){var CS=cursosDe(''+e+i);if(e===0)CS.forEach(function(q,k){var b=CS[k-1];if(q.estado==='ver'&&b&&b.id&&b.estado!=='fin')q.estado='luego'});/* Mentalidad va en orden */D[''+e+i]=CS})});
-  var w=L.clientWidth,h=L.clientHeight,clave=JSON.stringify([w,h,D]);if(!w||!h)return;
-  if(!ISLA||ISLA.clave!==clave){var va=ISLA;ISLA=TW27.isla(w,h,D);ISLA.clave=clave;L.innerHTML=ISLA.svg;if(VB&&va&&!quieto)VB=[VB[0]*ISLA.W/va.W,VB[1]*ISLA.H/va.H,VB[2]*ISLA.W/va.W,VB[3]*ISLA.H/va.H];else VB=null}
-  L.setAttribute('data-n',n);
-  [].forEach.call(L.querySelectorAll('.si'),function(q){q.classList.remove('si')});
-  if(n){var z=L.querySelector('[data-area="'+(n===2?zonaDe(c.id):ZONA)+'"]');z.classList.add('si');if(n===2){var d=z.querySelector('[data-dias="'+c.id+'"]');if(d)d.classList.add('si')}}
-  var v=h-(n?$('mPie').offsetHeight:0);
-  mover(n===2?ISLA.ruta(zonaDe(c.id),CURSOS[c.id].mod-1,c.a.terminado?20:c.a.sigue,v):n?ISLA.monte(ZONA,v):ISLA.todo,quieto);
-}
-function verEn(b){VB=b;var s=$('lienzo').firstChild;if(s)s.setAttribute('viewBox',b.map(function(x){return Math.round(x*100)/100}).join(' '))}
-/* acercarse o alejarse, sin saltos */
-function mover(b,quieto){var a=VB,yo=++giro,t0=0;if(!a||quieto||matchMedia('(prefers-reduced-motion:reduce)').matches||a.every(function(x,i){return Math.abs(x-b[i])<.5}))return verEn(b);
-  function paso(t){if(yo!==giro)return;t0=t0||t;var k=Math.min(1,(t-t0)/750),q=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,w=a[2]*Math.pow(b[2]/a[2],q),f=Math.abs(a[2]-b[2])<1?q:(a[2]-w)/(a[2]-b[2]);
-    verEn(k===1?b:[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,w,a[3]+(b[3]-a[3])*f]);if(k<1)requestAnimationFrame(paso)}
-  requestAnimationFrame(paso)}
+/* Mi Mapa (29-dic-2026, Juan): UN solo mapa, el del tesoro (diseno/isla.js). Solo marca dónde va la persona; al tocar el punto se abre la brújula de su curso.
+   En pantallas angostas el mapa es más ancho que la pantalla: abre donde va la persona y se corre con el dedo; con dos dedos se acerca. */
+var ISLA=null,VB=null,dedos={},arr=null;
 function verMapa(si){$('v-mapa').classList.toggle('on',si);$('v-mapa').setAttribute('aria-hidden',String(!si))}
-function irA(v,zona,curso){VISTA=v;if(zona!==undefined)ZONA=zona;if(curso){CUAL=curso;ZONA=zonaDe(curso)}pintarMapa()}
-$('bTodo').addEventListener('click',function(){irA('todo')});
-$('v-mapa').addEventListener('click',function(ev){if(arr&&arr.fue){arr=null;ev.preventDefault();return}tocar(ev)});$('lienzo').addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' ')tocar(ev)});
-function tocar(ev){var b=ev.target.closest&&ev.target.closest('a,[data-area],[data-ver],[data-monte],[data-zona]');if(!b||b.tagName.toLowerCase()==='a')return;ev.preventDefault();
-  var q=function(k){return b.getAttribute('data-'+k)};if(q('area')||q('zona')){if(VISTA!=='monte'||(q('area')||q('zona'))!==ZONA)irA('monte',q('area')||q('zona'))}else irA('ruta',undefined,q('ver')||q('monte'))}
-/* de cerca, el mapa se corre con el dedo; con dos dedos se acerca o se aleja un paso */
-var arr=null,dedos={};
-function sep(){var k=Object.keys(dedos);return Math.hypot(dedos[k[0]][0]-dedos[k[1]][0],dedos[k[0]][1]-dedos[k[1]][1])}
-$('lienzo').addEventListener('pointerdown',function(ev){dedos[ev.pointerId]=[ev.clientX,ev.clientY];var n=Object.keys(dedos).length;if(n===1)arr={x:ev.clientX,y:ev.clientY,b:VB,fue:false};else if(n===2&&arr){arr.sep=sep();arr.fue=true}});
-$('lienzo').addEventListener('dragstart',function(ev){ev.preventDefault()});
-addEventListener('pointermove',function(ev){if(!arr||!dedos[ev.pointerId])return;dedos[ev.pointerId]=[ev.clientX,ev.clientY];
-  if(arr.sep){if(arr.listo)return;var r=sep()/arr.sep;if(r>1.25||r<.8){arr.listo=true;if(r<1){if(VISTA==='ruta')irA('monte');else if(VISTA==='monte')irA('todo')}else if(VISTA==='todo'){var k=Object.keys(dedos),e=document.elementFromPoint((dedos[k[0]][0]+dedos[k[1]][0])/2,(dedos[k[0]][1]+dedos[k[1]][1])/2),z=e&&e.closest&&e.closest('[data-area]');if(z)irA('monte',z.getAttribute('data-area'))}else if(VISTA==='monte'){var m=M.mios.filter(function(x){return zonaDe(x.id)===ZONA})[0];if(m)irA('ruta',undefined,m.id)}}return}
-  var dx=ev.clientX-arr.x,dy=ev.clientY-arr.y;if(!arr.fue&&Math.hypot(dx,dy)<9)return;arr.fue=true;if(VISTA==='todo'||!ISLA)return;
-  giro++;var e=arr.b[2]/$('lienzo').clientWidth,b=arr.b,v=($('lienzo').clientHeight-$('mPie').offsetHeight)*e;verEn([Math.max(0,Math.min(ISLA.W-b[2],b[0]-dx*e)),Math.max(0,Math.min(Math.max(0,ISLA.H-v),b[1]-dy*e)),b[2],b[3]])});
-function suelta(ev){delete dedos[ev.pointerId];if(arr&&!Object.keys(dedos).length){var a=arr;setTimeout(function(){if(arr===a)arr=null},60)}}
+function pintarMapa(){
+  var vivos=M.mios.filter(function(x){return!x.a.terminado}),lista=vivos.length?vivos:M.mios.slice(0,1),L=$('lienzo');
+  ISLA=TW27.isla(lista.map(function(x){var C=CURSOS[x.id];return{area:C.mon.join(''),ruta:C.mod-1,dia:x.a.terminado?20:x.a.sigue,n:C.n,h:x.a.terminado?C.ruta:rutaHoy(x)+'#camino'}}));
+  L.innerHTML=ISLA.svg;encuadrar()}
+/* e: unidades del dibujo por punto de pantalla */
+function limites(){var L=$('lienzo'),w=L.clientWidth,h=L.clientHeight;return{w:w,h:h,todo:Math.max(ISLA.w/w,ISLA.h/h),abre:Math.min(ISLA.h/h,4.8)}}
+function ver(x,y,e){var l=limites();e=Math.max(.9,Math.min(l.todo,e));var w=l.w*e,h=l.h*e;
+  x=w>=ISLA.w?ISLA.x+(ISLA.w-w)/2:Math.max(ISLA.x,Math.min(ISLA.x+ISLA.w-w,x));y=h>=ISLA.h?ISLA.y+(ISLA.h-h)/2:Math.max(ISLA.y,Math.min(ISLA.y+ISLA.h-h,y));
+  VB=[x,y,e];var s=$('lienzo').firstChild;if(s)s.setAttribute('viewBox',[x,y,w,h].map(function(n){return Math.round(n*10)/10}).join(' '))}
+function encuadrar(){var l=limites();if(!l.w||!l.h)return;var p=ISLA.puntos[0]||[1700,1500];ver(p[0]-l.w*l.abre/2,p[1]-l.h*l.abre/2,l.abre)}
+function dos(){var k=Object.keys(dedos),a=dedos[k[0]],b=dedos[k[1]];return{d:Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1])),x:(a[0]+b[0])/2,y:(a[1]+b[1])/2}}
+function agarra(){var k=Object.keys(dedos);if(!k.length||!VB)return;arr={fue:!!(arr&&arr.fue),b:VB.slice(),n:k.length};if(k.length>1){arr.fue=true;arr.q=dos()}else{arr.x=dedos[k[0]][0];arr.y=dedos[k[0]][1]}}
+$('lienzo').addEventListener('pointerdown',function(ev){if(!Object.keys(dedos).length)arr=null;if(Object.keys(dedos).length<2){dedos[ev.pointerId]=[ev.clientX,ev.clientY];agarra()}});
+addEventListener('pointermove',function(ev){if(!arr||!dedos[ev.pointerId])return;dedos[ev.pointerId]=[ev.clientX,ev.clientY];var b=arr.b,c=$('lienzo').getBoundingClientRect();
+  if(arr.n>1){var q=dos(),e=Math.max(.9,Math.min(limites().todo,b[2]*arr.q.d/q.d));ver(b[0]+(arr.q.x-c.left)*b[2]-(q.x-c.left)*e,b[1]+(arr.q.y-c.top)*b[2]-(q.y-c.top)*e,e);return}
+  var dx=ev.clientX-arr.x,dy=ev.clientY-arr.y;if(!arr.fue&&Math.hypot(dx,dy)<9)return;arr.fue=true;ver(b[0]-dx*b[2],b[1]-dy*b[2],b[2])});
+function suelta(ev){if(!dedos[ev.pointerId])return;delete dedos[ev.pointerId];if(Object.keys(dedos).length)agarra()}
 addEventListener('pointerup',suelta);addEventListener('pointercancel',suelta);
-addEventListener('resize',function(){if(M&&$('v-mapa').classList.contains('on'))pintarMapa(true)});
+$('lienzo').addEventListener('click',function(ev){if(arr&&arr.fue)ev.preventDefault();arr=null},true);/* si estaba corriendo el mapa, no abre nada */
+$('lienzo').addEventListener('dragstart',function(ev){ev.preventDefault()});
+$('lienzo').addEventListener('wheel',function(ev){ev.preventDefault();var c=$('lienzo').getBoundingClientRect(),x=ev.clientX-c.left,y=ev.clientY-c.top,e=Math.max(.9,Math.min(limites().todo,VB[2]*Math.pow(1.0015,ev.deltaY)));ver(VB[0]+x*(VB[2]-e),VB[1]+y*(VB[2]-e),e)},{passive:false});
+addEventListener('resize',function(){if(ISLA&&$('v-mapa').classList.contains('on'))encuadrar()});
 [].forEach.call(document.querySelectorAll('[data-ic]'),function(e){e.insertAdjacentHTML('afterbegin',TW27.ic(e.getAttribute('data-ic')))});
 $('pisoA').innerHTML=TW27.bota();$('pisoB').innerHTML=TW27.lamp();
 function abrir(){
@@ -373,7 +327,7 @@ function abrir(){
   cargar().then(function(m){var igual=M&&JSON.stringify(M)===JSON.stringify(m);M=m;try{localStorage.setItem(GUARDADO,JSON.stringify(m))}catch(e){}if(!igual)pintar()},function(e){console.error(e);if(M)return;TWABRE.lista();$('cargaT').textContent='No pudimos cargar tu camino. Revisa tu conexión.';$('reintentar').hidden=false});
 }
 $('reintentar').addEventListener('click',function(){location.reload()});
-$('nMapa').addEventListener('click',function(){VISTA='todo';ZONA='';CUAL='';if(location.hash==='#mapa')pintarMapa()});
+$('nMapa').addEventListener('click',function(){if(location.hash==='#mapa'&&ISLA)encuadrar()});
 window.addEventListener('hashchange',pintar);
 /* al volver del curso (botón atrás), se lee de nuevo el avance */
 window.addEventListener('pageshow',function(e){if(e.persisted)abrir()});
