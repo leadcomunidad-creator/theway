@@ -57,7 +57,12 @@ h1{font-size:clamp(40px,13.2vw,52px)}h1 em{display:block;font-style:normal}
 /* Mi Mapa: un solo mapa y el punto que alumbra donde va la persona (29-dic-2026, Juan) */
 #v-mapa{color:var(--n);flex:1;min-height:0;display:none;margin-top:var(--cab)}@media(min-aspect-ratio:3/2) and (min-height:600px){#v-mapa{margin-top:0}}#v-mapa.on{display:flex}
 #lienzo{flex:1;min-width:0;min-height:0;overflow:hidden;touch-action:none;cursor:grab}.isla{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none}.isla .aqui{cursor:pointer;outline:none}.isla .aqui:focus-visible circle:nth-of-type(4){stroke:#fff}
-.luz{animation:luz 2.4s ease-out infinite}.luz.dos{animation-delay:1.2s}@keyframes luz{from{transform:scale(1);opacity:1}to{transform:scale(1.65);opacity:0}}@media(prefers-reduced-motion:reduce){.luz{animation:none;transform:scale(1.25)}.luz.dos{transform:scale(1.5)}}
+.luz{animation:luz 2.4s ease-out infinite}.luz.dos{animation-delay:1.2s}@keyframes luz{from{transform:scale(1);opacity:1}to{transform:scale(1.65);opacity:0}}
+/* la isla viva (30-dic-2026, Juan): agua, banderas y fogata, suave */
+.ola{animation:ola 3.4s ease-in-out infinite alternate}@keyframes ola{from{transform:translateX(-9px)}to{transform:translateX(13px)}}
+.ond{transform-box:fill-box;transform-origin:0 50%;animation:ond 1.3s ease-in-out infinite alternate}@keyframes ond{from{transform:skewY(-7deg)}to{transform:scaleX(.8) skewY(9deg)}}
+.lla{transform-box:fill-box;transform-origin:50% 100%;animation:lla .85s ease-in-out infinite alternate}@keyframes lla{from{transform:scale(1.04,.93) skewX(3deg)}to{transform:scale(.96,1.07) skewX(-3deg)}}
+@media(prefers-reduced-motion:reduce){.luz{animation:none;transform:scale(1.25)}.luz.dos{transform:scale(1.5)}}
 /* barra */
 .barra{flex:none;position:relative;z-index:3}
 .barra a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}.barra a[hidden]{display:none}.barra em{font-style:normal}
@@ -158,7 +163,8 @@ mide();['resize','pageshow','orientationchange'].forEach(function(e){addEventLis
 var WA='573173708570';
 var CURSOS={
   metanoia:{n:'Metanoia',corto:'Metanoia',ruta:'../metanoia/',mon:[0,2],mod:2,largo:['Metanoia'],bitacora:'metanoia-bitacora'},
-  preparados:{n:'Uniendo Caminos',corto:'Uniendo',ruta:'../uniendo-caminos/',mon:[2,1],mod:1,largo:['Uniendo','Caminos'],guarda:['uc-vistos']}};
+  preparados:{n:'Uniendo Caminos',corto:'Uniendo',ruta:'../uniendo-caminos/',mon:[2,1],mod:1,largo:['Uniendo','Caminos'],guarda:['uc-vistos']},
+  jesus:{n:'Jesús Es',corto:'Jesús Es',ruta:'../jesus-es/',mon:['base'],mod:1,largo:['Jesús Es']}};/* el curso gratis del Campamento Base: sin montaña */
 var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 var $=function(i){return document.getElementById(i)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -329,8 +335,17 @@ var ISLA=null,VB=null,dedos={},arr=null;
 function verMapa(si){$('v-mapa').classList.toggle('on',si);$('v-mapa').setAttribute('aria-hidden',String(!si))}
 function pintarMapa(){
   var vivos=M.mios.filter(function(x){return!x.a.terminado}),lista=vivos.length?vivos:M.mios.slice(0,1),L=$('lienzo');
-  ISLA=TW27.isla(lista.map(function(x){var C=CURSOS[x.id];return{area:C.mon.join(''),ruta:C.mod-1,dia:x.a.terminado?20:x.a.sigue,n:C.n,h:x.a.terminado?C.ruta:rutaHoy(x)+'#camino'}}));
-  L.innerHTML=ISLA.svg;encuadrar()}
+  ISLA=TW27.isla(lista.map(function(x){var C=CURSOS[x.id];return{area:C.mon.join(''),ruta:C.mod-1,dia:x.a.terminado?20:x.a.sigue,n:C.n,h:x.a.terminado?C.ruta:rutaHoy(x)+'#camino'}}),M.mios.filter(function(x){return x.a.terminado}).map(function(x){var C=CURSOS[x.id];return{area:C.mon.join(''),ruta:C.mod-1}}));
+  L.innerHTML=ISLA.svg;encuadrar();recibe()}
+/* El mapa recibe (30-dic-2026, Juan): una vez cada que se abre la app se ve la isla completa y después se acerca a donde va la persona. Donde ya cabe completa no hace nada. Si tocan el mapa, llega enseguida. */
+var REC=0,tRec=0;/* 0 falta · 1 isla completa · 2 acercándose · 3 ya */
+function acerca(seg){var s=$('lienzo').firstChild;clearTimeout(tRec);if(!s)return;REC=2;s.style.transition='transform '+seg+'s cubic-bezier(.6,0,.2,1)';s.style.transform='translate(0px,0px) scale(1)';tRec=setTimeout(llego,seg*1000+60)}
+function llego(){clearTimeout(tRec);REC=3;var s=$('lienzo').firstChild;if(s)s.style.cssText=''}
+function recibe(){var s=$('lienzo').firstChild,l=limites();clearTimeout(tRec);if(REC>1||!s||!VB||!l.w||!l.h){if(REC===2)REC=3;return}
+  var k=VB[2]/l.todo;if(k>.9||matchMedia('(prefers-reduced-motion:reduce)').matches){REC=3;return}
+  REC=1;s.style.cssText='overflow:visible;transform-origin:0 0;transform:translate('+(l.w/2-(ISLA.x+ISLA.w/2-VB[0])/l.todo)+'px,'+(l.h/2-(ISLA.y+ISLA.h/2-VB[1])/l.todo)+'px) scale('+k+')';
+  (function espera(){tRec=document.getElementById('twabre')?setTimeout(espera,100):setTimeout(function(){acerca(1.7)},1200)})()}
+['pointerdown','wheel'].forEach(function(e){$('lienzo').addEventListener(e,function(){if(REC===1)acerca(.35)},{passive:true})});
 /* e: unidades del dibujo por punto de pantalla */
 function limites(){var L=$('lienzo'),w=L.clientWidth,h=L.clientHeight;return{w:w,h:h,todo:Math.max(ISLA.w/w,ISLA.h/h),abre:Math.min(ISLA.h/h,4.8)}}
 function ver(x,y,e){var l=limites();e=Math.max(.9,Math.min(l.todo,e));var w=l.w*e,h=l.h*e;
@@ -348,7 +363,7 @@ addEventListener('pointerup',suelta);addEventListener('pointercancel',suelta);
 $('lienzo').addEventListener('click',function(ev){if(arr&&arr.fue)ev.preventDefault();arr=null},true);/* si estaba corriendo el mapa, no abre nada */
 $('lienzo').addEventListener('dragstart',function(ev){ev.preventDefault()});
 $('lienzo').addEventListener('wheel',function(ev){ev.preventDefault();var c=$('lienzo').getBoundingClientRect(),x=ev.clientX-c.left,y=ev.clientY-c.top,e=Math.max(.9,Math.min(limites().todo,VB[2]*Math.pow(1.0015,ev.deltaY)));ver(VB[0]+x*(VB[2]-e),VB[1]+y*(VB[2]-e),e)},{passive:false});
-addEventListener('resize',function(){if(ISLA&&$('v-mapa').classList.contains('on'))encuadrar()});
+addEventListener('resize',function(){if(ISLA&&$('v-mapa').classList.contains('on')){if(REC)llego();encuadrar()}});
 [].forEach.call(document.querySelectorAll('[data-ic]'),function(e){e.insertAdjacentHTML('afterbegin',TW27.ic(e.getAttribute('data-ic')))});
 $('pisoA').innerHTML=TW27.bota();$('pisoB').innerHTML=TW27.lamp();
 function abrir(){
@@ -357,7 +372,7 @@ function abrir(){
   cargar().then(function(m){var igual=M&&JSON.stringify(M)===JSON.stringify(m);M=m;try{localStorage.setItem(GUARDADO,JSON.stringify(m))}catch(e){}if(!igual)pintar()},function(e){console.error(e);if(M)return;TWABRE.lista();$('cargaT').textContent='No pudimos cargar tu camino. Revisa tu conexión.';$('reintentar').hidden=false});
 }
 $('reintentar').addEventListener('click',function(){location.reload()});
-$('nMapa').addEventListener('click',function(){if(location.hash==='#mapa'&&ISLA)encuadrar()});
+$('nMapa').addEventListener('click',function(){if(location.hash==='#mapa'&&ISLA){if(REC)llego();encuadrar()}});
 window.addEventListener('hashchange',pintar);
 /* al volver del curso (botón atrás), se lee de nuevo el avance */
 window.addEventListener('pageshow',function(e){if(e.persisted)abrir()});

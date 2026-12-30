@@ -48,6 +48,8 @@ anillos:sello('#CFE8E6','<circle cx="-8" cy="3" r="12" fill="none" '+st('#C58F2C
 curita:sello('#CFE8E6',p('M0 21Q-24 5 -20 -9Q-15 -21 0 -10Q15 -21 20 -9Q24 5 0 21Z',C)+g(0,1,1,r(-16,-5,32,11,5.5,K)+r(-5,-5,10,11,0,'#D8CFBF')+c(-10,.5,1.3,N)+c(10,.5,1.3,N),-32),14)};
 /* un curso que ya tiene parche lleva el suyo, el mismo del morral */
 function dibujo(k){var m=/^parche:(.+)$/.exec(k||'');return m&&window.TW27?c(0,4,37,S)+'<svg x="-38" y="-38" width="76" height="78" viewBox="-2 -2 204 210">'+TW27.parche(m[1],{},0,'px').replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</svg>':SE[k]||SE.camino}
+/* la tablita del curso gratis (30-dic-2026, Juan: «La tablita y la fogata»): 236 x 64, centrada en x=0 */
+function tablita(){var d='M-116 3L114 0L118 30L115 63L-113 66L-118 34Z';return'<g transform="rotate(-1.6)">'+p(d,S,st(S,7)+' transform="translate(0 7)"')+p(d,K,st(K,7))+p('M30 57H96M24 9H84','none',st('#D8CFBF',2.4))+t(-102,24,'Empieza aquí',14,N)+t(-103,51,'Jesús Es',28,N,800)+r(28,17,78,32,16,C)+t(67,38.5,'Gratis',15.5,N,600,'text-anchor="middle"')+'</g>'+c(0,10.4,4.4,'#C9C1B1')+c(0,9,3.8,N)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
 function enlace(x,y,q,s,h,a){return'<a href="'+esc(h)+'"'+(/^https/.test(h)?' target="_blank" rel="noopener"':'')+'>'+r(a?x-q*3.4:x-8,y-30,q*(a?4:s.length*.62)+12,44,8,'transparent')+t(x,y,s,q,N,600,a?'text-anchor="end"':'')+'</a>'}
 var MED=null;
@@ -63,8 +65,9 @@ function letrero(x,i){var iz=x.izq,d=iz?'M34 4L346 0L343 40L346 62L342 122L36 12
 function senal(W,H,q0){var X=q0.L,Z=q0.m||{mar:22,cab:72,sube:10,ojo:17,h1:50},E=q0.e?ESC[q0.e[0]+''+(q0.e[0]===3?(q0.e[1]+q0.e[2])%3:q0.e[1])]:null,luz=E?E.luz:-1,ls=luz%2>0?-1:1,h=W>H,tab=!h&&W>=700,s,x0,y0,o='';
  /* el título va donde va el de Inicio (diseno/marco27.css); los letreros, debajo */
  var una=!h&&!tab&&H<700,ts=una?30:Z.h1,ty=Z.cab+Z.sube+Z.ojo*1.4+(h?10:una?3:6)+ts*.80,tb=ty+(una?0:ts*.95)+ts*.2;
- s=h?Math.min(H*.66/424,W*.44/350):tab?Math.min(H*.545,H-tb-200)/424:Math.min((H-tb-116)/424,(W-(una?14:22))/(una?356:368),1.15);
- x0=h?W*.735-173*s:W/2-173*s;y0=h?Math.max(H*.13,Z.cab-4):tab?Math.max(H*.262,tb+36*s):tb+(una?35:34)*s;
+ var EX=q0.tablita?h?74:86:0;/* espacio para la tablita de Jesús Es, encima de los tres letreros */
+ s=h?Math.min(H*(EX?.72:.66)/(424+EX),W*.44/350):tab?Math.min(H*(EX?.6:.545),H-tb-(EX?190:200))/(424+EX):Math.min((H-tb-(EX?84:116))/(424+EX),(W-(una?14:22))/(una?356:368),1.15);
+ x0=h?W*.735-173*s:W/2-173*s;y0=EX*s+(h?Math.max(H*.13,Z.cab-4):tab?Math.max(H*(EX?.24:.262),tb+(EX?30:36)*s):tb+(EX?16:una?35:34)*s);
  var pie=y0+424*s,hz=h?H*.60:pie-150*s,ch=!h&&!tab&&H<700,mx=h?W*.36:ch?W*.84:W*.72,ms=h?H*.00104:tab?1.35:ch?.95:1.2,mt=h?hz+6:tab?H*.53:ch?hz+6:H*.50,px=x0+173*s;
  if(!h&&!tab)mx=W*.93;if(E)mx=h?W*[.42,.44,.46,.43][luz]:tab?W*[.80,.86,.84,.78][luz]:W*(ch?.90:.93);/* la montaña no pasa por detrás del título */
  /* cielo, sol y montañas (los de la puerta de la carpa) */
@@ -86,7 +89,8 @@ function senal(W,H,q0){var X=q0.L,Z=q0.m||{mar:22,cab:72,sube:10,ojo:17,h1:50},E
  o+='<ellipse cx="'+px+'" cy="'+f+'" rx="'+46*s+'" ry="'+9*s+'" fill="#6E9A45"/>'+r(px-12*s,y0-26*s,24*s,f-y0+27*s,5*s,N2)+r(px-12*s,y0-22*s,8*s,f-y0+20*s,3*s,N3)+r(px-15*s,y0-30*s,30*s,10*s,4*s,N);
  [[-22,-5,13,9],[-4,1,17,11],[18,-2,12,8]].forEach(function(q,i){o+='<ellipse cx="'+(px+q[0]*s)+'" cy="'+(f+q[1]*s)+'" rx="'+q[2]*s+'" ry="'+q[3]*s+'" fill="'+['#CFC7B7',K,'#D8CFBF'][i]+'"/>'});
  X.forEach(function(x,i){var L=g(x0+(x.izq?4:-1)*s,y0+i*146*s,s,letrero(x,i),[-1.1,.8,-.6][i]);o+=x.h?'<a class="ltr" href="'+esc(x.h)+'" aria-label="'+esc(x.linea+'. '+x.titulo+'. '+x.boton)+'">'+L+'</a>':'<g role="img" aria-label="'+esc(x.linea+'. '+x.titulo+'. '+x.boton)+'">'+L+'</g>'});
- if(!E)o+=h?g(px+2*s,y0-39*s,s*.95,pajaro):g(x0+(ch?268:250)*s,y0-13*s,s*.8,pajaro);
+ if(EX)o+='<a class="ltr" href="'+esc(q0.tablita)+'" aria-label="Empieza aquí. Jesús Es. Curso gratis">'+g(px,y0-86*s,h?s:s*1.02,tablita())+'</a>'+g(px+92*s,y0-88*s,s*.74,pajaro);
+ else if(!E)o+=h?g(px+2*s,y0-39*s,s*.95,pajaro):g(x0+(ch?268:250)*s,y0-13*s,s*.8,pajaro);
  /* al pie */
  var z=h?H/820*1.25:s*.95,gy=h?H*.945:H-14*s;
  if(E){var zz=h?z*1.12:Math.min(z*(ch?.70:.92),(gy-pie+4*s)/(E.ave===0?148:112)),/* nunca tapan el último letrero */lug=function(q){return h?W*q[2]:px+q[1]*s*(tab?1.75:ch?1.04:1)};
@@ -108,5 +112,5 @@ function cabeza(W,H,x,alto){var s=Math.min(W*.88/346,H*.46/128,1.75),x0=W/2-172*
  var f=Math.min(H-8*s,b+58*s);o+=r(px-12*s,y0-24*s,24*s,f-y0+24*s,5*s,N2)+r(px-12*s,y0-20*s,8*s,f-y0+18*s,3*s,N3)+r(px-15*s,y0-28*s,30*s,10*s,4*s,N);
  [[-20,-3,12,8],[-3,1,15,9],[17,-1,11,7]].forEach(function(q,i){o+='<ellipse cx="'+(px+q[0]*s)+'" cy="'+(f+q[1]*s)+'" rx="'+q[2]*s+'" ry="'+q[3]*s+'" fill="'+['#CFC7B7',K,'#D8CFBF'][i]+'"/>'});
  return'<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true">'+o+g(x0,y0,s,letrero(x,9),-1.1)+g(x0+246*s,y0-13*s,s*.8,pajaro)+'</svg>'}
-window.TW27S={senal:senal,cabeza:cabeza};
+window.TW27S={senal:senal,cabeza:cabeza,dib:{g:g,p:p,r:r,c:c,t:t,st:st,pino:pino,pajaro:pajaro,carpa:carpa,fogata:fogata}};
 })();

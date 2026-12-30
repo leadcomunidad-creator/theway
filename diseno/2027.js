@@ -25,7 +25,9 @@ function linea(p){return'M'+p.map(function(q){return r1(q[0])+' '+r1(q[1])}).joi
 function rot(x,y,t,z,f,c,s){s=s||13;var w=t.length*s*.6+18;return g(x,y,z,rect(-w/2,-11,w,22,11,f)+tx(0,4.6,t,s,c))}
 
 /* ---- los parches: una puntada por día ---- */
-var CUR={metanoia:{c:L,f:'#CFE8E6',a:'arteM'},preparados:{c:C,f:'#F6DDA0',a:'arteU'}};
+var CUR={metanoia:{c:L,f:'#CFE8E6',a:'arteM'},preparados:{c:C,f:'#F6DDA0',a:'arteU'},jesus:{c:M,f:'#1B2145',a:'arteJ'}};
+/* Jesús Es: la fogata del Campamento Base, de noche (30-dic-2026) */
+A.arteJ=pol([[10,150],[62,84],[92,120],[128,72],[196,150]],N3)+rect(0,136,200,64,0,'#4D8A54')+circ(146,52,13,'#F6DDA0')+circ(151,48,11,N)+circ(58,52,2.6,K)+circ(92,40,2,K)+circ(44,78,2,K)+[0,1,2,3,4,5,6,7,8,9].map(function(i){var a=i*Math.PI/5;return'<ellipse cx="'+r1(100+38*Math.cos(a))+'" cy="'+r1(154+12*Math.sin(a))+'" rx="9" ry="6" fill="'+(i%2?K:'#CFC7B7')+'"/>'}).join('')+'<path d="M100 78Q130 112 124 134Q119 154 100 154Q81 154 76 134Q75 118 88 108Q92 120 99 120Q90 98 100 78Z" fill="'+C+'"/><path d="M101 112Q115 126 112 139Q109 152 100 152Q90 152 89 138Q90 129 95 125Q98 131 101 131Q105 122 101 112Z" fill="'+M+'"/><path d="M70 158L130 144M130 158L70 144" stroke="#A9603A" stroke-width="10" stroke-linecap="round"/>';
 function parche(curso,hechos,hoy,borde){
   var q=CUR[curso]||CUR.metanoia,k,i='pq'+(++id),h='';
   if(borde)h+=circ(100,100,104,N);
@@ -84,7 +86,7 @@ function brujula(o){/* {semanas:[4], hechos:{}, hoy:n, abierto:fn(n), dato:fn(n)
 
 /* ---- cómo se usa y a quién preguntar: igual en el Inicio y en los dos cursos (Juan, 28-dic-2026) ---- */
 var WA='573173708570',USO=[['Toca «Comenzar»','Es el botón amarillo de «Hoy». Abre el día que te toca.'],['Lee o escucha','La enseñanza, la lectura de la Biblia y el resumen del libro están ahí mismo.'],['Escribe ahí mismo','En cada ejercicio hay un espacio para tu respuesta. Tu avance se marca solo.']];
-var PREG={metanoia:['Metanoia',['No sé cómo seguir','No me abre un día','No encuentro lo que escribí','Tengo otra pregunta']],preparados:['Uniendo Caminos',['No sé cómo seguir','No me abre un día','No puedo unirme con mi pareja','Tengo una pregunta sobre mi PIN','Tengo otra pregunta']]};
+var PREG={metanoia:['Metanoia',['No sé cómo seguir','No me abre un día','No encuentro lo que escribí','Tengo otra pregunta']],preparados:['Uniendo Caminos',['No sé cómo seguir','No me abre un día','No puedo unirme con mi pareja','Tengo una pregunta sobre mi PIN','Tengo otra pregunta']],jesus:['Jesús Es',['No sé cómo seguir','No me abre un día','No encuentro lo que escribí','Tengo otra pregunta']]};
 function pasos(nota){return'<div class="uso27">'+USO.map(function(p,i){return'<div style="--col:'+[M,T,C][i]+'"><i>'+(i+1)+'</i><span><b>'+p[0]+'</b><small>'+p[1]+'</small></span></div>'}).join('')+(nota?'<p>'+nota+'</p>':'')+'</div>'}
 function ayuda(c){var q=PREG[c];return'<div class="ay27">'+q[1].map(function(t){return'<a target="_blank" rel="noopener" href="'+esc('https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, estoy en '+q[0]+'. '+t+'.'))+'">'+t+'</a>'}).join('')+'<p>Se abre WhatsApp con el mensaje ya escrito.</p></div>'}
 
