@@ -31,6 +31,8 @@
     metanoia: '#twBarra{display:none}html:has(.cl3) #twBarra{display:flex}html body .cl3 .cl3-mm{display:none!important}html body .cl3{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}',
     /* La señal del camino y la lista de cursos (29-dic-2026, Juan). En la inscripción de un curso no sale. */
     senal: '#twBarra{display:none}html:has(.senal27) #twBarra{display:flex}html body.senal27{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}@media(min-width:600px){html body.senal27{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}}',
+    /* Jesús Es: solo en la portada; dentro de un día y en el eBook no sale. */
+    jesus: 'body.dentro #twBarra{display:none}',
     uniendo: '#twBarra{display:none}html:has(.lc) #twBarra{display:flex}html body .lc .lc-mm{display:none!important}html body .lc{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}'
       + 'html body .lc .lc-bot{bottom:calc(78px + env(safe-area-inset-bottom,0px))}'
   };

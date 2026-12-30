@@ -49,6 +49,8 @@ function manta(W,ancha,mios){
  var nG=cel?5:pc?10:7;for(i=0;i<nG;i++){var gx=x0+(cel?16:30)+i*(w-(cel?32:60))/(nG-1),u=(gx-tl)/(tr-tl),gy=top-(cel?14:24)+(cel?18:32)*2*u*(1-u);b+=g(gx,gy,cel?1:1.6,rect(-4,-9,8,26,2,'#8A6A4A')+rect(-4,-9,4,26,2,'#C9A06A')+rect(-5,-1,10,3,1,N))}
  /* en el piso */
  var y=H-(cel?18:34);b+=cel?g(W*.15,y,.66,A.bota)+g(W*.15+92,y,.62,A.lamp)+g(W*.77,y,.62,MORRAL):g(W*(pc?.17:.146),y,1.1,A.bota)+g(W*(pc?.17:.146)+152,y,1.05,A.lamp)+(pc?g(W/2,y-4,1.5,FOGATA):'')+g(W*.77,y,1.1,MORRAL);
+ /* Jesús Es, el curso gratis: su parche va en el piso, junto a la fogata del Campamento Base (30-dic-2026) */
+ if(mios.jesus){var pj=mios.jesus,jd=cel?70:pc?112:100*k,jx=cel?W*.565:pc?W*.61:W*.5,jy=y-jd/2-(cel?-6:4),ji=p.push({n:'Jesús Es',id:'jesus',x:jx,y:jy-jd/2,d:jd})-1;b+='<g class="pq" role="button" tabindex="0" data-pq="'+ji+'" aria-label="Jesús Es'+(pj.fin?', terminado':', en camino')+'">'+cosido('jesus',jx,jy,jd,pj,5)+'</g>'}
  return{svg:'<svg class="manta" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Tus parches">'+b+'</svg>',puestos:p}}
 TW27.manta=manta;
 })();

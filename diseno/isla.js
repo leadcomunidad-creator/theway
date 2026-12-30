@@ -56,7 +56,7 @@ const SD=[[[BX,BY],[1500,2700],[1320,2690],[1080,2640]],[[1080,2640],[820,2700],
 [[BX,BY],[1900,2720],[2110,2700],[2330,2640]],[[2330,2640],[2620,2710],[2880,2590],[2760,2420],[3000,2280],[2900,2080]],[[2900,2080],[2660,2140],[2500,1960],[2690,1790],[2470,1580]]];
 SD.forEach(q=>{const P=suave(q,16);b+=via(P,'#EBD49C',30)});
 /* el camino andado: del Campamento Base a la montaña de cada curso, en mostaza */
-const TR={'00':[0],'01':[0,1],'02':[0,1,2],'11':[3],'10':[3,4],'12':[3,5],'21':[6],'20':[6,7],'22':[6,7,8]},IDO=[...new Set([].concat(...mios.concat(HE).map(q=>TR[q.area])))].map(k=>suave(SD[k],16));
+const TR={'00':[0],'01':[0,1],'02':[0,1,2],'11':[3],'10':[3,4],'12':[3,5],'21':[6],'20':[6,7],'22':[6,7,8],base:[]/* Jesús Es: en el Campamento Base, no anda camino */},IDO=[...new Set([].concat(...mios.concat(HE).map(q=>TR[q.area])))].map(k=>suave(SD[k],16));
 IDO.forEach(P=>b+=via(P,MO,46));IDO.forEach(P=>b+=via(P,M,34));{let r='';for(let k=0;k<7;k++)r+=rect(-78+k*22.5,-31,20,62,3,k%2?'#D9A441':M);b+=`<g transform="translate(2048 1458) rotate(56)">`+rect(-84,-36,168,72,5,'#8A6A4A')+r+'</g>'}SD.forEach(q=>b+=via(suave(q,16),N,9,'22 20'));
 /* ---- montañas, de la más lejana a la más cercana ---- */
 const parte=s=>{const L=s.split(' ');if(s.length<11||L.length<2)return[s];let r=null,m=99;for(let k=1;k<L.length;k++){const a=L.slice(0,k).join(' '),d=L.slice(k).join(' '),q=Math.max(a.length,d.length);if(q<m){m=q;r=[a,d]}}return r};
@@ -86,7 +86,7 @@ MT.map(m=>[m[2],g(m[1]-200*m[3],m[2]-470*m[3],m[3],(AREA=m[6],monte)(m[0],m[5],m
 /* ---- campamento base, con la fogata encendida (la misma de Mi gente) ---- */
 const LL=[['M0 -122C10 -92 44 -80 42 -42C41 -14 22 -4 0 -4C-22 -4 -41 -14 -42 -42C-43 -62 -28 -70 -24 -88C-12 -80 -6 -96 0 -122Z',C],['M2 -84C8 -66 28 -58 26 -34C25 -14 14 -6 0 -6C-14 -6 -25 -14 -26 -32C-26 -46 -14 -52 -12 -64C-4 -60 0 -70 2 -84Z',M],['M0 -46C6 -36 13 -32 12 -21C11 -11 6 -7 0 -7C-6 -7 -11 -11 -12 -20C-12 -30 -4 -34 0 -46Z',K]];
 const fogata=(X,Y,s)=>g(X,Y,s,[-3,-2,-1,0,1,2,3].map(i=>`<ellipse cx="${i*20}" cy="${9-Math.abs(i)*2.4}" rx="12" ry="8" fill="${i%2?'#97A4E6':'#7F8CD4'}"/>`).join('')+[[12,'#8A4B2A'],[-12,'#A9603A']].map(q=>`<g transform="translate(0 -1) rotate(${q[0]})">${rect(-44,-8,88,14,7,q[1])}</g>`).join('')+LL.map((q,i)=>`<path class="lla" style="animation-delay:-${i*.37}s" d="${q[0]}" fill="${q[1]}"/>`).join(''));
-b+=PA(cerr([[1500,2690],[1590,2620],[1800,2616],[1910,2690],[1820,2760],[1590,2764]]),'#EBD49C')+carpa(1685,2716,2.5,C,'#D9603C')+fogata(1520,2722,.95)+cinta(1700,2768,480,70,N,'#0F1430')+tx(1700,2786,'Campamento Base',48,K);
+b+=PA(cerr([[1500,2690],[1590,2620],[1800,2616],[1910,2690],[1820,2760],[1590,2764]]),'#EBD49C')+carpa(1685,2716,2.5,C,'#D9603C')+fogata(1520,2722,.95)+cinta(1700,2768,480,70,N,'#0F1430')+tx(1700,2786,'Campamento Base',48,K)+(listo('base0')?g(1685,2572,2.4,'<path d="M0 0V-32" stroke="'+N+'" stroke-width="3" stroke-linecap="round"/>'+pol([[1,-32],[25,-24],[1,-16]],C)):'');
 /* ---- nombres de las expediciones ---- */
 [['Mentalidad','Tres rutas, en orden',455,1120,-5],['Capacidad','Escoges tu ruta',1700,318,0],['Habilidad','Escoges tu ruta',2945,1120,5]].forEach((e,i)=>{const w=e[0].length*47+70;b+=`<g transform="rotate(${e[4]} ${e[2]} ${e[3]})">`+cinta(e[2],e[3],w,176,Z[i].c,Z[i].o)+to(e[2],e[3]-42,'Expedición',34,N)+tx(e[2],e[3]+24,e[0],80,N)+to(e[2],e[3]+68,e[1],32,N)+'</g>'});
 /* ---- brújula acostada sobre el papel ---- */
@@ -97,7 +97,7 @@ const rollo=(x1,x2,y,r)=>rect(x1,y-r+14,x2-x1+20,2*r,r,'#11152E')+rect(x1,y-r,x2
 b+=rollo(70,3330,120,58)+rollo(-140,3540,2970,76);
 let lx=700;const ly=2966;b+=rect(lx,ly-24,72,48,6,M)+`<rect x="${lx}" y="${ly-24}" width="72" height="48" rx="6" fill="none" stroke="${N}" stroke-width="4"/>`+to(lx+92,ly+14,'Curso ya abierto',42,N,'start');lx+=520;b+=g(lx,ly,1.75,duda(0,0))+to(lx+46,ly+14,'Ruta por definir',42,N,'start');lx+=460;b+=carpa(lx,ly+26,.95,C,'#D9603C')+to(lx+76,ly+14,'Campamento: ruta terminada',42,N,'start');lx+=690;b+=g(lx,ly+30,1.9,'<path d="M0 0V-32" stroke="'+N+'" stroke-width="3" stroke-linecap="round"/>'+pol([[1,-32],[25,-24],[1,-16]],C))+to(lx+62,ly+14,'La cima',42,N,'start');
 /* ---- dónde va la persona: un punto que alumbra. Al tocarlo se abre la brújula de su curso ---- */
-const puntos=mios.map(q=>{const m=MT.find(m=>m[6]===q.area),s=LETRERO[q.area+q.ruta],x=m[1]+(s[0]-200)*m[3],y=m[2]+(s[1]-470)*m[3]-104,al=(s[3]*m[3])+104;
+const puntos=mios.map(q=>{const base=q.area==='base',m=base?[0,0,0,1]:MT.find(m=>m[6]===q.area),s=base?[2110,3170,300,74]:LETRERO[q.area+q.ruta],x=m[1]+(s[0]-200)*m[3],y=m[2]+(s[1]-470)*m[3]-104,al=(s[3]*m[3])+104;
  b+=`<a href="${esc(q.h)}" class="aqui" aria-label="Estás aquí: ${esc(q.n)}, día ${q.dia}. Abrir la brújula"><rect x="${x-Math.max(130,s[2]*m[3]/2)}" y="${y-110}" width="${Math.max(260,s[2]*m[3])}" height="${al+110}" fill="transparent"/>`+['#FFFFFF',M].map((c,i)=>`<circle class="luz${i?' dos':''}" style="transform-origin:${x}px ${y}px" cx="${x}" cy="${y}" r="60" fill="none" stroke="${c}" stroke-width="15"/>`).join('')+circ(x,y,62,'#FFFFFF')+circ(x,y,49,M,`stroke="${N}" stroke-width="12"`)+circ(x,y,17,N)+'</a>';
  return[x,y]});
 return{svg:`<svg class="isla" role="group" aria-label="El mapa de THE WAY: tres expediciones, nueve montañas y sus rutas">${b}</svg>`,puntos,x:-200,y:46,w:3800,h:3016}}

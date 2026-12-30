@@ -124,19 +124,20 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--text);box-shadow:0 0 0 100p
 </div>
 <style>#campoPareja label{margin-top:14px}#campoPareja label:first-child{margin-top:0}.escoger{max-height:250px;overflow:auto;margin-top:8px;border:1px solid var(--line);border-radius:14px}.escoger button{display:block;width:100%;text-align:left;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);font:inherit;cursor:pointer}.escoger button[aria-pressed=true]{background:rgba(200,168,75,.16);color:var(--gold-l);font-weight:700}[hidden]{display:none!important}.modos{border:0;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.modos legend{font:700 11px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-bottom:8px}.modos label{display:flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;cursor:pointer;margin:0}.modos label:has(:checked){border-color:#C8A84B;background:rgba(200,168,75,.12)}.modos input{width:20px;height:20px;flex:none;accent-color:#C8A84B}.modos b{display:block;font-size:15px;color:#EAE8E0}.modos small{display:block;font-size:13px;color:#DEC06A}.perks.ancho{display:none}@media(min-width:900px){.perks.ancho{display:grid}.perks.angosto{display:none}}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Outfit:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="../diseno/marco27.css"><link rel="stylesheet" href="../diseno/inscripcion.css">
 <script src="../diseno/arte.js"></script><script src="../diseno/2027.js"></script><script src="../diseno/senal.js"></script><script src="../assets/nav/barra.js" data-donde="senal"></script>
-<script>(function(){var A=TW27A,c=/[?&]curso=preparados/i.test(location.search)?'preparados':'metanoia',MO=A.mochila+'<circle cx="0" cy="257" r="77" fill="#1B2145"/>'+TW27.parche(c,{},0,'px').replace('<svg','<svg x="-75.5" y="181.5" width="151" height="155.4"'),g=function(t,h){return'<g transform="'+t+'">'+h+'</g>'};document.getElementById("arte27").innerHTML='<svg class="an" viewBox="0 0 390 246"><rect x="-900" y="196" width="2200" height="80" fill="#D9603C"/>'+g("translate(288 12) scale(.49)",MO)+g("translate(26 226) scale(.74)",A.bota)+g("translate(136 226) scale(.86)",A.lamp)+'</svg><svg class="al" viewBox="0 0 560 560" preserveAspectRatio="xMidYMax meet"><rect x="-900" y="470" width="2400" height="300" fill="#D9603C"/>'+g("translate(300 14)",MO.replace(/(id="|url\(#)/g,"$1g_"))+g("translate(14 520) scale(1.250)",A.bota)+g("translate(520 520) scale(1.300)",A.lamp)+'</svg>'})()</script>
+<script>(function(){var A=TW27A,c=(/[?&]curso=(preparados|jesus)\b/i.exec(location.search)||[0,'metanoia'])[1].toLowerCase(),MO=A.mochila+'<circle cx="0" cy="257" r="77" fill="#1B2145"/>'+TW27.parche(c,{},0,'px').replace('<svg','<svg x="-75.5" y="181.5" width="151" height="155.4"'),g=function(t,h){return'<g transform="'+t+'">'+h+'</g>'};document.getElementById("arte27").innerHTML='<svg class="an" viewBox="0 0 390 246"><rect x="-900" y="196" width="2200" height="80" fill="#D9603C"/>'+g("translate(288 12) scale(.49)",MO)+g("translate(26 226) scale(.74)",A.bota)+g("translate(136 226) scale(.86)",A.lamp)+'</svg><svg class="al" viewBox="0 0 560 560" preserveAspectRatio="xMidYMax meet"><rect x="-900" y="470" width="2400" height="300" fill="#D9603C"/>'+g("translate(300 14)",MO.replace(/(id="|url\(#)/g,"$1g_"))+g("translate(14 520) scale(1.250)",A.bota)+g("translate(520 520) scale(1.300)",A.lamp)+'</svg>'})()</script>
 <script src="../compartido/sesion.js"></script>
 <script>
 (function(){'use strict';
 var WA='573173708570';
 /* A dónde entra cada curso cuando ya hay acceso. Un curso nuevo sin ruta lleva al inicio. */
-var RUTAS={metanoia:'../metanoia/',preparados:'../uniendo-caminos/'};
+var RUTAS={metanoia:'../metanoia/',preparados:'../uniendo-caminos/',jesus:'../jesus-es/'};
 var MAX=880000; /* tope del comprobante guardado (texto), con margen bajo el de las reglas */
 var $=function(id){return document.getElementById(id)};
 /* Lo propio de cada curso. Un curso nuevo sin entrada usa los textos generales. */
 var CURSOS_TXT={
   metanoia:{sub:'Acceso a THE WAY · 4 semanas, 20 días',perks:['20 días, de lunes a viernes','Para leer o escuchar','Lo que escribes es privado']},
   preparados:{sub:'Para los dos · 4 semanas, 20 días',perks:['Uniendo Caminos · 20 días','4 citas de pareja y su Pacto','Lo que escriben va cifrado: solo ustedes lo leen']},
+  jesus:{sub:'Curso gratis · 4 semanas, 20 días',perks:['20 días, unos 10 minutos cada uno','Para leer o escuchar','Lo que escribes es privado']},
   general:{sub:'Acceso a THE WAY',perks:['Tu curso dentro de THE WAY','Para leer o escuchar','Acompañamiento durante el camino']}};
 var ESCENAS={inicio:['Empieza desde adentro','Tu mochila','está lista.'],espera:['Bienvenido a THE WAY','Nos vemos en','el camino.'],abierto:['Tu acceso está activo','Tu camino','está abierto.']};
 function escena(k){var e=ESCENAS[k],x=CURSOS_TXT[CURSO]||CURSOS_TXT.general,li=x.perks.map(function(p){return'<li>'+esc(p)+'</li>'}).join('');
@@ -168,7 +169,7 @@ function fallo(t){document.body.classList.remove('senal27');$('senal').hidden=tr
 /* ---- «Empezar hoy»: la señal del camino (28-dic-2026) ----
    Tres líneas y hasta tres cursos a la vez, uno de cada una, con los nombres del documento maestro: Mentalidad (en orden, salvo lo que Juan abra), Capacidad (se escoge por cuál empezar) y Habilidad (a la carta).
    Un curso nuevo del catálogo que no esté en LINEAS sale en Habilidad, bajo «Otros cursos» (o bajo su campo «tema»). Solo lee. */
-var PAGINA={metanoia:'../metanoia/',preparados:'../uniendo-caminos/'};
+var PAGINA={metanoia:'../metanoia/',preparados:'../uniendo-caminos/',jesus:'../jesus-es/'};/* jesus: el curso gratis del Campamento Base; no está en ningún área, sale en la tablita */
 /* Las tres líneas abren igual (29-dic-2026, Juan): línea → sus tres áreas → los cursos de cada área, con los nombres del documento maestro.
    Un área se abre cuando tiene por lo menos un curso publicado. En Mentalidad y Capacidad los cursos van en orden; Habilidad es a la carta.
    Un curso nuevo del catálogo entra solo: si su id no está aquí, con los campos «area» (la clave del área) y «orden» (1, 2 o 3). */
@@ -228,7 +229,7 @@ function listaDeCursos(){
         area(CORAL,'relacionales',{linea:'Habilidades',titulo:'Relacionales',nota:'Pareja, comunicación, conflicto'},1),
         area(CORAL,'vocacionales',{linea:'Habilidades',titulo:'Vocacionales',nota:'Liderazgo, planeación y equipos'})]};
       if(AREAS[v])return deArea(v);
-      return{t:conCurso()?['¿Qué curso','sigue?']:['¿Por dónde','empiezas?'],volver:volver,ayuda:wa,L:[
+      return{t:conCurso()?['¿Qué curso','sigue?']:['¿Por dónde','empiezas?'],tablita:!listo||cat.jesus&&cat.jesus.abierto||mio('jesus')?PAGINA.jesus:'',volver:volver,ayuda:wa,L:[
         tabla(LILA,{linea:'Mentalidad',titulo:'Este es el camino',nota:'Identidad, sanidad y renovación',boton:'Ver las tres',h:'#mentalidad',sello:'camino'}),
         tabla(TURQ,{linea:'Capacidad',titulo:'Crecer en un área',nota:'Espiritual, emocional o física',boton:'Ver las tres',h:'#inteligencias',sello:'brujula',izq:1}),
         tabla(CORAL,{linea:'Habilidad',titulo:'Un tema puntual',nota:'Pareja, liderazgo, trabajo',boton:'Ver las tres',h:'#habilidades',sello:'navaja'})]}}
@@ -254,7 +255,7 @@ function listaDeCursos(){
 }
 function pantallaEntrar(){
   escena('inicio');
-  pintar(cabecera('Tu','registro.','Cuatro pasos: tus datos, tu grupo, la transferencia y el comprobante.')+ficha()+
+  pintar(cabecera('Tu','registro.',ofertas(catalogo).some(function(o){return o.precio>0})?'Cuatro pasos: tus datos, tu grupo, la transferencia y el comprobante.':'Es gratis. Solo tus datos y empiezas.')+ficha()+
     (catalogo.abierto?'':'<div class="caja aviso">Las inscripciones de este curso están cerradas. Si ya tienes acceso o te invitaron, entra con tu cuenta.</div>')+
     paso(1,'Tus datos')+'<p class="nota" style="margin:0">Entra con tu cuenta de Google: con esa misma cuenta usarás el curso.</p><button class="btn oro" type="button" id="entrar">Entrar con Google</button><p class="error" id="err" role="alert"></p>'+
     (ofertas(catalogo).some(function(o){return o.precio>0})?paso(2,'Tu grupo',true)+paso(3,'Transferencia',true)+paso(4,'Comprobante',true):''));

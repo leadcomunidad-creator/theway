@@ -390,7 +390,7 @@ details.quitadas{margin-top:14px}details.quitadas>summary{color:var(--gold-l);mi
 (function(){'use strict';
 /* Lista de cursos del panel. Para sumar un curso nuevo se agrega una línea aquí (y sus mensajes en guiones/{id}).
    avance = dónde está lo que se lee de cada persona. Metanoia: su avance. Uniendo Caminos: solo los hitos (nunca lo escrito, que va cifrado). */
-var CURSOS={metanoia:{nombre:'Metanoia',avance:['apps','metanoia','usuarios']},preparados:{nombre:'Uniendo Caminos',avance:['apps','preparados','hitos']}};
+var CURSOS={metanoia:{nombre:'Metanoia',avance:['apps','metanoia','usuarios']},preparados:{nombre:'Uniendo Caminos',avance:['apps','preparados','hitos']},jesus:{nombre:'Jesús Es',avance:['apps','jesus','hitos'],libre:true}};/* libre: sin calendario, nadie va atrasado */
 var CURSO='metanoia', SIN_GRUPO='sin_grupo', NDIAS=20, GC='metanoia', PAGINA=50;
 var $=function(id){return document.getElementById(id)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -596,6 +596,7 @@ function analizarBase(p){
   r.sinActividadH=r.actividad?habilesEntre(r.actividad,Date.now()):null;
   r.calDia=(a&&a.inicio)?Math.min(20,habiles(fromIso(a.inicio),Date.now())):0;
   r.atraso=(r.entro&&!r.terminado)?Math.max(0,r.calDia-r.va):0;
+  if(CURSOS[GC]&&CURSOS[GC].libre){r.atraso=0;r.calDia=Math.min(r.calDia,r.va)}
   if(GC===CURSO){r.plan=true;return planMetanoia(p,r,cs,ultR)}
   r.situacion=!r.entro?'sin_entrar':r.terminado?'termino':(r.sinActividadH!=null?r.sinActividadH>=5:r.atraso>=3)?'retomar':'al_dia'; /* «Se desconectó» = 5+ días hábiles sin entrar; quien entra pero va atrasado queda «Atrasado» */
   r.hoy=r.situacion==='al_dia'?mensajeDeHoy(r):null;
@@ -775,7 +776,7 @@ function botonEnviar(p,m,etiqueta,extra,destino,clase){destino=destino||p;var t=
 
 /* ---------- Piezas del camino ---------- */
 var SEMC=['#B9A4F5','#6DC48A','#E8A96B','#8CC3E0'];
-var ARTE={metanoia:{ancho:'../ligero/camino-169.webp',alto:'../ligero/camino-916.webp',pos:'55% 60%',semanas:['Reemplazar','Reentrenar','Replantear','Recuperar']},preparados:{ancho:'uniendo-noche.webp',alto:'uniendo-noche.webp',pos:'50% 62%'}};
+var ARTE={metanoia:{ancho:'../ligero/camino-169.webp',alto:'../ligero/camino-916.webp',pos:'55% 60%',semanas:['Reemplazar','Reentrenar','Replantear','Recuperar']},preparados:{ancho:'uniendo-noche.webp',alto:'uniendo-noche.webp',pos:'50% 62%'},jesus:{ancho:'../ligero/camino-169.webp',alto:'../ligero/camino-916.webp',pos:'55% 60%',semanas:['Jesús es tu amigo','Jesús es gracia','Jesús es feliz y está aquí','Jesús está vivo']}};
 function arteDe(c){return ARTE[c]||ARTE.metanoia}
 function semanas(c){return arteDe(c).semanas||['Semana 1','Semana 2','Semana 3','Semana 4']}
 function colorDe(uid){var n=0;String(uid).split('').forEach(function(x){n+=x.charCodeAt(0)});return SEMC[n%4]}
@@ -1399,7 +1400,7 @@ async function fichasGratis(){
   for(var i=0;i<I.sol.length;i++){var s=I.sol[i];if(s.precio!==0||s.estado!=='aprobada')continue;var p=I.perfiles[s.uid];if(!p)continue;
     var x=fichaDeUid(s.uid);if(x&&(x.cursos||['metanoia']).indexOf(s.curso)>=0)continue;
     try{var d=await db.collection('derechos').doc(s.uid).get();if(!d.exists||!((d.data().apps||{})[s.curso]||{}).activo){s.sinAcceso=true;continue}
-      var f=await fichaDe(s.uid,s.curso,p,null);if(f.crear)await f.ref.set(f.crear);else await f.ref.update(f.cambiar);hubo=true}catch(e){console.error(e)}}
+      var f=await fichaDe(s.uid,s.curso,p,null);if(f.crear){if(s.grupo&&S.grupos[s.grupo])f.crear.grupo=s.grupo;/* el grupo que escogió, como en los cursos pagos */await f.ref.set(f.crear)}else await f.ref.update(f.cambiar);hubo=true}catch(e){console.error(e)}}
   return hubo;
 }
 function pintarAlcance(){

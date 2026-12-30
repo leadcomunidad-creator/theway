@@ -163,7 +163,8 @@ mide();['resize','pageshow','orientationchange'].forEach(function(e){addEventLis
 var WA='573173708570';
 var CURSOS={
   metanoia:{n:'Metanoia',corto:'Metanoia',ruta:'../metanoia/',mon:[0,2],mod:2,largo:['Metanoia'],bitacora:'metanoia-bitacora'},
-  preparados:{n:'Uniendo Caminos',corto:'Uniendo',ruta:'../uniendo-caminos/',mon:[2,1],mod:1,largo:['Uniendo','Caminos'],guarda:['uc-vistos']}};
+  preparados:{n:'Uniendo Caminos',corto:'Uniendo',ruta:'../uniendo-caminos/',mon:[2,1],mod:1,largo:['Uniendo','Caminos'],guarda:['uc-vistos']},
+  jesus:{n:'Jesús Es',corto:'Jesús Es',ruta:'../jesus-es/',mon:['base'],mod:1,largo:['Jesús Es']}};/* el curso gratis del Campamento Base: sin montaña */
 var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 var $=function(i){return document.getElementById(i)};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
